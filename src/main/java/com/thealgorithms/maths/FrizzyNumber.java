@@ -1,11 +1,15 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author <a href="https://github.com/siddhant2002">Siddhant Swarup Mallick</a>
  * Program description - To find the FrizzyNumber
  */
 public final class FrizzyNumber {
+	private static final Logger log = LoggerFactory.getLogger(FrizzyNumber.class);
     private FrizzyNumber() {
+	log.debug(">>> Entering FrizzyNumber()");
     }
 
     /**
@@ -21,11 +25,13 @@ public final class FrizzyNumber {
      * @return n-th sum of powers of base
      */
     public static double getNthFrizzy(int base, int n) {
+		log.debug(">>> Entering getNthFrizzy(base={},n={})", base, n);
         double final1 = 0.0;
         int i = 0;
         do {
             final1 += Math.pow(base, i++) * (n % 2);
         } while ((n /= 2) > 0);
+		log.debug("<<< Exiting getNthFrizzy(base={},n={})", base, n);
         return final1;
     }
 }

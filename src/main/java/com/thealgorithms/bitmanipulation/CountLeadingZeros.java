@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * CountLeadingZeros class contains a method to count the number of leading zeros in the binary representation of a number.
@@ -11,7 +13,9 @@ package com.thealgorithms.bitmanipulation;
  * @author Hardvan
  */
 public final class CountLeadingZeros {
+	private static final Logger log = LoggerFactory.getLogger(CountLeadingZeros.class);
     private CountLeadingZeros() {
+	log.debug(">>> Entering CountLeadingZeros()");
     }
 
     /**
@@ -23,17 +27,20 @@ public final class CountLeadingZeros {
      * @return The number of leading zeros.
      */
     public static int countLeadingZeros(int num) {
+		log.debug(">>> Entering countLeadingZeros(num={})", num);
         if (num == 0) {
             return 32;
         }
 
         int count = 0;
+		log.debug("countLeadingZeros(num={}): count → {}", num, count);
         int mask = 1 << 31;
         while ((mask & num) == 0) {
             count++;
             mask >>>= 1;
         }
 
+		log.debug("<<< Exiting countLeadingZeros(num={})", num);
         return count;
     }
 }

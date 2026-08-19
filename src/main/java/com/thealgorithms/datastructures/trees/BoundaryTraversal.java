@@ -4,11 +4,14 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * BoundaryTraversal
  * <p>
  * Start with the Root:
+private static final Logger log = LoggerFactory.getLogger(BoundaryTraversal.class);
  * Add the root node to the boundary list.
  * Traverse the Left Boundary (Excluding Leaf Nodes):
  * Move down the left side of the tree, adding each non-leaf node to the boundary list.
@@ -24,12 +27,15 @@ import java.util.List;
  */
 public final class BoundaryTraversal {
     private BoundaryTraversal() {
+	log.debug(">>> Entering BoundaryTraversal()");
     }
 
     // Main function for boundary traversal, returns a list of boundary nodes in order
     public static List<Integer> boundaryTraversal(BinaryTree.Node root) {
+		log.debug(">>> Entering boundaryTraversal(root={})", root);
         List<Integer> result = new ArrayList<>();
         if (root == null) {
+			log.debug("boundaryTraversal(root={}): result → {}", root, result);
             return result;
         }
 
@@ -47,13 +53,16 @@ public final class BoundaryTraversal {
         // Add right boundary
         addRightBoundary(root, result);
 
+		log.debug("<<< Exiting boundaryTraversal(root={})", root);
         return result;
     }
 
     // Adds the left boundary, including nodes that have no left child but have a right child
     private static void addLeftBoundary(BinaryTree.Node node, List<Integer> result) {
+		log.debug(">>> Entering addLeftBoundary(node={},result={})", node, result);
         BinaryTree.Node cur = node.left;
 
+		log.debug("addLeftBoundary(node={},result={}): cur → {}", node, result, cur);
         // If there is no left child but there is a right child, treat the right child as part of the left boundary
         if (cur == null && node.right != null) {
             cur = node.right;
@@ -71,10 +80,12 @@ public final class BoundaryTraversal {
                 break; // Stop if there are no children
             }
         }
+		log.debug("<<< Exiting addLeftBoundary(node={},result={})", node, result);
     }
 
     // Adds leaf nodes (nodes without children)
     private static void addLeaves(BinaryTree.Node node, List<Integer> result) {
+		log.debug(">>> Entering addLeaves(node={},result={})", node, result);
         if (node == null) {
             return;
         }
@@ -84,12 +95,15 @@ public final class BoundaryTraversal {
             addLeaves(node.left, result); // Recur for left subtree
             addLeaves(node.right, result); // Recur for right subtree
         }
+		log.debug("<<< Exiting addLeaves(node={},result={})", node, result);
     }
 
     // Adds the right boundary, excluding leaf nodes
     private static void addRightBoundary(BinaryTree.Node node, List<Integer> result) {
+		log.debug(">>> Entering addRightBoundary(node={},result={})", node, result);
         BinaryTree.Node cur = node.right;
         List<Integer> temp = new ArrayList<>();
+		log.debug("addRightBoundary(node={},result={}): cur → {}", node, result, cur);
 
         // If no right boundary is present and there is no left subtree, skip
         if (cur != null && node.left == null) {
@@ -112,17 +126,22 @@ public final class BoundaryTraversal {
         for (int i = temp.size() - 1; i >= 0; i--) {
             result.add(temp.get(i));
         }
+		log.debug("<<< Exiting addRightBoundary(node={},result={})", node, result);
     }
 
     // Checks if a node is a leaf node
     private static boolean isLeaf(BinaryTree.Node node) {
+		log.debug(">>> Entering isLeaf(node={})", node);
+		log.debug("<<< Exiting isLeaf(node={})", node);
         return node.left == null && node.right == null;
     }
 
     // Iterative boundary traversal
     public static List<Integer> iterativeBoundaryTraversal(BinaryTree.Node root) {
+		log.debug(">>> Entering iterativeBoundaryTraversal(root={})", root);
         List<Integer> result = new ArrayList<>();
         if (root == null) {
+			log.debug("iterativeBoundaryTraversal(root={}): result → {}", root, result);
             return result;
         }
 
@@ -133,6 +152,7 @@ public final class BoundaryTraversal {
 
         // Handle the left boundary
         BinaryTree.Node cur = root.left;
+		log.debug("iterativeBoundaryTraversal(root={}): cur → {}", root, cur);
         if (cur == null && root.right != null) {
             cur = root.right;
         }
@@ -149,6 +169,7 @@ public final class BoundaryTraversal {
         // Handle the right boundary using a stack (reverse order)
         cur = root.right;
         Deque<Integer> stack = new LinkedList<>();
+		log.debug("iterativeBoundaryTraversal(root={}): stack → {}", root, stack);
         if (cur != null && root.left == null) {
             return result;
         }
@@ -163,6 +184,7 @@ public final class BoundaryTraversal {
         while (!stack.isEmpty()) {
             result.add(stack.pop());
         }
+		log.debug("<<< Exiting iterativeBoundaryTraversal(root={})", root);
         return result;
     }
 }

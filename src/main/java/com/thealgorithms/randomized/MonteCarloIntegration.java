@@ -2,12 +2,15 @@ package com.thealgorithms.randomized;
 
 import java.util.Random;
 import java.util.function.Function;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A demonstration of the Monte Carlo integration algorithm in Java.
  *
  * <p>This class estimates the value of definite integrals using randomized sampling,
  * also known as the Monte Carlo method. It is particularly effective for:
+private static final Logger log = LoggerFactory.getLogger(MonteCarloIntegration.class);
  * <ul>
  *   <li>Functions that are difficult or impossible to integrate analytically</li>
  *   <li>High-dimensional integrals where traditional methods are inefficient</li>
@@ -27,6 +30,7 @@ import java.util.function.Function;
 public final class MonteCarloIntegration {
 
     private MonteCarloIntegration() {
+	log.debug(">>> Entering MonteCarloIntegration()");
     }
 
     /**
@@ -42,6 +46,8 @@ public final class MonteCarloIntegration {
      * @return      the approximate value of the integral
      */
     public static double approximate(Function<Double, Double> fx, double a, double b, int n, long seed) {
+		log.debug(">>> Entering approximate(fx={},a={},b={},n={},seed={})", fx, a, b, n, seed);
+		log.debug("<<< Exiting approximate(fx={},a={},b={},n={},seed={})", fx, a, b, n, seed);
         return doApproximate(fx, a, b, n, new Random(seed));
     }
 
@@ -61,30 +67,39 @@ public final class MonteCarloIntegration {
     }
 
     private static double doApproximate(Function<Double, Double> fx, double a, double b, int n, Random generator) {
+		log.debug(">>> Entering doApproximate(fx={},a={},b={},n={},generator={})", fx, a, b, n, generator);
         if (!validate(fx, a, b, n)) {
+			log.warn("Throwing IllegalArgumentException from doApproximate(fx={},a={},b={},n={},generator={})", fx, a, b, n, generator);
             throw new IllegalArgumentException("Invalid input parameters");
         }
         double total = 0.0;
+		log.debug("doApproximate(fx={},a={},b={},n={},generator={}): total → {}", fx, a, b, n, generator, total);
         double interval = b - a;
         int pairs = n / 2;
         for (int i = 0; i < pairs; i++) {
             double u = generator.nextDouble();
+			log.debug("doApproximate(fx={},a={},b={},n={},generator={}): u → {}", fx, a, b, n, generator, u);
             double x1 = a + u * interval;
             double x2 = a + (1.0 - u) * interval;
+			log.debug("doApproximate(fx={},a={},b={},n={},generator={}): x2 → {}", fx, a, b, n, generator, x2);
             total += fx.apply(x1);
             total += fx.apply(x2);
         }
         if ((n & 1) == 1) {
             double x = a + generator.nextDouble() * interval;
+			log.debug("doApproximate(fx={},a={},b={},n={},generator={}): x → {}", fx, a, b, n, generator, x);
             total += fx.apply(x);
         }
+		log.debug("<<< Exiting doApproximate(fx={},a={},b={},n={},generator={})", fx, a, b, n, generator);
         return interval * total / n;
     }
 
     private static boolean validate(Function<Double, Double> fx, double a, double b, int n) {
+		log.debug(">>> Entering validate(fx={},a={},b={},n={})", fx, a, b, n);
         boolean isFunctionValid = fx != null;
         boolean isIntervalValid = a < b;
         boolean isSampleSizeValid = n > 0;
+		log.debug("<<< Exiting validate(fx={},a={},b={},n={})", fx, a, b, n);
         return isFunctionValid && isIntervalValid && isSampleSizeValid;
     }
 }

@@ -2,6 +2,8 @@ package com.thealgorithms.ciphers;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Java implementation of Permutation Cipher.
@@ -15,6 +17,7 @@ import java.util.Set;
  * @author GitHub Copilot
  */
 public class PermutationCipher {
+private static final Logger log = LoggerFactory.getLogger(PermutationCipher.class);
 
     private static final char PADDING_CHAR = 'X';
 
@@ -27,6 +30,7 @@ public class PermutationCipher {
      * @throws IllegalArgumentException if the key is invalid
      */
     public String encrypt(String plaintext, int[] key) {
+		log.debug(">>> Entering encrypt(plaintext={},key={})", plaintext, key);
         validateKey(key);
 
         if (plaintext == null || plaintext.isEmpty()) {
@@ -35,18 +39,23 @@ public class PermutationCipher {
 
         // Remove spaces and convert to uppercase for consistent processing
         String cleanText = plaintext.replaceAll("\\s+", "").toUpperCase();
+		log.debug("encrypt(plaintext={},key={}): cleanText → {}", plaintext, key, cleanText);
 
         // Pad the text to make it divisible by key length
         String paddedText = padText(cleanText, key.length);
+		log.debug("encrypt(plaintext={},key={}): paddedText → {}", plaintext, key, paddedText);
 
         StringBuilder encrypted = new StringBuilder();
+		log.debug("encrypt(plaintext={},key={}): encrypted → {}", plaintext, key, encrypted);
 
         // Process text in blocks of key length
         for (int i = 0; i < paddedText.length(); i += key.length) {
             String block = paddedText.substring(i, Math.min(i + key.length, paddedText.length()));
+			log.debug("encrypt(plaintext={},key={}): block → {}", plaintext, key, block);
             encrypted.append(permuteBlock(block, key));
         }
 
+		log.debug("<<< Exiting encrypt(plaintext={},key={})", plaintext, key);
         return encrypted.toString();
     }
 
@@ -59,6 +68,7 @@ public class PermutationCipher {
      * @throws IllegalArgumentException if the key is invalid
      */
     public String decrypt(String ciphertext, int[] key) {
+		log.debug(">>> Entering decrypt(ciphertext={},key={})", ciphertext, key);
         validateKey(key);
 
         if (ciphertext == null || ciphertext.isEmpty()) {
@@ -69,14 +79,17 @@ public class PermutationCipher {
         int[] inverseKey = createInverseKey(key);
 
         StringBuilder decrypted = new StringBuilder();
+		log.debug("decrypt(ciphertext={},key={}): decrypted → {}", ciphertext, key, decrypted);
 
         // Process text in blocks of key length
         for (int i = 0; i < ciphertext.length(); i += key.length) {
             String block = ciphertext.substring(i, Math.min(i + key.length, ciphertext.length()));
+			log.debug("decrypt(ciphertext={},key={}): block → {}", ciphertext, key, block);
             decrypted.append(permuteBlock(block, inverseKey));
         }
 
         // Remove padding characters from the end
+		log.debug("<<< Exiting decrypt(ciphertext={},key={})", ciphertext, key);
         return removePadding(decrypted.toString());
     }
     /**
@@ -87,11 +100,14 @@ public class PermutationCipher {
      * @throws IllegalArgumentException if the key is invalid
      */
     private void validateKey(int[] key) {
+		log.debug(">>> Entering validateKey(key={})", key);
         if (key == null || key.length == 0) {
+			log.warn("Throwing IllegalArgumentException from validateKey(key={})", key);
             throw new IllegalArgumentException("Key cannot be null or empty");
         }
 
         Set<Integer> keySet = new HashSet<>();
+		log.debug("validateKey(key={}): keySet → {}", key, keySet);
         for (int position : key) {
             if (position < 1 || position > key.length) {
                 throw new IllegalArgumentException("Key must contain integers from 1 to " + key.length);
@@ -100,6 +116,7 @@ public class PermutationCipher {
                 throw new IllegalArgumentException("Key must contain each position exactly once");
             }
         }
+		log.debug("<<< Exiting validateKey(key={})", key);
     }
 
     /**
@@ -110,17 +127,21 @@ public class PermutationCipher {
      * @return the padded text
      */
     private String padText(String text, int blockSize) {
+		log.debug(">>> Entering padText(text={},blockSize={})", text, blockSize);
         int remainder = text.length() % blockSize;
         if (remainder == 0) {
+			log.debug("padText(text={},blockSize={}): remainder → {}", text, blockSize, remainder);
             return text;
         }
 
         int paddingNeeded = blockSize - remainder;
         StringBuilder padded = new StringBuilder(text);
+		log.debug("padText(text={},blockSize={}): padded → {}", text, blockSize, padded);
         for (int i = 0; i < paddingNeeded; i++) {
             padded.append(PADDING_CHAR);
         }
 
+		log.debug("<<< Exiting padText(text={},blockSize={})", text, blockSize);
         return padded.toString();
     }
     /**
@@ -131,9 +152,11 @@ public class PermutationCipher {
      * @return the permuted block
      */
     private String permuteBlock(String block, int[] key) {
+		log.debug(">>> Entering permuteBlock(block={},key={})", block, key);
         if (block.length() != key.length) {
             // Handle case where block is shorter than key (shouldn't happen with proper padding)
             block = padText(block, key.length);
+			log.debug("permuteBlock(block={},key={}): block → {}", block, key, block);
         }
 
         char[] result = new char[key.length];
@@ -144,6 +167,7 @@ public class PermutationCipher {
             result[i] = blockChars[key[i] - 1];
         }
 
+		log.debug("<<< Exiting permuteBlock(block={},key={})", block, key);
         return new String(result);
     }
 
@@ -154,6 +178,7 @@ public class PermutationCipher {
      * @return the inverse key
      */
     private int[] createInverseKey(int[] key) {
+		log.debug(">>> Entering createInverseKey(key={})", key);
         int[] inverse = new int[key.length];
 
         for (int i = 0; i < key.length; i++) {
@@ -161,6 +186,7 @@ public class PermutationCipher {
             inverse[key[i] - 1] = i + 1;
         }
 
+		log.debug("<<< Exiting createInverseKey(key={})", key);
         return inverse;
     }
 
@@ -171,6 +197,7 @@ public class PermutationCipher {
      * @return the text without padding
      */
     private String removePadding(String text) {
+		log.debug(">>> Entering removePadding(text={})", text);
         if (text.isEmpty()) {
             return text;
         }
@@ -180,6 +207,7 @@ public class PermutationCipher {
             i--;
         }
 
+		log.debug("<<< Exiting removePadding(text={})", text);
         return text.substring(0, i + 1);
     }
 
@@ -189,6 +217,8 @@ public class PermutationCipher {
      * @return the padding character
      */
     public char getPaddingChar() {
+		log.debug(">>> Entering getPaddingChar()");
+		log.debug("<<< Exiting getPaddingChar()");
         return PADDING_CHAR;
     }
 }

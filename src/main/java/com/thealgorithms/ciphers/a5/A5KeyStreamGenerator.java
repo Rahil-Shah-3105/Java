@@ -1,6 +1,8 @@
 package com.thealgorithms.ciphers.a5;
 
 import java.util.BitSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The A5KeyStreamGenerator class is responsible for generating key streams
@@ -16,6 +18,7 @@ import java.util.BitSet;
  * </p>
  */
 public class A5KeyStreamGenerator extends CompositeLFSR {
+private static final Logger log = LoggerFactory.getLogger(A5KeyStreamGenerator.class);
 
     private BitSet initialFrameCounter;
     private BitSet frameCounter;
@@ -37,17 +40,25 @@ public class A5KeyStreamGenerator extends CompositeLFSR {
      */
     @Override
     public void initialize(BitSet sessionKey, BitSet frameCounter) {
+		log.debug(">>> Entering initialize(sessionKey=<redacted>,frameCounter={})", frameCounter);
         this.sessionKey = sessionKey;
         this.frameCounter = (BitSet) frameCounter.clone();
+		log.debug("initialize(sessionKey=<redacted>,frameCounter={}): this.sessionKey → {}", frameCounter, this.sessionKey);
+		log.debug("initialize(sessionKey=<redacted>,frameCounter={}): frameCounter → {}", frameCounter, frameCounter);
         this.initialFrameCounter = (BitSet) frameCounter.clone();
         registers.clear();
+		log.debug("initialize(sessionKey=<redacted>,frameCounter={}): initialFrameCounter → {}", frameCounter, initialFrameCounter);
         LFSR lfsr1 = new LFSR(19, 8, new int[] {13, 16, 17, 18});
+		log.debug("initialize(sessionKey=<redacted>,frameCounter={}): lfsr1 → {}", frameCounter, lfsr1);
         LFSR lfsr2 = new LFSR(22, 10, new int[] {20, 21});
+		log.debug("initialize(sessionKey=<redacted>,frameCounter={}): lfsr2 → {}", frameCounter, lfsr2);
         LFSR lfsr3 = new LFSR(23, 10, new int[] {7, 20, 21, 22});
+		log.debug("initialize(sessionKey=<redacted>,frameCounter={}): lfsr3 → {}", frameCounter, lfsr3);
         registers.add(lfsr1);
         registers.add(lfsr2);
         registers.add(lfsr3);
         registers.forEach(lfsr -> lfsr.initialize(sessionKey, frameCounter));
+		log.debug("<<< Exiting initialize(sessionKey=<redacted>,frameCounter={})", frameCounter);
     }
 
     /**
@@ -56,7 +67,9 @@ public class A5KeyStreamGenerator extends CompositeLFSR {
      * state.
      */
     public void reInitialize() {
+		log.debug(">>> Entering reInitialize()");
         this.initialize(sessionKey, initialFrameCounter);
+		log.debug("<<< Exiting reInitialize()");
     }
 
     /**
@@ -71,17 +84,21 @@ public class A5KeyStreamGenerator extends CompositeLFSR {
      * @return a BitSet containing the generated key stream bits.
      */
     public BitSet getNextKeyStream() {
+		log.debug(">>> Entering getNextKeyStream()");
         for (int cycle = 1; cycle <= INITIAL_CLOCKING_CYCLES; ++cycle) {
             this.clock();
         }
 
         BitSet result = new BitSet(KEY_STREAM_LENGTH);
+		log.debug("getNextKeyStream(): result → {}", result);
         for (int cycle = 1; cycle <= KEY_STREAM_LENGTH; ++cycle) {
             boolean outputBit = this.clock();
+			log.debug("getNextKeyStream(): outputBit → {}", outputBit);
             result.set(cycle - 1, outputBit);
         }
 
         reInitializeRegisters();
+		log.debug("<<< Exiting getNextKeyStream()");
         return result;
     }
 
@@ -94,8 +111,10 @@ public class A5KeyStreamGenerator extends CompositeLFSR {
      * </p>
      */
     private void reInitializeRegisters() {
+		log.debug(">>> Entering reInitializeRegisters()");
         incrementFrameCounter();
         registers.forEach(lfsr -> lfsr.initialize(sessionKey, frameCounter));
+		log.debug("<<< Exiting reInitializeRegisters()");
     }
 
     /**
@@ -107,7 +126,9 @@ public class A5KeyStreamGenerator extends CompositeLFSR {
      * </p>
      */
     private void incrementFrameCounter() {
+		log.debug(">>> Entering incrementFrameCounter()");
         Utils.increment(frameCounter, FRAME_COUNTER_LENGTH);
+		log.debug("<<< Exiting incrementFrameCounter()");
     }
 
     /**
@@ -116,6 +137,8 @@ public class A5KeyStreamGenerator extends CompositeLFSR {
      * @return a BitSet representing the current state of the frame counter.
      */
     public BitSet getFrameCounter() {
+		log.debug(">>> Entering getFrameCounter()");
+		log.debug("<<< Exiting getFrameCounter()");
         return frameCounter;
     }
 }

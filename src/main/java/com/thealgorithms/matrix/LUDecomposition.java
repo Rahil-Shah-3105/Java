@@ -1,9 +1,12 @@
 package com.thealgorithms.matrix;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * LU Decomposition algorithm
  * --------------------------
  * Decomposes a square matrix a into a product of two matrices:
+private static final Logger log = LoggerFactory.getLogger(LUDecomposition.class);
  * a = l * u
  * where:
  * - l is a lower triangular matrix with 1s on its diagonal
@@ -15,6 +18,7 @@ package com.thealgorithms.matrix;
 public final class LUDecomposition {
 
     private LUDecomposition() {
+	log.debug(">>> Entering LUDecomposition()");
     }
 
     /**
@@ -25,8 +29,11 @@ public final class LUDecomposition {
         double[][] u;
 
         LU(double[][] l, double[][] u) {
+			log.debug(">>> Entering LU(l={},u={})", l, u);
             this.l = l;
+			log.debug("LU(l={},u={}): this.l → {}", l, u, this.l);
             this.u = u;
+			log.debug("<<< Exiting LU(l={},u={})", l, u);
         }
     }
 
@@ -37,6 +44,7 @@ public final class LUDecomposition {
      * @return LU object containing l and u matrices
      */
     public static LU decompose(double[][] a) {
+		log.debug(">>> Entering decompose(a={})", a);
         int n = a.length;
         double[][] l = new double[n][n];
         double[][] u = new double[n][n];
@@ -65,6 +73,7 @@ public final class LUDecomposition {
             }
         }
 
+		log.debug("<<< Exiting decompose(a={})", a);
         return new LU(l, u);
     }
 
@@ -74,6 +83,7 @@ public final class LUDecomposition {
      * @param m matrix to print
      */
     public static void printMatrix(double[][] m) {
+		log.debug(">>> Entering printMatrix(m={})", m);
         for (double[] row : m) {
             System.out.print("[");
             for (int j = 0; j < row.length; j++) {
@@ -84,5 +94,6 @@ public final class LUDecomposition {
             }
             System.out.println("]");
         }
+		log.debug("<<< Exiting printMatrix(m={})", m);
     }
 }

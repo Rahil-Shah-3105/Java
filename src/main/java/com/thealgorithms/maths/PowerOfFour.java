@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for checking if a number is a power of four.
@@ -8,7 +10,9 @@ package com.thealgorithms.maths;
  * @author krishna-medapati (https://github.com/krishna-medapati)
  */
 public final class PowerOfFour {
+	private static final Logger log = LoggerFactory.getLogger(PowerOfFour.class);
     private PowerOfFour() {
+	log.debug(">>> Entering PowerOfFour()");
     }
 
     /**
@@ -26,11 +30,15 @@ public final class PowerOfFour {
      * @return true if the number is a power of four, false otherwise
      */
     public static boolean isPowerOfFour(int number) {
+		log.debug(">>> Entering isPowerOfFour(number={})", number);
         if (number <= 0) {
             return false;
         }
         boolean isPowerOfTwo = (number & (number - 1)) == 0;
+		log.debug("isPowerOfFour(number={}): isPowerOfTwo → {}", number, isPowerOfTwo);
         boolean hasEvenBitPosition = (number & 0x55555555) != 0;
+		log.debug("isPowerOfFour(number={}): hasEvenBitPosition → {}", number, hasEvenBitPosition);
+		log.debug("<<< Exiting isPowerOfFour(number={})", number);
         return isPowerOfTwo && hasEvenBitPosition;
     }
 }

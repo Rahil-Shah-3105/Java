@@ -1,4 +1,6 @@
 package com.thealgorithms.ciphers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Atbash cipher is a classic substitution cipher that substitutes each letter
@@ -24,10 +26,12 @@ package com.thealgorithms.ciphers;
  * @see <a href="https://en.wikipedia.org/wiki/Atbash">Atbash Cipher (Wikipedia)</a>
  */
 public class AtbashCipher {
+private static final Logger log = LoggerFactory.getLogger(AtbashCipher.class);
 
     private String toConvert;
 
     public AtbashCipher() {
+	log.debug(">>> Entering AtbashCipher()");
     }
 
     /**
@@ -45,6 +49,8 @@ public class AtbashCipher {
      * @return The string to be converted
      */
     public String getString() {
+		log.debug(">>> Entering getString()");
+		log.debug("<<< Exiting getString()");
         return toConvert;
     }
 
@@ -54,7 +60,9 @@ public class AtbashCipher {
      * @param str The new string to convert
      */
     public void setString(String str) {
+		log.debug(">>> Entering setString(str={})", str);
         this.toConvert = str;
+		log.debug("<<< Exiting setString(str={})", str);
     }
 
     /**
@@ -64,6 +72,8 @@ public class AtbashCipher {
      * @return {@code true} if the character is uppercase, {@code false} otherwise
      */
     private boolean isCapital(char ch) {
+		log.debug(">>> Entering isCapital(ch={})", ch);
+		log.debug("<<< Exiting isCapital(ch={})", ch);
         return ch >= 'A' && ch <= 'Z';
     }
 
@@ -74,6 +84,8 @@ public class AtbashCipher {
      * @return {@code true} if the character is lowercase, {@code false} otherwise
      */
     private boolean isSmall(char ch) {
+		log.debug(">>> Entering isSmall(ch={})", ch);
+		log.debug("<<< Exiting isSmall(ch={})", ch);
         return ch >= 'a' && ch <= 'z';
     }
 
@@ -85,8 +97,10 @@ public class AtbashCipher {
      * @return The converted string after applying the Atbash cipher
      */
     public String convert() {
+		log.debug(">>> Entering convert()");
         StringBuilder convertedString = new StringBuilder();
 
+		log.debug("convert(): convertedString → {}", convertedString);
         for (char ch : toConvert.toCharArray()) {
             if (isSmall(ch)) {
                 convertedString.append((char) ('z' - (ch - 'a')));
@@ -96,6 +110,7 @@ public class AtbashCipher {
                 convertedString.append(ch);
             }
         }
+		log.debug("<<< Exiting convert()");
         return convertedString.toString();
     }
 }

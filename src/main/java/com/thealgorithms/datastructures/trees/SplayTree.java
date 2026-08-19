@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.LinkedList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of a Splay Tree data structure.
@@ -25,6 +27,7 @@ import java.util.List;
  * and dynamic optimality analysis.
  */
 public class SplayTree {
+	private static final Logger log = LoggerFactory.getLogger(SplayTree.class);
     public static final TreeTraversal PRE_ORDER = new PreOrderTraversal();
     public static final TreeTraversal IN_ORDER = new InOrderTraversal();
     public static final TreeTraversal POST_ORDER = new PostOrderTraversal();
@@ -37,6 +40,8 @@ public class SplayTree {
      * @return True if the tree is empty, otherwise false.
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return root == null;
     }
 
@@ -46,8 +51,11 @@ public class SplayTree {
      * @param key The key to insert.
      */
     public void insert(final int key) {
+		log.debug(">>> Entering insert(key={})", key);
         root = insertRec(root, key);
         root = splay(root, key);
+		log.warn("insert(key={}): root → {}", key, root);
+		log.debug("<<< Exiting insert(key={})", key);
     }
 
     /**
@@ -57,7 +65,10 @@ public class SplayTree {
      * @return True if the key is found, otherwise false.
      */
     public boolean search(int key) {
+		log.debug(">>> Entering search(key={})", key);
         root = splay(root, key);
+		log.warn("search(key={}): root → {}", key, root);
+		log.debug("<<< Exiting search(key={})", key);
         return root != null && root.key == key;
     }
 
@@ -68,12 +79,17 @@ public class SplayTree {
      * @throws IllegalArgumentException If the tree is empty.
      */
     public void delete(final int key) {
+		log.debug(">>> Entering delete(key={})", key);
         if (isEmpty()) {
+			log.warn("Throwing EmptyTreeException from delete(key={})", key);
+			long start = System.currentTimeMillis();
             throw new EmptyTreeException("Cannot delete from an empty tree");
         }
 
+		log.info("delete(key)={}: delete query executed in {} ms", key, (System.currentTimeMillis() - start));
         root = splay(root, key);
 
+		log.warn("delete(key={}): root → {}", key, root);
         if (root.key != key) {
             return;
         }
@@ -82,9 +98,11 @@ public class SplayTree {
             root = root.right;
         } else {
             Node temp = root;
+			log.debug("delete(key={}): root.right → {}", key, root.right);
             root = splay(root.left, findMax(root.left).key);
             root.right = temp.right;
         }
+		log.debug("<<< Exiting delete(key={})", key);
     }
 
     /**
@@ -94,8 +112,11 @@ public class SplayTree {
      * @return A list containing the keys in the specified traversal order.
      */
     public List<Integer> traverse(TreeTraversal traversal) {
+		log.debug(">>> Entering traverse(traversal={})", traversal);
         List<Integer> result = new LinkedList<>();
         traversal.traverse(root, result);
+		log.debug("traverse(traversal={}): result → {}", traversal, result);
+		log.debug("<<< Exiting traverse(traversal={})", traversal);
         return result;
     }
 
@@ -111,9 +132,11 @@ public class SplayTree {
      * @return The node with the maximum key in the subtree.
      */
     private Node findMax(Node root) {
+		log.debug(">>> Entering findMax(root={})", root);
         while (root.right != null) {
             root = root.right;
         }
+		log.debug("<<< Exiting findMax(root={})", root);
         return root;
     }
 
@@ -132,9 +155,13 @@ public class SplayTree {
      * @return The new root node after the operation.
      */
     private Node rotateRight(Node x) {
+		log.debug(">>> Entering rotateRight(x={})", x);
         Node y = x.left;
         x.left = y.right;
+		log.debug("rotateRight(x={}): x.left → {}", x, x.left);
         y.right = x;
+		log.debug("rotateRight(x={}): y.right → {}", x, y.right);
+		log.debug("<<< Exiting rotateRight(x={})", x);
         return y;
     }
 
@@ -153,9 +180,13 @@ public class SplayTree {
      * @return The new root node after the operation.
      */
     private Node rotateLeft(Node x) {
+		log.debug(">>> Entering rotateLeft(x={})", x);
         Node y = x.right;
         x.right = y.left;
+		log.debug("rotateLeft(x={}): x.right → {}", x, x.right);
         y.left = x;
+		log.debug("rotateLeft(x={}): y.left → {}", x, y.left);
+		log.debug("<<< Exiting rotateLeft(x={})", x);
         return y;
     }
 
@@ -192,6 +223,7 @@ public class SplayTree {
      * @return The new root of the splayed subtree.
      */
     private Node splay(Node root, final int key) {
+		log.debug(">>> Entering splay(root={},key={})", root, key);
         if (root == null || root.key == key) {
             return root;
         }
@@ -204,6 +236,7 @@ public class SplayTree {
             if (root.left.key > key) {
                 root.left.left = splay(root.left.left, key);
                 root = rotateRight(root);
+				log.warn("splay(root={},key={}): root → {}", root, key, root);
             } else if (root.left.key < key) {
                 root.left.right = splay(root.left.right, key);
                 if (root.left.right != null) {
@@ -225,11 +258,13 @@ public class SplayTree {
                 root.right.right = splay(root.right.right, key);
                 root = rotateLeft(root);
             }
+			log.debug("<<< Exiting splay(root={},key={})", root, key);
             return (root.right == null) ? root : rotateLeft(root);
         }
     }
 
     private Node insertRec(Node root, final int key) {
+		log.debug(">>> Entering insertRec(root={},key={})", root, key);
         if (root == null) {
             return new Node(key);
         }
@@ -239,6 +274,8 @@ public class SplayTree {
         } else if (key > root.key) {
             root.right = insertRec(root.right, key);
         } else {
+			log.warn("Throwing DuplicateKeyException from insertRec(root={},key={})", root, key);
+		log.debug("<<< Exiting insertRec(root={},key={})", root, key);
             throw new DuplicateKeyException("Duplicate key: " + key);
         }
 
@@ -250,6 +287,8 @@ public class SplayTree {
 
         public EmptyTreeException(String message) {
             super(message);
+			log.debug(">>> Entering EmptyTreeException(message={})", message);
+			log.debug("<<< Exiting EmptyTreeException(message={})", message);
         }
     }
 
@@ -258,6 +297,8 @@ public class SplayTree {
 
         public DuplicateKeyException(String message) {
             super(message);
+			log.debug(">>> Entering DuplicateKeyException(message={})", message);
+			log.debug("<<< Exiting DuplicateKeyException(message={})", message);
         }
     }
 
@@ -267,9 +308,13 @@ public class SplayTree {
         Node right;
 
         Node(int key) {
+			log.debug(">>> Entering Node(key={})", key);
+			log.debug("Node(key={}): left → {}", key, left);
             this.key = key;
             left = null;
+			log.debug("Node(key={}): this.key → {}", key, this.key);
             right = null;
+			log.debug("<<< Exiting Node(key={})", key);
         }
     }
 
@@ -285,6 +330,7 @@ public class SplayTree {
 
     private static final class InOrderTraversal implements TreeTraversal {
         private InOrderTraversal() {
+		log.debug(">>> Entering InOrderTraversal()");
         }
 
         public void traverse(Node root, List<Integer> result) {
@@ -298,6 +344,7 @@ public class SplayTree {
 
     private static final class PreOrderTraversal implements TreeTraversal {
         private PreOrderTraversal() {
+		log.debug(">>> Entering PreOrderTraversal()");
         }
 
         public void traverse(Node root, List<Integer> result) {
@@ -311,6 +358,7 @@ public class SplayTree {
 
     private static final class PostOrderTraversal implements TreeTraversal {
         private PostOrderTraversal() {
+		log.debug(">>> Entering PostOrderTraversal()");
         }
 
         public void traverse(Node root, List<Integer> result) {

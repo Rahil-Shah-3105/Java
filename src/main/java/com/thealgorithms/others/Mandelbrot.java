@@ -5,6 +5,8 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Mandelbrot set is the set of complex numbers "c" for which the series
@@ -12,6 +14,7 @@ import javax.imageio.ImageIO;
  * complex number "c" is a member of the Mandelbrot set if, when starting with
  * "z_0 = 0" and applying the iteration repeatedly, the absolute value of "z_n"
  * remains bounded for all "n > 0". Complex numbers can be written as "a + b*i":
+private static final Logger log = LoggerFactory.getLogger(Mandelbrot.class);
  * "a" is the real component, usually drawn on the x-axis, and "b*i" is the
  * imaginary component, usually drawn on the y-axis. Most visualizations of the
  * Mandelbrot set use a color-coding to indicate after how many steps in the
@@ -25,11 +28,14 @@ import javax.imageio.ImageIO;
  */
 public final class Mandelbrot {
     private Mandelbrot() {
+	log.debug(">>> Entering Mandelbrot()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         // Test black and white
         BufferedImage blackAndWhiteImage = getImage(800, 600, -0.6, 0, 3.2, 50, false);
+		log.debug("main(args={}): blackAndWhiteImage → {}", args, blackAndWhiteImage);
 
         // Pixel outside the Mandelbrot set should be white.
         assert blackAndWhiteImage.getRGB(0, 0) == new Color(255, 255, 255).getRGB();
@@ -39,6 +45,7 @@ public final class Mandelbrot {
 
         // Test color-coding
         BufferedImage coloredImage = getImage(800, 600, -0.6, 0, 3.2, 50, true);
+		log.debug("main(args={}): coloredImage → {}", args, coloredImage);
 
         // Pixel distant to the Mandelbrot set should be red.
         assert coloredImage.getRGB(0, 0) == new Color(255, 0, 0).getRGB();
@@ -52,6 +59,7 @@ public final class Mandelbrot {
         } catch (IOException e) {
             e.printStackTrace();
         }
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     /**
@@ -73,7 +81,9 @@ public final class Mandelbrot {
      * @return The image of the rendered Mandelbrot set.
      */
     public static BufferedImage getImage(int imageWidth, int imageHeight, double figureCenterX, double figureCenterY, double figureWidth, int maxStep, boolean useDistanceColorCoding) {
+		log.debug(">>> Entering getImage(imageWidth={},imageHeight={},figureCenterX={},figureCenterY={},figureWidth={},maxStep={},useDistanceColorCoding={})", imageWidth, imageHeight, figureCenterX, figureCenterY, figureWidth, maxStep, useDistanceColorCoding);
         if (imageWidth <= 0) {
+			log.warn("Throwing IllegalArgumentException from getImage(imageWidth={},imageHeight={},figureCenterX={},figureCenterY={},figureWidth={},maxStep={},useDistanceColorCoding={})", imageWidth, imageHeight, figureCenterX, figureCenterY, figureWidth, maxStep, useDistanceColorCoding);
             throw new IllegalArgumentException("imageWidth should be greater than zero");
         }
 
@@ -93,15 +103,20 @@ public final class Mandelbrot {
             for (int imageY = 0; imageY < imageHeight; imageY++) {
                 // determine the figure-coordinates based on the image-coordinates
                 double figureX = figureCenterX + ((double) imageX / imageWidth - 0.5) * figureWidth;
+				log.debug("getImage(imageWidth={},imageHeight={},figureCenterX={},figureCenterY={},figureWidth={},maxStep={},useDistanceColorCoding={}): figureX → {}", imageWidth, imageHeight, figureCenterX, figureCenterY, figureWidth, maxStep, useDistanceColorCoding, figureX);
                 double figureY = figureCenterY + ((double) imageY / imageHeight - 0.5) * figureHeight;
+				log.debug("getImage(imageWidth={},imageHeight={},figureCenterX={},figureCenterY={},figureWidth={},maxStep={},useDistanceColorCoding={}): figureY → {}", imageWidth, imageHeight, figureCenterX, figureCenterY, figureWidth, maxStep, useDistanceColorCoding, figureY);
 
                 double distance = getDistance(figureX, figureY, maxStep);
+				log.debug("getImage(imageWidth={},imageHeight={},figureCenterX={},figureCenterY={},figureWidth={},maxStep={},useDistanceColorCoding={}): distance → {}", imageWidth, imageHeight, figureCenterX, figureCenterY, figureWidth, maxStep, useDistanceColorCoding, distance);
 
                 // color the corresponding pixel based on the selected coloring-function
                 image.setRGB(imageX, imageY, useDistanceColorCoding ? colorCodedColorMap(distance).getRGB() : blackAndWhiteColorMap(distance).getRGB());
+				log.debug("getImage(imageWidth={},imageHeight={},figureCenterX={},figureCenterY={},figureWidth={},maxStep={},useDistanceColorCoding={}): image → {}", imageWidth, imageHeight, figureCenterX, figureCenterY, figureWidth, maxStep, useDistanceColorCoding, image);
             }
         }
 
+		log.debug("<<< Exiting getImage(imageWidth={},imageHeight={},figureCenterX={},figureCenterY={},figureWidth={},maxStep={},useDistanceColorCoding={})", imageWidth, imageHeight, figureCenterX, figureCenterY, figureWidth, maxStep, useDistanceColorCoding);
         return image;
     }
 
@@ -113,6 +128,8 @@ public final class Mandelbrot {
      * @return The color corresponding to the distance.
      */
     private static Color blackAndWhiteColorMap(double distance) {
+		log.debug(">>> Entering blackAndWhiteColorMap(distance={})", distance);
+		log.debug("<<< Exiting blackAndWhiteColorMap(distance={})", distance);
         return distance >= 1 ? new Color(0, 0, 0) : new Color(255, 255, 255);
     }
 
@@ -124,6 +141,7 @@ public final class Mandelbrot {
      * @return The color corresponding to the distance.
      */
     private static Color colorCodedColorMap(double distance) {
+		log.debug(">>> Entering colorCodedColorMap(distance={})", distance);
         if (distance >= 1) {
             return new Color(0, 0, 0);
         } else {
@@ -133,12 +151,17 @@ public final class Mandelbrot {
             double saturation = 1;
             double val = 255;
             int hi = (int) (Math.floor(hue / 60)) % 6;
+			log.debug("colorCodedColorMap(distance={}): hi → {}", distance, hi);
             double f = hue / 60 - Math.floor(hue / 60);
+			log.debug("colorCodedColorMap(distance={}): f → {}", distance, f);
 
             int v = (int) val;
+			log.debug("colorCodedColorMap(distance={}): v → {}", distance, v);
             int p = 0;
             int q = (int) (val * (1 - f * saturation));
+			log.debug("colorCodedColorMap(distance={}): q → {}", distance, q);
             int t = (int) (val * (1 - (1 - f) * saturation));
+			log.debug("colorCodedColorMap(distance={}): t → {}", distance, t);
 
             switch (hi) {
             case 0:
@@ -152,6 +175,7 @@ public final class Mandelbrot {
             case 4:
                 return new Color(t, p, v);
             default:
+				log.debug("<<< Exiting colorCodedColorMap(distance={})", distance);
                 return new Color(v, p, q);
             }
         }
@@ -168,9 +192,13 @@ public final class Mandelbrot {
      * @return The relative distance as the ratio of steps taken to maxStep.
      */
     private static double getDistance(double figureX, double figureY, int maxStep) {
+		log.debug(">>> Entering getDistance(figureX={},figureY={},maxStep={})", figureX, figureY, maxStep);
         double a = figureX;
         double b = figureY;
+		log.debug("getDistance(figureX={},figureY={},maxStep={}): b → {}", figureX, figureY, maxStep, b);
         int currentStep = 0;
+		log.debug("getDistance(figureX={},figureY={},maxStep={}): currentStep → {}", figureX, figureY, maxStep, currentStep);
+		log.debug("getDistance(figureX={},figureY={},maxStep={}): a → {}", figureX, figureY, maxStep, a);
         for (int step = 0; step < maxStep; step++) {
             currentStep = step;
             double aNew = a * a - b * b + figureX;
@@ -183,6 +211,7 @@ public final class Mandelbrot {
                 break;
             }
         }
+		log.debug("<<< Exiting getDistance(figureX={},figureY={},maxStep={})", figureX, figureY, maxStep);
         return (double) currentStep / (maxStep - 1);
     }
 }

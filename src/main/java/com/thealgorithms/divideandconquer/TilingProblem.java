@@ -1,4 +1,6 @@
 package com.thealgorithms.divideandconquer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a solution to the Tiling Problem using divide-and-conquer.
@@ -9,6 +11,7 @@ package com.thealgorithms.divideandconquer;
  * L-shaped tile in the appropriate quadrant, and fills the remaining areas.
  *
  * <p>Applications:
+private static final Logger log = LoggerFactory.getLogger(TilingProblem.class);
  * - Used in graphics and image processing.
  * - Helpful in solving puzzles and tiling problems in competitive programming.
  *
@@ -16,6 +19,7 @@ package com.thealgorithms.divideandconquer;
  */
 public final class TilingProblem {
     private TilingProblem() {
+	log.debug(">>> Entering TilingProblem()");
     }
 
     /**
@@ -37,8 +41,11 @@ public final class TilingProblem {
      * @return A 2D array representing the tiled board with L-shaped tiles.
      */
     public static int[][] solveTiling(int size, int missingRow, int missingCol) {
+		log.debug(">>> Entering solveTiling(size={},missingRow={},missingCol={})", size, missingRow, missingCol);
         board = new int[size][size];
         fillBoard(size, 0, 0, missingRow, missingCol);
+		log.debug("solveTiling(size={},missingRow={},missingCol={}): board → {}", size, missingRow, missingCol, board);
+		log.debug("<<< Exiting solveTiling(size={},missingRow={},missingCol={})", size, missingRow, missingCol);
         return board;
     }
 
@@ -57,6 +64,7 @@ public final class TilingProblem {
      * @param missingCol The column index of the missing square within the board.
      */
     private static void fillBoard(int size, int row, int col, int missingRow, int missingCol) {
+		log.debug(">>> Entering fillBoard(size={},row={},col={},missingRow={},missingCol={})", size, row, col, missingRow, missingCol);
         if (size == 1) {
             return;
         }
@@ -95,5 +103,6 @@ public final class TilingProblem {
             board[row + half][col + half] = t;
             fillBoard(half, row + half, col + half, row + half, col + half);
         }
+		log.debug("<<< Exiting fillBoard(size={},row={},col={},missingRow={},missingCol={})", size, row, col, missingRow, missingCol);
     }
 }

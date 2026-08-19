@@ -2,11 +2,14 @@ package com.thealgorithms.conversions;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert Roman numerals into integers.
  *
  * <p>Roman numerals are based on seven symbols given below:
+private static final Logger log = LoggerFactory.getLogger(RomanToInteger.class);
  * <ul>
  *   <li>I = 1</li>
  *   <li>V = 5</li>
@@ -38,6 +41,7 @@ public final class RomanToInteger {
     };
 
     private RomanToInteger() {
+	log.debug(">>> Entering RomanToInteger()");
     }
 
     /**
@@ -48,6 +52,7 @@ public final class RomanToInteger {
      * @throws IllegalArgumentException if the symbol is not a valid Roman numeral
      */
     private static int romanSymbolToInt(final char symbol) {
+		log.debug(">>> Entering romanSymbolToInt(symbol={})", symbol);
         return ROMAN_TO_INT.computeIfAbsent(symbol, c -> { throw new IllegalArgumentException("Unknown Roman symbol: " + c); });
     }
 
@@ -69,15 +74,20 @@ public final class RomanToInteger {
      * @throws NullPointerException if the input is {@code null}
      */
     public static int romanToInt(String roman) {
+		log.debug(">>> Entering romanToInt(roman={})", roman);
         if (roman == null) {
+			log.warn("Throwing NullPointerException from romanToInt(roman={})", roman);
             throw new NullPointerException("Input cannot be null");
         }
 
         roman = roman.toUpperCase();
+		log.debug("romanToInt(roman={}): roman → {}", roman, roman);
         int sum = 0;
         int maxPrevValue = 0;
+		log.debug("romanToInt(roman={}): maxPrevValue → {}", roman, maxPrevValue);
         for (int i = roman.length() - 1; i >= 0; i--) {
             int currentValue = romanSymbolToInt(roman.charAt(i));
+			log.debug("romanToInt(roman={}): currentValue → {}", roman, currentValue);
             if (currentValue >= maxPrevValue) {
                 sum += currentValue;
                 maxPrevValue = currentValue;
@@ -86,6 +96,7 @@ public final class RomanToInteger {
             }
         }
 
+		log.debug("<<< Exiting romanToInt(roman={})", roman);
         return sum;
     }
 }

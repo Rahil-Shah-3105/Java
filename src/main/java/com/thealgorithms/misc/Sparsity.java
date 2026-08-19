@@ -1,4 +1,6 @@
 package com.thealgorithms.misc;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for calculating the sparsity of a matrix.
@@ -6,6 +8,7 @@ package com.thealgorithms.misc;
  * Typically, if more than 2/3 of the elements are zero, the matrix is considered sparse.
  *
  * Sparsity is defined as:
+private static final Logger log = LoggerFactory.getLogger(Sparsity.class);
  * sparsity = (number of zero elements) / (total number of elements)
  *
  * This can lead to significant computational optimizations.
@@ -13,6 +16,7 @@ package com.thealgorithms.misc;
 public final class Sparsity {
 
     private Sparsity() {
+	log.debug(">>> Entering Sparsity()");
     }
 
     /**
@@ -23,7 +27,9 @@ public final class Sparsity {
      * @throws IllegalArgumentException if the matrix is null, empty, or contains empty rows
      */
     public static double sparsity(double[][] matrix) {
+		log.debug(">>> Entering sparsity(matrix={})", matrix);
         if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+			log.warn("Throwing IllegalArgumentException from sparsity(matrix={})", matrix);
             throw new IllegalArgumentException("Matrix cannot be null or empty");
         }
 
@@ -41,6 +47,7 @@ public final class Sparsity {
         }
 
         // Return sparsity as a double
+		log.debug("<<< Exiting sparsity(matrix={})", matrix);
         return (double) zeroCount / totalElements;
     }
 }

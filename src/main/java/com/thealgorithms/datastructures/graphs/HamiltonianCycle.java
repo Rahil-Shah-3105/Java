@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.graphs;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Java program to find a Hamiltonian Cycle in a graph.
@@ -13,6 +15,7 @@ import java.util.Arrays;
  * @author  <a href="https://github.com/itsAkshayDubey">Akshay Dubey</a>
  */
 public class HamiltonianCycle {
+private static final Logger log = LoggerFactory.getLogger(HamiltonianCycle.class);
 
     private int vertex;
     private int pathCount;
@@ -28,6 +31,7 @@ public class HamiltonianCycle {
      *         array filled with -1 indicating no Hamiltonian cycle exists.
      */
     public int[] findHamiltonianCycle(int[][] graph) {
+		log.debug(">>> Entering findHamiltonianCycle(graph={})", graph);
         // Single vertex graph
         if (graph.length == 1) {
             return new int[] {0, 0};
@@ -35,19 +39,24 @@ public class HamiltonianCycle {
 
         this.vertex = graph.length;
         this.cycle = new int[this.vertex + 1];
+		log.debug("findHamiltonianCycle(graph={}): this.vertex → {}", graph, this.vertex);
 
         // Initialize the cycle array with -1 to represent unvisited vertices
+		log.debug("findHamiltonianCycle(graph={}): this.cycle → {}", graph, this.cycle);
         Arrays.fill(this.cycle, -1);
 
         this.graph = graph;
         this.cycle[0] = 0;
+		log.debug("findHamiltonianCycle(graph={}): this.graph → {}", graph, this.graph);
         this.pathCount = 1;
         if (!isPathFound(0)) {
+			log.debug("findHamiltonianCycle(graph={}): this.pathCount → {}", graph, this.pathCount);
             Arrays.fill(this.cycle, -1);
         } else {
             this.cycle[this.cycle.length - 1] = this.cycle[0];
         }
 
+		log.debug("<<< Exiting findHamiltonianCycle(graph={})", graph);
         return cycle;
     }
 
@@ -58,6 +67,7 @@ public class HamiltonianCycle {
      * @return {@code true} if a Hamiltonian cycle is found, otherwise {@code false}.
      */
     public boolean isPathFound(int vertex) {
+		log.debug(">>> Entering isPathFound(vertex={})", vertex);
         boolean isLastVertexConnectedToStart = this.graph[vertex][0] == 1 && this.pathCount == this.vertex;
         if (isLastVertexConnectedToStart) {
             return true;
@@ -86,6 +96,7 @@ public class HamiltonianCycle {
                 this.cycle[--this.pathCount] = -1;
             }
         }
+		log.debug("<<< Exiting isPathFound(vertex={})", vertex);
         return false;
     }
 
@@ -96,11 +107,13 @@ public class HamiltonianCycle {
      * @return {@code true} if the vertex is already in the path, otherwise {@code false}.
      */
     public boolean isPresent(int vertex) {
+		log.debug(">>> Entering isPresent(vertex={})", vertex);
         for (int i = 0; i < pathCount - 1; i++) {
             if (cycle[i] == vertex) {
                 return true;
             }
         }
+		log.debug("<<< Exiting isPresent(vertex={})", vertex);
         return false;
     }
 }

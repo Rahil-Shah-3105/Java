@@ -7,6 +7,8 @@ import java.util.LinkedList;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class representing the adjacency list of a directed graph. The adjacency list
@@ -16,6 +18,7 @@ import java.util.Set;
  * can be compared
  */
 class AdjacencyList<E extends Comparable<E>> {
+private static final Logger log = LoggerFactory.getLogger(KahnsAlgorithm.class);
 
     Map<E, ArrayList<E>> adj;
 
@@ -23,7 +26,9 @@ class AdjacencyList<E extends Comparable<E>> {
      * Constructor to initialize the adjacency list.
      */
     AdjacencyList() {
+		log.debug(">>> Entering AdjacencyList()");
         adj = new LinkedHashMap<>();
+		log.debug("<<< Exiting AdjacencyList()");
     }
 
     /**
@@ -34,6 +39,7 @@ class AdjacencyList<E extends Comparable<E>> {
      * @param to   the destination vertex of the directed edge
      */
     void addEdge(E from, E to) {
+		log.debug(">>> Entering addEdge(from={},to={})", from, to);
         if (!adj.containsKey(from)) {
             adj.put(from, new ArrayList<>());
         }
@@ -41,6 +47,7 @@ class AdjacencyList<E extends Comparable<E>> {
         if (!adj.containsKey(to)) {
             adj.put(to, new ArrayList<>());
         }
+		log.debug("<<< Exiting addEdge(from={},to={})", from, to);
     }
 
     /**
@@ -50,6 +57,8 @@ class AdjacencyList<E extends Comparable<E>> {
      * @return an ArrayList of adjacent vertices for vertex v
      */
     ArrayList<E> getAdjacents(E v) {
+		log.debug(">>> Entering getAdjacents(v={})", v);
+		log.debug("<<< Exiting getAdjacents(v={})", v);
         return adj.get(v);
     }
 
@@ -59,6 +68,8 @@ class AdjacencyList<E extends Comparable<E>> {
      * @return a set containing all vertices in the graph
      */
     Set<E> getVertices() {
+		log.debug(">>> Entering getVertices()");
+		log.debug("<<< Exiting getVertices()");
         return adj.keySet();
     }
 }
@@ -80,7 +91,9 @@ class TopologicalSort<E extends Comparable<E>> {
      * @param graph the directed graph represented as an adjacency list
      */
     TopologicalSort(AdjacencyList<E> graph) {
+		log.debug(">>> Entering TopologicalSort(graph={})", graph);
         this.graph = graph;
+		log.debug("<<< Exiting TopologicalSort(graph={})", graph);
     }
 
     /**
@@ -88,13 +101,16 @@ class TopologicalSort<E extends Comparable<E>> {
      * the number of edges directed into a vertex.
      */
     void calculateInDegree() {
+		log.debug(">>> Entering calculateInDegree()");
         inDegree = new HashMap<>();
         for (E vertex : graph.getVertices()) {
+			log.debug("calculateInDegree(): inDegree → {}", inDegree);
             inDegree.putIfAbsent(vertex, 0);
             for (E adjacent : graph.getAdjacents(vertex)) {
                 inDegree.put(adjacent, inDegree.getOrDefault(adjacent, 0) + 1);
             }
         }
+		log.debug("<<< Exiting calculateInDegree()");
     }
 
     /**
@@ -106,8 +122,10 @@ class TopologicalSort<E extends Comparable<E>> {
      * @throws IllegalStateException if the graph contains a cycle
      */
     ArrayList<E> topSortOrder() {
+		log.debug(">>> Entering topSortOrder()");
         calculateInDegree();
         Queue<E> q = new LinkedList<>();
+		log.debug("topSortOrder(): q → {}", q);
 
         for (var entry : inDegree.entrySet()) {
             if (entry.getValue() == 0) {
@@ -116,10 +134,12 @@ class TopologicalSort<E extends Comparable<E>> {
         }
 
         ArrayList<E> answer = new ArrayList<>();
+		log.debug("topSortOrder(): answer → {}", answer);
         int processedVertices = 0;
 
         while (!q.isEmpty()) {
             E current = q.poll();
+			log.debug("topSortOrder(): current → {}", current);
             answer.add(current);
             processedVertices++;
 
@@ -132,6 +152,8 @@ class TopologicalSort<E extends Comparable<E>> {
         }
 
         if (processedVertices != graph.getVertices().size()) {
+			log.warn("Throwing IllegalStateException from topSortOrder()");
+		log.debug("<<< Exiting topSortOrder()");
             throw new IllegalStateException("Graph contains a cycle, topological sort not possible");
         }
 
@@ -144,11 +166,14 @@ class TopologicalSort<E extends Comparable<E>> {
  */
 public final class KahnsAlgorithm {
     private KahnsAlgorithm() {
+	log.debug(">>> Entering KahnsAlgorithm()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         // Graph definition and initialization
         AdjacencyList<String> graph = new AdjacencyList<>();
+		log.debug("main(args={}): graph → {}", args, graph);
         graph.addEdge("a", "b");
         graph.addEdge("c", "a");
         graph.addEdge("a", "d");
@@ -157,10 +182,12 @@ public final class KahnsAlgorithm {
         graph.addEdge("u", "b");
 
         TopologicalSort<String> topSort = new TopologicalSort<>(graph);
+		log.debug("main(args={}): topSort → {}", args, topSort);
 
         // Printing the topological order
         for (String s : topSort.topSortOrder()) {
             System.out.print(s + " ");
         }
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

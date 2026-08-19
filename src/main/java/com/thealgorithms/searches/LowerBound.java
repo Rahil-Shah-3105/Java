@@ -1,6 +1,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The LowerBound method is used to return an index pointing to the first
@@ -21,6 +23,7 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
  * @see BinarySearch
  */
 class LowerBound implements SearchAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(LowerBound.class);
 
     /**
      * @param array is an array where the LowerBound value is to be found
@@ -30,6 +33,8 @@ class LowerBound implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] array, T key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
+		log.debug("<<< Exiting find(array={},key={})", array, key);
         return search(array, key, 0, array.length - 1);
     }
 
@@ -43,13 +48,16 @@ class LowerBound implements SearchAlgorithm {
      * @return the location of the key
      */
     private <T extends Comparable<T>> int search(T[] array, T key, int left, int right) {
+		log.debug(">>> Entering search(array={},key={},left={},right={})", array, key, left, right);
         if (right <= left) {
             return left;
         }
 
         // find median
         int median = (left + right) >>> 1;
+		log.debug("search(array={},key={},left={},right={}): median → {}", array, key, left, right, median);
         int comp = key.compareTo(array[median]);
+		log.debug("search(array={},key={},left={},right={}): comp → {}", array, key, left, right, comp);
 
         if (comp == 0) {
             return median;
@@ -58,6 +66,7 @@ class LowerBound implements SearchAlgorithm {
             return search(array, key, left, median);
         } else {
             // key we are looking is greater, so we must look on the right of median position
+			log.debug("<<< Exiting search(array={},key={},left={},right={})", array, key, left, right);
             return search(array, key, median + 1, right);
         }
     }

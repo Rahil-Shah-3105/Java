@@ -2,11 +2,14 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given 2 binary trees.
  * This code checks whether they are the same (structurally identical and have the same values) or
  * not. <p> Example:
+private static final Logger log = LoggerFactory.getLogger(SameTreesCheck.class);
  * 1. Binary trees:
  *      1                 1
  *     / \               / \
@@ -34,8 +37,10 @@ import java.util.Deque;
  */
 public final class SameTreesCheck {
     private SameTreesCheck() {
+	log.debug(">>> Entering SameTreesCheck()");
     }
     public static boolean check(BinaryTree.Node p, BinaryTree.Node q) {
+		log.debug(">>> Entering check(p={},q={})", p, q);
         if (p == null && q == null) {
             return true;
         }
@@ -44,12 +49,16 @@ public final class SameTreesCheck {
         }
 
         Deque<BinaryTree.Node> q1 = new ArrayDeque<>();
+		log.debug("check(p={},q={}): q1 → {}", p, q, q1);
         Deque<BinaryTree.Node> q2 = new ArrayDeque<>();
+		log.debug("check(p={},q={}): q2 → {}", p, q, q2);
         q1.add(p);
         q2.add(q);
         while (!q1.isEmpty() && !q2.isEmpty()) {
             BinaryTree.Node first = q1.poll();
+			log.debug("check(p={},q={}): first → {}", p, q, first);
             BinaryTree.Node second = q2.poll();
+			log.debug("check(p={},q={}): second → {}", p, q, second);
             // check that some node can be null
             // if the check is true: both nodes are null or both nodes are not null
             if (!equalNodes(first, second)) {
@@ -74,14 +83,17 @@ public final class SameTreesCheck {
                 }
             }
         }
+		log.debug("<<< Exiting check(p={},q={})", p, q);
         return true;
     }
 
     private static boolean equalNodes(BinaryTree.Node p, BinaryTree.Node q) {
+		log.debug(">>> Entering equalNodes(p={},q={})", p, q);
         if (p == null && q == null) {
             return true;
         }
         if (p == null || q == null) {
+		log.debug("<<< Exiting equalNodes(p={},q={})", p, q);
             return false;
         }
         return p.data == q.data;

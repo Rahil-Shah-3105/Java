@@ -1,6 +1,8 @@
 package com.thealgorithms.others;
 
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author Nishita Aggarwal
@@ -21,7 +23,9 @@ import java.util.Scanner;
  * Time Complexity: O(logn)
  */
 public final class BrianKernighanAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(BrianKernighanAlgorithm.class);
     private BrianKernighanAlgorithm() {
+	log.debug(">>> Entering BrianKernighanAlgorithm()");
     }
 
     /**
@@ -29,11 +33,14 @@ public final class BrianKernighanAlgorithm {
      * @return int: Number of set bits
      */
     static int countSetBits(int num) {
+		log.debug(">>> Entering countSetBits(num={})", num);
         int cnt = 0;
         while (num != 0) {
             num = num & (num - 1);
+			log.debug("countSetBits(num={}): num → {}", num, num);
             cnt++;
         }
+		log.debug("<<< Exiting countSetBits(num={})", num);
         return cnt;
     }
 
@@ -41,10 +48,15 @@ public final class BrianKernighanAlgorithm {
      * @param args : command line arguments
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         Scanner sc = new Scanner(System.in);
         int num = sc.nextInt();
+		log.debug("main(args={}): num → {}", args, num);
         int setBitCount = countSetBits(num);
+		log.debug("main(args={}): setBitCount → {}", args, setBitCount);
+		log.debug("main(args={}): sc → {}", args, sc);
         System.out.println(setBitCount);
         sc.close();
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

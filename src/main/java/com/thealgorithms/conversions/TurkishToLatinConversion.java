@@ -1,4 +1,6 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Converts turkish character to latin character
@@ -6,7 +8,9 @@ package com.thealgorithms.conversions;
  * @author Özgün Gökşenli
  */
 public final class TurkishToLatinConversion {
+	private static final Logger log = LoggerFactory.getLogger(TurkishToLatinConversion.class);
     private TurkishToLatinConversion() {
+	log.debug(">>> Entering TurkishToLatinConversion()");
     }
 
     /**
@@ -20,6 +24,7 @@ public final class TurkishToLatinConversion {
      * @return String
      */
     public static String convertTurkishToLatin(String param) {
+		log.debug(">>> Entering convertTurkishToLatin(param={})", param);
         char[] turkishChars = new char[] {
             0x131,
             0x130,
@@ -50,7 +55,9 @@ public final class TurkishToLatinConversion {
         };
         for (int i = 0; i < turkishChars.length; i++) {
             param = param.replaceAll(String.valueOf(turkishChars[i]), String.valueOf(latinChars[i]));
+			log.debug("convertTurkishToLatin(param={}): param → {}", param, param);
         }
+		log.debug("<<< Exiting convertTurkishToLatin(param={})", param);
         return param;
     }
 }

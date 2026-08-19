@@ -1,6 +1,8 @@
 package com.thealgorithms.maths;
 
 import com.thealgorithms.maths.Prime.PrimeCheck;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * In number theory, a smith number  is a composite number for which, in a given number base,
@@ -12,11 +14,14 @@ import com.thealgorithms.maths.Prime.PrimeCheck;
  * Wiki: https://en.wikipedia.org/wiki/Smith_number
  */
 public final class SmithNumber {
+private static final Logger log = LoggerFactory.getLogger(SmithNumber.class);
 
     private SmithNumber() {
+	log.debug(">>> Entering SmithNumber()");
     }
 
     private static int primeFactorDigitSum(int n) {
+		log.debug(">>> Entering primeFactorDigitSum(n={})", n);
         int sum = 0;
         int num = n;
 
@@ -33,6 +38,7 @@ public final class SmithNumber {
             sum += SumOfDigits.sumOfDigits(n);
         }
 
+		log.debug("<<< Exiting primeFactorDigitSum(n={})", n);
         return sum;
     }
 
@@ -43,7 +49,9 @@ public final class SmithNumber {
      * @return {@code true} if {@code number} is a Smith number, otherwise false
      */
     public static boolean isSmithNumber(int number) {
+		log.debug(">>> Entering isSmithNumber(number={})", number);
         if (PrimeCheck.isPrime(number)) {
+		log.debug("<<< Exiting isSmithNumber(number={})", number);
             return false; // Smith numbers must be composite
         }
 

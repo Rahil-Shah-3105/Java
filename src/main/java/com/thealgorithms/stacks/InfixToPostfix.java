@@ -3,6 +3,8 @@ package com.thealgorithms.stacks;
 import java.util.Stack;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for converting an infix arithmetic expression
@@ -13,8 +15,10 @@ import java.util.regex.Pattern;
  * </p>
  */
 public final class InfixToPostfix {
+private static final Logger log = LoggerFactory.getLogger(InfixToPostfix.class);
 
     private InfixToPostfix() {
+	log.debug(">>> Entering InfixToPostfix()");
     }
 
     /**
@@ -34,12 +38,16 @@ public final class InfixToPostfix {
      * @throws IllegalArgumentException if the brackets in the expression are unbalanced
      */
     public static String infix2PostFix(String infixExpression) {
+		log.debug(">>> Entering infix2PostFix(infixExpression={})", infixExpression);
         if (!BalancedBrackets.isBalanced(filterBrackets(infixExpression))) {
+			log.warn("Throwing IllegalArgumentException from infix2PostFix(infixExpression={})", infixExpression);
             throw new IllegalArgumentException("Invalid expression: unbalanced brackets.");
         }
 
         StringBuilder output = new StringBuilder();
+		log.debug("infix2PostFix(infixExpression={}): output → {}", infixExpression, output);
         Stack<Character> operatorStack = new Stack<>();
+		log.debug("infix2PostFix(infixExpression={}): operatorStack → {}", infixExpression, operatorStack);
 
         for (char token : infixExpression.toCharArray()) {
             if (Character.isLetterOrDigit(token)) {
@@ -58,6 +66,8 @@ public final class InfixToPostfix {
                 // Pop operators with higher or equal precedence and append them
                 while (!operatorStack.isEmpty() && precedence(token) <= precedence(operatorStack.peek())) {
                     output.append(operatorStack.pop());
+					log.debug(">>> Entering precedence(operator={})", operator);
+					log.debug("<<< Exiting precedence(operator={})", operator);
                 }
                 operatorStack.push(token);
             }
@@ -68,6 +78,7 @@ public final class InfixToPostfix {
             output.append(operatorStack.pop());
         }
 
+		log.debug("<<< Exiting infix2PostFix(infixExpression={})", infixExpression);
         return output.toString();
     }
 
@@ -79,6 +90,7 @@ public final class InfixToPostfix {
      *         or -1 if the character is not a recognized operator
      */
     private static int precedence(char operator) {
+		log.debug(">>> Entering precedence(operator={})", operator);
         return switch (operator) {
             case '+', '-' -> 0;
             case '*', '/' -> 1;
@@ -95,8 +107,12 @@ public final class InfixToPostfix {
      * @return a string containing only bracket characters from the input
      */
     private static String filterBrackets(String input) {
+		log.debug(">>> Entering filterBrackets(input={})", input);
         Pattern pattern = Pattern.compile("[^(){}\\[\\]<>]");
+		log.debug("filterBrackets(input={}): pattern → {}", input, pattern);
         Matcher matcher = pattern.matcher(input);
+		log.debug("filterBrackets(input={}): matcher → {}", input, matcher);
+		log.debug("<<< Exiting filterBrackets(input={})", input);
         return matcher.replaceAll("");
     }
 }

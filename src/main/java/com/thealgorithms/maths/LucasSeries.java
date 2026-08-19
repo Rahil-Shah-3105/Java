@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for calculating Lucas numbers.
@@ -12,7 +14,9 @@ package com.thealgorithms.maths;
  * @author TheAlgorithms Contributors
  */
 public final class LucasSeries {
+	private static final Logger log = LoggerFactory.getLogger(LucasSeries.class);
     private LucasSeries() {
+	log.debug(">>> Entering LucasSeries()");
     }
 
     /**
@@ -25,13 +29,16 @@ public final class LucasSeries {
      * @throws IllegalArgumentException if n is less than 1
      */
     public static int lucasSeries(int n) {
+		log.debug(">>> Entering lucasSeries(n={})", n);
         if (n < 1) {
+			log.warn("Throwing IllegalArgumentException from lucasSeries(n={})", n);
             throw new IllegalArgumentException("Input must be a positive integer. Provided: " + n);
         }
         if (n == 1) {
             return 2;
         }
         if (n == 2) {
+		log.debug("<<< Exiting lucasSeries(n={})", n);
             return 1;
         }
         return lucasSeries(n - 1) + lucasSeries(n - 2);
@@ -47,7 +54,9 @@ public final class LucasSeries {
      * @throws IllegalArgumentException if n is less than 1
      */
     public static int lucasSeriesIteration(int n) {
+		log.debug(">>> Entering lucasSeriesIteration(n={})", n);
         if (n < 1) {
+			log.warn("Throwing IllegalArgumentException from lucasSeriesIteration(n={})", n);
             throw new IllegalArgumentException("Input must be a positive integer. Provided: " + n);
         }
         if (n == 1) {
@@ -58,12 +67,15 @@ public final class LucasSeries {
         }
 
         int previous = 2;
+		log.debug("lucasSeriesIteration(n={}): previous → {}", n, previous);
         int current = 1;
+		log.debug("lucasSeriesIteration(n={}): current → {}", n, current);
         for (int i = 2; i < n; i++) {
             int next = previous + current;
             previous = current;
             current = next;
         }
+		log.debug("<<< Exiting lucasSeriesIteration(n={})", n);
         return current;
     }
 }

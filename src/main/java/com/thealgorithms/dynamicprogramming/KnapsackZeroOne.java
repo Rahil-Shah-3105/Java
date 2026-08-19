@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code KnapsackZeroOne} provides Recursive solution for the 0/1 Knapsack
@@ -11,9 +13,12 @@ package com.thealgorithms.dynamicprogramming;
  * Problem Reference: https://en.wikipedia.org/wiki/Knapsack_problem
  */
 public final class KnapsackZeroOne {
+private static final Logger log = LoggerFactory.getLogger(KnapsackZeroOne.class);
 
     private KnapsackZeroOne() {
+		log.debug(">>> Entering KnapsackZeroOne()");
         // Prevent instantiation
+		log.debug("<<< Exiting KnapsackZeroOne()");
     }
 
     /**
@@ -28,7 +33,9 @@ public final class KnapsackZeroOne {
      *     lengths mismatch
      */
     public static int compute(final int[] values, final int[] weights, final int capacity, final int n) {
+		log.debug(">>> Entering compute(values={},weights={},capacity={},n={})", values, weights, capacity, n);
         if (values == null || weights == null) {
+			log.warn("Throwing IllegalArgumentException from compute(values={},weights={},capacity={},n={})", values, weights, capacity, n);
             throw new IllegalArgumentException("Input arrays cannot be null.");
         }
         if (values.length != weights.length) {
@@ -44,9 +51,12 @@ public final class KnapsackZeroOne {
 
         if (weights[n - 1] <= capacity) {
             final int include = values[n - 1] + compute(values, weights, capacity - weights[n - 1], n - 1);
+			log.debug("compute(values={},weights={},capacity={},n={}): include → {}", values, weights, capacity, n, include);
             final int exclude = compute(values, weights, capacity, n - 1);
+			log.debug("compute(values={},weights={},capacity={},n={}): exclude → {}", values, weights, capacity, n, exclude);
             return Math.max(include, exclude);
         } else {
+			log.debug("<<< Exiting compute(values={},weights={},capacity={},n={})", values, weights, capacity, n);
             return compute(values, weights, capacity, n - 1);
         }
     }

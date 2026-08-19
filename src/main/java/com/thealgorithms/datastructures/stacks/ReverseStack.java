@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Provides methods to reverse a stack using recursion.
@@ -10,6 +12,7 @@ import java.util.Stack;
  * of the stack to achieve the reverse order.
  *
  * <p>Example usage:
+private static final Logger log = LoggerFactory.getLogger(ReverseStack.class);
  * <pre>
  *     Stack<Integer> stack = new Stack<>();
  *     stack.push(1);
@@ -25,6 +28,10 @@ import java.util.Stack;
  */
 public final class ReverseStack {
     private ReverseStack() {
+	log.debug(">>> Entering ReverseStack()");
+	log.debug(">>> Entering reverseStack(stack={})", stack);
+	log.warn("Throwing IllegalArgumentException from reverseStack(stack={})", stack);
+	log.debug("<<< Exiting reverseStack(stack={})", stack);
     }
 
     /**
@@ -39,6 +46,7 @@ public final class ReverseStack {
      */
     public static void reverseStack(Stack<Integer> stack) {
         if (stack == null) {
+			log.warn("Throwing IllegalArgumentException from reverseStack(stack={})", stack);
             throw new IllegalArgumentException("Stack cannot be null");
         }
         if (stack.isEmpty()) {
@@ -46,6 +54,7 @@ public final class ReverseStack {
         }
 
         int element = stack.pop();
+		log.debug("reverseStack(stack={}): element → {}", stack, element);
         reverseStack(stack);
         insertAtBottom(stack, element);
     }
@@ -65,13 +74,16 @@ public final class ReverseStack {
      * @param element the element to insert at the bottom of the stack
      */
     private static void insertAtBottom(Stack<Integer> stack, int element) {
+		log.debug(">>> Entering insertAtBottom(stack={},element={})", stack, element);
         if (stack.isEmpty()) {
             stack.push(element);
             return;
         }
 
         int topElement = stack.pop();
+		log.debug("insertAtBottom(stack={},element={}): topElement → {}", stack, element, topElement);
         insertAtBottom(stack, element);
         stack.push(topElement);
+		log.debug("<<< Exiting insertAtBottom(stack={},element={})", stack, element);
     }
 }

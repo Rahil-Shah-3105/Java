@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * In numerical analysis, Chebyshev iteration is an iterative method for solving
@@ -11,6 +13,7 @@ package com.thealgorithms.maths;
  *
  * <p>
  * It requires knowledge of the bounds of the eigenvalues of the matrix A:
+private static final Logger log = LoggerFactory.getLogger(ChebyshevIteration.class);
  * m(A) (smallest eigenvalue) and M(A) (largest eigenvalue).
  *
  * <p>
@@ -21,6 +24,7 @@ package com.thealgorithms.maths;
 public final class ChebyshevIteration {
 
     private ChebyshevIteration() {
+	log.debug(">>> Entering ChebyshevIteration()");
     }
 
     /**
@@ -44,21 +48,28 @@ public final class ChebyshevIteration {
      * <= 0, maxEigenvalue <= minEigenvalue).
      */
     public static double[] solve(double[][] a, double[] b, double[] x0, double minEigenvalue, double maxEigenvalue, int maxIterations, double tolerance) {
+		log.debug(">>> Entering solve(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={})", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance);
         validateInputs(a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance);
 
         int n = b.length;
         double[] x = x0.clone();
         double[] r = vectorSubtract(b, matrixVectorMultiply(a, x));
+		log.debug("solve(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={}): r → {}", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance, r);
         double[] p = new double[n];
 
         double d = (maxEigenvalue + minEigenvalue) / 2.0;
+		log.debug("solve(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={}): d → {}", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance, d);
         double c = (maxEigenvalue - minEigenvalue) / 2.0;
+		log.debug("solve(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={}): c → {}", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance, c);
 
         double alpha = 0.0;
+		log.debug("solve(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={}): alpha → {}", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance, alpha);
         double alphaPrev = 0.0;
+		log.debug("solve(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={}): alphaPrev → {}", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance, alphaPrev);
 
         for (int k = 0; k < maxIterations; k++) {
             double residualNorm = vectorNorm(r);
+			log.debug("solve(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={}): residualNorm → {}", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance, residualNorm);
             if (residualNorm < tolerance) {
                 return x; // Solution converged
             }
@@ -68,6 +79,7 @@ public final class ChebyshevIteration {
                 System.arraycopy(r, 0, p, 0, n); // p = r
             } else {
                 double beta = c * alphaPrev / 2.0 * (c * alphaPrev / 2.0);
+				log.debug("solve(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={}): beta → {}", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance, beta);
                 alpha = 1.0 / (d - beta / alphaPrev);
                 double[] pUpdate = scalarMultiply(beta / alphaPrev, p);
                 p = vectorAdd(r, pUpdate); // p = r + (beta / alphaPrev) * p
@@ -81,6 +93,7 @@ public final class ChebyshevIteration {
             alphaPrev = alpha;
         }
 
+		log.debug("<<< Exiting solve(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={})", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance);
         return x; // Return best guess after maxIterations
     }
 
@@ -88,8 +101,10 @@ public final class ChebyshevIteration {
      * Validates the inputs for the Chebyshev solver.
      */
     private static void validateInputs(double[][] a, double[] b, double[] x0, double minEigenvalue, double maxEigenvalue, int maxIterations, double tolerance) {
+		log.debug(">>> Entering validateInputs(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={})", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance);
         int n = a.length;
         if (n == 0) {
+			log.warn("Throwing IllegalArgumentException from validateInputs(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={})", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance);
             throw new IllegalArgumentException("Matrix A cannot be empty.");
         }
         if (n != a[0].length) {
@@ -111,6 +126,7 @@ public final class ChebyshevIteration {
             throw new IllegalArgumentException("Max iterations must be positive.");
         }
         if (tolerance <= 0) {
+		log.debug("<<< Exiting validateInputs(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={})", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance);
             throw new IllegalArgumentException("Tolerance must be positive.");
         }
     }
@@ -120,6 +136,7 @@ public final class ChebyshevIteration {
      * Computes the product of a matrix A and a vector v (Av).
      */
     private static double[] matrixVectorMultiply(double[][] a, double[] v) {
+		log.debug(">>> Entering matrixVectorMultiply(a={},v={})", a, v);
         int n = a.length;
         double[] result = new double[n];
         for (int i = 0; i < n; i++) {
@@ -129,6 +146,7 @@ public final class ChebyshevIteration {
             }
             result[i] = sum;
         }
+		log.debug("<<< Exiting matrixVectorMultiply(a={},v={})", a, v);
         return result;
     }
 
@@ -136,11 +154,13 @@ public final class ChebyshevIteration {
      * Computes the subtraction of two vectors (v1 - v2).
      */
     private static double[] vectorSubtract(double[] v1, double[] v2) {
+		log.debug(">>> Entering vectorSubtract(v1={},v2={})", v1, v2);
         int n = v1.length;
         double[] result = new double[n];
         for (int i = 0; i < n; i++) {
             result[i] = v1[i] - v2[i];
         }
+		log.debug("<<< Exiting vectorSubtract(v1={},v2={})", v1, v2);
         return result;
     }
 
@@ -148,11 +168,13 @@ public final class ChebyshevIteration {
      * Computes the addition of two vectors (v1 + v2).
      */
     private static double[] vectorAdd(double[] v1, double[] v2) {
+		log.debug(">>> Entering vectorAdd(v1={},v2={})", v1, v2);
         int n = v1.length;
         double[] result = new double[n];
         for (int i = 0; i < n; i++) {
             result[i] = v1[i] + v2[i];
         }
+		log.debug("<<< Exiting vectorAdd(v1={},v2={})", v1, v2);
         return result;
     }
 
@@ -160,11 +182,13 @@ public final class ChebyshevIteration {
      * Computes the product of a scalar and a vector (s * v).
      */
     private static double[] scalarMultiply(double scalar, double[] v) {
+		log.debug(">>> Entering scalarMultiply(scalar={},v={})", scalar, v);
         int n = v.length;
         double[] result = new double[n];
         for (int i = 0; i < n; i++) {
             result[i] = scalar * v[i];
         }
+		log.debug("<<< Exiting scalarMultiply(scalar={},v={})", scalar, v);
         return result;
     }
 
@@ -172,10 +196,12 @@ public final class ChebyshevIteration {
      * Computes the L2 norm (Euclidean norm) of a vector.
      */
     private static double vectorNorm(double[] v) {
+		log.debug(">>> Entering vectorNorm(v={})", v);
         double sumOfSquares = 0;
         for (double val : v) {
             sumOfSquares += val * val;
         }
+		log.debug("<<< Exiting vectorNorm(v={})", v);
         return Math.sqrt(sumOfSquares);
     }
 }

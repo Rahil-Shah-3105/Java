@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.crdt;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * PN-Counter (Positive-Negative Counter) is a state-based CRDT (Conflict-free Replicated Data Type)
@@ -17,6 +19,7 @@ import java.util.Map;
  */
 
 class PNCounter {
+	private static final Logger log = LoggerFactory.getLogger(PNCounter.class);
     private final Map<Integer, Integer> pCounter;
     private final Map<Integer, Integer> nCounter;
     private final int myId;
@@ -29,29 +32,39 @@ class PNCounter {
      * @param n    The number of nodes in the cluster.
      */
     PNCounter(int myId, int n) {
+		log.debug(">>> Entering PNCounter(myId={},n={})", myId, n);
         this.myId = myId;
         this.n = n;
+		log.debug("PNCounter(myId={},n={}): this.myId → {}", myId, n, this.myId);
         this.pCounter = new HashMap<>();
         this.nCounter = new HashMap<>();
+		log.debug("PNCounter(myId={},n={}): this.n → {}", myId, n, this.n);
+		log.debug("PNCounter(myId={},n={}): pCounter → {}", myId, n, pCounter);
+		log.debug("PNCounter(myId={},n={}): nCounter → {}", myId, n, nCounter);
 
         for (int i = 0; i < n; i++) {
             pCounter.put(i, 0);
             nCounter.put(i, 0);
         }
+		log.debug("<<< Exiting PNCounter(myId={},n={})", myId, n);
     }
 
     /**
      * Increments the increment counter for the current node.
      */
     public void increment() {
+		log.debug(">>> Entering increment()");
         pCounter.put(myId, pCounter.get(myId) + 1);
+		log.debug("<<< Exiting increment()");
     }
 
     /**
      * Increments the decrement counter for the current node.
      */
     public void decrement() {
+		log.debug(">>> Entering decrement()");
         nCounter.put(myId, nCounter.get(myId) + 1);
+		log.debug("<<< Exiting decrement()");
     }
 
     /**
@@ -60,8 +73,12 @@ class PNCounter {
      * @return The total value of the counter.
      */
     public int value() {
+		log.debug(">>> Entering value()");
         int sumP = pCounter.values().stream().mapToInt(Integer::intValue).sum();
+		log.debug("value(): sumP → {}", sumP);
         int sumN = nCounter.values().stream().mapToInt(Integer::intValue).sum();
+		log.debug("value(): sumN → {}", sumN);
+		log.debug("<<< Exiting value()");
         return sumP - sumN;
     }
 
@@ -72,7 +89,9 @@ class PNCounter {
      * @return True if the state of this PN-Counter is less than or equal to the state of the other PN-Counter.
      */
     public boolean compare(PNCounter other) {
+		log.debug(">>> Entering compare(other={})", other);
         if (this.n != other.n) {
+			log.warn("Throwing IllegalArgumentException from compare(other={})", other);
             throw new IllegalArgumentException("Cannot compare PN-Counters with different number of nodes");
         }
         for (int i = 0; i < n; i++) {
@@ -80,6 +99,7 @@ class PNCounter {
                 return false;
             }
         }
+		log.debug("<<< Exiting compare(other={})", other);
         return true;
     }
 
@@ -89,12 +109,15 @@ class PNCounter {
      * @param other The other PN-Counter to merge with.
      */
     public void merge(PNCounter other) {
+		log.debug(">>> Entering merge(other={})", other);
         if (this.n != other.n) {
+			log.warn("Throwing IllegalArgumentException from merge(other={})", other);
             throw new IllegalArgumentException("Cannot merge PN-Counters with different number of nodes");
         }
         for (int i = 0; i < n; i++) {
             this.pCounter.put(i, Math.max(this.pCounter.get(i), other.pCounter.get(i)));
             this.nCounter.put(i, Math.max(this.nCounter.get(i), other.nCounter.get(i)));
         }
+		log.debug("<<< Exiting merge(other={})", other);
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of Lagrange's Four Square Theorem
@@ -7,9 +9,12 @@ package com.thealgorithms.maths;
  * @see <a href="https://en.wikipedia.org/wiki/Lagrange%27s_four-square_theorem">Lagrange's Four Square Theorem</a>
  */
 public final class SumOfSquares {
+private static final Logger log = LoggerFactory.getLogger(SumOfSquares.class);
 
     private SumOfSquares() {
+		log.debug(">>> Entering SumOfSquares()");
         // Utility class
+		log.debug("<<< Exiting SumOfSquares()");
     }
 
     /**
@@ -20,7 +25,9 @@ public final class SumOfSquares {
      * @throws IllegalArgumentException if n is negative
      */
     public static int minSquares(int n) {
+		log.debug(">>> Entering minSquares(n={})", n);
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from minSquares(n={})", n);
             throw new IllegalArgumentException("Input must be non-negative");
         }
 
@@ -41,6 +48,7 @@ public final class SumOfSquares {
             temp /= 4;
         }
         if (temp % 8 == 7) {
+		log.debug("<<< Exiting minSquares(n={})", n);
             return 4;
         }
 
@@ -48,10 +56,13 @@ public final class SumOfSquares {
     }
 
     private static boolean isPerfectSquare(int n) {
+		log.debug(">>> Entering isPerfectSquare(n={})", n);
         if (n < 0) {
             return false;
         }
         int root = (int) Math.sqrt(n);
+		log.warn("isPerfectSquare(n={}): root → {}", n, root);
+		log.debug("<<< Exiting isPerfectSquare(n={})", n);
         return root * root == n;
     }
 }

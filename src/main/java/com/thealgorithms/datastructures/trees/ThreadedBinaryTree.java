@@ -8,6 +8,8 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Threaded binary tree implementation that supports insertion and
@@ -18,6 +20,7 @@ import java.util.List;
  * indicate whether left/right pointers are real children or threads.
  *
  * @see <a href="https://en.wikipedia.org/wiki/Threaded_binary_tree">Wikipedia:
+private static final Logger log = LoggerFactory.getLogger(ThreadedBinaryTree.class);
  * Threaded binary tree</a>
  */
 public final class ThreadedBinaryTree {
@@ -32,16 +35,22 @@ public final class ThreadedBinaryTree {
         boolean rightIsThread;
 
         Node(int value) {
+			log.debug(">>> Entering Node(value={})", value);
             this.value = value;
+			log.debug("Node(value={}): this.value → {}", value, this.value);
             this.left = null;
             this.right = null;
             this.leftIsThread = false;
+			log.debug("Node(value={}): this.left → {}", value, this.left);
             this.rightIsThread = false;
+			log.debug("<<< Exiting Node(value={})", value);
         }
     }
 
     public ThreadedBinaryTree() {
+		log.debug(">>> Entering ThreadedBinaryTree()");
         this.root = null;
+		log.debug("<<< Exiting ThreadedBinaryTree()");
     }
 
     /**
@@ -51,14 +60,19 @@ public final class ThreadedBinaryTree {
      * @param value the integer value to insert
      */
     public void insert(int value) {
+		log.debug(">>> Entering insert(value={})", value);
         Node newNode = new Node(value);
         if (root == null) {
+			log.debug("insert(value={}): newNode → {}", value, newNode);
             root = newNode;
+			log.warn("insert(value={}): root → {}", value, root);
             return;
         }
 
         Node current = root;
+		log.debug("insert(value={}): current → {}", value, current);
         Node parent = null;
+		log.debug("insert(value={}): parent → {}", value, parent);
 
         while (true) {
             parent = current;
@@ -80,12 +94,18 @@ public final class ThreadedBinaryTree {
         if (value < parent.value) {
             // attach newNode as left child
             newNode.left = parent.left;
+			log.debug("insert(value={}): newNode.left → {}", value, newNode.left);
+			log.debug("insert(value={}): newNode.right → {}", value, newNode.right);
+			log.debug("insert(value={}): newNode.rightIsThread → {}", value, newNode.rightIsThread);
             newNode.leftIsThread = parent.leftIsThread;
+			log.debug("insert(value={}): newNode.leftIsThread → {}", value, newNode.leftIsThread);
             newNode.right = parent;
             newNode.rightIsThread = true;
 
             parent.left = newNode;
+			log.debug("insert(value={}): parent.left → {}", value, parent.left);
             parent.leftIsThread = false;
+			log.debug("insert(value={}): parent.leftIsThread → {}", value, parent.leftIsThread);
         } else {
             // attach newNode as right child
             newNode.right = parent.right;
@@ -94,8 +114,11 @@ public final class ThreadedBinaryTree {
             newNode.leftIsThread = true;
 
             parent.right = newNode;
+			log.debug("insert(value={}): parent.right → {}", value, parent.right);
             parent.rightIsThread = false;
+			log.debug("insert(value={}): parent.rightIsThread → {}", value, parent.rightIsThread);
         }
+		log.debug("<<< Exiting insert(value={})", value);
     }
 
     /**
@@ -105,8 +128,11 @@ public final class ThreadedBinaryTree {
      * @return list containing the in-order sequence of node values
      */
     public List<Integer> inorderTraversal() {
+		log.debug(">>> Entering inorderTraversal()");
         List<Integer> result = new ArrayList<>();
         Node current = root;
+		log.debug("inorderTraversal(): current → {}", current);
+		log.debug("inorderTraversal(): result → {}", result);
         if (current == null) {
             return result;
         }
@@ -131,6 +157,7 @@ public final class ThreadedBinaryTree {
             }
         }
 
+		log.debug("<<< Exiting inorderTraversal()");
         return result;
     }
 
@@ -140,6 +167,8 @@ public final class ThreadedBinaryTree {
      * @return true if tree has no nodes
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return root == null;
     }
 }

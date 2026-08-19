@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Find the 2 elements which are non-repeating in an array
@@ -6,6 +8,7 @@ package com.thealgorithms.maths;
  * on actual numbers.
  *
  * Explanation of the code:
+private static final Logger log = LoggerFactory.getLogger(NonRepeatingElement.class);
  * Let us assume we have an array [1, 2, 1, 2, 3, 4]
  * Property of XOR: num ^ num = 0.
  * If we XOR all the elements of the array, we will be left with 3 ^ 4 as 1 ^ 1
@@ -21,6 +24,7 @@ package com.thealgorithms.maths;
  */
 public final class NonRepeatingElement {
     private NonRepeatingElement() {
+	log.debug(">>> Entering NonRepeatingElement()");
     }
 
     /**
@@ -31,7 +35,9 @@ public final class NonRepeatingElement {
      * @throws IllegalArgumentException if the input array length is odd.
      */
     public static int[] findNonRepeatingElements(int[] arr) {
+		log.debug(">>> Entering findNonRepeatingElements(arr={})", arr);
         if (arr.length % 2 != 0) {
+			log.warn("Throwing IllegalArgumentException from findNonRepeatingElements(arr={})", arr);
             throw new IllegalArgumentException("Array should contain an even number of elements");
         }
 
@@ -44,6 +50,7 @@ public final class NonRepeatingElement {
 
         // Find the rightmost set bit
         int rightmostSetBit = xorResult & (-xorResult);
+		log.debug("findNonRepeatingElements(arr={}): rightmostSetBit → {}", arr, rightmostSetBit);
         int num1 = 0;
         int num2 = 0;
 
@@ -56,6 +63,7 @@ public final class NonRepeatingElement {
             }
         }
 
+		log.debug("<<< Exiting findNonRepeatingElements(arr={})", arr);
         return new int[] {num1, num2};
     }
 }

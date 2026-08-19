@@ -2,6 +2,8 @@ package com.thealgorithms.slidingwindow;
 
 import java.util.Arrays;
 import java.util.LinkedList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Sliding Window technique together with 2-stack technique is used to find coprime segment of minimal size in an array.
@@ -11,6 +13,7 @@ import java.util.LinkedList;
  * What is special about this 2-stack technique is that it enables us to remove element a[i] and find gcd(a[i+1],...,a[i+l]) in amortized O(1) time.
  * For 'remove' worst-case would be O(n) operation, but this happens rarely.
  * Main observation is that each element gets processed a constant amount of times, hence complexity will be:
+private static final Logger log = LoggerFactory.getLogger(ShortestCoprimeSegment.class);
  * O(n log n), where log n comes from complexity of gcd.
  * <p>
  * More generally, the 2-stack technique enables us to 'remove' an element fast if it is known how to 'add' an element fast to the set.
@@ -27,6 +30,7 @@ import java.util.LinkedList;
 public final class ShortestCoprimeSegment {
     // Prevent instantiation
     private ShortestCoprimeSegment() {
+	log.debug(">>> Entering ShortestCoprimeSegment()");
     }
 
     /**
@@ -34,15 +38,20 @@ public final class ShortestCoprimeSegment {
      * @return shortest segment in the array which has gcd equal to 1. If no such segment exists or array is empty, returns empty array
      */
     public static long[] shortestCoprimeSegment(long[] arr) {
+		log.debug(">>> Entering shortestCoprimeSegment(arr={})", arr);
         if (arr == null || arr.length == 0) {
             return new long[] {};
         }
         DoubleStack front = new DoubleStack();
+		log.debug("shortestCoprimeSegment(arr={}): front → {}", arr, front);
         DoubleStack back = new DoubleStack();
+		log.debug("shortestCoprimeSegment(arr={}): back → {}", arr, back);
         int n = arr.length;
         int l = 0;
         int shortestLength = n + 1;
+		log.debug("shortestCoprimeSegment(arr={}): shortestLength → {}", arr, shortestLength);
         int beginsAt = -1; // beginning index of the shortest coprime segment
+		log.debug("shortestCoprimeSegment(arr={}): beginsAt → {}", arr, beginsAt);
         for (int i = 0; i < n; i++) {
             back.push(arr[i]);
             while (legalSegment(front, back)) {
@@ -58,21 +67,26 @@ public final class ShortestCoprimeSegment {
             shortestLength = -1;
         }
         if (shortestLength == -1) {
+		log.debug("<<< Exiting shortestCoprimeSegment(arr={})", arr);
             return new long[] {};
         }
         return Arrays.copyOfRange(arr, beginsAt, beginsAt + shortestLength);
     }
 
     private static boolean legalSegment(DoubleStack front, DoubleStack back) {
+		log.debug(">>> Entering legalSegment(front={},back={})", front, back);
+		log.debug("<<< Exiting legalSegment(front={},back={})", front, back);
         return gcd(front.top(), back.top()) == 1;
     }
 
     private static long gcd(long a, long b) {
+		log.debug(">>> Entering gcd(a={},b={})", a, b);
         if (a < b) {
             return gcd(b, a);
         } else if (b == 0) {
             return a;
         } else {
+			log.debug("<<< Exiting gcd(a={},b={})", a, b);
             return gcd(a % b, b);
         }
     }
@@ -87,12 +101,14 @@ public final class ShortestCoprimeSegment {
      * So 'remove' amortized runtime is actually O(n).
      */
     private static void remove(DoubleStack front, DoubleStack back) {
+		log.debug(">>> Entering remove(front={},back={})", front, back);
         if (front.isEmpty()) {
             while (!back.isEmpty()) {
                 front.push(back.pop());
             }
         }
         front.pop();
+		log.debug("<<< Exiting remove(front={},back={})", front, back);
     }
 
     /**
@@ -103,32 +119,47 @@ public final class ShortestCoprimeSegment {
         LinkedList<Long> values;
 
         DoubleStack() {
+			log.debug(">>> Entering DoubleStack()");
             values = new LinkedList<>();
+			log.debug("DoubleStack(): values → {}", values);
             stack = new LinkedList<>();
+			log.debug("DoubleStack(): stack → {}", stack);
             values.add(0L); // Initialise with 0 which is neutral element in terms of gcd, i.e. gcd(a,0) = a
+			log.debug("<<< Exiting DoubleStack()");
         }
 
         long f(long a, long b) { // Can be replaced with other function
+			log.debug(">>> Entering f(a={},b={})", a, b);
+			log.debug("<<< Exiting f(a={},b={})", a, b);
             return gcd(a, b);
         }
 
         public void push(long x) {
+			log.debug(">>> Entering push(x={})", x);
             stack.addLast(x);
             values.addLast(f(values.getLast(), x));
+			log.debug("<<< Exiting push(x={})", x);
         }
 
         public long top() {
+			log.debug(">>> Entering top()");
+			log.debug("<<< Exiting top()");
             return values.getLast();
         }
 
         public long pop() {
+			log.debug(">>> Entering pop()");
             long res = stack.getLast();
             stack.removeLast();
+			log.debug("pop(): res → {}", res);
             values.removeLast();
+			log.debug("<<< Exiting pop()");
             return res;
         }
 
         public boolean isEmpty() {
+			log.debug(">>> Entering isEmpty()");
+			log.debug("<<< Exiting isEmpty()");
             return stack.isEmpty();
         }
     }

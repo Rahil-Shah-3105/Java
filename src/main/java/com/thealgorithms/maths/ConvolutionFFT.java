@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for linear convolution of two discrete signals using the convolution
@@ -11,7 +13,9 @@ import java.util.Collection;
  * @version 1.0
  */
 public final class ConvolutionFFT {
+	private static final Logger log = LoggerFactory.getLogger(ConvolutionFFT.class);
     private ConvolutionFFT() {
+	log.debug(">>> Entering ConvolutionFFT()");
     }
 
     /**
@@ -21,12 +25,15 @@ public final class ConvolutionFFT {
      * @param newSize The new size of the signal.
      */
     private static void padding(Collection<FFT.Complex> x, int newSize) {
+		log.debug(">>> Entering padding(x={},newSize={})", x, newSize);
         if (x.size() < newSize) {
             int diff = newSize - x.size();
+			log.debug("padding(x={},newSize={}): diff → {}", x, newSize, diff);
             for (int i = 0; i < diff; i++) {
                 x.add(new FFT.Complex());
             }
         }
+		log.debug("<<< Exiting padding(x={},newSize={})", x, newSize);
     }
 
     /**
@@ -46,8 +53,10 @@ public final class ConvolutionFFT {
      * @return The convolved signal.
      */
     public static ArrayList<FFT.Complex> convolutionFFT(ArrayList<FFT.Complex> a, ArrayList<FFT.Complex> b) {
+		log.debug(">>> Entering convolutionFFT(a={},b={})", a, b);
         int convolvedSize = a.size() + b.size() - 1; // The size of the convolved signal
         padding(a, convolvedSize); // Zero padding both signals
+		log.debug("convolutionFFT(a={},b={}): convolvedSize → {}", a, b, convolvedSize);
         padding(b, convolvedSize);
 
         /* Find the FFTs of both signals (Note that the size of the FFTs will be bigger than the
@@ -55,6 +64,7 @@ public final class ConvolutionFFT {
         FFT.fft(a, false);
         FFT.fft(b, false);
         ArrayList<FFT.Complex> convolved = new ArrayList<>();
+		log.debug("convolutionFFT(a={},b={}): convolved → {}", a, b, convolved);
 
         for (int i = 0; i < a.size(); i++) {
             convolved.add(a.get(i).multiply(b.get(i))); // FFT(a)*FFT(b)
@@ -64,6 +74,7 @@ public final class ConvolutionFFT {
                                                                     // from
         // paddingPowerOfTwo() method inside the fft() method.
 
+		log.debug("<<< Exiting convolutionFFT(a={},b={})", a, b);
         return convolved;
     }
 }

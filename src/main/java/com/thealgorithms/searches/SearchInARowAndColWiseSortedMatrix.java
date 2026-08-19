@@ -1,6 +1,9 @@
 package com.thealgorithms.searches;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class SearchInARowAndColWiseSortedMatrix {
+	private static final Logger log = LoggerFactory.getLogger(SearchInARowAndColWiseSortedMatrix.class);
     /**
      * Search a key in row and column wise sorted matrix
      *
@@ -9,6 +12,7 @@ public class SearchInARowAndColWiseSortedMatrix {
      * @author Sadiul Hakim : https://github.com/sadiul-hakim
      */
     public int[] search(int[][] matrix, int value) {
+		log.debug(">>> Entering search(matrix={},value={})", matrix, value);
         int n = matrix.length;
         // This variable iterates over rows
         int i = 0;
@@ -27,6 +31,7 @@ public class SearchInARowAndColWiseSortedMatrix {
                 j--;
             }
         }
+		log.debug("<<< Exiting search(matrix={},value={})", matrix, value);
         return result;
     }
 }

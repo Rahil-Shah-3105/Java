@@ -1,4 +1,6 @@
 package com.thealgorithms.searches;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to search for a target value in a 2D sorted
@@ -8,6 +10,7 @@ package com.thealgorithms.searches;
  * The 2D array must be strictly sorted in both rows and columns.
  *
  * The algorithm works by:
+private static final Logger log = LoggerFactory.getLogger(BinarySearch2dArray.class);
  * 1. Performing a binary search on the middle column of the 2D array.
  * 2. Depending on the value found, it eliminates rows above or below the middle
  * element.
@@ -17,6 +20,7 @@ package com.thealgorithms.searches;
 public final class BinarySearch2dArray {
 
     private BinarySearch2dArray() {
+	log.debug(">>> Entering BinarySearch2dArray()");
     }
 
     /**
@@ -29,6 +33,7 @@ public final class BinarySearch2dArray {
      *         -1] if the target is not found.
      */
     static int[] binarySearch(int[][] arr, int target) {
+		log.debug(">>> Entering binarySearch(arr={},target={})", arr, target);
         int rowCount = arr.length;
         int colCount = arr[0].length;
 
@@ -45,6 +50,7 @@ public final class BinarySearch2dArray {
         // Perform binary search on rows based on the middle column.
         while (startRow < endRow - 1) {
             int midRow = startRow + (endRow - startRow) / 2;
+			log.debug("binarySearch(arr={},target={}): midRow → {}", arr, target, midRow);
 
             // If the middle element matches the target, return its position.
             if (arr[midRow][midCol] == target) {
@@ -88,6 +94,7 @@ public final class BinarySearch2dArray {
             return binarySearch(arr, target, endRow, 0, midCol - 1);
         } else {
             // Otherwise, search on the right of endRow.
+			log.debug("<<< Exiting binarySearch(arr={},target={})", arr, target);
             return binarySearch(arr, target, endRow, midCol + 1, colCount - 1);
         }
     }

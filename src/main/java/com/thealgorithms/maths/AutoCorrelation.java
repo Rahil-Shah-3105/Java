@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for linear auto-correlation of a discrete signal
@@ -8,7 +10,9 @@ package com.thealgorithms.maths;
  */
 
 public final class AutoCorrelation {
+	private static final Logger log = LoggerFactory.getLogger(AutoCorrelation.class);
     private AutoCorrelation() {
+	log.debug(">>> Entering AutoCorrelation()");
     }
 
     /**
@@ -19,6 +23,7 @@ public final class AutoCorrelation {
      * @return The result of the auto-correlation of signals x. The result is also a signal.
      */
     public static double[] autoCorrelation(double[] x) {
+	log.debug(">>> Entering autoCorrelation(x={})", x);
 
         /*
         To find the auto-correlation of a discrete signal x, we perform cross-correlation between x signal and itself.
@@ -52,6 +57,7 @@ public final class AutoCorrelation {
 
          */
 
+		log.debug("<<< Exiting autoCorrelation(x={})", x);
         return CrossCorrelation.crossCorrelation(x, x);
     }
 }

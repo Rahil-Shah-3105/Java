@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * QuickSort is a divide-and-conquer sorting algorithm.
@@ -30,10 +32,13 @@ package com.thealgorithms.sorts;
  */
 
 class QuickSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(QuickSort.class);
 
     @Override
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         doSort(array, 0, array.length - 1);
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
@@ -45,15 +50,18 @@ class QuickSort implements SortAlgorithm {
      * @param right The last index of an array
      */
     private static <T extends Comparable<T>> void doSort(T[] array, final int left, final int right) {
+		log.debug(">>> Entering doSort(array={},left={},right={})", array, left, right);
         // Continue sorting only if the subarray has more than one element
         if (left < right) {
             // Randomly choose a pivot and partition the array
             final int pivot = randomPartition(array, left, right);
+			log.debug("doSort(array={},left={},right={}): pivot → {}", array, left, right, pivot);
             // Recursively sort elements before the pivot
             doSort(array, left, pivot - 1);
             // Recursively sort elements after the pivot
             doSort(array, pivot, right);
         }
+		log.debug("<<< Exiting doSort(array={},left={},right={})", array, left, right);
     }
 
     /**
@@ -65,10 +73,13 @@ class QuickSort implements SortAlgorithm {
      * @return the partition index of the array
      */
     private static <T extends Comparable<T>> int randomPartition(T[] array, final int left, final int right) {
+		log.debug(">>> Entering randomPartition(array={},left={},right={})", array, left, right);
         // Randomizing the pivot helps avoid worst-case performance
         // for already sorted or nearly sorted arrays
         final int randomIndex = left + (int) (Math.random() * (right - left + 1));
+		log.debug("randomPartition(array={},left={},right={}): randomIndex → {}", array, left, right, randomIndex);
         SortUtils.swap(array, randomIndex, right);
+		log.debug("<<< Exiting randomPartition(array={},left={},right={})", array, left, right);
         return partition(array, left, right);
     }
 
@@ -80,8 +91,10 @@ class QuickSort implements SortAlgorithm {
      * @param right The last index of an array
      */
     private static <T extends Comparable<T>> int partition(T[] array, int left, int right) {
+		log.debug(">>> Entering partition(array={},left={},right={})", array, left, right);
         final int mid = (left + right) >>> 1;
         // Choose the middle element as the pivot
+		log.debug("partition(array={},left={},right={}): mid → {}", array, left, right, mid);
         final T pivot = array[mid];
         // Move the left and right pointers towards each other
         while (left <= right) {
@@ -102,6 +115,7 @@ class QuickSort implements SortAlgorithm {
                 --right;
             }
         }
+		log.debug("<<< Exiting partition(array={},left={},right={})", array, left, right);
         return left;
     }
 }

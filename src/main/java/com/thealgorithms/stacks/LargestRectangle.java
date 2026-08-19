@@ -1,6 +1,8 @@
 package com.thealgorithms.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class to calculate the largest rectangle area in a histogram.
@@ -10,6 +12,7 @@ import java.util.Stack;
  * the area of the largest rectangle that can be formed from the histogram bars.</p>
  *
  * <p>Example usage:
+private static final Logger log = LoggerFactory.getLogger(LargestRectangle.class);
  * <pre>{@code
  *     int[] heights = {2, 1, 5, 6, 2, 3};
  *     String area = LargestRectangle.largestRectangleHistogram(heights);
@@ -19,6 +22,7 @@ import java.util.Stack;
 public final class LargestRectangle {
 
     private LargestRectangle() {
+	log.debug(">>> Entering LargestRectangle()");
     }
 
     /**
@@ -28,8 +32,10 @@ public final class LargestRectangle {
      * @return the largest rectangle area as a {@link String}
      */
     public static String largestRectangleHistogram(int[] heights) {
+		log.debug(">>> Entering largestRectangleHistogram(heights={})", heights);
         int maxArea = 0;
         Stack<int[]> stack = new Stack<>();
+		log.debug("largestRectangleHistogram(heights={}): maxArea → {}", heights, maxArea);
 
         for (int i = 0; i < heights.length; i++) {
             int start = i;
@@ -47,6 +53,7 @@ public final class LargestRectangle {
             maxArea = Math.max(maxArea, remaining[1] * (totalLength - remaining[0]));
         }
 
+		log.debug("<<< Exiting largestRectangleHistogram(heights={})", heights);
         return Integer.toString(maxArea);
     }
 }

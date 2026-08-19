@@ -2,12 +2,15 @@ package com.thealgorithms.dynamicprogramming;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the full Damerau–Levenshtein distance algorithm.
  *
  * This algorithm calculates the minimum number of operations required
  * to transform one string into another. Supported operations are:
+private static final Logger log = LoggerFactory.getLogger(DamerauLevenshteinDistance.class);
  * insertion, deletion, substitution, and transposition of adjacent characters.
  *
  * Unlike the restricted version (OSA), this implementation allows multiple
@@ -19,7 +22,9 @@ import java.util.Map;
 public final class DamerauLevenshteinDistance {
 
     private DamerauLevenshteinDistance() {
+		log.debug(">>> Entering DamerauLevenshteinDistance()");
         // Utility class
+		log.debug("<<< Exiting DamerauLevenshteinDistance()");
     }
 
     /**
@@ -31,16 +36,21 @@ public final class DamerauLevenshteinDistance {
      * @throws IllegalArgumentException if either input string is null
      */
     public static int distance(String s1, String s2) {
+		log.debug(">>> Entering distance(s1={},s2={})", s1, s2);
         validateInputs(s1, s2);
 
         int n = s1.length();
+		log.debug("distance(s1={},s2={}): n → {}", s1, s2, n);
         int m = s2.length();
+		log.debug("distance(s1={},s2={}): m → {}", s1, s2, m);
 
         Map<Character, Integer> charLastPosition = buildCharacterMap(s1, s2);
+		log.debug("distance(s1={},s2={}): charLastPosition → {}", s1, s2, charLastPosition);
         int[][] dp = initializeTable(n, m);
 
         fillTable(s1, s2, dp, charLastPosition);
 
+		log.debug("<<< Exiting distance(s1={},s2={})", s1, s2);
         return dp[n + 1][m + 1];
     }
 
@@ -52,7 +62,10 @@ public final class DamerauLevenshteinDistance {
      * @throws IllegalArgumentException if either string is null
      */
     private static void validateInputs(String s1, String s2) {
+		log.debug(">>> Entering validateInputs(s1={},s2={})", s1, s2);
         if (s1 == null || s2 == null) {
+			log.warn("Throwing IllegalArgumentException from validateInputs(s1={},s2={})", s1, s2);
+		log.debug("<<< Exiting validateInputs(s1={},s2={})", s1, s2);
             throw new IllegalArgumentException("Input strings must not be null.");
         }
     }
@@ -69,13 +82,16 @@ public final class DamerauLevenshteinDistance {
      * @return a map containing all unique characters from both strings, initialized to 0
      */
     private static Map<Character, Integer> buildCharacterMap(String s1, String s2) {
+		log.debug(">>> Entering buildCharacterMap(s1={},s2={})", s1, s2);
         Map<Character, Integer> charMap = new HashMap<>();
         for (char c : s1.toCharArray()) {
+			log.debug("buildCharacterMap(s1={},s2={}): charMap → {}", s1, s2, charMap);
             charMap.putIfAbsent(c, 0);
         }
         for (char c : s2.toCharArray()) {
             charMap.putIfAbsent(c, 0);
         }
+		log.debug("<<< Exiting buildCharacterMap(s1={},s2={})", s1, s2);
         return charMap;
     }
 
@@ -95,6 +111,7 @@ public final class DamerauLevenshteinDistance {
      * @return an initialized DP table ready for computation
      */
     private static int[][] initializeTable(int n, int m) {
+		log.debug(">>> Entering initializeTable(n={},m={})", n, m);
         int maxDist = n + m;
         int[][] dp = new int[n + 2][m + 2];
 
@@ -110,6 +127,7 @@ public final class DamerauLevenshteinDistance {
             dp[1][j + 1] = j;
         }
 
+		log.debug("<<< Exiting initializeTable(n={},m={})", n, m);
         return dp;
     }
 
@@ -130,19 +148,27 @@ public final class DamerauLevenshteinDistance {
      * @param charLastPosition map tracking the last position of each character in s1
      */
     private static void fillTable(String s1, String s2, int[][] dp, Map<Character, Integer> charLastPosition) {
+		log.debug(">>> Entering fillTable(s1={},s2={},dp={},charLastPosition={})", s1, s2, dp, charLastPosition);
         int n = s1.length();
         int m = s2.length();
+		log.debug("fillTable(s1={},s2={},dp={},charLastPosition={}): m → {}", s1, s2, dp, charLastPosition, m);
+		log.debug("fillTable(s1={},s2={},dp={},charLastPosition={}): n → {}", s1, s2, dp, charLastPosition, n);
 
         for (int i = 1; i <= n; i++) {
             int lastMatchCol = 0;
+			log.debug("fillTable(s1={},s2={},dp={},charLastPosition={}): lastMatchCol → {}", s1, s2, dp, charLastPosition, lastMatchCol);
 
             for (int j = 1; j <= m; j++) {
                 char char1 = s1.charAt(i - 1);
+				log.debug("fillTable(s1={},s2={},dp={},charLastPosition={}): char1 → {}", s1, s2, dp, charLastPosition, char1);
                 char char2 = s2.charAt(j - 1);
+				log.debug("fillTable(s1={},s2={},dp={},charLastPosition={}): char2 → {}", s1, s2, dp, charLastPosition, char2);
 
                 int lastMatchRow = charLastPosition.get(char2);
+				log.debug("fillTable(s1={},s2={},dp={},charLastPosition={}): lastMatchRow → {}", s1, s2, dp, charLastPosition, lastMatchRow);
                 int cost = (char1 == char2) ? 0 : 1;
 
+				log.debug("fillTable(s1={},s2={},dp={},charLastPosition={}): cost → {}", s1, s2, dp, charLastPosition, cost);
                 if (char1 == char2) {
                     lastMatchCol = j;
                 }
@@ -152,6 +178,7 @@ public final class DamerauLevenshteinDistance {
 
             charLastPosition.put(s1.charAt(i - 1), i);
         }
+		log.debug("<<< Exiting fillTable(s1={},s2={},dp={},charLastPosition={})", s1, s2, dp, charLastPosition);
     }
 
     /**
@@ -175,11 +202,13 @@ public final class DamerauLevenshteinDistance {
      * @return the minimum cost among all operations
      */
     private static int computeMinimumCost(int[][] dp, int i, int j, int lastMatchRow, int lastMatchCol, int cost) {
+		log.debug(">>> Entering computeMinimumCost(dp={},i={},j={},lastMatchRow={},lastMatchCol={},cost={})", dp, i, j, lastMatchRow, lastMatchCol, cost);
         int substitution = dp[i][j] + cost;
         int insertion = dp[i + 1][j] + 1;
         int deletion = dp[i][j + 1] + 1;
         int transposition = dp[lastMatchRow][lastMatchCol] + i - lastMatchRow - 1 + 1 + j - lastMatchCol - 1;
 
+		log.debug("<<< Exiting computeMinimumCost(dp={},i={},j={},lastMatchRow={},lastMatchCol={},cost={})", dp, i, j, lastMatchRow, lastMatchCol, cost);
         return Math.min(Math.min(substitution, insertion), Math.min(deletion, transposition));
     }
 }

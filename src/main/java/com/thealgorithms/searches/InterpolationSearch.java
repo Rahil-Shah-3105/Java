@@ -1,5 +1,7 @@
 
 package com.thealgorithms.searches;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * InterpolationSearch is an algorithm that searches for a target value within a sorted array
@@ -20,6 +22,7 @@ package com.thealgorithms.searches;
  * @author Podshivalov Nikita (https://github.com/nikitap492)
  */
 class InterpolationSearch {
+private static final Logger log = LoggerFactory.getLogger(InterpolationSearch.class);
 
     /**
      * Finds the index of the specified key in a sorted array using interpolation search.
@@ -29,9 +32,11 @@ class InterpolationSearch {
      * @return The index of the key if found, otherwise -1.
      */
     public int find(int[] array, int key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
         // Find indexes of two corners
         int start = 0;
         int end = (array.length - 1);
+		log.debug("find(array={},key={}): end → {}", array, key, end);
 
         // Since array is sorted, an element present
         // in array must be in range defined by corner
@@ -42,6 +47,7 @@ class InterpolationSearch {
             // Probing the position with keeping
             // uniform distribution in mind.
             int pos = start + (int) (((long) (end - start) * (key - array[start])) / ((long) array[end] - array[start]));
+			log.debug("find(array={},key={}): pos → {}", array, key, pos);
 
             // Condition of target found
             if (array[pos] == key) {
@@ -56,6 +62,7 @@ class InterpolationSearch {
                 end = pos - 1;
             }
         }
+		log.debug("<<< Exiting find(array={},key={})", array, key);
         return -1;
     }
 }

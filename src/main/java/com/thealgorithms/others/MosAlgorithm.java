@@ -2,11 +2,14 @@ package com.thealgorithms.others;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Mo's Algorithm (Square Root Decomposition) for offline range queries
  *
  * Mo's Algorithm is used to answer range queries efficiently when:
+private static final Logger log = LoggerFactory.getLogger(MosAlgorithm.class);
  * 1. Queries can be processed offline (all queries known beforehand)
  * 2. We can efficiently add/remove elements from current range
  * 3. The problem has optimal substructure for range operations
@@ -29,15 +32,20 @@ public final class MosAlgorithm {
         public int result; // Result of the query
 
         public Query(int left, int right, int index) {
+			log.debug(">>> Entering Query(left={},right={},index={})", left, right, index);
             this.left = left;
+			log.debug("Query(left={},right={},index={}): this.left → {}", left, right, index, this.left);
             this.right = right;
             this.index = index;
             this.result = 0;
+			log.debug("<<< Exiting Query(left={},right={},index={})", left, right, index);
         }
     }
 
     private MosAlgorithm() {
+		log.debug(">>> Entering MosAlgorithm()");
         // Utility class
+		log.debug("<<< Exiting MosAlgorithm()");
     }
 
     /**
@@ -48,12 +56,14 @@ public final class MosAlgorithm {
      * @return array of results corresponding to each query
      */
     public static int[] solveRangeSumQueries(int[] arr, Query[] queries) {
+		log.debug(">>> Entering solveRangeSumQueries(arr={},queries={})", arr, queries);
         if (arr == null || queries == null || arr.length == 0) {
             return new int[0];
         }
 
         int n = arr.length;
         int blockSize = (int) Math.sqrt(n);
+		log.debug("solveRangeSumQueries(arr={},queries={}): blockSize → {}", arr, queries, blockSize);
 
         // Sort queries using Mo's ordering
         Arrays.sort(queries, new MoComparator(blockSize));
@@ -93,6 +103,7 @@ public final class MosAlgorithm {
 
             // Store the result
             query.result = currentSum;
+			log.debug("solveRangeSumQueries(arr={},queries={}): query.result → {}", arr, queries, query.result);
         }
 
         // Extract results in original query order
@@ -101,6 +112,7 @@ public final class MosAlgorithm {
             results[query.index] = query.result;
         }
 
+		log.debug("<<< Exiting solveRangeSumQueries(arr={},queries={})", arr, queries);
         return results;
     }
 
@@ -114,12 +126,14 @@ public final class MosAlgorithm {
      * @return array of results corresponding to each query
      */
     public static int[] solveRangeFrequencyQueries(int[] arr, Query[] queries, int targetValue) {
+		log.debug(">>> Entering solveRangeFrequencyQueries(arr={},queries={},targetValue={})", arr, queries, targetValue);
         if (arr == null || queries == null || arr.length == 0) {
             return new int[0];
         }
 
         int n = arr.length;
         int blockSize = (int) Math.sqrt(n);
+		log.debug("solveRangeFrequencyQueries(arr={},queries={},targetValue={}): blockSize → {}", arr, queries, targetValue, blockSize);
 
         // Sort queries using Mo's ordering
         Arrays.sort(queries, new MoComparator(blockSize));
@@ -165,6 +179,7 @@ public final class MosAlgorithm {
 
             // Store the result
             query.result = currentCount;
+			log.debug("solveRangeFrequencyQueries(arr={},queries={},targetValue={}): query.result → {}", arr, queries, targetValue, query.result);
         }
 
         // Extract results in original query order
@@ -173,6 +188,7 @@ public final class MosAlgorithm {
             results[query.index] = query.result;
         }
 
+		log.debug("<<< Exiting solveRangeFrequencyQueries(arr={},queries={},targetValue={})", arr, queries, targetValue);
         return results;
     }
 
@@ -184,11 +200,14 @@ public final class MosAlgorithm {
         private final int blockSize;
 
         MoComparator(int blockSize) {
+			log.debug(">>> Entering MoComparator(blockSize={})", blockSize);
             this.blockSize = blockSize;
+			log.debug("<<< Exiting MoComparator(blockSize={})", blockSize);
         }
 
         @Override
         public int compare(Query a, Query b) {
+			log.debug(">>> Entering compare(a={},b={})", a, b);
             int blockA = a.left / blockSize;
             int blockB = b.left / blockSize;
 
@@ -201,6 +220,7 @@ public final class MosAlgorithm {
             if ((blockA & 1) == 1) {
                 return Integer.compare(a.right, b.right);
             } else {
+				log.debug("<<< Exiting compare(a={},b={})", a, b);
                 return Integer.compare(b.right, a.right);
             }
         }
@@ -212,6 +232,7 @@ public final class MosAlgorithm {
      * @param args command line arguments
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         // Example: Range sum queries
         int[] arr = {1, 3, 5, 2, 7, 6, 3, 1, 4, 8};
 
@@ -256,5 +277,6 @@ public final class MosAlgorithm {
         for (int i = 0; i < originalFreqQueries.length; i++) {
             System.out.printf("Query %d: Count of 3 in range [%d, %d] = %d%n", i, originalFreqQueries[i].left, originalFreqQueries[i].right, freqResults[i]);
         }
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

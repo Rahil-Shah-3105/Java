@@ -2,6 +2,8 @@ package com.thealgorithms.others;
 
 import java.util.LinkedList;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Flood Fill algorithm using an iterative BFS (Breadth-First Search) approach.
@@ -25,7 +27,9 @@ import java.util.Queue;
  * @see <a href="https://en.wikipedia.org/wiki/Flood_fill">Flood Fill Algorithm - Wikipedia</a>
  */
 public final class IterativeFloodFill {
+	private static final Logger log = LoggerFactory.getLogger(IterativeFloodFill.class);
     private IterativeFloodFill() {
+	log.debug(">>> Entering IterativeFloodFill()");
     }
 
     /**
@@ -39,11 +43,13 @@ public final class IterativeFloodFill {
      * @see <a href=https://www.geeksforgeeks.org/dsa/flood-fill-algorithm>FloodFill BFS<a/>
      */
     public static void floodFill(final int[][] image, final int x, final int y, final int newColor, final int oldColor) {
+		log.debug(">>> Entering floodFill(image={},x={},y={},newColor={},oldColor={})", image, x, y, newColor, oldColor);
         if (image.length == 0 || image[0].length == 0 || newColor == oldColor || shouldSkipPixel(image, x, y, oldColor)) {
             return;
         }
 
         Queue<Point> queue = new LinkedList<>();
+		log.debug("floodFill(image={},x={},y={},newColor={},oldColor={}): queue → {}", image, x, y, newColor, oldColor, queue);
         queue.add(new Point(x, y));
 
         int[] dx = {0, 0, -1, 1, 1, -1, 1, -1};
@@ -51,6 +57,7 @@ public final class IterativeFloodFill {
 
         while (!queue.isEmpty()) {
             Point currPoint = queue.poll();
+			log.debug("floodFill(image={},x={},y={},newColor={},oldColor={}): currPoint → {}", image, x, y, newColor, oldColor, currPoint);
 
             if (shouldSkipPixel(image, currPoint.x, currPoint.y, oldColor)) {
                 continue;
@@ -67,6 +74,7 @@ public final class IterativeFloodFill {
                 }
             }
         }
+		log.debug("<<< Exiting floodFill(image={},x={},y={},newColor={},oldColor={})", image, x, y, newColor, oldColor);
     }
 
     /**
@@ -77,8 +85,11 @@ public final class IterativeFloodFill {
         final int y;
 
         Point(final int x, final int y) {
+			log.debug(">>> Entering Point(x={},y={})", x, y);
             this.x = x;
+			log.debug("Point(x={},y={}): this.x → {}", x, y, this.x);
             this.y = y;
+			log.debug("<<< Exiting Point(x={},y={})", x, y);
         }
     }
 
@@ -92,8 +103,10 @@ public final class IterativeFloodFill {
      * @return {@code true} if pixel should be skipped, else {@code false}
      */
     private static boolean shouldSkipPixel(final int[][] image, final int x, final int y, final int oldColor) {
+	log.debug(">>> Entering shouldSkipPixel(image={},x={},y={},oldColor={})", image, x, y, oldColor);
 
         if (x < 0 || x >= image.length || y < 0 || y >= image[0].length || image[x][y] != oldColor) {
+		log.debug("<<< Exiting shouldSkipPixel(image={},x={},y={},oldColor={})", image, x, y, oldColor);
             return true;
         }
 

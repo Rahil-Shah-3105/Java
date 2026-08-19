@@ -1,6 +1,8 @@
 package com.thealgorithms.maths;
 
 import java.util.Objects;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A solver for linear Diophantine equations of the form ax + by = c.
@@ -23,7 +25,9 @@ import java.util.Objects;
  *      Euclidean Algorithm</a>
  */
 public final class LinearDiophantineEquationsSolver {
+	private static final Logger log = LoggerFactory.getLogger(LinearDiophantineEquationsSolver.class);
     private LinearDiophantineEquationsSolver() {
+	log.debug(">>> Entering LinearDiophantineEquationsSolver()");
     }
 
     /**
@@ -32,9 +36,12 @@ public final class LinearDiophantineEquationsSolver {
      * @param args command line arguments (not used)
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         // 3x + 4y = 7
         final var toSolve = new Equation(3, 4, 7);
+		log.debug("main(args={}): toSolve → {}", args, toSolve);
         System.out.println(findAnySolution(toSolve));
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     /**
@@ -53,6 +60,7 @@ public final class LinearDiophantineEquationsSolver {
      * @throws NullPointerException if equation is null
      */
     public static Solution findAnySolution(final Equation equation) {
+		log.debug(">>> Entering findAnySolution(equation={})", equation);
         if (equation.a() == 0 && equation.b() == 0 && equation.c() == 0) {
             return Solution.INFINITE_SOLUTIONS;
         }
@@ -74,15 +82,23 @@ public final class LinearDiophantineEquationsSolver {
             }
         }
         final var stub = new GcdSolutionWrapper(0, new Solution(0, 0));
+		log.debug("findAnySolution(equation={}): stub → {}", equation, stub);
         final var gcdSolution = gcd(equation.a(), equation.b(), stub);
+		log.debug("findAnySolution(equation={}): gcdSolution → {}", equation, gcdSolution);
         if (equation.c() % gcdSolution.getGcd() != 0) {
             return Solution.NO_SOLUTION;
         }
         final var toReturn = new Solution(0, 0);
         var xToSet = stub.getSolution().getX() * (equation.c() / stub.getGcd());
+		log.debug("findAnySolution(equation={}): xToSet → {}", equation, xToSet);
+		log.debug("findAnySolution(equation={}): toReturn → {}", equation, toReturn);
         var yToSet = stub.getSolution().getY() * (equation.c() / stub.getGcd());
+		log.debug("findAnySolution(equation={}): yToSet → {}", equation, yToSet);
         toReturn.setX(xToSet);
         toReturn.setY(yToSet);
+		log.debug(">>> Entering Solution(x={},y={})", x, y);
+		log.debug("<<< Exiting Solution(x={},y={})", x, y);
+		log.debug("<<< Exiting findAnySolution(equation={})", equation);
         return toReturn;
     }
 
@@ -99,15 +115,20 @@ public final class LinearDiophantineEquationsSolver {
      * @return a GcdSolutionWrapper containing the GCD and coefficients
      */
     private static GcdSolutionWrapper gcd(final int a, final int b, final GcdSolutionWrapper previous) {
+		log.debug(">>> Entering gcd(a={},b={},previous={})", a, b, previous);
         if (b == 0) {
             return new GcdSolutionWrapper(a, new Solution(1, 0));
         }
         // stub wrapper becomes the `previous` of the next recursive call
         final var stubWrapper = new GcdSolutionWrapper(0, new Solution(0, 0));
+		log.debug("gcd(a={},b={},previous={}): stubWrapper → {}", a, b, previous, stubWrapper);
         final var next = gcd(b, a % b, stubWrapper);
+		log.debug("gcd(a={},b={},previous={}): next → {}", a, b, previous, next);
         previous.getSolution().setX(next.getSolution().getY());
         previous.getSolution().setY(next.getSolution().getX() - (a / b) * (next.getSolution().getY()));
         previous.setGcd(next.getGcd());
+		log.debug("gcd(a={},b={},previous={}): previous → {}", a, b, previous, previous);
+		log.debug("<<< Exiting gcd(a={},b={},previous={})", a, b, previous);
         return new GcdSolutionWrapper(next.getGcd(), previous.getSolution());
     }
 
@@ -154,6 +175,8 @@ public final class LinearDiophantineEquationsSolver {
          * @return the x value
          */
         public int getX() {
+			log.debug(">>> Entering getX()");
+			log.debug("<<< Exiting getX()");
             return x;
         }
 
@@ -163,6 +186,8 @@ public final class LinearDiophantineEquationsSolver {
          * @return the y value
          */
         public int getY() {
+			log.debug(">>> Entering getY()");
+			log.debug("<<< Exiting getY()");
             return y;
         }
 
@@ -172,7 +197,9 @@ public final class LinearDiophantineEquationsSolver {
          * @param x the new x value
          */
         public void setX(int x) {
+			log.debug(">>> Entering setX(x={})", x);
             this.x = x;
+			log.debug("<<< Exiting setX(x={})", x);
         }
 
         /**
@@ -181,7 +208,9 @@ public final class LinearDiophantineEquationsSolver {
          * @param y the new y value
          */
         public void setY(int y) {
+			log.debug(">>> Entering setY(y={})", y);
             this.y = y;
+			log.debug("<<< Exiting setY(y={})", y);
         }
 
         @Override
@@ -193,16 +222,19 @@ public final class LinearDiophantineEquationsSolver {
                 return false;
             }
             var that = (Solution) obj;
+			log.debug("<<< Exiting equals(obj={})", obj);
             return this.x == that.x && this.y == that.y;
         }
 
         @Override
         public int hashCode() {
+			log.debug("<<< Exiting hashCode()");
             return Objects.hash(x, y);
         }
 
         @Override
         public String toString() {
+			log.debug("<<< Exiting toString()");
             return "Solution["
                 + "x=" + x + ", "
                 + "y=" + y + ']';
@@ -239,8 +271,11 @@ public final class LinearDiophantineEquationsSolver {
          * @param solution the solution coefficients
          */
         public GcdSolutionWrapper(int gcd, Solution solution) {
+			log.debug(">>> Entering GcdSolutionWrapper(gcd={},solution={})", gcd, solution);
             this.gcd = gcd;
+			log.debug("GcdSolutionWrapper(gcd={},solution={}): this.gcd → {}", gcd, solution, this.gcd);
             this.solution = solution;
+			log.debug("<<< Exiting GcdSolutionWrapper(gcd={},solution={})", gcd, solution);
         }
 
         @Override
@@ -261,6 +296,8 @@ public final class LinearDiophantineEquationsSolver {
          * @return the GCD
          */
         public int getGcd() {
+			log.debug(">>> Entering getGcd()");
+			log.debug("<<< Exiting getGcd()");
             return gcd;
         }
 
@@ -270,7 +307,9 @@ public final class LinearDiophantineEquationsSolver {
          * @param gcd the new GCD value
          */
         public void setGcd(int gcd) {
+			log.debug(">>> Entering setGcd(gcd={})", gcd);
             this.gcd = gcd;
+			log.debug("<<< Exiting setGcd(gcd={})", gcd);
         }
 
         /**
@@ -279,6 +318,8 @@ public final class LinearDiophantineEquationsSolver {
          * @return the solution
          */
         public Solution getSolution() {
+			log.debug(">>> Entering getSolution()");
+			log.debug("<<< Exiting getSolution()");
             return solution;
         }
 
@@ -288,7 +329,9 @@ public final class LinearDiophantineEquationsSolver {
          * @param solution the new solution
          */
         public void setSolution(Solution solution) {
+			log.debug(">>> Entering setSolution(solution={})", solution);
             this.solution = solution;
+			log.debug("<<< Exiting setSolution(solution={})", solution);
         }
 
         @Override

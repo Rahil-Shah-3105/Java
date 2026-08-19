@@ -1,9 +1,12 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for converting integers between big-endian and little-endian formats.
  * <p>
  * Endianness defines how byte sequences represent multi-byte data types:
+private static final Logger log = LoggerFactory.getLogger(EndianConverter.class);
  * <ul>
  *   <li><b>Big-endian</b>: The most significant byte (MSB) comes first.</li>
  *   <li><b>Little-endian</b>: The least significant byte (LSB) comes first.</li>
@@ -23,6 +26,7 @@ package com.thealgorithms.conversions;
  */
 public final class EndianConverter {
     private EndianConverter() {
+	log.debug(">>> Entering EndianConverter()");
     }
 
     /**
@@ -32,6 +36,8 @@ public final class EndianConverter {
      * @return the integer in little-endian format
      */
     public static int bigToLittleEndian(int value) {
+		log.debug(">>> Entering bigToLittleEndian(value={})", value);
+		log.debug("<<< Exiting bigToLittleEndian(value={})", value);
         return Integer.reverseBytes(value);
     }
 
@@ -42,6 +48,8 @@ public final class EndianConverter {
      * @return the integer in big-endian format
      */
     public static int littleToBigEndian(int value) {
+		log.debug(">>> Entering littleToBigEndian(value={})", value);
+		log.debug("<<< Exiting littleToBigEndian(value={})", value);
         return Integer.reverseBytes(value);
     }
 }

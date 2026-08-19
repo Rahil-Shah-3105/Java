@@ -1,4 +1,6 @@
 package com.thealgorithms.geometry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * This Class implements the Haversine formula to calculate the distance between two points on a sphere (like Earth) from their latitudes and longitudes.
  *
@@ -12,6 +14,7 @@ package com.thealgorithms.geometry;
  * @see "https://en.wikipedia.org/wiki/Haversine_formula" - Wikipedia
  */
 public final class Haversine {
+private static final Logger log = LoggerFactory.getLogger(Haversine.class);
 
     // Average radius of Earth in kilometers
     private static final double EARTH_RADIUS_KM = 6371.0;
@@ -20,6 +23,7 @@ public final class Haversine {
      * Private constructor to prevent instantiation of this utility class.
      */
     private Haversine() {
+	log.debug(">>> Entering Haversine()");
     }
 
     /**
@@ -33,17 +37,25 @@ public final class Haversine {
      * @return The distance between the two points in kilometers.
      */
     public static double haversine(double lat1, double lon1, double lat2, double lon2) {
+		log.debug(">>> Entering haversine(lat1={},lon1={},lat2={},lon2={})", lat1, lon1, lat2, lon2);
         // Convert latitude and longitude from degrees to radians
         double dLat = Math.toRadians(lat2 - lat1);
+		log.debug("haversine(lat1={},lon1={},lat2={},lon2={}): dLat → {}", lat1, lon1, lat2, lon2, dLat);
         double dLon = Math.toRadians(lon2 - lon1);
+		log.debug("haversine(lat1={},lon1={},lat2={},lon2={}): dLon → {}", lat1, lon1, lat2, lon2, dLon);
 
         double lat1Rad = Math.toRadians(lat1);
+		log.debug("haversine(lat1={},lon1={},lat2={},lon2={}): lat1Rad → {}", lat1, lon1, lat2, lon2, lat1Rad);
         double lat2Rad = Math.toRadians(lat2);
+		log.debug("haversine(lat1={},lon1={},lat2={},lon2={}): lat2Rad → {}", lat1, lon1, lat2, lon2, lat2Rad);
 
         // Apply the Haversine formula
         double a = Math.pow(Math.sin(dLat / 2), 2) + Math.pow(Math.sin(dLon / 2), 2) * Math.cos(lat1Rad) * Math.cos(lat2Rad);
+		log.debug("haversine(lat1={},lon1={},lat2={},lon2={}): a → {}", lat1, lon1, lat2, lon2, a);
         double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+		log.debug("haversine(lat1={},lon1={},lat2={},lon2={}): c → {}", lat1, lon1, lat2, lon2, c);
 
+		log.debug("<<< Exiting haversine(lat1={},lon1={},lat2={},lon2={})", lat1, lon1, lat2, lon2);
         return EARTH_RADIUS_KM * c;
     }
 }

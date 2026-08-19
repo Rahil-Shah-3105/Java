@@ -1,9 +1,12 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for calculating the persistence of a number.
  *
  * <p>This class provides methods to calculate:
+private static final Logger log = LoggerFactory.getLogger(NumberPersistence.class);
  * <ul>
  *   <li>Multiplicative persistence: The number of steps required to reduce a number to a single digit by multiplying its digits.</li>
  *   <li>Additive persistence: The number of steps required to reduce a number to a single digit by summing its digits.</li>
@@ -17,6 +20,7 @@ public final class NumberPersistence {
 
     // Private constructor to prevent instantiation
     private NumberPersistence() {
+	log.debug(">>> Entering NumberPersistence()");
     }
 
     /**
@@ -30,7 +34,9 @@ public final class NumberPersistence {
      * @throws IllegalArgumentException if the input number is negative
      */
     public static int multiplicativePersistence(int num) {
+		log.debug(">>> Entering multiplicativePersistence(num={})", num);
         if (num < 0) {
+			log.warn("Throwing IllegalArgumentException from multiplicativePersistence(num={})", num);
             throw new IllegalArgumentException("multiplicativePersistence() does not accept negative values");
         }
 
@@ -45,6 +51,7 @@ public final class NumberPersistence {
             num = product;
             steps++;
         }
+		log.debug("<<< Exiting multiplicativePersistence(num={})", num);
         return steps;
     }
 
@@ -59,7 +66,9 @@ public final class NumberPersistence {
      * @throws IllegalArgumentException if the input number is negative
      */
     public static int additivePersistence(int num) {
+		log.debug(">>> Entering additivePersistence(num={})", num);
         if (num < 0) {
+			log.warn("Throwing IllegalArgumentException from additivePersistence(num={})", num);
             throw new IllegalArgumentException("additivePersistence() does not accept negative values");
         }
 
@@ -74,6 +83,7 @@ public final class NumberPersistence {
             num = sum;
             steps++;
         }
+		log.debug("<<< Exiting additivePersistence(num={})", num);
         return steps;
     }
 }

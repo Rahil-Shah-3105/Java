@@ -1,10 +1,14 @@
 package com.thealgorithms.dynamicprogramming;
 
 import java.util.HashMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @SuppressWarnings({"rawtypes", "unchecked"})
 final class LongestArithmeticSubsequence {
+	private static final Logger log = LoggerFactory.getLogger(LongestArithmeticSubsequence.class);
     private LongestArithmeticSubsequence() {
+	log.debug(">>> Entering LongestArithmeticSubsequence()");
     }
 
     /**
@@ -17,7 +21,9 @@ final class LongestArithmeticSubsequence {
      * @return the length of the longest arithmetic subsequence
      */
     public static int getLongestArithmeticSubsequenceLength(int[] nums) {
+		log.debug(">>> Entering getLongestArithmeticSubsequenceLength(nums={})", nums);
         if (nums == null) {
+			log.warn("Throwing IllegalArgumentException from getLongestArithmeticSubsequenceLength(nums={})", nums);
             throw new IllegalArgumentException("Input array cannot be null");
         }
 
@@ -27,6 +33,7 @@ final class LongestArithmeticSubsequence {
 
         HashMap<Integer, Integer>[] dp = new HashMap[nums.length];
         int maxLength = 2;
+		log.debug("getLongestArithmeticSubsequenceLength(nums={}): maxLength → {}", nums, maxLength);
 
         // fill the dp array
         for (int i = 0; i < nums.length; i++) {
@@ -38,6 +45,7 @@ final class LongestArithmeticSubsequence {
             }
         }
 
+		log.debug("<<< Exiting getLongestArithmeticSubsequenceLength(nums={})", nums);
         return maxLength;
     }
 }

@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Shannon-Fano algorithm for generating prefix codes.
@@ -17,6 +19,7 @@ import java.util.stream.Collectors;
  * nearly equal total frequencies.
  *
  * <p>The algorithm works as follows:
+private static final Logger log = LoggerFactory.getLogger(ShannonFano.class);
  * <ol>
  * <li>Count the frequency of each symbol in the input data.</li>
  * <li>Sort the symbols in descending order of their frequencies.</li>
@@ -42,6 +45,7 @@ public final class ShannonFano {
      * Private constructor to prevent instantiation of this utility class.
      */
     private ShannonFano() {
+	log.debug(">>> Entering ShannonFano()");
     }
 
     /**
@@ -54,12 +58,17 @@ public final class ShannonFano {
         String code = "";
 
         Symbol(char character, int frequency) {
+			log.debug(">>> Entering Symbol(character={},frequency={})", character, frequency);
             this.character = character;
+			log.debug("Symbol(character={},frequency={}): this.character → {}", character, frequency, this.character);
             this.frequency = frequency;
+			log.debug("<<< Exiting Symbol(character={},frequency={})", character, frequency);
         }
 
         @Override
         public int compareTo(Symbol other) {
+			log.debug(">>> Entering compareTo(other={})", other);
+			log.debug("<<< Exiting compareTo(other={})", other);
             return Integer.compare(other.frequency, this.frequency); // Sort descending
         }
     }
@@ -71,16 +80,19 @@ public final class ShannonFano {
      * @return A map where keys are characters and values are their corresponding Shannon-Fano codes.
      */
     public static Map<Character, String> generateCodes(String text) {
+		log.debug(">>> Entering generateCodes(text={})", text);
         if (text == null || text.isEmpty()) {
             return Collections.emptyMap();
         }
 
         Map<Character, Integer> frequencyMap = new HashMap<>();
+		log.debug("generateCodes(text={}): frequencyMap → {}", text, frequencyMap);
         for (char c : text.toCharArray()) {
             frequencyMap.put(c, frequencyMap.getOrDefault(c, 0) + 1);
         }
 
         List<Symbol> symbols = new ArrayList<>();
+		log.debug("generateCodes(text={}): symbols → {}", text, symbols);
         for (Map.Entry<Character, Integer> entry : frequencyMap.entrySet()) {
             symbols.add(new Symbol(entry.getKey(), entry.getValue()));
         }
@@ -94,6 +106,7 @@ public final class ShannonFano {
             buildCodeTree(symbols, 0, symbols.size() - 1, "");
         }
 
+		log.debug("<<< Exiting generateCodes(text={})", text);
         return symbols.stream().collect(Collectors.toMap(s -> s.character, s -> s.code));
     }
 
@@ -107,6 +120,7 @@ public final class ShannonFano {
      * @param prefix  The current prefix code being built for the symbols in this partition.
      */
     private static void buildCodeTree(List<Symbol> symbols, int start, int end, String prefix) {
+		log.debug(">>> Entering buildCodeTree(symbols={},start={},end={},prefix={})", symbols, start, end, prefix);
         // The initial check in generateCodes ensures start <= end is always true here.
         // The base case is when a partition has only one symbol.
         if (start == end) {
@@ -116,10 +130,12 @@ public final class ShannonFano {
 
         // Find the optimal split point
         int splitIndex = findSplitIndex(symbols, start, end);
+		log.debug("buildCodeTree(symbols={},start={},end={},prefix={}): splitIndex → {}", symbols, start, end, prefix, splitIndex);
 
         // Recursively process left and right partitions with updated prefixes
         buildCodeTree(symbols, start, splitIndex, prefix + "0");
         buildCodeTree(symbols, splitIndex + 1, end, prefix + "1");
+		log.debug("<<< Exiting buildCodeTree(symbols={},start={},end={},prefix={})", symbols, start, end, prefix);
     }
 
     /**
@@ -133,6 +149,7 @@ public final class ShannonFano {
      * @return The index of the last element in the first partition.
      */
     private static int findSplitIndex(List<Symbol> symbols, int start, int end) {
+		log.debug(">>> Entering findSplitIndex(symbols={},start={},end={})", symbols, start, end);
         // Calculate total frequency for the entire range
         long totalFrequency = 0;
         for (int i = start; i <= end; i++) {
@@ -141,19 +158,23 @@ public final class ShannonFano {
 
         long leftSum = 0;
         long minDifference = Long.MAX_VALUE;
+		log.debug("findSplitIndex(symbols={},start={},end={}): minDifference → {}", symbols, start, end, minDifference);
         int splitIndex = start;
+		log.debug("findSplitIndex(symbols={},start={},end={}): splitIndex → {}", symbols, start, end, splitIndex);
 
         // Try every possible split point and find the one with minimum difference
         for (int i = start; i < end; i++) {
             leftSum += symbols.get(i).frequency;
             long rightSum = totalFrequency - leftSum;
             long difference = Math.abs(leftSum - rightSum);
+			log.debug("findSplitIndex(symbols={},start={},end={}): difference → {}", symbols, start, end, difference);
 
             if (difference < minDifference) {
                 minDifference = difference;
                 splitIndex = i;
             }
         }
+		log.debug("<<< Exiting findSplitIndex(symbols={},start={},end={})", symbols, start, end);
         return splitIndex;
     }
 }

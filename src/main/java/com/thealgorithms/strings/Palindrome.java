@@ -1,4 +1,6 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Wikipedia: https://en.wikipedia.org/wiki/Palindrome
@@ -11,7 +13,9 @@ package com.thealgorithms.strings;
  * @see com.thealgorithms.maths.PalindromeNumber
  */
 final class Palindrome {
+	private static final Logger log = LoggerFactory.getLogger(Palindrome.class);
     private Palindrome() {
+	log.debug(">>> Entering Palindrome()");
     }
 
     /**
@@ -22,6 +26,8 @@ final class Palindrome {
      * {@code false}
      */
     public static boolean isPalindrome(String s) {
+		log.debug(">>> Entering isPalindrome(s={})", s);
+		log.debug("<<< Exiting isPalindrome(s={})", s);
         return ((s == null || s.length() <= 1) || s.equals(new StringBuilder(s).reverse().toString()));
     }
 
@@ -33,11 +39,13 @@ final class Palindrome {
      * {@code false}
      */
     public static boolean isPalindromeRecursion(String s) {
+		log.debug(">>> Entering isPalindromeRecursion(s={})", s);
         if (s == null || s.length() <= 1) {
             return true;
         }
 
         if (s.charAt(0) != s.charAt(s.length() - 1)) {
+		log.debug("<<< Exiting isPalindromeRecursion(s={})", s);
             return false;
         }
 
@@ -52,6 +60,7 @@ final class Palindrome {
      * {@code false}
      */
     public static boolean isPalindromeTwoPointer(String s) {
+		log.debug(">>> Entering isPalindromeTwoPointer(s={})", s);
         if (s == null || s.length() <= 1) {
             return true;
         }
@@ -60,6 +69,7 @@ final class Palindrome {
                 return false;
             }
         }
+		log.debug("<<< Exiting isPalindromeTwoPointer(s={})", s);
         return true;
     }
 }

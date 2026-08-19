@@ -1,4 +1,6 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Kasai's Algorithm for constructing the Longest Common Prefix (LCP) array.
@@ -12,8 +14,10 @@ package com.thealgorithms.strings;
  * @see <a href="https://en.wikipedia.org/wiki/LCP_array">LCP array - Wikipedia</a>
  */
 public final class KasaiAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(KasaiAlgorithm.class);
 
     private KasaiAlgorithm() {
+	log.debug(">>> Entering KasaiAlgorithm()");
     }
 
     /**
@@ -27,10 +31,13 @@ public final class KasaiAlgorithm {
      * @throws IllegalArgumentException if text or suffixArr is null, or their lengths differ
      */
     public static int[] kasai(String text, int[] suffixArr) {
+		log.debug(">>> Entering kasai(text={},suffixArr={})", text, suffixArr);
         if (text == null || suffixArr == null) {
+			log.warn("Throwing IllegalArgumentException from kasai(text={},suffixArr={})", text, suffixArr);
             throw new IllegalArgumentException("Text and suffix array must not be null.");
         }
         int n = text.length();
+		log.debug("kasai(text={},suffixArr={}): n → {}", text, suffixArr, n);
         if (suffixArr.length != n) {
             throw new IllegalArgumentException("Suffix array length must match text length.");
         }
@@ -74,6 +81,7 @@ public final class KasaiAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting kasai(text={},suffixArr={})", text, suffixArr);
         return lcp;
     }
 }

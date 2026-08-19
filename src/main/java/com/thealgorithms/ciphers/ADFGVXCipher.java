@@ -3,6 +3,8 @@ package com.thealgorithms.ciphers;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The ADFGVX cipher is a fractionating transposition cipher that was used by
@@ -25,6 +27,7 @@ import java.util.Map;
  * @author bennybebo
  */
 public class ADFGVXCipher {
+private static final Logger log = LoggerFactory.getLogger(ADFGVXCipher.class);
 
     // Constants used in the Polybius square
     private static final char[] POLYBIUS_LETTERS = {'A', 'D', 'F', 'G', 'V', 'X'};
@@ -56,13 +59,17 @@ public class ADFGVXCipher {
      * @return The encrypted message as ciphertext.
      */
     public String encrypt(String plaintext, String key) {
+		log.debug(">>> Entering encrypt(plaintext={},key={})", plaintext, key);
         plaintext = plaintext.toUpperCase().replaceAll("[^A-Z0-9]", ""); // Sanitize input
         StringBuilder fractionatedText = new StringBuilder();
+		log.debug("encrypt(plaintext={},key={}): fractionatedText → {}", plaintext, key, fractionatedText);
+		log.debug("encrypt(plaintext={},key={}): plaintext → {}", plaintext, key, plaintext);
 
         for (char c : plaintext.toCharArray()) {
             fractionatedText.append(REVERSE_POLYBIUS_MAP.get(c));
         }
 
+		log.debug("<<< Exiting encrypt(plaintext={},key={})", plaintext, key);
         return columnarTransposition(fractionatedText.toString(), key);
     }
 
@@ -78,14 +85,19 @@ public class ADFGVXCipher {
      * @return The decrypted plaintext message.
      */
     public String decrypt(String ciphertext, String key) {
+		log.debug(">>> Entering decrypt(ciphertext={},key={})", ciphertext, key);
         String fractionatedText = reverseColumnarTransposition(ciphertext, key);
 
+		log.debug("decrypt(ciphertext={},key={}): fractionatedText → {}", ciphertext, key, fractionatedText);
         StringBuilder plaintext = new StringBuilder();
+		log.debug("decrypt(ciphertext={},key={}): plaintext → {}", ciphertext, key, plaintext);
         for (int i = 0; i < fractionatedText.length(); i += 2) {
             String pair = fractionatedText.substring(i, i + 2);
+			log.debug("decrypt(ciphertext={},key={}): pair → {}", ciphertext, key, pair);
             plaintext.append(POLYBIUS_MAP.get(pair));
         }
 
+		log.debug("<<< Exiting decrypt(ciphertext={},key={})", ciphertext, key);
         return plaintext.toString();
     }
 
@@ -97,8 +109,10 @@ public class ADFGVXCipher {
      * @return The transposed text
      */
     private String columnarTransposition(String text, String key) {
+		log.debug(">>> Entering columnarTransposition(text={},key={})", text, key);
         int numRows = (int) Math.ceil((double) text.length() / key.length());
         char[][] table = new char[numRows][key.length()];
+		log.debug("columnarTransposition(text={},key={}): numRows → {}", text, key, numRows);
         for (char[] row : table) { // Fill empty cells with underscores
             Arrays.fill(row, '_');
         }
@@ -110,11 +124,13 @@ public class ADFGVXCipher {
 
         // Read columns based on the alphabetical order of the key
         StringBuilder ciphertext = new StringBuilder();
+		log.debug("columnarTransposition(text={},key={}): ciphertext → {}", text, key, ciphertext);
         char[] sortedKey = key.toCharArray();
         Arrays.sort(sortedKey);
 
         for (char keyChar : sortedKey) {
             int column = key.indexOf(keyChar);
+			log.debug("columnarTransposition(text={},key={}): column → {}", text, key, column);
             for (char[] row : table) {
                 if (row[column] != '_') {
                     ciphertext.append(row[column]);
@@ -122,6 +138,7 @@ public class ADFGVXCipher {
             }
         }
 
+		log.debug("<<< Exiting columnarTransposition(text={},key={})", text, key);
         return ciphertext.toString();
     }
 
@@ -133,8 +150,10 @@ public class ADFGVXCipher {
      * @return The reversed text
      */
     private String reverseColumnarTransposition(String ciphertext, String key) {
+		log.debug(">>> Entering reverseColumnarTransposition(ciphertext={},key={})", ciphertext, key);
         int numRows = (int) Math.ceil((double) ciphertext.length() / key.length());
         char[][] table = new char[numRows][key.length()];
+		log.debug("reverseColumnarTransposition(ciphertext={},key={}): numRows → {}", ciphertext, key, numRows);
 
         char[] sortedKey = key.toCharArray();
         Arrays.sort(sortedKey);
@@ -143,6 +162,7 @@ public class ADFGVXCipher {
         // Populate the table column by column according to the sorted key
         for (char keyChar : sortedKey) {
             int column = key.indexOf(keyChar);
+			log.debug("reverseColumnarTransposition(ciphertext={},key={}): column → {}", ciphertext, key, column);
             for (int row = 0; row < numRows; row++) {
                 if (index < ciphertext.length()) {
                     table[row][column] = ciphertext.charAt(index++);
@@ -154,6 +174,7 @@ public class ADFGVXCipher {
 
         // Read the table row by row to reconstruct the fractionated text
         StringBuilder fractionatedText = new StringBuilder();
+		log.debug("reverseColumnarTransposition(ciphertext={},key={}): fractionatedText → {}", ciphertext, key, fractionatedText);
         for (char[] row : table) {
             for (char cell : row) {
                 if (cell != '_') {
@@ -162,6 +183,7 @@ public class ADFGVXCipher {
             }
         }
 
+		log.debug("<<< Exiting reverseColumnarTransposition(ciphertext={},key={})", ciphertext, key);
         return fractionatedText.toString();
     }
 }

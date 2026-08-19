@@ -1,4 +1,6 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code LengthOfLastWord} class provides a utility method to determine
@@ -19,6 +21,7 @@ package com.thealgorithms.strings;
  * of the input string, and uses O(1) additional space.
  */
 public class LengthOfLastWord {
+private static final Logger log = LoggerFactory.getLogger(LengthOfLastWord.class);
 
     /**
      * Returns the length of the last word in the specified string.
@@ -32,8 +35,10 @@ public class LengthOfLastWord {
      * @throws NullPointerException if {@code s} is {@code null}
      */
     public int lengthOfLastWord(String s) {
+		log.debug(">>> Entering lengthOfLastWord(s={})", s);
         int sizeOfString = s.length() - 1;
         int lastWordLength = 0;
+		log.debug("lengthOfLastWord(s={}): sizeOfString → {}", s, sizeOfString);
 
         // Skip trailing spaces from the end of the string
         while (sizeOfString >= 0 && s.charAt(sizeOfString) == ' ') {
@@ -46,6 +51,7 @@ public class LengthOfLastWord {
             sizeOfString--;
         }
 
+		log.debug("<<< Exiting lengthOfLastWord(s={})", s);
         return lastWordLength;
     }
 }

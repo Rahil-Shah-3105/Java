@@ -1,6 +1,8 @@
 package com.thealgorithms.strings;
 
 import java.util.HashMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class is not thread safe<br>
@@ -42,10 +44,12 @@ import java.util.HashMap;
  * <p>
  * For more details on the algorithm and the more advanced Boyer-Moore I
  * recommend checking out the wikipedia page and professor Anany Levitin's book:
+private static final Logger log = LoggerFactory.getLogger(HorspoolSearch.class);
  * Introduction To The Design And Analysis Of Algorithms.
  */
 public final class HorspoolSearch {
     private HorspoolSearch() {
+	log.debug(">>> Entering HorspoolSearch()");
     }
 
     private static HashMap<Character, Integer> shiftValues; // bad symbol table
@@ -60,6 +64,7 @@ public final class HorspoolSearch {
      * @return -1 if not found or first index of the pattern in the text
      */
     public static int findFirst(String pattern, String text) {
+		log.debug(">>> Entering findFirst()");
         return firstOccurrence(pattern, text, true);
     }
 
@@ -71,6 +76,7 @@ public final class HorspoolSearch {
      * @return -1 if not found or first index of the pattern in the text
      */
     public static int findFirstInsensitive(String pattern, String text) {
+		log.debug(">>> Entering findFirstInsensitive()");
         return firstOccurrence(pattern, text, false);
     }
 
@@ -81,6 +87,7 @@ public final class HorspoolSearch {
      * @return number of character comparisons of the last search
      */
     public static Integer getLastComparisons() {
+		log.debug(">>> Entering getLastComparisons()");
         return HorspoolSearch.comparisons;
     }
 
@@ -95,6 +102,7 @@ public final class HorspoolSearch {
      * @return index of first occurrence of the pattern in the text
      */
     private static int firstOccurrence(String pattern, String text, boolean caseSensitive) {
+		log.debug(">>> Entering firstOccurrence()");
         shiftValues = calcShiftValues(pattern); // build the bad symbol table
         comparisons = 0; // reset comparisons
 
@@ -138,6 +146,7 @@ public final class HorspoolSearch {
      * @return truth value of the equality comparison
      */
     private static boolean charEquals(char c1, char c2, boolean caseSensitive) {
+		log.debug(">>> Entering charEquals()");
         if (caseSensitive) {
             return c1 == c2;
         }
@@ -156,7 +165,9 @@ public final class HorspoolSearch {
      * @return the bad symbol table
      */
     private static HashMap<Character, Integer> calcShiftValues(String pattern) {
+		log.debug(">>> Entering calcShiftValues()");
         patternLength = pattern.length();
+		log.debug("calcShiftValues(): patternLength → {}", patternLength);
         HashMap<Character, Integer> table = new HashMap<>();
 
         for (int i = pattern.length() - 2; i >= 0; i--) { // length - 2 is the index of the second to last character
@@ -176,6 +187,7 @@ public final class HorspoolSearch {
      * @return shift value that corresponds to the character argument
      */
     private static Integer getShiftValue(char c) {
+		log.debug(">>> Entering getShiftValue()");
         if (shiftValues.get(c) != null) {
             return shiftValues.get(c);
         } else {

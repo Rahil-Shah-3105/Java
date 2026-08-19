@@ -3,11 +3,14 @@ package com.thealgorithms.maths;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for identifying and working with Kaprekar Numbers.
  * <p>
  * A Kaprekar number is a positive integer with the following property:
+private static final Logger log = LoggerFactory.getLogger(KaprekarNumbers.class);
  * If you square it, then split the resulting number into two parts (right part
  * has same number of
  * digits as the original number, left part has the remaining digits), and
@@ -29,6 +32,7 @@ import java.util.List;
  */
 public final class KaprekarNumbers {
     private KaprekarNumbers() {
+	log.debug(">>> Entering KaprekarNumbers()");
     }
 
     /**
@@ -41,7 +45,9 @@ public final class KaprekarNumbers {
      *                                  negative
      */
     public static List<Long> kaprekarNumberInRange(long start, long end) {
+		log.debug(">>> Entering kaprekarNumberInRange(start={},end={})", start, end);
         if (start > end) {
+			log.warn("Throwing IllegalArgumentException from kaprekarNumberInRange(start={},end={})", start, end);
             throw new IllegalArgumentException("Start must be less than or equal to end. Given start: " + start + ", end: " + end);
         }
         if (start < 0) {
@@ -49,12 +55,14 @@ public final class KaprekarNumbers {
         }
 
         ArrayList<Long> list = new ArrayList<>();
+		log.debug("kaprekarNumberInRange(start={},end={}): list → {}", start, end, list);
         for (long i = start; i <= end; i++) {
             if (isKaprekarNumber(i)) {
                 list.add(i);
             }
         }
 
+		log.debug("<<< Exiting kaprekarNumberInRange(start={},end={})", start, end);
         return list;
     }
 
@@ -77,7 +85,9 @@ public final class KaprekarNumbers {
      * @throws IllegalArgumentException if num is negative
      */
     public static boolean isKaprekarNumber(long num) {
+		log.debug(">>> Entering isKaprekarNumber(num={})", num);
         if (num < 0) {
+			log.warn("Throwing IllegalArgumentException from isKaprekarNumber(num={})", num);
             throw new IllegalArgumentException("Number must be non-negative. Given: " + num);
         }
 
@@ -86,9 +96,13 @@ public final class KaprekarNumbers {
         }
 
         String number = Long.toString(num);
+		log.debug("isKaprekarNumber(num={}): number → {}", num, number);
         BigInteger originalNumber = BigInteger.valueOf(num);
+		log.debug("isKaprekarNumber(num={}): originalNumber → {}", num, originalNumber);
         BigInteger numberSquared = originalNumber.multiply(originalNumber);
+		log.debug("isKaprekarNumber(num={}): numberSquared → {}", num, numberSquared);
         String squaredStr = numberSquared.toString();
+		log.debug("isKaprekarNumber(num={}): squaredStr → {}", num, squaredStr);
 
         // Special case: if the squared number has the same length as the original
         if (number.length() == squaredStr.length()) {
@@ -97,17 +111,23 @@ public final class KaprekarNumbers {
 
         // Calculate the split position
         int splitPos = squaredStr.length() - number.length();
+		log.debug("isKaprekarNumber(num={}): splitPos → {}", num, splitPos);
 
         // Split the squared number into left and right parts
         String leftPart = squaredStr.substring(0, splitPos);
+		log.debug("isKaprekarNumber(num={}): leftPart → {}", num, leftPart);
         String rightPart = squaredStr.substring(splitPos);
+		log.debug("isKaprekarNumber(num={}): rightPart → {}", num, rightPart);
 
         // Parse the parts as BigInteger (handles empty left part as zero)
         BigInteger leftNum = leftPart.isEmpty() ? BigInteger.ZERO : new BigInteger(leftPart);
+		log.debug("isKaprekarNumber(num={}): leftNum → {}", num, leftNum);
         BigInteger rightNum = new BigInteger(rightPart);
+		log.debug("isKaprekarNumber(num={}): rightNum → {}", num, rightNum);
 
         // Check if right part is all zeros (invalid for Kaprekar numbers except 1)
         if (rightNum.equals(BigInteger.ZERO)) {
+		log.debug("<<< Exiting isKaprekarNumber(num={})", num);
             return false;
         }
 

@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @file
@@ -40,6 +42,7 @@ package com.thealgorithms.maths;
  * @author [Syed](https://github.com/roeticvampire)
  */
 public class VectorCrossProduct {
+private static final Logger log = LoggerFactory.getLogger(VectorCrossProduct.class);
 
     int x;
     int y;
@@ -47,6 +50,7 @@ public class VectorCrossProduct {
 
     // Default constructor, initialises all three Direction Ratios to 0
     VectorCrossProduct() {
+		log.debug(">>> Entering VectorCrossProduct()");
         x = 0;
         y = 0;
         z = 0;
@@ -71,6 +75,8 @@ public class VectorCrossProduct {
      * @return double
      */
     double magnitude() {
+		log.debug(">>> Entering magnitude()");
+		log.debug("<<< Exiting magnitude()");
         return Math.sqrt(x * x + y * y + z * z);
     }
 
@@ -81,6 +87,8 @@ public class VectorCrossProduct {
      * @return int: the dot product
      */
     int dotProduct(VectorCrossProduct b) {
+		log.debug(">>> Entering dotProduct(b={})", b);
+		log.debug("<<< Exiting dotProduct(b={})", b);
         return x * b.x + y * b.y + z * b.z;
     }
 
@@ -91,10 +99,13 @@ public class VectorCrossProduct {
      * @return vectorCrossProduct: the cross product
      */
     VectorCrossProduct crossProduct(VectorCrossProduct b) {
+		log.debug(">>> Entering crossProduct(b={})", b);
         VectorCrossProduct product = new VectorCrossProduct();
         product.x = (y * b.z) - (z * b.y);
+		log.debug("crossProduct(b={}): product → {}", b, product);
         product.y = -((x * b.z) - (z * b.x));
         product.z = (x * b.y) - (y * b.x);
+		log.debug("<<< Exiting crossProduct(b={})", b);
         return product;
     }
 
@@ -102,24 +113,34 @@ public class VectorCrossProduct {
      * Display the Vector
      */
     void displayVector() {
+		log.debug(">>> Entering displayVector()");
         System.out.println("x : " + x + "\ty : " + y + "\tz : " + z);
+		log.debug("<<< Exiting displayVector()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         test();
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     static void test() {
+		log.debug(">>> Entering test()");
         // Create two vectors
         VectorCrossProduct a = new VectorCrossProduct(1, -2, 3);
+		log.debug("test(): a → {}", a);
         VectorCrossProduct b = new VectorCrossProduct(2, 0, 3);
+		log.debug("test(): b → {}", b);
 
         // Determine cross product
         VectorCrossProduct crossProd = a.crossProduct(b);
+		log.debug("test(): crossProd → {}", crossProd);
         crossProd.displayVector();
 
         // Determine dot product
         int dotProd = a.dotProduct(b);
+		log.debug("test(): dotProd → {}", dotProd);
         System.out.println("Dot Product of a and b: " + dotProd);
+		log.debug("<<< Exiting test()");
     }
 }

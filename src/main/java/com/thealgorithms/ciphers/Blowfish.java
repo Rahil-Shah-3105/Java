@@ -1,4 +1,6 @@
 package com.thealgorithms.ciphers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * Java program for Blowfish Algorithm
@@ -9,6 +11,7 @@ package com.thealgorithms.ciphers;
  * */
 
 public class Blowfish {
+private static final Logger log = LoggerFactory.getLogger(Blowfish.class);
 
     // Initializing substitution boxes
     String[][] sBox = {
@@ -1078,19 +1081,25 @@ public class Blowfish {
      * @return String object which is a binary representation of the hex number passed as parameter
      */
     private String hexToBin(String hex) {
+		log.debug(">>> Entering hexToBin(hex={})", hex);
         StringBuilder binary = new StringBuilder();
         long num;
+		log.debug("hexToBin(hex={}): binary → {}", hex, binary);
         String binary4B;
         int n = hex.length();
+		log.debug("hexToBin(hex={}): n → {}", hex, n);
         for (int i = 0; i < n; i++) {
             num = Long.parseUnsignedLong(hex.charAt(i) + "", 16);
             binary4B = Long.toBinaryString(num);
 
+			log.debug("hexToBin(hex={}): num → {}", hex, num);
             binary4B = "0000" + binary4B;
 
             binary4B = binary4B.substring(binary4B.length() - 4);
+			log.debug("hexToBin(hex={}): binary4B → {}", hex, binary4B);
             binary.append(binary4B);
         }
+		log.debug("<<< Exiting hexToBin(hex={})", hex);
         return binary.toString();
     }
 
@@ -1102,12 +1111,16 @@ public class Blowfish {
      *     parameter
      */
     private String binToHex(String binary) {
+		log.debug(">>> Entering binToHex(binary={})", binary);
         long num = Long.parseUnsignedLong(binary, 2);
         StringBuilder hex = new StringBuilder(Long.toHexString(num));
+		log.debug("binToHex(binary={}): hex → {}", binary, hex);
+		log.debug("binToHex(binary={}): num → {}", binary, num);
         while (hex.length() < (binary.length() / 4)) {
             hex.insert(0, "0");
         }
 
+		log.debug("<<< Exiting binToHex(binary={})", binary);
         return hex.toString();
     }
 
@@ -1119,13 +1132,18 @@ public class Blowfish {
      * @return String object obtained by XOR operation on String a and String b
      * */
     private String xor(String a, String b) {
+		log.debug(">>> Entering xor(a={},b={})", a, b);
         a = hexToBin(a);
         b = hexToBin(b);
+		log.debug("xor(a={},b={}): b → {}", a, b, b);
         StringBuilder ans = new StringBuilder();
+		log.debug("xor(a={},b={}): ans → {}", a, b, ans);
+		log.debug("xor(a={},b={}): a → {}", a, b, a);
         for (int i = 0; i < a.length(); i++) {
             ans.append((char) (((a.charAt(i) - '0') ^ (b.charAt(i) - '0')) + '0'));
         }
         ans = new StringBuilder(binToHex(ans.toString()));
+		log.debug("<<< Exiting xor(a={},b={})", a, b);
         return ans.toString();
     }
 
@@ -1138,12 +1156,17 @@ public class Blowfish {
      *     passed as parameters
      */
     private String addBin(String a, String b) {
+		log.debug(">>> Entering addBin(a={},b={})", a, b);
         String ans = "";
+		log.debug("addBin(a={},b={}): ans → {}", a, b, ans);
         long n1 = Long.parseUnsignedLong(a, 16);
+		log.debug("addBin(a={},b={}): n1 → {}", a, b, n1);
         long n2 = Long.parseUnsignedLong(b, 16);
+		log.debug("addBin(a={},b={}): n2 → {}", a, b, n2);
         n1 = (n1 + n2) % modVal;
         ans = Long.toHexString(n1);
         ans = "00000000" + ans;
+		log.debug("<<< Exiting addBin(a={},b={})", a, b);
         return ans.substring(ans.length() - 8);
     }
 
@@ -1153,21 +1176,26 @@ public class Blowfish {
          The outputs are added modulo 232 and XORed to produce the final 32-bit output
         */
     private String f(String plainText) {
+		log.debug(">>> Entering f(plainText={})", plainText);
         String[] a = new String[4];
         String ans = "";
+		log.debug("f(plainText={}): ans → {}", plainText, ans);
         for (int i = 0; i < 8; i += 2) {
             // column number for S-box is a 8-bit value
             long col = Long.parseUnsignedLong(hexToBin(plainText.substring(i, i + 2)), 2);
+			log.debug("f(plainText={}): col → {}", plainText, col);
             a[i / 2] = sBox[i / 2][(int) col];
         }
         ans = addBin(a[0], a[1]);
         ans = xor(ans, a[2]);
         ans = addBin(ans, a[3]);
+		log.debug("<<< Exiting f(plainText={})", plainText);
         return ans;
     }
 
     // generate subkeys
     private void keyGenerate(String key) {
+		log.debug(">>> Entering keyGenerate(key={})", key);
         int j = 0;
         for (int i = 0; i < subKeys.length; i++) {
             // XOR-ing 32-bit parts of the key with initial subkeys
@@ -1175,22 +1203,28 @@ public class Blowfish {
 
             j = (j + 8) % key.length();
         }
+		log.debug("<<< Exiting keyGenerate(key={})", key);
     }
 
     // round function
     private String round(int time, String plainText) {
+		log.debug(">>> Entering round(time={},plainText={})", time, plainText);
         String left;
         String right;
         left = plainText.substring(0, 8);
         right = plainText.substring(8, 16);
         left = xor(left, subKeys[time]);
 
+		log.debug("round(time={},plainText={}): left → {}", time, plainText, left);
+		log.debug("round(time={},plainText={}): right → {}", time, plainText, right);
         // output from F function
         String fOut = f(left);
+		log.debug("round(time={},plainText={}): fOut → {}", time, plainText, fOut);
 
         right = xor(fOut, right);
 
         // swap left and right
+		log.debug("<<< Exiting round(time={},plainText={})", time, plainText);
         return right + left;
     }
 
@@ -1203,18 +1237,23 @@ public class Blowfish {
      * @return String cipherText is the encrypted value
      */
     String encrypt(String plainText, String key) {
+		log.debug(">>> Entering encrypt(plainText={},key={})", plainText, key);
         // generating key
         keyGenerate(key);
 
         for (int i = 0; i < 16; i++) {
             plainText = round(i, plainText);
+			log.debug("encrypt(plainText={},key={}): plainText → {}", plainText, key, plainText);
         }
 
         // postprocessing
         String right = plainText.substring(0, 8);
+		log.debug("encrypt(plainText={},key={}): right → {}", plainText, key, right);
         String left = plainText.substring(8, 16);
+		log.debug("encrypt(plainText={},key={}): left → {}", plainText, key, left);
         right = xor(right, subKeys[16]);
         left = xor(left, subKeys[17]);
+		log.debug("<<< Exiting encrypt(plainText={},key={})", plainText, key);
         return left + right;
     }
 
@@ -1227,18 +1266,23 @@ public class Blowfish {
      * @return String plainText is the decrypted text
      */
     String decrypt(String cipherText, String key) {
+		log.debug(">>> Entering decrypt(cipherText={},key={})", cipherText, key);
         // generating key
         keyGenerate(key);
 
         for (int i = 17; i > 1; i--) {
             cipherText = round(i, cipherText);
+			log.debug("decrypt(cipherText={},key={}): cipherText → {}", cipherText, key, cipherText);
         }
 
         // postprocessing
         String right = cipherText.substring(0, 8);
+		log.debug("decrypt(cipherText={},key={}): right → {}", cipherText, key, right);
         String left = cipherText.substring(8, 16);
+		log.debug("decrypt(cipherText={},key={}): left → {}", cipherText, key, left);
         right = xor(right, subKeys[1]);
         left = xor(left, subKeys[0]);
+		log.debug("<<< Exiting decrypt(cipherText={},key={})", cipherText, key);
         return left + right;
     }
 }

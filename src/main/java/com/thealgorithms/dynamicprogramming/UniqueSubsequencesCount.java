@@ -3,6 +3,8 @@ package com.thealgorithms.dynamicprogramming;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class to find the number of unique subsequences that can be
@@ -15,6 +17,7 @@ import java.util.Set;
  * <p> Author: https://github.com/Tuhinm2002 </p>
  */
 public final class UniqueSubsequencesCount {
+private static final Logger log = LoggerFactory.getLogger(UniqueSubsequencesCount.class);
 
     /**
      * Private constructor to prevent instantiation of this utility class.
@@ -23,6 +26,8 @@ public final class UniqueSubsequencesCount {
      * @throws UnsupportedOperationException if attempted to instantiate.
      */
     private UniqueSubsequencesCount() {
+		log.debug(">>> Entering UniqueSubsequencesCount()");
+		log.debug("<<< Exiting UniqueSubsequencesCount()");
         throw new UnsupportedOperationException("Utility class");
     }
 
@@ -37,12 +42,14 @@ public final class UniqueSubsequencesCount {
      * @return the total count of unique subsequences
      */
     public static int countSubseq(String str) {
+	log.debug(">>> Entering countSubseq(str={})", str);
 
         // DP array initialized to store intermediate results
         int[] dp = new int[str.length() + 1];
         Arrays.fill(dp, -1);
 
         // Calls the recursive function to compute the result
+		log.debug("<<< Exiting countSubseq(str={})", str);
         return countSubsequences(str, 0, dp);
     }
 
@@ -60,6 +67,7 @@ public final class UniqueSubsequencesCount {
      *         current index
      */
     public static int countSubsequences(String st, int idx, int[] dp) {
+	log.debug(">>> Entering countSubsequences(st={},idx={},dp={})", st, idx, dp);
 
         // Base case: when index exceeds the string length
         if (idx >= st.length()) {
@@ -73,8 +81,10 @@ public final class UniqueSubsequencesCount {
 
         // Set to store characters to avoid duplicates
         Set<Character> set = new HashSet<>();
+		log.debug("countSubsequences(st={},idx={},dp={}): set → {}", st, idx, dp, set);
 
         int res = 0;
+		log.debug("countSubsequences(st={},idx={},dp={}): res → {}", st, idx, dp, res);
 
         // Iterate over the string starting from current index
         for (int j = idx; j < st.length(); j++) {
@@ -93,6 +103,7 @@ public final class UniqueSubsequencesCount {
 
         // Memoize the result
         dp[idx] = res;
+		log.debug("<<< Exiting countSubsequences(st={},idx={},dp={})", st, idx, dp);
         return dp[idx];
     }
 }

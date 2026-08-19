@@ -1,7 +1,10 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implements the Thin Lens Formula used in ray optics:
+private static final Logger log = LoggerFactory.getLogger(ThinLens.class);
  *
  * <pre>
  *     1/f = 1/v + 1/u
@@ -21,6 +24,8 @@ package com.thealgorithms.physics;
 public final class ThinLens {
 
     private ThinLens() {
+		log.debug(">>> Entering ThinLens()");
+		log.debug("<<< Exiting ThinLens()");
         throw new AssertionError("No instances.");
     }
 
@@ -33,8 +38,11 @@ public final class ThinLens {
      * @throws IllegalArgumentException if focal length or object distance is zero
      */
     public static double imageDistance(double focalLength, double objectDistance) {
+	log.debug(">>> Entering imageDistance(focalLength={},objectDistance={})", focalLength, objectDistance);
 
         if (focalLength == 0 || objectDistance == 0) {
+			log.warn("Throwing IllegalArgumentException from imageDistance(focalLength={},objectDistance={})", focalLength, objectDistance);
+		log.debug("<<< Exiting imageDistance(focalLength={},objectDistance={})", focalLength, objectDistance);
             throw new IllegalArgumentException("Focal length and object distance must be non-zero.");
         }
 
@@ -54,8 +62,11 @@ public final class ThinLens {
      * @throws IllegalArgumentException if object distance is zero
      */
     public static double magnification(double imageDistance, double objectDistance) {
+	log.debug(">>> Entering magnification(imageDistance={},objectDistance={})", imageDistance, objectDistance);
 
         if (objectDistance == 0) {
+			log.warn("Throwing IllegalArgumentException from magnification(imageDistance={},objectDistance={})", imageDistance, objectDistance);
+		log.debug("<<< Exiting magnification(imageDistance={},objectDistance={})", imageDistance, objectDistance);
             throw new IllegalArgumentException("Object distance must be non-zero.");
         }
 
@@ -69,6 +80,8 @@ public final class ThinLens {
      * @return {@code true} if image is real, {@code false} if virtual
      */
     public static boolean isRealImage(double imageDistance) {
+		log.debug(">>> Entering isRealImage(imageDistance={})", imageDistance);
+		log.debug("<<< Exiting isRealImage(imageDistance={})", imageDistance);
         return imageDistance > 0;
     }
 }

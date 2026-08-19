@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for merging two sorted singly linked lists.
@@ -25,6 +27,7 @@ package com.thealgorithms.datastructures.lists;
  * @see SinglyLinkedList
  */
 public class MergeSortedSinglyLinkedList extends SinglyLinkedList {
+private static final Logger log = LoggerFactory.getLogger(MergeSortedSinglyLinkedList.class);
 
     /**
      * Merges two sorted singly linked lists into a single sorted singly linked list.
@@ -38,19 +41,27 @@ public class MergeSortedSinglyLinkedList extends SinglyLinkedList {
      * @throws NullPointerException if either input list is null.
      */
     public static SinglyLinkedList merge(SinglyLinkedList listA, SinglyLinkedList listB) {
+		log.debug(">>> Entering merge(listA={},listB={})", listA, listB);
         if (listA == null || listB == null) {
+			log.warn("Throwing NullPointerException from merge(listA={},listB={})", listA, listB);
             throw new NullPointerException("Input lists must not be null.");
         }
 
         SinglyLinkedListNode headA = listA.getHead();
+		log.debug("merge(listA={},listB={}): headA → {}", listA, listB, headA);
         SinglyLinkedListNode headB = listB.getHead();
+		log.debug("merge(listA={},listB={}): headB → {}", listA, listB, headB);
         int size = listA.size() + listB.size();
+		log.debug("merge(listA={},listB={}): size → {}", listA, listB, size);
 
         SinglyLinkedListNode head = new SinglyLinkedListNode();
+		log.debug("merge(listA={},listB={}): head → {}", listA, listB, head);
         SinglyLinkedListNode tail = head;
+		log.debug("merge(listA={},listB={}): tail → {}", listA, listB, tail);
         while (headA != null && headB != null) {
             if (headA.value <= headB.value) {
                 tail.next = headA;
+				log.debug("merge(listA={},listB={}): tail.next → {}", listA, listB, tail.next);
                 headA = headA.next;
             } else {
                 tail.next = headB;
@@ -62,6 +73,7 @@ public class MergeSortedSinglyLinkedList extends SinglyLinkedList {
         // Attach remaining nodes
         tail.next = (headA == null) ? headB : headA;
 
+		log.debug("<<< Exiting merge(listA={},listB={})", listA, listB);
         return new SinglyLinkedList(head.next, size);
     }
 }

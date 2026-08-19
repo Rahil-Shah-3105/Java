@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.queues;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements a GenericArrayListQueue, a queue data structure that
@@ -15,6 +17,7 @@ import java.util.List;
  * @param <T> The type of elements held in this queue.
  */
 public class GenericArrayListQueue<T> {
+private static final Logger log = LoggerFactory.getLogger(GenericArrayListQueue.class);
 
     /**
      * A list that stores the queue's elements in insertion order.
@@ -27,6 +30,8 @@ public class GenericArrayListQueue<T> {
      * @return {@code true} if the queue has no elements; {@code false} otherwise.
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return elementList.isEmpty();
     }
 
@@ -36,6 +41,8 @@ public class GenericArrayListQueue<T> {
      * @return The element at the front of the queue, or {@code null} if the queue is empty.
      */
     public T peek() {
+		log.debug(">>> Entering peek()");
+		log.debug("<<< Exiting peek()");
         return isEmpty() ? null : elementList.getFirst();
     }
 
@@ -46,6 +53,8 @@ public class GenericArrayListQueue<T> {
      * @return {@code true} if the element was successfully added.
      */
     public boolean add(T element) {
+		log.debug(">>> Entering add(element={})", element);
+		log.debug("<<< Exiting add(element={})", element);
         return elementList.add(element);
     }
 
@@ -55,6 +64,8 @@ public class GenericArrayListQueue<T> {
      * @return The element removed from the front of the queue, or {@code null} if the queue is empty.
      */
     public T poll() {
+		log.debug(">>> Entering poll()");
+		log.debug("<<< Exiting poll()");
         return isEmpty() ? null : elementList.removeFirst();
     }
 }

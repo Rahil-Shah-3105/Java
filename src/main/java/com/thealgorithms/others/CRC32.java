@@ -1,19 +1,26 @@
 package com.thealgorithms.others;
 
 import java.util.BitSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Generates a crc32 checksum for a given string or byte array
  */
 public final class CRC32 {
+	private static final Logger log = LoggerFactory.getLogger(CRC32.class);
     private CRC32() {
+	log.debug(">>> Entering CRC32()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         System.out.println(Integer.toHexString(crc32("Hello World")));
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     public static int crc32(String str) {
+		log.debug(">>> Entering crc32(str={})", str);
         return crc32(str.getBytes());
     }
 

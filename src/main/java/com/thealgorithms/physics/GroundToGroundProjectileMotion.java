@@ -1,4 +1,6 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Ground to ground projectile motion calculator
@@ -9,8 +11,11 @@ package com.thealgorithms.physics;
  * @author [Yash Rajput](https://github.com/the-yash-rajput)
  */
 public final class GroundToGroundProjectileMotion {
+private static final Logger log = LoggerFactory.getLogger(GroundToGroundProjectileMotion.class);
 
     private GroundToGroundProjectileMotion() {
+		log.debug(">>> Entering GroundToGroundProjectileMotion()");
+		log.debug("<<< Exiting GroundToGroundProjectileMotion()");
         throw new AssertionError("No instances.");
     }
 
@@ -24,6 +29,8 @@ public final class GroundToGroundProjectileMotion {
      * @return Angle in radians
      */
     private static double degreesToRadians(double degrees) {
+		log.debug(">>> Entering degreesToRadians(degrees={})", degrees);
+		log.debug("<<< Exiting degreesToRadians(degrees={})", degrees);
         return degrees * (Math.PI / 180.0);
     }
 
@@ -35,6 +42,8 @@ public final class GroundToGroundProjectileMotion {
      * @return The time that the projectile is in the air for (seconds)
      */
     public static double timeOfFlight(double initialVelocity, double angle) {
+		log.debug(">>> Entering timeOfFlight(initialVelocity={},angle={})", initialVelocity, angle);
+		log.debug("<<< Exiting timeOfFlight(initialVelocity={},angle={})", initialVelocity, angle);
         return timeOfFlight(initialVelocity, angle, GRAVITY);
     }
 
@@ -60,7 +69,10 @@ public final class GroundToGroundProjectileMotion {
      * @return Horizontal distance that the projectile travels (meters)
      */
     public static double horizontalRange(double initialVelocity, double angle, double time) {
+		log.debug(">>> Entering horizontalRange(initialVelocity={},angle={},time={})", initialVelocity, angle, time);
         double vix = initialVelocity * Math.cos(degreesToRadians(angle));
+		log.debug("horizontalRange(initialVelocity={},angle={},time={}): vix → {}", initialVelocity, angle, time, vix);
+		log.debug("<<< Exiting horizontalRange(initialVelocity={},angle={},time={})", initialVelocity, angle, time);
         return vix * time;
     }
 
@@ -72,6 +84,8 @@ public final class GroundToGroundProjectileMotion {
      * @return The max height that the projectile reaches (meters)
      */
     public static double maxHeight(double initialVelocity, double angle) {
+		log.debug(">>> Entering maxHeight(initialVelocity={},angle={})", initialVelocity, angle);
+		log.debug("<<< Exiting maxHeight(initialVelocity={},angle={})", initialVelocity, angle);
         return maxHeight(initialVelocity, angle, GRAVITY);
     }
 

@@ -3,9 +3,13 @@ package com.thealgorithms.misc;
 import java.util.HashMap;
 import java.util.Optional;
 import org.apache.commons.lang3.tuple.Pair;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class TwoSumProblem {
+	private static final Logger log = LoggerFactory.getLogger(TwoSumProblem.class);
     private TwoSumProblem() {
+	log.debug(">>> Entering TwoSumProblem()");
     }
 
     /**
@@ -18,8 +22,10 @@ public final class TwoSumProblem {
      */
 
     public static Optional<Pair<Integer, Integer>> twoSum(final int[] values, final int target) {
+		log.debug(">>> Entering twoSum(values={},target={})", values, target);
         HashMap<Integer, Integer> valueToIndex = new HashMap<>();
         for (int i = 0; i < values.length; i++) {
+			log.debug("twoSum(values={},target={}): valueToIndex → {}", values, target, valueToIndex);
             final var remainder = target - values[i];
             if (valueToIndex.containsKey(remainder)) {
                 return Optional.of(Pair.of(valueToIndex.get(remainder), i));
@@ -28,6 +34,7 @@ public final class TwoSumProblem {
                 valueToIndex.put(values[i], i);
             }
         }
+		log.debug("<<< Exiting twoSum(values={},target={})", values, target);
         return Optional.empty();
     }
 }

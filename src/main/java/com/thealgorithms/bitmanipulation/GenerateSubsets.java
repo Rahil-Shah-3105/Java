@@ -2,6 +2,8 @@ package com.thealgorithms.bitmanipulation;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to generate all subsets (power set)
@@ -10,7 +12,9 @@ import java.util.List;
  * @author Hardvan
  */
 public final class GenerateSubsets {
+	private static final Logger log = LoggerFactory.getLogger(GenerateSubsets.class);
     private GenerateSubsets() {
+	log.debug(">>> Entering GenerateSubsets()");
     }
 
     /**
@@ -26,11 +30,14 @@ public final class GenerateSubsets {
      * @return a list of all subsets represented as lists of integers
      */
     public static List<List<Integer>> generateSubsets(int[] set) {
+		log.debug(">>> Entering generateSubsets(set={})", set);
         int n = set.length;
         List<List<Integer>> subsets = new ArrayList<>();
 
         for (int mask = 0; mask < (1 << n); mask++) {
+			log.debug("generateSubsets(set={}): mask → {}", set, mask);
             List<Integer> subset = new ArrayList<>();
+			log.debug("generateSubsets(set={}): subset → {}", set, subset);
             for (int i = 0; i < n; i++) {
                 if ((mask & (1 << i)) != 0) {
                     subset.add(set[i]);
@@ -39,6 +46,7 @@ public final class GenerateSubsets {
             subsets.add(subset);
         }
 
+		log.debug("<<< Exiting generateSubsets(set={})", set);
         return subsets;
     }
 }

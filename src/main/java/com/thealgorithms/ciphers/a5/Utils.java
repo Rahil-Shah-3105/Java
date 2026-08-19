@@ -6,12 +6,17 @@ package com.thealgorithms.ciphers.a5;
 // License from project: Open Source License
 
 import java.util.BitSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class Utils {
+	private static final Logger log = LoggerFactory.getLogger(Utils.class);
     private Utils() {
+	log.debug(">>> Entering Utils()");
     }
 
     public static boolean increment(BitSet bits, int size) {
+		log.debug(">>> Entering increment(bits={},size={})", bits, size);
         int i = size - 1;
         while (i >= 0 && bits.get(i)) {
             bits.set(i--, false); /*from w w w  . j a  v a  2s  .c o  m*/
@@ -20,6 +25,7 @@ public final class Utils {
             return false;
         }
         bits.set(i, true);
+		log.debug("<<< Exiting increment(bits={},size={})", bits, size);
         return true;
     }
 }

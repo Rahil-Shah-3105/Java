@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Heron's Formula implementation for calculating the area of a triangle given
@@ -6,6 +8,7 @@ package com.thealgorithms.maths;
  * <p>
  * Heron's Formula states that the area of a triangle whose sides have lengths
  * a, b, and c is:
+private static final Logger log = LoggerFactory.getLogger(HeronsFormula.class);
  * Area = √(s(s - a)(s - b)(s - c))
  * where s is the semi-perimeter of the triangle: s = (a + b + c) / 2
  * </p>
@@ -20,6 +23,7 @@ public final class HeronsFormula {
      * Private constructor to prevent instantiation of this utility class.
      */
     private HeronsFormula() {
+	log.debug(">>> Entering HeronsFormula()");
     }
 
     /**
@@ -31,6 +35,8 @@ public final class HeronsFormula {
      * @return true if all sides are positive, false otherwise
      */
     private static boolean areAllSidesPositive(final double a, final double b, final double c) {
+		log.debug(">>> Entering areAllSidesPositive(a={},b={},c={})", a, b, c);
+		log.debug("<<< Exiting areAllSidesPositive(a={},b={},c={})", a, b, c);
         return a > 0 && b > 0 && c > 0;
     }
 
@@ -47,6 +53,8 @@ public final class HeronsFormula {
      * @return true if the sides can form a valid triangle, false otherwise
      */
     private static boolean canFormTriangle(final double a, final double b, final double c) {
+		log.debug(">>> Entering canFormTriangle(a={},b={},c={})", a, b, c);
+		log.debug("<<< Exiting canFormTriangle(a={},b={},c={})", a, b, c);
         return a + b > c && b + c > a && c + a > b;
     }
 
@@ -66,13 +74,17 @@ public final class HeronsFormula {
      *                                  sides cannot form a valid triangle
      */
     public static double herons(final double a, final double b, final double c) {
+		log.debug(">>> Entering herons(a={},b={},c={})", a, b, c);
         if (!areAllSidesPositive(a, b, c)) {
+			log.warn("Throwing IllegalArgumentException from herons(a={},b={},c={})", a, b, c);
             throw new IllegalArgumentException("All side lengths must be positive");
         }
         if (!canFormTriangle(a, b, c)) {
             throw new IllegalArgumentException("Triangle cannot be formed with the given side lengths (violates triangle inequality)");
         }
         final double s = (a + b + c) / 2.0;
+		log.debug("herons(a={},b={},c={}): s → {}", a, b, c, s);
+		log.debug("<<< Exiting herons(a={},b={},c={})", a, b, c);
         return Math.sqrt((s) * (s - a) * (s - b) * (s - c));
     }
 }

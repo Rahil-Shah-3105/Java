@@ -1,6 +1,8 @@
 package com.thealgorithms.dynamicprogramming;
 
 import com.thealgorithms.datastructures.graphs.UndirectedAdjacencyListGraph;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements the algorithm for calculating the maximum weighted matching in a tree.
@@ -15,6 +17,7 @@ import com.thealgorithms.datastructures.graphs.UndirectedAdjacencyListGraph;
  * @author  <a href="https://github.com/DenizAltunkapan">Deniz Altunkapan</a>
  */
 public class TreeMatching {
+private static final Logger log = LoggerFactory.getLogger(TreeMatching.class);
 
     private UndirectedAdjacencyListGraph graph;
     private int[][] dp;
@@ -25,8 +28,11 @@ public class TreeMatching {
      * @param graph The graph that represents the tree and is used for the matching algorithm.
      */
     public TreeMatching(UndirectedAdjacencyListGraph graph) {
+		log.debug(">>> Entering TreeMatching(graph={})", graph);
         this.graph = graph;
+		log.debug("TreeMatching(graph={}): this.graph → {}", graph, this.graph);
         this.dp = new int[graph.size()][2];
+		log.debug("<<< Exiting TreeMatching(graph={})", graph);
     }
 
     /**
@@ -38,10 +44,13 @@ public class TreeMatching {
      *
      */
     public int getMaxMatching(int root, int parent) {
+		log.debug(">>> Entering getMaxMatching(root={},parent={})", root, parent);
         if (root < 0 || root >= graph.size()) {
+			log.warn("Throwing IllegalArgumentException from getMaxMatching(root={},parent={})", root, parent);
             throw new IllegalArgumentException("Invalid root: " + root);
         }
         maxMatching(root, parent);
+		log.debug("<<< Exiting getMaxMatching(root={},parent={})", root, parent);
         return Math.max(dp[root][0], dp[root][1]);
     }
 
@@ -53,6 +62,7 @@ public class TreeMatching {
      * @param parent The index of the parent node (to avoid revisiting the parent node during recursion).
      */
     private void maxMatching(int node, int parent) {
+		log.debug(">>> Entering maxMatching(node={},parent={})", node, parent);
         dp[node][0] = 0;
         dp[node][1] = 0;
 
@@ -72,7 +82,9 @@ public class TreeMatching {
                 continue;
             }
             int weight = graph.getEdgeWeight(node, adjNode);
+			log.debug("maxMatching(node={},parent={}): weight → {}", node, parent, weight);
             dp[node][1] = Math.max(dp[node][1], sumWithoutEdge - Math.max(dp[adjNode][0], dp[adjNode][1]) + dp[adjNode][0] + weight);
         }
+		log.debug("<<< Exiting maxMatching(node={},parent={})", node, parent);
     }
 }

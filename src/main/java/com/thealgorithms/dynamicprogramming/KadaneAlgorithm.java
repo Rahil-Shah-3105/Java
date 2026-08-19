@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements Kadane's Algorithm to find the maximum subarray sum
@@ -8,7 +10,9 @@ package com.thealgorithms.dynamicprogramming;
  * Author: <a href="https://github.com/siddhant2002">Siddhant Swarup Mallick</a>
  */
 public final class KadaneAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(KadaneAlgorithm.class);
     private KadaneAlgorithm() {
+	log.debug(">>> Entering KadaneAlgorithm()");
     }
 
     /**
@@ -36,8 +40,10 @@ public final class KadaneAlgorithm {
      * </ul>
      */
     public static boolean maxSum(int[] a, int predictedAnswer) {
+		log.debug(">>> Entering maxSum(a={},predictedAnswer={})", a, predictedAnswer);
         int sum = a[0];
         int runningSum = 0;
+		log.debug("maxSum(a={},predictedAnswer={}): runningSum → {}", a, predictedAnswer, runningSum);
 
         for (int k : a) {
             runningSum += k;
@@ -47,6 +53,7 @@ public final class KadaneAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting maxSum(a={},predictedAnswer={})", a, predictedAnswer);
         return sum == predictedAnswer;
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  *  This class provides methods to compute the Greatest Common Divisor (GCD) of two or more integers.
@@ -21,7 +23,11 @@ package com.thealgorithms.maths;
  * @author Oskar Enmalm 3/10/17
  */
 public final class GCD {
+	private static final Logger log = LoggerFactory.getLogger(GCD.class);
     private GCD() {
+	log.debug(">>> Entering GCD()");
+	log.debug(">>> Entering gcd(num1={},num2={})", num1, num2);
+	log.warn("Throwing ArithmeticException from gcd(num1={},num2={})", num1, num2);
     }
 
     /**
@@ -33,6 +39,7 @@ public final class GCD {
      */
     public static int gcd(int num1, int num2) {
         if (num1 < 0 || num2 < 0) {
+			log.warn("Throwing ArithmeticException from gcd(num1={},num2={})", num1, num2);
             throw new ArithmeticException();
         }
 

@@ -1,9 +1,12 @@
 package com.thealgorithms.others;
 
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This file contains an implementation of BANKER'S ALGORITHM Wikipedia:
+private static final Logger log = LoggerFactory.getLogger(BankersAlgorithm.class);
  * https://en.wikipedia.org/wiki/Banker%27s_algorithm
  *
  * The algorithm for finding out whether or not a system is in a safe state can
@@ -22,17 +25,20 @@ import java.util.Scanner;
  */
 public final class BankersAlgorithm {
     private BankersAlgorithm() {
+	log.debug(">>> Entering BankersAlgorithm()");
     }
 
     /**
      * This method finds the need of each process
      */
     static void calculateNeed(int[][] needArray, int[][] maxArray, int[][] allocationArray, int totalProcess, int totalResources) {
+		log.debug(">>> Entering calculateNeed(needArray={},maxArray={},allocationArray={},totalProcess={},totalResources={})", needArray, maxArray, allocationArray, totalProcess, totalResources);
         for (int i = 0; i < totalProcess; i++) {
             for (int j = 0; j < totalResources; j++) {
                 needArray[i][j] = maxArray[i][j] - allocationArray[i][j];
             }
         }
+		log.debug("<<< Exiting calculateNeed(needArray={},maxArray={},allocationArray={},totalProcess={},totalResources={})", needArray, maxArray, allocationArray, totalProcess, totalResources);
     }
 
     /**
@@ -51,6 +57,7 @@ public final class BankersAlgorithm {
      * @return boolean if the system is in safe state or not
      */
     static boolean checkSafeSystem(int[] processes, int[] availableArray, int[][] maxArray, int[][] allocationArray, int totalProcess, int totalResources) {
+		log.debug(">>> Entering checkSafeSystem(processes={},availableArray={},maxArray={},allocationArray={},totalProcess={},totalResources={})", processes, availableArray, maxArray, allocationArray, totalProcess, totalResources);
         int[][] needArray = new int[totalProcess][totalResources];
 
         calculateNeed(needArray, maxArray, allocationArray, totalProcess, totalResources);
@@ -63,10 +70,12 @@ public final class BankersAlgorithm {
         System.arraycopy(availableArray, 0, workArray, 0, totalResources);
 
         int count = 0;
+		log.debug("checkSafeSystem(processes={},availableArray={},maxArray={},allocationArray={},totalProcess={},totalResources={}): count → {}", processes, availableArray, maxArray, allocationArray, totalProcess, totalResources, count);
 
         // While all processes are not finished or system is not in safe state.
         while (count < totalProcess) {
             boolean foundSafeSystem = false;
+			log.debug("checkSafeSystem(processes={},availableArray={},maxArray={},allocationArray={},totalProcess={},totalResources={}): foundSafeSystem → {}", processes, availableArray, maxArray, allocationArray, totalProcess, totalResources, foundSafeSystem);
             for (int m = 0; m < totalProcess; m++) {
                 if (!finishProcesses[m]) {
                     int j;
@@ -103,6 +112,7 @@ public final class BankersAlgorithm {
             System.out.print("P" + safeSequenceArray[i] + " ");
         }
 
+		log.debug("<<< Exiting checkSafeSystem(processes={},availableArray={},maxArray={},allocationArray={},totalProcess={},totalResources={})", processes, availableArray, maxArray, allocationArray, totalProcess, totalResources);
         return true;
     }
 
@@ -110,17 +120,21 @@ public final class BankersAlgorithm {
      * This is main method of Banker's Algorithm
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         int numberOfProcesses;
         int numberOfResources;
 
         Scanner sc = new Scanner(System.in);
+		log.debug("main(args={}): sc → {}", args, sc);
 
         System.out.println("Enter total number of processes");
         numberOfProcesses = sc.nextInt();
 
+		log.debug("main(args={}): numberOfProcesses → {}", args, numberOfProcesses);
         System.out.println("Enter total number of resources");
         numberOfResources = sc.nextInt();
 
+		log.debug("main(args={}): numberOfResources → {}", args, numberOfResources);
         int[] processes = new int[numberOfProcesses];
         for (int i = 0; i < numberOfProcesses; i++) {
             processes[i] = i;
@@ -159,6 +173,7 @@ public final class BankersAlgorithm {
         checkSafeSystem(processes, availableArray, maxArray, allocationArray, numberOfProcesses, numberOfResources);
 
         sc.close();
+		log.debug("<<< Exiting main(args={})", args);
     }
 }
 /*

@@ -1,6 +1,8 @@
 package com.thealgorithms.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class that provides a method to sort a stack using recursion.
@@ -9,7 +11,9 @@ import java.util.Stack;
  * without utilizing any additional data structures apart from the stack itself.
  */
 public final class SortStack {
+	private static final Logger log = LoggerFactory.getLogger(SortStack.class);
     private SortStack() {
+	log.debug(">>> Entering SortStack()");
     }
 
     /**
@@ -26,12 +30,15 @@ public final class SortStack {
      * @throws IllegalArgumentException if the stack contains `null` elements.
      */
     public static void sortStack(Stack<Integer> stack) {
+		log.debug(">>> Entering sortStack(stack={})", stack);
         if (stack.isEmpty()) {
             return;
         }
 
         int top = stack.pop();
+		log.debug("sortStack(stack={}): top → {}", stack, top);
         sortStack(stack);
+		log.debug("<<< Exiting sortStack(stack={})", stack);
         insertInSortedOrder(stack, top);
     }
 
@@ -48,13 +55,16 @@ public final class SortStack {
      * @param element The element to be inserted into the stack in sorted order.
      */
     private static void insertInSortedOrder(Stack<Integer> stack, int element) {
+		log.debug(">>> Entering insertInSortedOrder(stack={},element={})", stack, element);
         if (stack.isEmpty() || element > stack.peek()) {
             stack.push(element);
             return;
         }
 
         int top = stack.pop();
+		log.debug("insertInSortedOrder(stack={},element={}): top → {}", stack, element, top);
         insertInSortedOrder(stack, element);
         stack.push(top);
+		log.debug("<<< Exiting insertInSortedOrder(stack={},element={})", stack, element);
     }
 }

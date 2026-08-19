@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.crdt;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Last-Write-Wins Element Set (LWWElementSet) is a state-based CRDT (Conflict-free Replicated Data
@@ -21,6 +23,7 @@ import java.util.Map;
  * Convergent and Commutative Replicated Data Types</a>
  */
 class LWWElementSet<T> {
+	private static final Logger log = LoggerFactory.getLogger(LWWElementSet.class);
     final Map<T, Element<T>> addSet;
     final Map<T, Element<T>> removeSet;
 
@@ -30,8 +33,10 @@ class LWWElementSet<T> {
      * that are removed.
      */
     LWWElementSet() {
+		log.debug(">>> Entering LWWElementSet()");
         this.addSet = new HashMap<>();
         this.removeSet = new HashMap<>();
+		log.debug("<<< Exiting LWWElementSet()");
     }
 
     /**
@@ -42,7 +47,9 @@ class LWWElementSet<T> {
      * @param key The key of the element to be added.
      */
     public void add(T key) {
+		log.debug(">>> Entering add(key={})", key);
         addSet.put(key, new Element<>(key, Instant.now()));
+		log.debug("<<< Exiting add(key={})", key);
     }
 
     /**
@@ -52,7 +59,9 @@ class LWWElementSet<T> {
      * @param key The key of the element to be removed.
      */
     public void remove(T key) {
+		log.debug(">>> Entering remove(key={})", key);
         removeSet.put(key, new Element<>(key, Instant.now()));
+		log.debug("<<< Exiting remove(key={})", key);
     }
 
     /**
@@ -66,9 +75,13 @@ class LWWElementSet<T> {
      * the element has been removed or its remove timestamp is later than its add timestamp).
      */
     public boolean lookup(T key) {
+		log.debug(">>> Entering lookup(key={})", key);
         Element<T> inAddSet = addSet.get(key);
         Element<T> inRemoveSet = removeSet.get(key);
+		log.debug("lookup(key={}): inRemoveSet → {}", key, inRemoveSet);
+		log.debug("lookup(key={}): inAddSet → {}", key, inAddSet);
 
+		log.debug("<<< Exiting lookup(key={})", key);
         return inAddSet != null && (inRemoveSet == null || inAddSet.timestamp.isAfter(inRemoveSet.timestamp));
     }
 
@@ -81,12 +94,16 @@ class LWWElementSet<T> {
      * @param other The LWWElementSet to merge with the current set.
      */
     public void merge(LWWElementSet<T> other) {
+		log.debug(">>> Entering merge(other={})", other);
+		long start = System.currentTimeMillis();
         for (Map.Entry<T, Element<T>> entry : other.addSet.entrySet()) {
             addSet.merge(entry.getKey(), entry.getValue(), this::resolveConflict);
         }
+			log.info("merge(other)={}: find query executed in {} ms", other, (System.currentTimeMillis() - start));
         for (Map.Entry<T, Element<T>> entry : other.removeSet.entrySet()) {
             removeSet.merge(entry.getKey(), entry.getValue(), this::resolveConflict);
         }
+		log.debug("<<< Exiting merge(other={})", other);
     }
 
     /**
@@ -99,6 +116,8 @@ class LWWElementSet<T> {
      * @return The element with the later timestamp.
      */
     private Element<T> resolveConflict(Element<T> e1, Element<T> e2) {
+		log.debug(">>> Entering resolveConflict(e1={},e2={})", e1, e2);
+		log.debug("<<< Exiting resolveConflict(e1={},e2={})", e1, e2);
         return e1.timestamp.isAfter(e2.timestamp) ? e1 : e2;
     }
 }
@@ -120,7 +139,10 @@ class Element<T> {
      * @param timestamp The timestamp associated with the element.
      */
     Element(T key, Instant timestamp) {
+		log.debug(">>> Entering Element(key={},timestamp={})", key, timestamp);
         this.key = key;
+		log.debug("Element(key={},timestamp={}): this.key → {}", key, timestamp, this.key);
         this.timestamp = timestamp;
+		log.debug("<<< Exiting Element(key={},timestamp={})", key, timestamp);
     }
 }

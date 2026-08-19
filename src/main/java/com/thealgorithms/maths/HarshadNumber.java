@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Harshad number (or Niven number) in a given number base is an integer that
@@ -12,7 +14,9 @@ package com.thealgorithms.maths;
  *      Wikipedia</a>
  */
 public final class HarshadNumber {
+	private static final Logger log = LoggerFactory.getLogger(HarshadNumber.class);
     private HarshadNumber() {
+	log.debug(">>> Entering HarshadNumber()");
     }
 
     /**
@@ -26,7 +30,9 @@ public final class HarshadNumber {
      * @throws IllegalArgumentException if {@code n} is less than or equal to 0
      */
     public static boolean isHarshad(long n) {
+		log.debug(">>> Entering isHarshad(n={})", n);
         if (n <= 0) {
+			log.warn("Throwing IllegalArgumentException from isHarshad(n={})", n);
             throw new IllegalArgumentException("Input must be a positive integer. Received: " + n);
         }
 
@@ -37,6 +43,7 @@ public final class HarshadNumber {
             temp /= 10;
         }
 
+		log.debug("<<< Exiting isHarshad(n={})", n);
         return n % sumOfDigits == 0;
     }
 

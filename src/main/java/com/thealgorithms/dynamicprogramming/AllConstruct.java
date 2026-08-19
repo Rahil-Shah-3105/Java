@@ -2,6 +2,8 @@ package com.thealgorithms.dynamicprogramming;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a solution to the "All Construct" problem.
@@ -13,7 +15,9 @@ import java.util.List;
  * @author Hardvan
  */
 public final class AllConstruct {
+	private static final Logger log = LoggerFactory.getLogger(AllConstruct.class);
     private AllConstruct() {
+	log.debug(">>> Entering AllConstruct()");
     }
 
     /**
@@ -30,6 +34,7 @@ public final class AllConstruct {
      *         way of constructing the target string using the given word bank.
      */
     public static List<List<String>> allConstruct(String target, Iterable<String> wordBank) {
+		log.debug(">>> Entering allConstruct(target={},wordBank={})", target, wordBank);
         List<List<List<String>>> table = new ArrayList<>(target.length() + 1);
 
         for (int i = 0; i <= target.length(); i++) {
@@ -46,6 +51,7 @@ public final class AllConstruct {
                         List<List<String>> newCombinations = new ArrayList<>();
                         for (List<String> combination : table.get(i)) {
                             List<String> newCombination = new ArrayList<>(combination);
+							log.debug("allConstruct(target={},wordBank={}): newCombination → {}", target, wordBank, newCombination);
                             newCombination.add(word);
                             newCombinations.add(newCombination);
                         }
@@ -56,6 +62,7 @@ public final class AllConstruct {
             }
         }
 
+		log.debug("<<< Exiting allConstruct(target={},wordBank={})", target, wordBank);
         return table.get(target.length());
     }
 }

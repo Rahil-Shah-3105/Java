@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for performing circular bit rotations on 32-bit integers.
@@ -12,12 +14,15 @@ package com.thealgorithms.bitmanipulation;
  * @see <a href="https://en.wikipedia.org/wiki/Bit_rotation">Bit Rotation</a>
  */
 public final class BitRotate {
+private static final Logger log = LoggerFactory.getLogger(BitRotate.class);
 
     /**
      * Private constructor to prevent instantiation.
      * This is a utility class with only static methods.
      */
     private BitRotate() {
+		log.debug(">>> Entering BitRotate()");
+		log.debug("<<< Exiting BitRotate()");
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
 
@@ -36,7 +41,9 @@ public final class BitRotate {
      * // Returns: 3 (binary: 00000000 00000000 00000000 00000011)
      */
     public static int rotateLeft(int value, int shift) {
+		log.debug(">>> Entering rotateLeft(value={},shift={})", value, shift);
         if (shift < 0) {
+			log.warn("Throwing IllegalArgumentException from rotateLeft(value={},shift={})", value, shift);
             throw new IllegalArgumentException("Shift amount cannot be negative: " + shift);
         }
 
@@ -44,6 +51,7 @@ public final class BitRotate {
         shift = shift % 32;
 
         if (shift == 0) {
+		log.debug("<<< Exiting rotateLeft(value={},shift={})", value, shift);
             return value;
         }
 
@@ -66,7 +74,9 @@ public final class BitRotate {
      * // Returns: -2147483647 (binary: 10000000 00000000 00000000 00000001)
      */
     public static int rotateRight(int value, int shift) {
+		log.debug(">>> Entering rotateRight(value={},shift={})", value, shift);
         if (shift < 0) {
+			log.warn("Throwing IllegalArgumentException from rotateRight(value={},shift={})", value, shift);
             throw new IllegalArgumentException("Shift amount cannot be negative: " + shift);
         }
 
@@ -74,6 +84,7 @@ public final class BitRotate {
         shift = shift % 32;
 
         if (shift == 0) {
+		log.debug("<<< Exiting rotateRight(value={},shift={})", value, shift);
             return value;
         }
 

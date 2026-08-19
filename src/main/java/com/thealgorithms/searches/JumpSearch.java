@@ -1,6 +1,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Jump Search algorithm.
@@ -57,6 +59,7 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
  * @see LinearSearch
  */
 public class JumpSearch implements SearchAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(JumpSearch.class);
 
     /**
      * Jump Search algorithm implementation.
@@ -67,8 +70,10 @@ public class JumpSearch implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] array, T key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
         int length = array.length;
         int blockSize = (int) Math.sqrt(length);
+		log.debug("find(array={},key={}): blockSize → {}", array, key, blockSize);
 
         int limit = blockSize;
         // Jumping ahead to find the block where the key may be located
@@ -82,6 +87,7 @@ public class JumpSearch implements SearchAlgorithm {
                 return i;
             }
         }
+		log.debug("<<< Exiting find(array={},key={})", array, key);
         return -1;
     }
 }

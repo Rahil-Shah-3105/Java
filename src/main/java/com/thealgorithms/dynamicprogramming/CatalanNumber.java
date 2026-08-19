@@ -1,6 +1,8 @@
 package com.thealgorithms.dynamicprogramming;
 
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * This file contains an implementation of finding the nth CATALAN NUMBER using
  * dynamic programming : <a href="https://en.wikipedia.org/wiki/Catalan_number">Wikipedia</a>
@@ -10,7 +12,9 @@ import java.util.Scanner;
  * @author <a href="https://github.com/amritesh19">AMRITESH ANAND</a>
  */
 public final class CatalanNumber {
+	private static final Logger log = LoggerFactory.getLogger(CatalanNumber.class);
     private CatalanNumber() {
+	log.debug(">>> Entering CatalanNumber()");
     }
 
     /**
@@ -23,6 +27,7 @@ public final class CatalanNumber {
      * @return catalanArray[n] the nth Catalan number
      */
     static long findNthCatalan(int n) {
+		log.debug(">>> Entering findNthCatalan(n={})", n);
         // Array to store the results of subproblems i.e Catalan numbers from [1...n-1]
         long[] catalanArray = new long[n + 1];
 
@@ -41,17 +46,22 @@ public final class CatalanNumber {
             }
         }
 
+		log.debug("<<< Exiting findNthCatalan(n={})", n);
         return catalanArray[n];
     }
 
     // Main method
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         Scanner sc = new Scanner(System.in);
 
+		log.debug("main(args={}): sc → {}", args, sc);
         System.out.println("Enter the number n to find nth Catalan number (n <= 50)");
         int n = sc.nextInt();
+		log.debug("main(args={}): n → {}", args, n);
         System.out.println(n + "th Catalan number is " + findNthCatalan(n));
 
         sc.close();
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

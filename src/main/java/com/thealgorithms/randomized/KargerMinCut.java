@@ -6,6 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of Karger's Minimum Cut algorithm.
@@ -20,6 +22,7 @@ import java.util.Set;
  * true minimum cut increases.
  *
  * <p>Key steps of the algorithm:
+private static final Logger log = LoggerFactory.getLogger(KargerMinCut.class);
  * <ol>
  *   <li>Randomly select an edge and contract it, merging the two nodes into one.</li>
  *   <li>Repeat the contraction process until only two nodes remain.</li>
@@ -44,9 +47,12 @@ public final class KargerMinCut {
     }
 
     private KargerMinCut() {
+	log.debug(">>> Entering KargerMinCut()");
     }
 
     public static KargerOutput findMinCut(Collection<Integer> nodeSet, List<int[]> edges) {
+		log.debug(">>> Entering findMinCut(nodeSet={},edges={})", nodeSet, edges);
+		log.debug("<<< Exiting findMinCut(nodeSet={},edges={})", nodeSet, edges);
         return findMinCut(nodeSet, edges, 100);
     }
 
@@ -79,14 +85,18 @@ public final class KargerMinCut {
         int setCount;
 
         DisjointSetUnion(int size) {
+			log.debug(">>> Entering DisjointSetUnion(size={})", size);
             parent = new int[size];
             for (int i = 0; i < size; i++) {
+				log.debug("DisjointSetUnion(size={}): parent → {}", size, parent);
                 parent[i] = i;
             }
             setCount = size;
+			log.debug("<<< Exiting DisjointSetUnion(size={})", size);
         }
 
         int find(int i) {
+			log.debug(">>> Entering find(i={})", i);
             // If it's not its own parent, then it's not the root of its set
             if (parent[i] != i) {
                 // Recursively find the root of its parent
@@ -95,13 +105,17 @@ public final class KargerMinCut {
             }
 
             // Return the root (representative) of the set
+			log.debug("<<< Exiting find(i={})", i);
             return parent[i];
         }
 
         void union(int u, int v) {
+			log.debug(">>> Entering union(u={},v={})", u, v);
             // Find the root of each node
             int rootU = find(u);
+			log.debug("union(u={},v={}): rootU → {}", u, v, rootU);
             int rootV = find(v);
+			log.debug("union(u={},v={}): rootV → {}", u, v, rootV);
 
             // If they belong to different sets, merge them
             if (rootU != rootV) {
@@ -111,9 +125,12 @@ public final class KargerMinCut {
                 // Reduce the count of disjoint sets by 1
                 setCount--;
             }
+			log.debug("<<< Exiting union(u={},v={})", u, v);
         }
 
         boolean inSameSet(int u, int v) {
+			log.debug(">>> Entering inSameSet(u={},v={})", u, v);
+			log.debug("<<< Exiting inSameSet(u={},v={})", u, v);
             return find(u) == find(v);
         }
 
@@ -122,15 +139,19 @@ public final class KargerMinCut {
           But it helps us provide more useful output.
         */
         Set<Integer> getAnySet() {
+			log.debug(">>> Entering getAnySet()");
             int aRoot = find(0); // Get one of the two roots
 
+			log.debug("getAnySet(): aRoot → {}", aRoot);
             Set<Integer> set = new HashSet<>();
+			log.debug("getAnySet(): set → {}", set);
             for (int i = 0; i < parent.length; i++) {
                 if (find(i) == aRoot) {
                     set.add(i);
                 }
             }
 
+			log.debug("<<< Exiting getAnySet()");
             return set;
         }
     }
@@ -140,14 +161,19 @@ public final class KargerMinCut {
         private final List<int[]> edges;
 
         Graph(Collection<Integer> nodeSet, List<int[]> edges) {
+			log.debug(">>> Entering Graph(nodeSet={},edges={})", nodeSet, edges);
             this.nodes = new ArrayList<>(nodeSet);
             this.edges = new ArrayList<>();
+			log.debug("Graph(nodeSet={},edges={}): nodes → {}", nodeSet, edges, nodes);
             for (int[] e : edges) {
                 this.edges.add(new int[] {e[0], e[1]});
             }
+			log.debug("<<< Exiting Graph(nodeSet={},edges={})", nodeSet, edges);
         }
 
         Graph copy() {
+			log.debug(">>> Entering copy()");
+			log.debug("<<< Exiting copy()");
             return new Graph(this.nodes, this.edges);
         }
 
@@ -179,9 +205,13 @@ public final class KargerMinCut {
             But it helps us provide more useful output.
         */
         private KargerOutput collectResult(DisjointSetUnion dsu, int cutEdges) {
+			log.debug(">>> Entering collectResult(dsu={},cutEdges={})", dsu, cutEdges);
             Set<Integer> firstIndices = dsu.getAnySet();
             Set<Integer> firstSet = new HashSet<>();
+			log.debug("collectResult(dsu={},cutEdges={}): firstSet → {}", dsu, cutEdges, firstSet);
             Set<Integer> secondSet = new HashSet<>();
+			log.debug("collectResult(dsu={},cutEdges={}): secondSet → {}", dsu, cutEdges, secondSet);
+			log.debug("collectResult(dsu={},cutEdges={}): firstIndices → {}", dsu, cutEdges, firstIndices);
             for (int i = 0; i < nodes.size(); i++) {
                 if (firstIndices.contains(i)) {
                     firstSet.add(nodes.get(i));
@@ -189,6 +219,7 @@ public final class KargerMinCut {
                     secondSet.add(nodes.get(i));
                 }
             }
+			log.debug("<<< Exiting collectResult(dsu={},cutEdges={})", dsu, cutEdges);
             return new KargerOutput(firstSet, secondSet, cutEdges);
         }
     }

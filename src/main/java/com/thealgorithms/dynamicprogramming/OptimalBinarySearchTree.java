@@ -2,6 +2,8 @@ package com.thealgorithms.dynamicprogramming;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Computes the minimum search cost of an optimal binary search tree.
@@ -13,10 +15,12 @@ import java.util.Comparator;
  * and 10 as its left child. The total cost is 50 * 1 + 34 * 2 = 118.
  *
  * <p>Reference:
+private static final Logger log = LoggerFactory.getLogger(OptimalBinarySearchTree.class);
  * https://en.wikipedia.org/wiki/Optimal_binary_search_tree
  */
 public final class OptimalBinarySearchTree {
     private OptimalBinarySearchTree() {
+	log.debug(">>> Entering OptimalBinarySearchTree()");
     }
 
     /**
@@ -28,6 +32,7 @@ public final class OptimalBinarySearchTree {
      * @throws IllegalArgumentException if the input is invalid
      */
     public static long findOptimalCost(int[] keys, int[] frequencies) {
+		log.debug(">>> Entering findOptimalCost()");
         validateInput(keys, frequencies);
         if (keys.length == 0) {
             return 0L;
@@ -85,6 +90,7 @@ public final class OptimalBinarySearchTree {
     }
 
     private static void validateInput(int[] keys, int[] frequencies) {
+		log.debug(">>> Entering validateInput()");
         if (keys == null || frequencies == null) {
             throw new IllegalArgumentException("Keys and frequencies cannot be null");
         }
@@ -93,6 +99,7 @@ public final class OptimalBinarySearchTree {
         }
 
         for (int frequency : frequencies) {
+			log.debug(">>> Entering IllegalArgumentException()");
             if (frequency < 0) {
                 throw new IllegalArgumentException("Frequencies cannot be negative");
             }
@@ -100,6 +107,7 @@ public final class OptimalBinarySearchTree {
     }
 
     private static int[][] sortNodes(int[] keys, int[] frequencies) {
+		log.debug(">>> Entering sortNodes()");
         int[][] sortedNodes = new int[keys.length][2];
         for (int index = 0; index < keys.length; index++) {
             sortedNodes[index][0] = keys[index];
@@ -119,6 +127,7 @@ public final class OptimalBinarySearchTree {
     }
 
     private static long[] buildPrefixSums(int[][] sortedNodes) {
+		log.debug(">>> Entering buildPrefixSums()");
         long[] prefixSums = new long[sortedNodes.length + 1];
         for (int index = 0; index < sortedNodes.length; index++) {
             // prefixSums[i] holds the total frequency of the first i sorted keys.

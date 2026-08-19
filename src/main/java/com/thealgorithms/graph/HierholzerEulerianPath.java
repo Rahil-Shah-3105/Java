@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of Hierholzer's Algorithm for finding an Eulerian Path or Circuit
@@ -36,6 +38,7 @@ import java.util.List;
  * @author <a href="https://en.wikipedia.org/wiki/Eulerian_path#Hierholzer's_algorithm">Wikipedia: Hierholzer algorithm</a>
  */
 public class HierholzerEulerianPath {
+private static final Logger log = LoggerFactory.getLogger(HierholzerEulerianPath.class);
 
     /**
      * Simple directed graph represented by adjacency lists.
@@ -49,10 +52,13 @@ public class HierholzerEulerianPath {
          * @param numNodes number of vertices
          */
         public Graph(int numNodes) {
+			log.debug(">>> Entering Graph(numNodes={})", numNodes);
             adjacencyList = new ArrayList<>();
             for (int i = 0; i < numNodes; i++) {
+				log.debug("Graph(numNodes={}): adjacencyList → {}", numNodes, adjacencyList);
                 adjacencyList.add(new ArrayList<>());
             }
+			log.debug("<<< Exiting Graph(numNodes={})", numNodes);
         }
 
         /**
@@ -62,7 +68,9 @@ public class HierholzerEulerianPath {
          * @param to   destination vertex
          */
         public void addEdge(int from, int to) {
+			log.debug(">>> Entering addEdge(from={},to={})", from, to);
             adjacencyList.get(from).add(to);
+			log.debug("<<< Exiting addEdge(from={},to={})", from, to);
         }
 
         /**
@@ -72,6 +80,8 @@ public class HierholzerEulerianPath {
          * @return list of destination vertices
          */
         public List<Integer> getEdges(int node) {
+			log.debug(">>> Entering getEdges(node={})", node);
+			log.debug("<<< Exiting getEdges(node={})", node);
             return adjacencyList.get(node);
         }
 
@@ -81,6 +91,8 @@ public class HierholzerEulerianPath {
          * @return number of vertices
          */
         public int getNumNodes() {
+			log.debug(">>> Entering getNumNodes()");
+			log.debug("<<< Exiting getNumNodes()");
             return adjacencyList.size();
         }
     }
@@ -93,7 +105,9 @@ public class HierholzerEulerianPath {
      * @param graph directed graph
      */
     public HierholzerEulerianPath(Graph graph) {
+		log.debug(">>> Entering HierholzerEulerianPath(graph={})", graph);
         this.graph = graph;
+		log.debug("<<< Exiting HierholzerEulerianPath(graph={})", graph);
     }
 
     /**
@@ -103,8 +117,10 @@ public class HierholzerEulerianPath {
      *         or an empty list if none exists
      */
     public List<Integer> findEulerianPath() {
+		log.debug(">>> Entering findEulerianPath()");
         int n = graph.getNumNodes();
 
+		log.debug("findEulerianPath(): n → {}", n);
         // empty graph -> no path
         if (n == 0) {
             return new ArrayList<>();
@@ -113,6 +129,7 @@ public class HierholzerEulerianPath {
         int[] inDegree = new int[n];
         int[] outDegree = new int[n];
         int edgeCount = computeDegrees(inDegree, outDegree);
+		log.debug("findEulerianPath(): edgeCount → {}", edgeCount);
 
         // no edges -> single vertex response requested by tests: [0]
         if (edgeCount == 0) {
@@ -120,6 +137,7 @@ public class HierholzerEulerianPath {
         }
 
         int startNode = determineStartNode(inDegree, outDegree);
+		log.debug("findEulerianPath(): startNode → {}", startNode);
         if (startNode == -1) {
             return new ArrayList<>();
         }
@@ -129,7 +147,9 @@ public class HierholzerEulerianPath {
         }
 
         List<Integer> path = buildHierholzerPath(startNode, n);
+		log.debug("findEulerianPath(): path → {}", path);
         if (path.size() != edgeCount + 1) {
+		log.debug("<<< Exiting findEulerianPath()");
             return new ArrayList<>();
         }
 
@@ -137,20 +157,26 @@ public class HierholzerEulerianPath {
     }
 
     private int computeDegrees(int[] inDegree, int[] outDegree) {
+		log.debug(">>> Entering computeDegrees(inDegree={},outDegree={})", inDegree, outDegree);
         int edgeCount = 0;
         for (int u = 0; u < graph.getNumNodes(); u++) {
+			log.debug("computeDegrees(inDegree={},outDegree={}): u → {}", inDegree, outDegree, u);
             for (int v : graph.getEdges(u)) {
                 outDegree[u]++;
                 inDegree[v]++;
                 edgeCount++;
             }
         }
+		log.debug("<<< Exiting computeDegrees(inDegree={},outDegree={})", inDegree, outDegree);
         return edgeCount;
     }
 
     private int determineStartNode(int[] inDegree, int[] outDegree) {
+		log.debug(">>> Entering determineStartNode(inDegree={},outDegree={})", inDegree, outDegree);
         int n = graph.getNumNodes();
         int startNode = -1;
+		log.debug("determineStartNode(inDegree={},outDegree={}): startNode → {}", inDegree, outDegree, startNode);
+		log.debug("determineStartNode(inDegree={},outDegree={}): n → {}", inDegree, outDegree, n);
         int startCount = 0;
         int endCount = 0;
 
@@ -178,21 +204,26 @@ public class HierholzerEulerianPath {
                 }
             }
         }
+		log.debug("<<< Exiting determineStartNode(inDegree={},outDegree={})", inDegree, outDegree);
         return startNode;
     }
 
     private List<Integer> buildHierholzerPath(int startNode, int n) {
+		log.debug(">>> Entering buildHierholzerPath(startNode={},n={})", startNode, n);
         List<Deque<Integer>> tempAdj = new ArrayList<>();
         for (int i = 0; i < n; i++) {
             tempAdj.add(new ArrayDeque<>(graph.getEdges(i)));
         }
 
         Deque<Integer> stack = new ArrayDeque<>();
+		log.debug("buildHierholzerPath(startNode={},n={}): stack → {}", startNode, n, stack);
         List<Integer> path = new ArrayList<>();
+		log.debug("buildHierholzerPath(startNode={},n={}): path → {}", startNode, n, path);
         stack.push(startNode);
 
         while (!stack.isEmpty()) {
             int u = stack.peek();
+			log.debug("buildHierholzerPath(startNode={},n={}): u → {}", startNode, n, u);
             if (!tempAdj.get(u).isEmpty()) {
                 stack.push(tempAdj.get(u).pollFirst());
             } else {
@@ -201,10 +232,12 @@ public class HierholzerEulerianPath {
         }
 
         Collections.reverse(path);
+		log.debug("<<< Exiting buildHierholzerPath(startNode={},n={})", startNode, n);
         return path;
     }
 
     private List<Integer> rotateEulerianCircuitIfNeeded(List<Integer> path, int[] outDegree, int[] inDegree) {
+		log.debug(">>> Entering rotateEulerianCircuitIfNeeded(path={},outDegree={},inDegree={})", path, outDegree, inDegree);
         int startCount = 0;
         int endCount = 0;
         for (int i = 0; i < outDegree.length; i++) {
@@ -218,6 +251,7 @@ public class HierholzerEulerianPath {
 
         if (startCount == 0 && endCount == 0 && !path.isEmpty()) {
             int preferredStart = -1;
+			log.debug("rotateEulerianCircuitIfNeeded(path={},outDegree={},inDegree={}): preferredStart → {}", path, outDegree, inDegree, preferredStart);
             for (int i = 0; i < outDegree.length; i++) {
                 if (outDegree[i] > 0) {
                     preferredStart = i;
@@ -236,7 +270,9 @@ public class HierholzerEulerianPath {
 
                 if (idx > 0) {
                     List<Integer> rotated = new ArrayList<>();
+					log.debug("rotateEulerianCircuitIfNeeded(path={},outDegree={},inDegree={}): rotated → {}", path, outDegree, inDegree, rotated);
                     int currentIndex = 0;
+					log.debug("rotateEulerianCircuitIfNeeded(path={},outDegree={},inDegree={}): currentIndex → {}", path, outDegree, inDegree, currentIndex);
                     for (Integer node : path) { // replaced indexed loop
                         if (currentIndex >= idx) {
                             rotated.add(node);
@@ -254,6 +290,7 @@ public class HierholzerEulerianPath {
                 }
             }
         }
+		log.debug("<<< Exiting rotateEulerianCircuitIfNeeded(path={},outDegree={},inDegree={})", path, outDegree, inDegree);
         return path;
     }
 
@@ -267,13 +304,16 @@ public class HierholzerEulerianPath {
      * @return true if all vertices having non-zero degree belong to a single weak component
      */
     private boolean allNonZeroDegreeVerticesWeaklyConnected(int startNode, int n, int[] outDegree, int[] inDegree) {
+		log.debug(">>> Entering allNonZeroDegreeVerticesWeaklyConnected(startNode={},n={},outDegree={},inDegree={})", startNode, n, outDegree, inDegree);
         boolean[] visited = new boolean[n];
         Deque<Integer> stack = new ArrayDeque<>();
+		log.debug("allNonZeroDegreeVerticesWeaklyConnected(startNode={},n={},outDegree={},inDegree={}): stack → {}", startNode, n, outDegree, inDegree, stack);
         stack.push(startNode);
         visited[startNode] = true;
 
         while (!stack.isEmpty()) {
             int u = stack.pop();
+			log.debug("allNonZeroDegreeVerticesWeaklyConnected(startNode={},n={},outDegree={},inDegree={}): u → {}", startNode, n, outDegree, inDegree, u);
             for (int v : graph.getEdges(u)) {
                 if (!visited[v]) {
                     visited[v] = true;
@@ -298,6 +338,7 @@ public class HierholzerEulerianPath {
                 return false;
             }
         }
+		log.debug("<<< Exiting allNonZeroDegreeVerticesWeaklyConnected(startNode={},n={},outDegree={},inDegree={})", startNode, n, outDegree, inDegree);
         return true;
     }
 }

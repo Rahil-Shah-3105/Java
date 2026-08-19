@@ -1,9 +1,12 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert integers into Roman numerals.
  *
  * <p>Roman numerals follow these rules:
+private static final Logger log = LoggerFactory.getLogger(IntegerToRoman.class);
  * <ul>
  *   <li>I = 1</li>
  *   <li>IV = 4</li>
@@ -33,6 +36,7 @@ public final class IntegerToRoman {
     private static final String[] ALL_ROMAN_NUMBERS = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
 
     private IntegerToRoman() {
+	log.debug(">>> Entering IntegerToRoman()");
     }
 
     /**
@@ -52,17 +56,20 @@ public final class IntegerToRoman {
      *         or an empty string if the input is non-positive
      */
     public static String integerToRoman(int num) {
+		log.debug(">>> Entering integerToRoman(num={})", num);
         if (num <= 0) {
             return "";
         }
 
         StringBuilder builder = new StringBuilder();
+		log.debug("integerToRoman(num={}): builder → {}", num, builder);
         for (int i = 0; i < ALL_ROMAN_NUMBERS_IN_ARABIC.length; i++) {
             int times = num / ALL_ROMAN_NUMBERS_IN_ARABIC[i];
             builder.append(ALL_ROMAN_NUMBERS[i].repeat(Math.max(0, times)));
             num -= times * ALL_ROMAN_NUMBERS_IN_ARABIC[i];
         }
 
+		log.debug("<<< Exiting integerToRoman(num={})", num);
         return builder.toString();
     }
 }

@@ -3,6 +3,8 @@ package com.thealgorithms.maths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Keith number is an n-digit positive integer where the sequence formed by
@@ -11,6 +13,7 @@ import java.util.Scanner;
  *
  * <p>
  * For example:
+private static final Logger log = LoggerFactory.getLogger(KeithNumber.class);
  * <ul>
  * <li>14 is a Keith number: 1, 4, 5, 9, 14</li>
  * <li>19 is a Keith number: 1, 9, 10, 19</li>
@@ -25,6 +28,7 @@ import java.util.Scanner;
  */
 public final class KeithNumber {
     private KeithNumber() {
+	log.debug(">>> Entering KeithNumber()");
     }
 
     /**
@@ -44,12 +48,15 @@ public final class KeithNumber {
      * @throws IllegalArgumentException if the number is not positive
      */
     public static boolean isKeith(int number) {
+		log.debug(">>> Entering isKeith(number={})", number);
         if (number <= 0) {
+			log.warn("Throwing IllegalArgumentException from isKeith(number={})", number);
             throw new IllegalArgumentException("Number must be positive");
         }
 
         // Extract digits and store them in the list
         ArrayList<Integer> terms = new ArrayList<>();
+		log.debug("isKeith(number={}): terms → {}", number, terms);
         int temp = number;
         int digitCount = 0;
 
@@ -64,6 +71,7 @@ public final class KeithNumber {
 
         // Generate subsequent terms in the sequence
         int nextTerm = 0;
+		log.debug("isKeith(number={}): nextTerm → {}", number, nextTerm);
         int currentIndex = digitCount;
 
         while (nextTerm < number) {
@@ -77,6 +85,7 @@ public final class KeithNumber {
         }
 
         // Check if the generated term equals the original number
+		log.debug("<<< Exiting isKeith(number={})", number);
         return (nextTerm == number);
     }
 
@@ -87,9 +96,12 @@ public final class KeithNumber {
      * @param args command line arguments (not used)
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter a positive integer: ");
+		log.debug("main(args={}): scanner → {}", args, scanner);
         int number = scanner.nextInt();
+		log.debug("main(args={}): number → {}", args, number);
 
         if (isKeith(number)) {
             System.out.println("Yes, " + number + " is a Keith number.");
@@ -97,5 +109,6 @@ public final class KeithNumber {
             System.out.println("No, " + number + " is not a Keith number.");
         }
         scanner.close();
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

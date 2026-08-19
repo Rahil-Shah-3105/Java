@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * Implements an algorithm to flatten a multilevel linked list.
  *
@@ -14,10 +16,12 @@ package com.thealgorithms.datastructures.lists;
  * @see <a href="https://www.geeksforgeeks.org/flattening-a-linked-list/">GeeksforGeeks: Flattening a Linked List</a>
  */
 public final class FlattenMultilevelLinkedList {
+	private static final Logger log = LoggerFactory.getLogger(FlattenMultilevelLinkedList.class);
     /**
      * Private constructor to prevent instantiation of this utility class.
      */
     private FlattenMultilevelLinkedList() {
+	log.debug(">>> Entering FlattenMultilevelLinkedList()");
     }
     /**
      * Node represents an element in the multilevel linked list. It contains the
@@ -30,9 +34,12 @@ public final class FlattenMultilevelLinkedList {
         Node child;
 
         Node(int data) {
+			log.debug(">>> Entering Node(data={})", data);
             this.data = data;
+			log.debug("Node(data={}): this.data → {}", data, this.data);
             this.next = null;
             this.child = null;
+			log.debug("<<< Exiting Node(data={})", data);
         }
     }
 
@@ -45,6 +52,7 @@ public final class FlattenMultilevelLinkedList {
      * @return The head of the merged sorted list.
      */
     private static Node merge(Node a, Node b) {
+		log.debug(">>> Entering merge(a={},b={})", a, b);
         // If one of the lists is empty, return the other.
         if (a == null) {
             return b;
@@ -58,12 +66,15 @@ public final class FlattenMultilevelLinkedList {
         // Choose the smaller value as the new head.
         if (a.data < b.data) {
             result = a;
+			log.debug("merge(a={},b={}): result → {}", a, b, result);
             result.child = merge(a.child, b);
         } else {
             result = b;
             result.child = merge(a, b.child);
         }
         result.next = null; // Ensure the merged list has no `next` pointers.
+		log.debug("merge(a={},b={}): result.next → {}", a, b, result.next);
+		log.debug("<<< Exiting merge(a={},b={})", a, b);
         return result;
     }
 
@@ -75,6 +86,7 @@ public final class FlattenMultilevelLinkedList {
      * @return The head of the fully flattened and sorted list.
      */
     public static Node flatten(Node head) {
+		log.debug(">>> Entering flatten(head={})", head);
         // Base case: if the list is empty or has only one node, it's already flattened.
         if (head == null || head.next == null) {
             return head;
@@ -85,8 +97,10 @@ public final class FlattenMultilevelLinkedList {
 
         // Now, merge the current list (head's child list) with the flattened rest of the list.
         head = merge(head, head.next);
+		log.debug("flatten(head={}): head → {}", head, head);
 
         // Return the head of the fully merged list.
+		log.debug("<<< Exiting flatten(head={})", head);
         return head;
     }
 }

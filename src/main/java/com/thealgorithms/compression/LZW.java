@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Lempel-Ziv-Welch (LZW) algorithm.
@@ -33,6 +35,7 @@ import java.util.Map;
  *
  * <p>
  * References:
+private static final Logger log = LoggerFactory.getLogger(LZW.class);
  * <ul>
  * <li><a href="https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Welch">Wikipedia:
  * Lempel–Ziv–Welch</a></li>
@@ -45,6 +48,7 @@ public final class LZW {
      * Private constructor to prevent instantiation of this utility class.
      */
     private LZW() {
+	log.debug(">>> Entering LZW()");
     }
 
     /**
@@ -55,6 +59,7 @@ public final class LZW {
      * list if the input is null or empty.
      */
     public static List<Integer> compress(String uncompressed) {
+		log.debug(">>> Entering compress(uncompressed={})", uncompressed);
         if (uncompressed == null || uncompressed.isEmpty()) {
             return new ArrayList<>();
         }
@@ -62,12 +67,15 @@ public final class LZW {
         // Initialize dictionary with single characters (ASCII 0-255)
         int dictSize = 256;
         Map<String, Integer> dictionary = new HashMap<>();
+		log.debug("compress(uncompressed={}): dictionary → {}", uncompressed, dictionary);
         for (int i = 0; i < dictSize; i++) {
             dictionary.put("" + (char) i, i);
         }
 
         String w = "";
+		log.debug("compress(uncompressed={}): w → {}", uncompressed, w);
         List<Integer> result = new ArrayList<>();
+		log.debug("compress(uncompressed={}): result → {}", uncompressed, result);
         for (char c : uncompressed.toCharArray()) {
             String wc = w + c;
             if (dictionary.containsKey(wc)) {
@@ -85,6 +93,7 @@ public final class LZW {
 
         // Output the code for the last remaining string
         result.add(dictionary.get(w));
+		log.debug("<<< Exiting compress(uncompressed={})", uncompressed);
         return result;
     }
 
@@ -97,6 +106,7 @@ public final class LZW {
      * input is null or empty.
      */
     public static String decompress(List<Integer> compressed) {
+		log.debug(">>> Entering decompress(compressed={})", compressed);
         if (compressed == null || compressed.isEmpty()) {
             return "";
         }
@@ -104,13 +114,16 @@ public final class LZW {
         // Initialize dictionary with single characters (ASCII 0-255)
         int dictSize = 256;
         Map<Integer, String> dictionary = new HashMap<>();
+		log.debug("decompress(compressed={}): dictionary → {}", compressed, dictionary);
         for (int i = 0; i < dictSize; i++) {
             dictionary.put(i, "" + (char) i);
         }
 
         // Decompress the first code
         String w = "" + (char) (int) compressed.removeFirst();
+		log.debug("decompress(compressed={}): w → {}", compressed, w);
         StringBuilder result = new StringBuilder(w);
+		log.debug("decompress(compressed={}): result → {}", compressed, result);
 
         for (int k : compressed) {
             String entry;
@@ -118,9 +131,11 @@ public final class LZW {
                 // The code is in the dictionary
                 entry = dictionary.get(k);
             } else if (k == dictSize) {
+				log.debug("decompress(compressed={}): entry → {}", compressed, entry);
                 // Special case for sequences like "ababab"
                 entry = w + w.charAt(0);
             } else {
+				log.warn("Throwing IllegalArgumentException from decompress(compressed={})", compressed);
                 throw new IllegalArgumentException("Bad compressed k: " + k);
             }
 
@@ -131,6 +146,7 @@ public final class LZW {
 
             w = entry;
         }
+		log.debug("<<< Exiting decompress(compressed={})", compressed);
         return result.toString();
     }
 }

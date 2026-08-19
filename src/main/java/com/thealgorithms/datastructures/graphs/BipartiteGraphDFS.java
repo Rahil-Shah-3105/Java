@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.graphs;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to check if a given undirected graph is bipartite using Depth-First Search (DFS).
@@ -12,6 +14,7 @@ import java.util.Arrays;
  * that no two adjacent vertices have the same color, the graph is bipartite.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(BipartiteGraphDFS.class);
  * Input (Adjacency Matrix):
  * {{0, 1, 0, 1},
  *  {1, 0, 1, 0},
@@ -30,6 +33,7 @@ import java.util.Arrays;
  */
 public final class BipartiteGraphDFS {
     private BipartiteGraphDFS() {
+	log.debug(">>> Entering BipartiteGraphDFS()");
     }
 
     /**
@@ -45,6 +49,7 @@ public final class BipartiteGraphDFS {
      * @return      True if the graph (or component of the graph) is bipartite, otherwise false
      */
     private static boolean bipartite(int v, ArrayList<ArrayList<Integer>> adj, int[] color, int node) {
+		log.debug(">>> Entering bipartite(v={},adj={},color={},node={})", v, adj, color, node);
         if (color[node] == -1) {
             color[node] = 1;
         }
@@ -58,6 +63,7 @@ public final class BipartiteGraphDFS {
                 return false;
             }
         }
+		log.debug("<<< Exiting bipartite(v={},adj={},color={},node={})", v, adj, color, node);
         return true;
     }
 
@@ -69,6 +75,7 @@ public final class BipartiteGraphDFS {
      * @return    True if the graph is bipartite, otherwise false
      */
     public static boolean isBipartite(int v, ArrayList<ArrayList<Integer>> adj) {
+		log.debug(">>> Entering isBipartite(v={},adj={})", v, adj);
         int[] color = new int[v + 1];
         Arrays.fill(color, -1);
         for (int i = 0; i < v; i++) {
@@ -78,6 +85,7 @@ public final class BipartiteGraphDFS {
                 }
             }
         }
+		log.debug("<<< Exiting isBipartite(v={},adj={})", v, adj);
         return true;
     }
 }

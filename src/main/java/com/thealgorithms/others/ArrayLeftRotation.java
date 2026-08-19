@@ -1,4 +1,6 @@
 package com.thealgorithms.others;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Provides a method to perform a left rotation on an array.
@@ -8,7 +10,9 @@ package com.thealgorithms.others;
  * @author sangin-lee
  */
 public final class ArrayLeftRotation {
+	private static final Logger log = LoggerFactory.getLogger(ArrayLeftRotation.class);
     private ArrayLeftRotation() {
+	log.debug(">>> Entering ArrayLeftRotation()");
     }
 
     /**
@@ -19,6 +23,7 @@ public final class ArrayLeftRotation {
      * @return a new array containing the elements of the input array rotated to the left
      */
     public static int[] rotateLeft(int[] arr, int n) {
+		log.debug(">>> Entering rotateLeft(arr={},n={})", arr, n);
         int size = arr.length;
 
         // Handle cases where array is empty or rotation count is zero
@@ -39,6 +44,7 @@ public final class ArrayLeftRotation {
             rotated[i] = arr[(i + n) % size];
         }
 
+		log.debug("<<< Exiting rotateLeft(arr={},n={})", arr, n);
         return rotated;
     }
 }

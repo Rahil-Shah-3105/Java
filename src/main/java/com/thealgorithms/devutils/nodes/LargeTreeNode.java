@@ -1,6 +1,8 @@
 package com.thealgorithms.devutils.nodes;
 
 import java.util.Collection;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * {@link TreeNode} extension that holds a {@link Collection} of references to
@@ -11,6 +13,7 @@ import java.util.Collection;
  * @author <a href="https://github.com/aitorfi">aitorfi</a>
  */
 public class LargeTreeNode<E> extends TreeNode<E> {
+private static final Logger log = LoggerFactory.getLogger(LargeTreeNode.class);
 
     /**
      * {@link Collection} that holds the Nodes' child nodes.
@@ -22,6 +25,8 @@ public class LargeTreeNode<E> extends TreeNode<E> {
      */
     public LargeTreeNode() {
         super();
+		log.debug(">>> Entering LargeTreeNode()");
+		log.debug("<<< Exiting LargeTreeNode()");
     }
 
     /**
@@ -64,14 +69,20 @@ public class LargeTreeNode<E> extends TreeNode<E> {
      */
     @Override
     public boolean isLeafNode() {
+		log.debug(">>> Entering isLeafNode()");
+		log.debug("<<< Exiting isLeafNode()");
         return (childNodes == null || childNodes.isEmpty());
     }
 
     public Collection<LargeTreeNode<E>> getChildNodes() {
+		log.debug(">>> Entering getChildNodes()");
+		log.debug("<<< Exiting getChildNodes()");
         return childNodes;
     }
 
     public void setChildNodes(Collection<LargeTreeNode<E>> childNodes) {
+		log.debug(">>> Entering setChildNodes(childNodes={})", childNodes);
         this.childNodes = childNodes;
+		log.debug("<<< Exiting setChildNodes(childNodes={})", childNodes);
     }
 }

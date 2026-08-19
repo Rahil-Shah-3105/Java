@@ -1,6 +1,8 @@
 package com.thealgorithms.ciphers;
 
 import java.util.Objects;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Columnar Transposition Cipher Encryption and Decryption.
@@ -8,7 +10,9 @@ import java.util.Objects;
  * @author <a href="https://github.com/freitzzz">freitzzz</a>
  */
 public final class ColumnarTranspositionCipher {
+	private static final Logger log = LoggerFactory.getLogger(ColumnarTranspositionCipher.class);
     private ColumnarTranspositionCipher() {
+	log.debug(">>> Entering ColumnarTranspositionCipher()");
     }
 
     private static String keyword;
@@ -28,16 +32,21 @@ public final class ColumnarTranspositionCipher {
      * Cipher Rule
      */
     public static String encrypt(final String word, final String keyword) {
+		log.debug(">>> Entering encrypt(word={},keyword={})", word, keyword);
         ColumnarTranspositionCipher.keyword = keyword;
         abecedariumBuilder();
+		log.debug("encrypt(word={},keyword={}): ColumnarTranspositionCipher.keyword → {}", word, keyword, ColumnarTranspositionCipher.keyword);
         table = tableBuilder(word);
         Object[][] sortedTable = sortTable(table);
+		log.debug("encrypt(word={},keyword={}): table → {}", word, keyword, table);
         StringBuilder wordEncrypted = new StringBuilder();
+		log.debug("encrypt(word={},keyword={}): wordEncrypted → {}", word, keyword, wordEncrypted);
         for (int i = 0; i < sortedTable[0].length; i++) {
             for (int j = 1; j < sortedTable.length; j++) {
                 wordEncrypted.append(sortedTable[j][i]);
             }
         }
+		log.debug("<<< Exiting encrypt(word={},keyword={})", word, keyword);
         return wordEncrypted.toString();
     }
 
@@ -74,12 +83,15 @@ public final class ColumnarTranspositionCipher {
      * Transposition Cipher Rule
      */
     public static String decrypt() {
+		log.debug(">>> Entering decrypt()");
         StringBuilder wordDecrypted = new StringBuilder();
         for (int i = 1; i < table.length; i++) {
+			log.debug("decrypt(): wordDecrypted → {}", wordDecrypted);
             for (Object item : table[i]) {
                 wordDecrypted.append(item);
             }
         }
+		log.debug("<<< Exiting decrypt()");
         return wordDecrypted.toString().replaceAll(ENCRYPTION_FIELD, "");
     }
 
@@ -91,6 +103,7 @@ public final class ColumnarTranspositionCipher {
      * columns
      */
     private static Object[][] tableBuilder(String word) {
+		log.debug(">>> Entering tableBuilder(word={})", word);
         Object[][] table = new Object[numberOfRows(word) + 1][keyword.length()];
         char[] wordInChars = word.toCharArray();
         // Fills in the respective numbers for the column
@@ -106,6 +119,7 @@ public final class ColumnarTranspositionCipher {
                 }
             }
         }
+		log.debug("<<< Exiting tableBuilder(word={})", word);
         return table;
     }
 
@@ -117,9 +131,11 @@ public final class ColumnarTranspositionCipher {
      * order to respect the Columnar Transposition Cipher Rule.
      */
     private static int numberOfRows(String word) {
+		log.debug(">>> Entering numberOfRows(word={})", word);
         if (word.length() % keyword.length() != 0) {
             return (word.length() / keyword.length()) + 1;
         } else {
+			log.debug("<<< Exiting numberOfRows(word={})", word);
             return word.length() / keyword.length();
         }
     }
@@ -128,11 +144,14 @@ public final class ColumnarTranspositionCipher {
      * @return charValues
      */
     private static Object[] findElements() {
+		log.debug(">>> Entering findElements()");
         Object[] charValues = new Object[keyword.length()];
         for (int i = 0; i < charValues.length; i++) {
             int charValueIndex = abecedarium.indexOf(keyword.charAt(i));
+			log.debug("findElements(): charValueIndex → {}", charValueIndex);
             charValues[i] = charValueIndex > -1 ? charValueIndex : null;
         }
+		log.debug("<<< Exiting findElements()");
         return charValues;
     }
 
@@ -140,6 +159,7 @@ public final class ColumnarTranspositionCipher {
      * @return tableSorted
      */
     private static Object[][] sortTable(Object[][] table) {
+		log.debug(">>> Entering sortTable(table={})", table);
         Object[][] tableSorted = new Object[table.length][table[0].length];
         for (int i = 0; i < tableSorted.length; i++) {
             System.arraycopy(table[i], 0, tableSorted[i], 0, tableSorted[i].length);
@@ -152,6 +172,7 @@ public final class ColumnarTranspositionCipher {
                 }
             }
         }
+		log.debug("<<< Exiting sortTable(table={})", table);
         return tableSorted;
     }
 
@@ -159,28 +180,36 @@ public final class ColumnarTranspositionCipher {
      * @return columnArray
      */
     private static Object[] getColumn(Object[][] table, int rows, int column) {
+		log.debug(">>> Entering getColumn(table={},rows={},column={})", table, rows, column);
         Object[] columnArray = new Object[rows];
         for (int i = 0; i < rows; i++) {
             columnArray[i] = table[i][column];
         }
+		log.debug("<<< Exiting getColumn(table={},rows={},column={})", table, rows, column);
         return columnArray;
     }
 
     private static void switchColumns(Object[][] table, int firstColumnIndex, int secondColumnIndex, Object[] columnToSwitch) {
+		log.debug(">>> Entering switchColumns(table={},firstColumnIndex={},secondColumnIndex={},columnToSwitch={})", table, firstColumnIndex, secondColumnIndex, columnToSwitch);
         for (int i = 0; i < table.length; i++) {
             table[i][secondColumnIndex] = table[i][firstColumnIndex];
             table[i][firstColumnIndex] = columnToSwitch[i];
         }
+		log.debug("<<< Exiting switchColumns(table={},firstColumnIndex={},secondColumnIndex={},columnToSwitch={})", table, firstColumnIndex, secondColumnIndex, columnToSwitch);
     }
 
     /**
      * Creates an abecedarium with all available ascii values.
      */
     private static void abecedariumBuilder() {
+		log.debug(">>> Entering abecedariumBuilder()");
         StringBuilder t = new StringBuilder();
         for (int i = 0; i < 256; i++) {
+			log.debug("abecedariumBuilder(): t → {}", t);
             t.append((char) i);
         }
         abecedarium = t.toString();
+		log.debug("abecedariumBuilder(): abecedarium → {}", abecedarium);
+		log.debug("<<< Exiting abecedariumBuilder()");
     }
 }

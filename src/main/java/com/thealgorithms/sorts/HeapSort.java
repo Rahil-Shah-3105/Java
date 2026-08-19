@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Heap Sort algorithm implementation.
@@ -17,6 +19,7 @@ package com.thealgorithms.sorts;
  * @see SortAlgorithm
  */
 public class HeapSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(HeapSort.class);
 
     /**
      * For simplicity, we are considering the heap root index as 1 instead of 0.
@@ -26,6 +29,7 @@ public class HeapSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         int n = array.length;
         heapify(array, n);
         while (n > 1) {
@@ -33,16 +37,20 @@ public class HeapSort implements SortAlgorithm {
             n--;
             siftDown(array, 1, n);
         }
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
     private <T extends Comparable<T>> void heapify(final T[] array, final int n) {
+		log.debug(">>> Entering heapify(array={},n={})", array, n);
         for (int k = n / 2; k >= 1; k--) {
             siftDown(array, k, n);
         }
+		log.debug("<<< Exiting heapify(array={},n={})", array, n);
     }
 
     private <T extends Comparable<T>> void siftDown(final T[] array, int k, final int n) {
+		log.debug(">>> Entering siftDown(array={},k={},n={})", array, k, n);
         while (2 * k <= n) {
             int j = 2 * k;
             if (j < n && SortUtils.less(array[j - 1], array[j])) {
@@ -54,5 +62,6 @@ public class HeapSort implements SortAlgorithm {
             SortUtils.swap(array, k - 1, j - 1);
             k = j;
         }
+		log.debug("<<< Exiting siftDown(array={},k={},n={})", array, k, n);
     }
 }

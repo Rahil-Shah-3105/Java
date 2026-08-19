@@ -2,10 +2,13 @@ package com.thealgorithms.conversions;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Converts text to the NATO phonetic alphabet.
  * Examples:
+private static final Logger log = LoggerFactory.getLogger(PhoneticAlphabetConverter.class);
  * "ABC" -> "Alpha Bravo Charlie"
  * "Hello" -> "Hotel Echo Lima Lima Oscar"
  * "123" -> "One Two Three"
@@ -15,6 +18,7 @@ import java.util.Map;
  */
 public final class PhoneticAlphabetConverter {
     private PhoneticAlphabetConverter() {
+	log.debug(">>> Entering PhoneticAlphabetConverter()");
     }
 
     private static final Map<Character, String> PHONETIC_MAP = new HashMap<>();
@@ -72,13 +76,16 @@ public final class PhoneticAlphabetConverter {
      * @return the NATO phonetic alphabet
      */
     public static String textToPhonetic(String text) {
+		log.debug(">>> Entering textToPhonetic(text={})", text);
         StringBuilder phonetic = new StringBuilder();
         for (char c : text.toUpperCase().toCharArray()) {
+			log.debug("textToPhonetic(text={}): phonetic → {}", text, phonetic);
             if (Character.isWhitespace(c)) {
                 continue;
             }
             phonetic.append(PHONETIC_MAP.getOrDefault(c, String.valueOf(c))).append(" ");
         }
+		log.debug("<<< Exiting textToPhonetic(text={})", text);
         return phonetic.toString().trim();
     }
 }

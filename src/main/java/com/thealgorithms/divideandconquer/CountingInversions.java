@@ -1,4 +1,6 @@
 package com.thealgorithms.divideandconquer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for counting the number of inversions in an array.
@@ -11,6 +13,7 @@ package com.thealgorithms.divideandconquer;
  * Space Complexity: O(n) (due to temporary arrays during merge step)
  *
  * <p>Applications:
+private static final Logger log = LoggerFactory.getLogger(CountingInversions.class);
  * - Used in algorithms related to sorting and permutation analysis.
  * - Helps in determining how far an array is from being sorted.
  * - Applicable in bioinformatics and signal processing.
@@ -22,6 +25,7 @@ package com.thealgorithms.divideandconquer;
  */
 public final class CountingInversions {
     private CountingInversions() {
+	log.debug(">>> Entering CountingInversions()");
     }
 
     /**
@@ -31,6 +35,8 @@ public final class CountingInversions {
      * @return The total number of inversions in the array.
      */
     public static int countInversions(int[] arr) {
+		log.debug(">>> Entering countInversions(arr={})", arr);
+		log.debug("<<< Exiting countInversions(arr={})", arr);
         return mergeSortAndCount(arr, 0, arr.length - 1);
     }
 
@@ -44,16 +50,19 @@ public final class CountingInversions {
      * @return The number of inversions within the segment [left, right].
      */
     private static int mergeSortAndCount(int[] arr, int left, int right) {
+		log.debug(">>> Entering mergeSortAndCount(arr={},left={},right={})", arr, left, right);
         if (left >= right) {
             return 0;
         }
 
         int mid = left + (right - left) / 2;
+		log.debug("mergeSortAndCount(arr={},left={},right={}): mid → {}", arr, left, right, mid);
         int inversions = 0;
 
         inversions += mergeSortAndCount(arr, left, mid);
         inversions += mergeSortAndCount(arr, mid + 1, right);
         inversions += mergeAndCount(arr, left, mid, right);
+		log.debug("<<< Exiting mergeSortAndCount(arr={},left={},right={})", arr, left, right);
         return inversions;
     }
 
@@ -69,6 +78,7 @@ public final class CountingInversions {
      * @return The number of cross-inversions between the two subarrays.
      */
     private static int mergeAndCount(int[] arr, int left, int mid, int right) {
+		log.debug(">>> Entering mergeAndCount(arr={},left={},mid={},right={})", arr, left, mid, right);
         int[] leftArr = new int[mid - left + 1];
         int[] rightArr = new int[right - mid];
 
@@ -96,6 +106,7 @@ public final class CountingInversions {
             arr[k++] = rightArr[j++];
         }
 
+		log.debug("<<< Exiting mergeAndCount(arr={},left={},mid={},right={})", arr, left, mid, right);
         return inversions;
     }
 }

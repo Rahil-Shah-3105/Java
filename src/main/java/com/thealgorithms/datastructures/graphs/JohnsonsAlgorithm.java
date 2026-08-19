@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.graphs;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements Johnson's algorithm for finding all-pairs shortest paths in a weighted,
@@ -20,10 +22,12 @@ import java.util.List;
  * For more information, please visit {@link https://en.wikipedia.org/wiki/Johnson%27s_algorithm}
  */
 public final class JohnsonsAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(JohnsonsAlgorithm.class);
 
     private static final double INF = Double.POSITIVE_INFINITY;
 
     private JohnsonsAlgorithm() {
+	log.debug(">>> Entering JohnsonsAlgorithm()");
     }
 
     /**
@@ -38,6 +42,7 @@ public final class JohnsonsAlgorithm {
      * @return A 2D array representing the shortest distances between all pairs of vertices.
      */
     public static double[][] johnsonAlgorithm(double[][] graph) {
+		log.debug(">>> Entering johnsonAlgorithm(graph={})", graph);
         int numVertices = graph.length;
         double[][] edges = convertToEdgeList(graph);
 
@@ -50,6 +55,7 @@ public final class JohnsonsAlgorithm {
             shortestDistances[source] = dijkstra(reweightedGraph, source, modifiedWeights);
         }
 
+		log.debug("<<< Exiting johnsonAlgorithm(graph={})", graph);
         return shortestDistances;
     }
 
@@ -60,6 +66,7 @@ public final class JohnsonsAlgorithm {
      * @return An array of edges, where each edge is represented as [from, to, weight].
      */
     public static double[][] convertToEdgeList(double[][] graph) {
+		log.debug(">>> Entering convertToEdgeList(graph={})", graph);
         int numVertices = graph.length;
         List<double[]> edgeList = new ArrayList<>();
 
@@ -72,6 +79,7 @@ public final class JohnsonsAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting convertToEdgeList(graph={})", graph);
         return edgeList.toArray(new double[0][]);
     }
 
@@ -84,6 +92,7 @@ public final class JohnsonsAlgorithm {
      * @return An array of modified weights for each vertex.
      */
     private static double[] bellmanFord(double[][] edges, int numVertices) {
+		log.debug(">>> Entering bellmanFord(edges={},numVertices={})", edges, numVertices);
         double[] dist = new double[numVertices + 1];
         Arrays.fill(dist, INF);
         dist[numVertices] = 0;
@@ -98,7 +107,9 @@ public final class JohnsonsAlgorithm {
         for (int i = 0; i < numVertices; i++) {
             for (double[] edge : allEdges) {
                 int u = (int) edge[0];
+				log.debug("bellmanFord(edges={},numVertices={}): u → {}", edges, numVertices, u);
                 int v = (int) edge[1];
+				log.debug("bellmanFord(edges={},numVertices={}): v → {}", edges, numVertices, v);
                 double weight = edge[2];
                 if (dist[u] != INF && dist[u] + weight < dist[v]) {
                     dist[v] = dist[u] + weight;
@@ -112,10 +123,12 @@ public final class JohnsonsAlgorithm {
             int v = (int) edge[1];
             double weight = edge[2];
             if (dist[u] + weight < dist[v]) {
+				log.warn("Throwing IllegalArgumentException from bellmanFord(edges={},numVertices={})", edges, numVertices);
                 throw new IllegalArgumentException("Graph contains a negative weight cycle");
             }
         }
 
+		log.debug("<<< Exiting bellmanFord(edges={},numVertices={})", edges, numVertices);
         return Arrays.copyOf(dist, numVertices);
     }
 
@@ -127,6 +140,7 @@ public final class JohnsonsAlgorithm {
      * @return The reweighted graph.
      */
     public static double[][] reweightGraph(double[][] graph, double[] modifiedWeights) {
+		log.debug(">>> Entering reweightGraph(graph={},modifiedWeights={})", graph, modifiedWeights);
         int numVertices = graph.length;
         double[][] reweightedGraph = new double[numVertices][numVertices];
 
@@ -139,6 +153,7 @@ public final class JohnsonsAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting reweightGraph(graph={},modifiedWeights={})", graph, modifiedWeights);
         return reweightedGraph;
     }
 
@@ -151,6 +166,7 @@ public final class JohnsonsAlgorithm {
      * @return An array of shortest distances from the source to all other vertices.
      */
     public static double[] dijkstra(double[][] reweightedGraph, int source, double[] modifiedWeights) {
+		log.debug(">>> Entering dijkstra(reweightedGraph={},source={},modifiedWeights={})", reweightedGraph, source, modifiedWeights);
         int numVertices = reweightedGraph.length;
         double[] dist = new double[numVertices];
         boolean[] visited = new boolean[numVertices];
@@ -158,7 +174,9 @@ public final class JohnsonsAlgorithm {
         dist[source] = 0;
 
         for (int count = 0; count < numVertices - 1; count++) {
+			log.debug("dijkstra(reweightedGraph={},source={},modifiedWeights={}): count → {}", reweightedGraph, source, modifiedWeights, count);
             int u = minDistance(dist, visited);
+			log.debug("dijkstra(reweightedGraph={},source={},modifiedWeights={}): u → {}", reweightedGraph, source, modifiedWeights, u);
             visited[u] = true;
 
             for (int v = 0; v < numVertices; v++) {
@@ -175,6 +193,7 @@ public final class JohnsonsAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting dijkstra(reweightedGraph={},source={},modifiedWeights={})", reweightedGraph, source, modifiedWeights);
         return dist;
     }
 
@@ -187,14 +206,18 @@ public final class JohnsonsAlgorithm {
      * @return The index of the vertex with minimum distance.
      */
     public static int minDistance(double[] dist, boolean[] visited) {
+		log.debug(">>> Entering minDistance(dist={},visited={})", dist, visited);
         double min = INF;
         int minIndex = -1;
+		log.debug("minDistance(dist={},visited={}): minIndex → {}", dist, visited, minIndex);
+		log.debug("minDistance(dist={},visited={}): min → {}", dist, visited, min);
         for (int v = 0; v < dist.length; v++) {
             if (!visited[v] && dist[v] <= min) {
                 min = dist[v];
                 minIndex = v;
             }
         }
+		log.debug("<<< Exiting minDistance(dist={},visited={})", dist, visited);
         return minIndex;
     }
 }

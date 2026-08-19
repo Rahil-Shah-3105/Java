@@ -3,6 +3,8 @@ package com.thealgorithms.ciphers;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A simple implementation of the XOR cipher that allows both encryption and decryption
@@ -11,6 +13,7 @@ import java.util.HexFormat;
  * if necessary).
  *
  * Usage:
+private static final Logger log = LoggerFactory.getLogger(XORCipher.class);
  * - Encryption: Converts plaintext into a hexadecimal-encoded ciphertext.
  * - Decryption: Converts the hexadecimal ciphertext back into plaintext.
  *
@@ -35,6 +38,7 @@ public final class XORCipher {
     private static final Charset CS_DEFAULT = StandardCharsets.UTF_8;
 
     private XORCipher() {
+	log.debug(">>> Entering XORCipher()");
     }
 
     /**
@@ -46,10 +50,12 @@ public final class XORCipher {
      * @return A new byte array containing the XOR result.
      */
     public static byte[] xor(final byte[] inputBytes, final byte[] keyBytes) {
+		log.debug(">>> Entering xor(inputBytes={},keyBytes={})", inputBytes, keyBytes);
         byte[] outputBytes = new byte[inputBytes.length];
         for (int i = 0; i < inputBytes.length; ++i) {
             outputBytes[i] = (byte) (inputBytes[i] ^ keyBytes[i % keyBytes.length]);
         }
+		log.debug("<<< Exiting xor(inputBytes={},keyBytes={})", inputBytes, keyBytes);
         return outputBytes;
     }
 
@@ -63,13 +69,16 @@ public final class XORCipher {
      * @return A hexadecimal string representing the encrypted text.
      */
     public static String encrypt(final String plainText, final String key) {
+		log.debug(">>> Entering encrypt(plainText={},key={})", plainText, key);
         if (key.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from encrypt(plainText={},key={})", plainText, key);
             throw new IllegalArgumentException("Key must not be empty");
         }
 
         byte[] plainTextBytes = plainText.getBytes(CS_DEFAULT);
         byte[] keyBytes = key.getBytes(CS_DEFAULT);
         byte[] xorResult = xor(plainTextBytes, keyBytes);
+		log.debug("<<< Exiting encrypt(plainText={},key={})", plainText, key);
         return HexFormat.of().formatHex(xorResult);
     }
 
@@ -83,13 +92,16 @@ public final class XORCipher {
      * @return The decrypted plaintext.
      */
     public static String decrypt(final String cipherText, final String key) {
+		log.debug(">>> Entering decrypt(cipherText={},key={})", cipherText, key);
         if (key.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from decrypt(cipherText={},key={})", cipherText, key);
             throw new IllegalArgumentException("Key must not be empty");
         }
 
         byte[] cipherBytes = HexFormat.of().parseHex(cipherText);
         byte[] keyBytes = key.getBytes(CS_DEFAULT);
         byte[] xorResult = xor(cipherBytes, keyBytes);
+		log.debug("<<< Exiting decrypt(cipherText={},key={})", cipherText, key);
         return new String(xorResult, CS_DEFAULT);
     }
 }

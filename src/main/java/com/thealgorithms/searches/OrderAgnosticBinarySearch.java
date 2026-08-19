@@ -1,4 +1,6 @@
 package com.thealgorithms.searches;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // URL: https://www.geeksforgeeks.org/order-agnostic-binary-search/
 
@@ -12,16 +14,20 @@ package com.thealgorithms.searches;
  */
 
 public final class OrderAgnosticBinarySearch {
+	private static final Logger log = LoggerFactory.getLogger(OrderAgnosticBinarySearch.class);
     private OrderAgnosticBinarySearch() {
+	log.debug(">>> Entering OrderAgnosticBinarySearch()");
     }
 
     static int binSearchAlgo(int[] arr, int start, int end, int target) {
+	log.debug(">>> Entering binSearchAlgo(arr={},start={},end={},target={})", arr, start, end, target);
 
         // Checking whether the given array is ascending order
         boolean ascOrd = arr[start] < arr[end];
 
         while (start <= end) {
             int middle = start + (end - start) / 2;
+			log.debug("binSearchAlgo(arr={},start={},end={},target={}): middle → {}", arr, start, end, target, middle);
 
             // Check if the desired element is present at the middle position
             if (arr[middle] == target) {
@@ -33,6 +39,7 @@ public final class OrderAgnosticBinarySearch {
                     start = middle + 1;
                 } else {
                     end = middle - 1;
+					log.debug("binSearchAlgo(arr={},start={},end={},target={}): end → {}", arr, start, end, target, end);
                 }
             } else {
                 // Descending order
@@ -44,6 +51,7 @@ public final class OrderAgnosticBinarySearch {
             }
         }
         // Element is not present
+		log.debug("<<< Exiting binSearchAlgo(arr={},start={},end={},target={})", arr, start, end, target);
         return -1;
     }
 }

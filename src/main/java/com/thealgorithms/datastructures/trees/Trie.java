@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.trees;
 
 import java.util.HashMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Represents a Trie Node that stores a character and pointers to its children.
@@ -8,6 +10,7 @@ import java.util.HashMap;
  * Each node also has a boolean value to indicate if it is the end of a word.
  */
 class TrieNode {
+	private static final Logger log = LoggerFactory.getLogger(Trie.class);
     char value;
     HashMap<Character, TrieNode> child;
     boolean end;
@@ -17,9 +20,12 @@ class TrieNode {
      * and set end to false.
      */
     TrieNode(char value) {
+		log.debug(">>> Entering TrieNode(value={})", value);
         this.value = value;
+		log.debug("TrieNode(value={}): this.value → {}", value, this.value);
         this.child = new HashMap<>();
         this.end = false;
+		log.debug("<<< Exiting TrieNode(value={})", value);
     }
 }
 
@@ -50,7 +56,9 @@ public class Trie {
      * The root node is created but doesn't represent any character.
      */
     public Trie() {
+		log.debug(">>> Entering Trie()");
         root = new TrieNode(ROOT_NODE_VALUE);
+		log.debug("<<< Exiting Trie()");
     }
 
     /**
@@ -62,9 +70,12 @@ public class Trie {
      * @param word The word to be inserted into the Trie.
      */
     public void insert(String word) {
+		log.debug(">>> Entering insert(word={})", word);
         TrieNode currentNode = root;
         for (int i = 0; i < word.length(); i++) {
+			log.debug("insert(word={}): currentNode → {}", word, currentNode);
             TrieNode node = currentNode.child.getOrDefault(word.charAt(i), null);
+			log.debug("insert(word={}): node → {}", word, node);
 
             if (node == null) {
                 node = new TrieNode(word.charAt(i));
@@ -74,6 +85,8 @@ public class Trie {
         }
 
         currentNode.end = true;
+		log.debug("insert(word={}): currentNode.end → {}", word, currentNode.end);
+		log.debug("<<< Exiting insert(word={})", word);
     }
 
     /**
@@ -87,9 +100,12 @@ public class Trie {
      * @return true if the word exists in the Trie, false otherwise.
      */
     public boolean search(String word) {
+		log.debug(">>> Entering search(word={})", word);
         TrieNode currentNode = root;
         for (int i = 0; i < word.length(); i++) {
+			log.debug("search(word={}): currentNode → {}", word, currentNode);
             TrieNode node = currentNode.child.getOrDefault(word.charAt(i), null);
+			log.debug("search(word={}): node → {}", word, node);
 
             if (node == null) {
                 return false;
@@ -97,6 +113,7 @@ public class Trie {
             currentNode = node;
         }
 
+		log.debug("<<< Exiting search(word={})", word);
         return currentNode.end;
     }
 
@@ -112,9 +129,12 @@ public class Trie {
      * @return true if the word was found and deleted, false if it was not found.
      */
     public boolean delete(String word) {
+		log.debug(">>> Entering delete(word={})", word);
         TrieNode currentNode = root;
         for (int i = 0; i < word.length(); i++) {
+			log.debug("delete(word={}): currentNode → {}", word, currentNode);
             TrieNode node = currentNode.child.getOrDefault(word.charAt(i), null);
+			log.debug("delete(word={}): node → {}", word, node);
             if (node == null) {
                 return false;
             }
@@ -124,6 +144,8 @@ public class Trie {
 
         if (currentNode.end) {
             currentNode.end = false;
+			log.debug("delete(word={}): currentNode.end → {}", word, currentNode.end);
+		log.debug("<<< Exiting delete(word={})", word);
             return true;
         }
 
@@ -138,6 +160,7 @@ public class Trie {
      * @return count of words
      */
     public int countWords() {
+		log.debug(">>> Entering countWords()");
         return countWords(root);
     }
 
@@ -165,10 +188,13 @@ public class Trie {
      * @return true / false depending on the prefix if exists in the Trie
      */
     public boolean startsWithPrefix(String prefix) {
+		log.debug(">>> Entering startsWithPrefix(prefix={})", prefix);
         TrieNode currentNode = root;
 
+		log.debug("startsWithPrefix(prefix={}): currentNode → {}", prefix, currentNode);
         for (int i = 0; i < prefix.length(); i++) {
             TrieNode node = currentNode.child.getOrDefault(prefix.charAt(i), null);
+			log.debug("startsWithPrefix(prefix={}): node → {}", prefix, node);
             if (node == null) {
                 return false;
             }
@@ -176,6 +202,7 @@ public class Trie {
             currentNode = node;
         }
 
+		log.debug("<<< Exiting startsWithPrefix(prefix={})", prefix);
         return true;
     }
 
@@ -186,10 +213,13 @@ public class Trie {
      * @return count of words
      */
     public int countWordsWithPrefix(String prefix) {
+		log.debug(">>> Entering countWordsWithPrefix(prefix={})", prefix);
         TrieNode currentNode = root;
 
+		log.debug("countWordsWithPrefix(prefix={}): currentNode → {}", prefix, currentNode);
         for (int i = 0; i < prefix.length(); i++) {
             TrieNode node = currentNode.child.getOrDefault(prefix.charAt(i), null);
+			log.debug("countWordsWithPrefix(prefix={}): node → {}", prefix, node);
             if (node == null) {
                 return 0;
             }
@@ -197,6 +227,7 @@ public class Trie {
             currentNode = node;
         }
 
+		log.debug("<<< Exiting countWordsWithPrefix(prefix={})", prefix);
         return countWords(currentNode);
     }
 }

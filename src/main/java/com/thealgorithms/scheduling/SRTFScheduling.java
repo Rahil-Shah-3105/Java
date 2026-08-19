@@ -3,6 +3,8 @@ package com.thealgorithms.scheduling;
 import com.thealgorithms.devutils.entities.ProcessDetails;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of Shortest Remaining Time First Scheduling Algorithm.
@@ -17,6 +19,7 @@ import java.util.List;
  * More information you can find here -> https://en.wikipedia.org/wiki/Shortest_remaining_time
  */
 public class SRTFScheduling {
+	private static final Logger log = LoggerFactory.getLogger(SRTFScheduling.class);
     protected List<ProcessDetails> processes;
     protected List<String> ready;
 
@@ -25,15 +28,20 @@ public class SRTFScheduling {
      * @param processes ArrayList of ProcessDetails given as input
      */
     public SRTFScheduling(ArrayList<ProcessDetails> processes) {
+		log.debug(">>> Entering SRTFScheduling(processes={})", processes);
         this.processes = new ArrayList<>();
         ready = new ArrayList<>();
         this.processes = processes;
+		log.debug("<<< Exiting SRTFScheduling(processes={})", processes);
     }
 
     public void evaluateScheduling() {
+		log.debug(">>> Entering evaluateScheduling()");
         int time = 0;
         int cr = 0; // cr=current running process, time= units of time
+		log.debug("evaluateScheduling(): cr → {}", cr);
         int n = processes.size();
+		log.debug("evaluateScheduling(): n → {}", n);
         int[] remainingTime = new int[n];
 
         /* calculating remaining time of every process and total units of time */
@@ -66,5 +74,6 @@ public class SRTFScheduling {
             ready.add(processes.get(cr).getProcessId());
             remainingTime[cr]--;
         }
+		log.debug("<<< Exiting evaluateScheduling()");
     }
 }

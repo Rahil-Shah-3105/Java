@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author Varun Upadhyay (https://github.com/varunu28)
@@ -6,6 +8,7 @@ package com.thealgorithms.sorts;
  * @see SortAlgorithm
  */
 class BubbleSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(BubbleSort.class);
 
     /**
      * Implements generic bubble sort algorithm.
@@ -23,8 +26,10 @@ class BubbleSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         for (int i = 1, size = array.length; i < size; ++i) {
             boolean swapped = false;
+			log.debug("sort(array={}): swapped → {}", array, swapped);
             for (int j = 0; j < size - i; ++j) {
                 if (SortUtils.greater(array[j], array[j + 1])) {
                     SortUtils.swap(array, j, j + 1);
@@ -35,6 +40,7 @@ class BubbleSort implements SortAlgorithm {
                 break;
             }
         }
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 }

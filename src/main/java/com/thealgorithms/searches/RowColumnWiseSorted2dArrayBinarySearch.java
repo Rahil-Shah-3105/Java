@@ -1,6 +1,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.MatrixSearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The search is for any array which is sorted row and column-wise too. For ex :
@@ -21,18 +23,23 @@ import com.thealgorithms.devutils.searches.MatrixSearchAlgorithm;
  * {-1, -1} will be returned.
  */
 public class RowColumnWiseSorted2dArrayBinarySearch implements MatrixSearchAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(RowColumnWiseSorted2dArrayBinarySearch.class);
 
     @Override
     public <T extends Comparable<T>> int[] find(T[][] matrix, T key) {
+		log.debug(">>> Entering find(matrix={},key={})", matrix, key);
+		log.debug("<<< Exiting find(matrix={},key={})", matrix, key);
         return search(matrix, key);
     }
 
     public static <T extends Comparable<T>> int[] search(T[][] matrix, T target) {
+		log.debug(">>> Entering search(matrix={},target={})", matrix, target);
         int rowPointer = 0; // The pointer at 0th row
         int colPointer = matrix[0].length - 1; // The pointer at end column
 
         while (rowPointer < matrix.length && colPointer >= 0) {
             int comp = target.compareTo(matrix[rowPointer][colPointer]);
+			log.debug("search(matrix={},target={}): comp → {}", matrix, target, comp);
 
             if (comp == 0) {
                 return new int[] {rowPointer, colPointer};
@@ -42,6 +49,7 @@ public class RowColumnWiseSorted2dArrayBinarySearch implements MatrixSearchAlgor
                 colPointer--; // Decrementing the column pointer if the target is lesser
             }
         }
+		log.debug("<<< Exiting search(matrix={},target={})", matrix, target);
         return new int[] {-1, -1}; // The not found condition
     }
 }

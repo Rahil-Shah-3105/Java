@@ -2,6 +2,8 @@ package com.thealgorithms.stacks;
 
 import java.util.NoSuchElementException;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class that implements a stack that gives the minimum element in O(1) time.
@@ -12,6 +14,7 @@ import java.util.Stack;
  * Problem: https://www.baeldung.com/cs/stack-constant-time
  */
 public class SmallestElementConstantTime {
+	private static final Logger log = LoggerFactory.getLogger(SmallestElementConstantTime.class);
     private Stack<Integer> mainStack; // initialize a mainStack
     private Stack<Integer> minStack; // initialize a minStack
 
@@ -19,8 +22,10 @@ public class SmallestElementConstantTime {
      * Constructs two empty stacks
      */
     public SmallestElementConstantTime() {
+		log.debug(">>> Entering SmallestElementConstantTime()");
         mainStack = new Stack<>();
         minStack = new Stack<>();
+		log.debug("<<< Exiting SmallestElementConstantTime()");
     }
 
     /**
@@ -30,6 +35,7 @@ public class SmallestElementConstantTime {
      * @param data The element to be pushed onto the stack.
      */
     public void push(int data) {
+		log.debug(">>> Entering push(data={})", data);
         if (mainStack.isEmpty()) {
             mainStack.push(data);
             minStack.push(data);
@@ -40,6 +46,7 @@ public class SmallestElementConstantTime {
         if (data < minStack.peek()) {
             minStack.push(data);
         }
+		log.debug("<<< Exiting push(data={})", data);
     }
 
     /**
@@ -50,14 +57,18 @@ public class SmallestElementConstantTime {
      * @throws NoSuchElementException if the stack is empty.
      */
     public void pop() {
+		log.debug(">>> Entering pop()");
         if (mainStack.isEmpty()) {
+			log.warn("Throwing NoSuchElementException from pop()");
             throw new NoSuchElementException("Stack is empty");
         }
 
         int ele = mainStack.pop();
+		log.debug("pop(): ele → {}", ele);
         if (ele == minStack.peek()) {
             minStack.pop();
         }
+		log.debug("<<< Exiting pop()");
     }
 
     /**
@@ -66,7 +77,9 @@ public class SmallestElementConstantTime {
      * @return The element at the top of the minStack, or null if the stack is empty.
      */
     public Integer getMinimumElement() {
+		log.debug(">>> Entering getMinimumElement()");
         if (minStack.isEmpty()) {
+		log.debug("<<< Exiting getMinimumElement()");
             return null;
         }
         return minStack.peek();

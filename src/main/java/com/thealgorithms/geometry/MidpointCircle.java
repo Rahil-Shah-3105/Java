@@ -3,6 +3,8 @@ package com.thealgorithms.geometry;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class to represent the Midpoint Circle Algorithm.
@@ -10,9 +12,12 @@ import java.util.List;
  * using integer arithmetic for efficient computation.
  */
 public final class MidpointCircle {
+private static final Logger log = LoggerFactory.getLogger(MidpointCircle.class);
 
     private MidpointCircle() {
+		log.debug(">>> Entering MidpointCircle()");
         // Private Constructor to prevent instantiation.
+		log.debug("<<< Exiting MidpointCircle()");
     }
 
     /**
@@ -24,6 +29,7 @@ public final class MidpointCircle {
      * @return A list of points on the circle, each represented as an int[] with 2 elements [x, y].
      */
     public static List<int[]> generateCirclePoints(int centerX, int centerY, int radius) {
+		log.debug(">>> Entering generateCirclePoints(centerX={},centerY={},radius={})", centerX, centerY, radius);
         List<int[]> points = new ArrayList<>();
 
         // Special case for radius 0, only the center point should be added.
@@ -38,6 +44,7 @@ public final class MidpointCircle {
 
         // Decision parameter
         int p = 1 - radius;
+		log.debug("generateCirclePoints(centerX={},centerY={},radius={}): p → {}", centerX, centerY, radius, p);
 
         // Add the initial points in all octants
         addSymmetricPoints(points, centerX, centerY, x, y);
@@ -59,6 +66,7 @@ public final class MidpointCircle {
             addSymmetricPoints(points, centerX, centerY, x, y);
         }
 
+		log.debug("<<< Exiting generateCirclePoints(centerX={},centerY={},radius={})", centerX, centerY, radius);
         return points;
     }
 
@@ -72,6 +80,7 @@ public final class MidpointCircle {
      * @param y       The current y-coordinate on the circumference.
      */
     private static void addSymmetricPoints(Collection<int[]> points, int centerX, int centerY, int x, int y) {
+		log.debug(">>> Entering addSymmetricPoints(points={},centerX={},centerY={},x={},y={})", points, centerX, centerY, x, y);
         // Octant symmetry points
         points.add(new int[] {centerX + x, centerY + y});
         points.add(new int[] {centerX - x, centerY + y});
@@ -81,5 +90,6 @@ public final class MidpointCircle {
         points.add(new int[] {centerX - y, centerY + x});
         points.add(new int[] {centerX + y, centerY - x});
         points.add(new int[] {centerX - y, centerY - x});
+		log.debug("<<< Exiting addSymmetricPoints(points={},centerX={},centerY={},x={},y={})", points, centerX, centerY, x, y);
     }
 }

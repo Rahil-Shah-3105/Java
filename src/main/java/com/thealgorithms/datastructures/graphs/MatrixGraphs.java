@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of a graph in a matrix form Also known as an adjacency matrix
@@ -14,11 +16,14 @@ import java.util.Queue;
  */
 public final class MatrixGraphs {
     private MatrixGraphs() {
+	log.debug(">>> Entering MatrixGraphs()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         AdjacencyMatrixGraph graph = new AdjacencyMatrixGraph(10);
         graph.addEdge(1, 2);
+		log.debug("main(args={}): graph → {}", args, graph);
         graph.addEdge(1, 5);
         graph.addEdge(2, 5);
         graph.addEdge(1, 2);
@@ -37,6 +42,7 @@ public final class MatrixGraphs {
         System.out.println(graph.depthFirstOrder(1));
         System.out.println("Breadth first order beginning at node '1':");
         System.out.println(graph.breadthFirstOrder(1));
+		log.debug("<<< Exiting main(args={})", args);
     }
 }
 
@@ -44,6 +50,7 @@ public final class MatrixGraphs {
  * AdjacencyMatrixGraph Implementation
  */
 class AdjacencyMatrixGraph {
+private static final Logger log = LoggerFactory.getLogger(MatrixGraphs.class);
 
     /**
      * The number of vertices in the graph
@@ -71,6 +78,7 @@ class AdjacencyMatrixGraph {
      * Constructor
      */
     AdjacencyMatrixGraph(int givenNumberOfVertices) {
+		log.debug(">>> Entering AdjacencyMatrixGraph(givenNumberOfVertices={})", givenNumberOfVertices);
         this.setNumberOfVertices(givenNumberOfVertices);
         this.setNumberOfEdges(0);
         this.setAdjacency(new int[givenNumberOfVertices][givenNumberOfVertices]);
@@ -79,6 +87,7 @@ class AdjacencyMatrixGraph {
                 this.adjacency()[i][j] = AdjacencyMatrixGraph.EDGE_NONE;
             }
         }
+		log.debug("<<< Exiting AdjacencyMatrixGraph(givenNumberOfVertices={})", givenNumberOfVertices);
     }
 
     /**
@@ -87,7 +96,9 @@ class AdjacencyMatrixGraph {
      * @param newNumberOfVertices the new number of vertices
      */
     private void setNumberOfVertices(int newNumberOfVertices) {
+		log.debug(">>> Entering setNumberOfVertices(newNumberOfVertices={})", newNumberOfVertices);
         this.vertexCount = newNumberOfVertices;
+		log.debug("<<< Exiting setNumberOfVertices(newNumberOfVertices={})", newNumberOfVertices);
     }
 
     /**
@@ -96,6 +107,8 @@ class AdjacencyMatrixGraph {
      * @return the number of vertices in the graph
      */
     public int numberOfVertices() {
+		log.debug(">>> Entering numberOfVertices()");
+		log.debug("<<< Exiting numberOfVertices()");
         return this.vertexCount;
     }
 
@@ -106,7 +119,9 @@ class AdjacencyMatrixGraph {
      *
      */
     private void setNumberOfEdges(int newNumberOfEdges) {
+		log.debug(">>> Entering setNumberOfEdges(newNumberOfEdges={})", newNumberOfEdges);
         this.edgeCount = newNumberOfEdges;
+		log.debug("<<< Exiting setNumberOfEdges(newNumberOfEdges={})", newNumberOfEdges);
     }
 
     /**
@@ -115,6 +130,8 @@ class AdjacencyMatrixGraph {
      * @return the number of edges
      */
     public int numberOfEdges() {
+		log.debug(">>> Entering numberOfEdges()");
+		log.debug("<<< Exiting numberOfEdges()");
         return this.edgeCount;
     }
 
@@ -124,7 +141,9 @@ class AdjacencyMatrixGraph {
      * @param newAdjacency the new adjaceny matrix
      */
     private void setAdjacency(int[][] newAdjacency) {
+		log.debug(">>> Entering setAdjacency(newAdjacency={})", newAdjacency);
         this.adjMatrix = newAdjacency;
+		log.debug("<<< Exiting setAdjacency(newAdjacency={})", newAdjacency);
     }
 
     /**
@@ -133,6 +152,8 @@ class AdjacencyMatrixGraph {
      * @return the adjacency matrix
      */
     private int[][] adjacency() {
+		log.debug(">>> Entering adjacency()");
+		log.debug("<<< Exiting adjacency()");
         return this.adjMatrix;
     }
 
@@ -144,6 +165,8 @@ class AdjacencyMatrixGraph {
      * @return whether or not the vertices are adjacent
      */
     private boolean adjacencyOfEdgeDoesExist(int from, int to) {
+		log.debug(">>> Entering adjacencyOfEdgeDoesExist(from={},to={})", from, to);
+		log.debug("<<< Exiting adjacencyOfEdgeDoesExist(from={},to={})", from, to);
         return (this.adjacency()[from][to] != AdjacencyMatrixGraph.EDGE_NONE);
     }
 
@@ -154,6 +177,8 @@ class AdjacencyMatrixGraph {
      * @return whether or not the vertex exists
      */
     public boolean vertexDoesExist(int aVertex) {
+		log.debug(">>> Entering vertexDoesExist(aVertex={})", aVertex);
+		log.debug("<<< Exiting vertexDoesExist(aVertex={})", aVertex);
         return aVertex >= 0 && aVertex < this.numberOfVertices();
     }
 
@@ -165,7 +190,9 @@ class AdjacencyMatrixGraph {
      * @return whether or not the vertices are adjacent
      */
     public boolean edgeDoesExist(int from, int to) {
+		log.debug(">>> Entering edgeDoesExist(from={},to={})", from, to);
         if (this.vertexDoesExist(from) && this.vertexDoesExist(to)) {
+		log.debug("<<< Exiting edgeDoesExist(from={},to={})", from, to);
             return (this.adjacencyOfEdgeDoesExist(from, to));
         }
 
@@ -181,6 +208,7 @@ class AdjacencyMatrixGraph {
      * already did
      */
     public boolean addEdge(int from, int to) {
+		log.debug(">>> Entering addEdge(from={},to={})", from, to);
         if (this.vertexDoesExist(from) && this.vertexDoesExist(to)) {
             if (!this.adjacencyOfEdgeDoesExist(from, to)) {
                 this.adjacency()[from][to] = AdjacencyMatrixGraph.EDGE_EXIST;
@@ -190,6 +218,7 @@ class AdjacencyMatrixGraph {
             }
         }
 
+		log.debug("<<< Exiting addEdge(from={},to={})", from, to);
         return false;
     }
 
@@ -202,6 +231,7 @@ class AdjacencyMatrixGraph {
      * exists and is removed
      */
     public boolean removeEdge(int from, int to) {
+		log.debug(">>> Entering removeEdge(from={},to={})", from, to);
         if (this.vertexDoesExist(from) && this.vertexDoesExist(to)) {
             if (this.adjacencyOfEdgeDoesExist(from, to)) {
                 this.adjacency()[from][to] = AdjacencyMatrixGraph.EDGE_NONE;
@@ -210,6 +240,7 @@ class AdjacencyMatrixGraph {
                 return true;
             }
         }
+		log.debug("<<< Exiting removeEdge(from={},to={})", from, to);
         return false;
     }
 
@@ -221,6 +252,7 @@ class AdjacencyMatrixGraph {
      * @return the list of the ordered vertices
      */
     public List<Integer> depthFirstOrder(int startVertex) {
+		log.debug(">>> Entering depthFirstOrder(startVertex={})", startVertex);
         // If the startVertex is invalid, return an empty list
         if (startVertex >= vertexCount || startVertex < 0) {
             return new ArrayList<>();
@@ -231,10 +263,12 @@ class AdjacencyMatrixGraph {
 
         // Create a list to keep track of the order of our traversal
         ArrayList<Integer> orderList = new ArrayList<>();
+		log.debug("depthFirstOrder(startVertex={}): orderList → {}", startVertex, orderList);
 
         // Perform our DFS algorithm
         depthFirstOrder(startVertex, visited, orderList);
 
+		log.debug("<<< Exiting depthFirstOrder(startVertex={})", startVertex);
         return orderList;
     }
 
@@ -276,6 +310,7 @@ class AdjacencyMatrixGraph {
      * @return the list of the ordered vertices
      */
     public List<Integer> breadthFirstOrder(int startVertex) {
+		log.debug(">>> Entering breadthFirstOrder(startVertex={})", startVertex);
         // If the specified startVertex is invalid, return an empty list
         if (startVertex >= vertexCount || startVertex < 0) {
             return new ArrayList<>();
@@ -286,16 +321,19 @@ class AdjacencyMatrixGraph {
 
         // Create a list to keep track of the ordered vertices
         ArrayList<Integer> orderList = new ArrayList<>();
+		log.debug("breadthFirstOrder(startVertex={}): orderList → {}", startVertex, orderList);
 
         // Create a queue for our BFS algorithm and add the startVertex
         // to the queue
         Queue<Integer> queue = new LinkedList<>();
+		log.debug("breadthFirstOrder(startVertex={}): queue → {}", startVertex, queue);
         queue.add(startVertex);
 
         // Continue until the queue is empty
         while (!queue.isEmpty()) {
             // Remove the first vertex in the queue
             int currentVertex = queue.poll();
+			log.debug("breadthFirstOrder(startVertex={}): currentVertex → {}", startVertex, currentVertex);
 
             // If we've visited this vertex, skip it
             if (visited[currentVertex]) {
@@ -318,6 +356,7 @@ class AdjacencyMatrixGraph {
             }
         }
 
+		log.debug("<<< Exiting breadthFirstOrder(startVertex={})", startVertex);
         return orderList;
     }
 
@@ -327,8 +366,10 @@ class AdjacencyMatrixGraph {
      * @return returns a string describing this graph
      */
     public String toString() {
+		log.debug(">>> Entering toString()");
         StringBuilder s = new StringBuilder("    ");
         for (int i = 0; i < this.numberOfVertices(); i++) {
+			log.debug("toString(): s → {}", s);
             s.append(i).append(" ");
         }
         s.append(" \n");
@@ -340,6 +381,7 @@ class AdjacencyMatrixGraph {
             }
             s.append("\n");
         }
+		log.debug("<<< Exiting toString()");
         return s.toString();
     }
 }

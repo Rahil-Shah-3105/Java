@@ -5,11 +5,14 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given a binary tree.
  * This code returns the zigzag level order traversal of its nodes' values.
  * Binary tree:
+private static final Logger log = LoggerFactory.getLogger(ZigzagTraversal.class);
  *                               7
  *                   /                         \
  *                6                           3
@@ -36,8 +39,10 @@ import java.util.List;
  */
 public final class ZigzagTraversal {
     private ZigzagTraversal() {
+	log.debug(">>> Entering ZigzagTraversal()");
     }
     public static List<List<Integer>> traverse(BinaryTree.Node root) {
+		log.debug(">>> Entering traverse(root={})", root);
         if (root == null) {
             return List.of();
         }
@@ -46,16 +51,21 @@ public final class ZigzagTraversal {
 
         // create a queue
         Deque<BinaryTree.Node> q = new ArrayDeque<>();
+		log.debug("traverse(root={}): q → {}", root, q);
         q.offer(root);
         // start with writing nodes from left to right
         boolean prevLevelFromLeftToRight = false;
+		log.debug("traverse(root={}): prevLevelFromLeftToRight → {}", root, prevLevelFromLeftToRight);
 
         while (!q.isEmpty()) {
             int nodesOnLevel = q.size();
+			log.debug("traverse(root={}): nodesOnLevel → {}", root, nodesOnLevel);
             List<Integer> level = new LinkedList<>();
+			log.debug("traverse(root={}): level → {}", root, level);
             // traverse all the level nodes
             for (int i = 0; i < nodesOnLevel; i++) {
                 BinaryTree.Node node = q.poll();
+				log.debug("traverse(root={}): node → {}", root, node);
                 if (prevLevelFromLeftToRight) {
                     level.add(0, node.data);
                 } else {
@@ -72,6 +82,7 @@ public final class ZigzagTraversal {
             prevLevelFromLeftToRight = !prevLevelFromLeftToRight;
             result.add(level);
         }
+		log.debug("<<< Exiting traverse(root={})", root);
         return result;
     }
 }

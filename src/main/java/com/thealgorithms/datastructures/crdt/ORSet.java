@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.crdt;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * ORSet (Observed-Removed Set) is a state-based CRDT (Conflict-free Replicated Data Type)
@@ -22,6 +24,7 @@ import java.util.UUID;
  */
 
 public class ORSet<T> {
+private static final Logger log = LoggerFactory.getLogger(ORSet.class);
 
     private final Set<Pair<T>> elements;
     private final Set<Pair<T>> tombstones;
@@ -30,8 +33,10 @@ public class ORSet<T> {
      * Constructs an empty OR-Set.
      */
     public ORSet() {
+		log.debug(">>> Entering ORSet()");
         this.elements = new HashSet<>();
         this.tombstones = new HashSet<>();
+		log.debug("<<< Exiting ORSet()");
     }
 
     /**
@@ -41,6 +46,8 @@ public class ORSet<T> {
      * @return true if the set contains the element, false otherwise
      */
     public boolean contains(T element) {
+		log.debug(">>> Entering contains(element={})", element);
+		log.debug("<<< Exiting contains(element={})", element);
         return elements.stream().anyMatch(pair -> pair.getElement().equals(element));
     }
 
@@ -50,8 +57,11 @@ public class ORSet<T> {
      * @return a set containing the elements
      */
     public Set<T> elements() {
+		log.debug(">>> Entering elements()");
         Set<T> result = new HashSet<>();
         elements.forEach(pair -> result.add(pair.getElement()));
+		log.debug("elements(): result → {}", result);
+		log.debug("<<< Exiting elements()");
         return result;
     }
 
@@ -61,8 +71,11 @@ public class ORSet<T> {
      * @param element the element to add
      */
     public void add(T element) {
+		log.debug(">>> Entering add(element={})", element);
         String n = prepare();
+		log.debug("add(element={}): n → {}", element, n);
         effect(element, n);
+		log.debug("<<< Exiting add(element={})", element);
     }
 
     /**
@@ -71,8 +84,10 @@ public class ORSet<T> {
      * @param element the element to remove
      */
     public void remove(T element) {
+		log.debug(">>> Entering remove(element={})", element);
         Set<Pair<T>> pairsToRemove = prepare(element);
         effect(pairsToRemove);
+		log.debug("<<< Exiting remove(element={})", element);
     }
 
     /**
@@ -82,12 +97,14 @@ public class ORSet<T> {
      * @return a set of pairs with the specified element to be removed
      */
     private Set<Pair<T>> prepare(T element) {
+		log.debug(">>> Entering prepare(element={})", element);
         Set<Pair<T>> pairsToRemove = new HashSet<>();
         for (Pair<T> pair : elements) {
             if (pair.getElement().equals(element)) {
                 pairsToRemove.add(pair);
             }
         }
+		log.debug("<<< Exiting prepare(element={})", element);
         return pairsToRemove;
     }
 
@@ -107,9 +124,12 @@ public class ORSet<T> {
      * @param n       the unique tag associated with the element
      */
     private void effect(T element, String n) {
+		log.debug(">>> Entering effect(element={},n={})", element, n);
         Pair<T> pair = new Pair<>(element, n);
         elements.add(pair);
+		log.debug("effect(element={},n={}): pair → {}", element, n, pair);
         elements.removeAll(tombstones);
+		log.debug("<<< Exiting effect(element={},n={})", element, n);
     }
 
     /**
@@ -128,6 +148,8 @@ public class ORSet<T> {
      * @return the unique tag
      */
     private String generateUniqueTag() {
+		log.debug(">>> Entering generateUniqueTag()");
+		log.debug("<<< Exiting generateUniqueTag()");
         return UUID.randomUUID().toString();
     }
 
@@ -138,12 +160,14 @@ public class ORSet<T> {
      * @return true if the sets are subset, false otherwise
      */
     public boolean compare(ORSet<T> other) {
+		log.debug(">>> Entering compare(other={})", other);
         Set<Pair<T>> union = new HashSet<>(elements);
         union.addAll(tombstones);
 
         Set<Pair<T>> otherUnion = new HashSet<>(other.elements);
         otherUnion.addAll(other.tombstones);
 
+		log.debug("<<< Exiting compare(other={})", other);
         return otherUnion.containsAll(union) && other.tombstones.containsAll(tombstones);
     }
 
@@ -153,10 +177,12 @@ public class ORSet<T> {
      * @param other the other OR-Set to merge
      */
     public void merge(ORSet<T> other) {
+		log.debug(">>> Entering merge(other={})", other);
         elements.removeAll(other.tombstones);
         other.elements.removeAll(tombstones);
         elements.addAll(other.elements);
         tombstones.addAll(other.tombstones);
+		log.debug("<<< Exiting merge(other={})", other);
     }
 
     /**
@@ -175,8 +201,11 @@ public class ORSet<T> {
          * @param uniqueTag the unique tag associated with the element
          */
         public Pair(T element, String uniqueTag) {
+			log.debug(">>> Entering Pair(element={},uniqueTag={})", element, uniqueTag);
             this.element = element;
+			log.debug("Pair(element={},uniqueTag={}): this.element → {}", element, uniqueTag, this.element);
             this.uniqueTag = uniqueTag;
+			log.debug("<<< Exiting Pair(element={},uniqueTag={})", element, uniqueTag);
         }
 
         /**
@@ -185,6 +214,8 @@ public class ORSet<T> {
          * @return the element
          */
         public T getElement() {
+			log.debug(">>> Entering getElement()");
+			log.debug("<<< Exiting getElement()");
             return element;
         }
     }

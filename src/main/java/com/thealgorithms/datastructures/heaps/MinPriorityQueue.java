@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.heaps;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A MinPriorityQueue is a specialized data structure that maintains the
@@ -20,6 +22,7 @@ package com.thealgorithms.datastructures.heaps;
  * </ul>
  */
 public class MinPriorityQueue {
+private static final Logger log = LoggerFactory.getLogger(MinPriorityQueue.class);
 
     private final int[] heap;
     private final int capacity;
@@ -31,9 +34,12 @@ public class MinPriorityQueue {
      * @param c the maximum number of elements the queue can hold
      */
     public MinPriorityQueue(int c) {
+		log.debug(">>> Entering MinPriorityQueue(c={})", c);
         this.capacity = c;
+		log.debug("MinPriorityQueue(c={}): this.capacity → {}", c, this.capacity);
         this.size = 0;
         this.heap = new int[c + 1];
+		log.debug("<<< Exiting MinPriorityQueue(c={})", c);
     }
 
     /**
@@ -42,7 +48,9 @@ public class MinPriorityQueue {
      * @param key the value to be inserted
      */
     public void insert(int key) {
+		log.debug(">>> Entering insert(key={})", key);
         if (this.isFull()) {
+			log.warn("Throwing IllegalStateException from insert(key={})", key);
             throw new IllegalStateException("MinPriorityQueue is full. Cannot insert new element.");
         }
         this.heap[this.size + 1] = key;
@@ -56,6 +64,7 @@ public class MinPriorityQueue {
             k = k / 2;
         }
         this.size++;
+		log.debug("<<< Exiting insert(key={})", key);
     }
 
     /**
@@ -65,7 +74,10 @@ public class MinPriorityQueue {
      * @throws IllegalStateException if the queue is empty
      */
     public int peek() {
+		log.debug(">>> Entering peek()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from peek()");
+		log.debug("<<< Exiting peek()");
             throw new IllegalStateException("MinPriorityQueue is empty. Cannot peek.");
         }
         return this.heap[1];
@@ -77,6 +89,8 @@ public class MinPriorityQueue {
      * @return true if the queue is empty, false otherwise
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return size == 0;
     }
 
@@ -86,6 +100,8 @@ public class MinPriorityQueue {
      * @return true if the queue is full, false otherwise
      */
     public boolean isFull() {
+		log.debug(">>> Entering isFull()");
+		log.debug("<<< Exiting isFull()");
         return size == capacity;
     }
 
@@ -93,28 +109,34 @@ public class MinPriorityQueue {
      * Prints the elements of the queue.
      */
     public void print() {
+		log.debug(">>> Entering print()");
         for (int i = 1; i <= this.size; i++) {
             System.out.print(this.heap[i] + " ");
         }
         System.out.println();
+		log.debug("<<< Exiting print()");
     }
 
     /**
      * Sorts the elements in the queue using heap sort.
      */
     public void heapSort() {
+		log.debug(">>> Entering heapSort()");
         for (int i = 1; i <= this.size; i++) {
             this.delete();
         }
+		log.debug("<<< Exiting heapSort()");
     }
 
     /**
      * Reorders the heap after a deletion to maintain the heap property.
      */
     private void sink() {
+		log.debug(">>> Entering sink()");
         int k = 1;
         while (2 * k <= this.size) {
             int minIndex = k; // Assume current index is the minimum
+			log.debug("sink(): minIndex → {}", minIndex);
 
             if (2 * k <= this.size && this.heap[2 * k] < this.heap[minIndex]) {
                 minIndex = 2 * k; // Left child is smaller
@@ -134,6 +156,7 @@ public class MinPriorityQueue {
 
             k = minIndex; // Move down to the smallest child
         }
+		log.debug("<<< Exiting sink()");
     }
 
     /**
@@ -143,13 +166,16 @@ public class MinPriorityQueue {
      * @throws IllegalStateException if the queue is empty
      */
     public int delete() {
+		log.debug(">>> Entering delete()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from delete()");
             throw new IllegalStateException("MinPriorityQueue is empty. Cannot delete.");
         }
         int min = this.heap[1];
         this.heap[1] = this.heap[this.size]; // Move last element to the root
         this.size--;
         this.sink();
+		log.debug("<<< Exiting delete()");
         return min;
     }
 }

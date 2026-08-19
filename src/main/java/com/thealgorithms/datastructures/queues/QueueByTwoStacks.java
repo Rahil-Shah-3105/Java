@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.queues;
 
 import java.util.NoSuchElementException;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A queue implementation using two stacks. This class provides methods to
@@ -13,6 +15,7 @@ import java.util.Stack;
  */
 @SuppressWarnings("unchecked")
 public class QueueByTwoStacks<T> {
+private static final Logger log = LoggerFactory.getLogger(QueueByTwoStacks.class);
 
     private final Stack<T> enqueueStk;
     private final Stack<T> dequeueStk;
@@ -23,8 +26,10 @@ public class QueueByTwoStacks<T> {
      * the `dequeueStk` is used to pop elements when dequeuing.
      */
     public QueueByTwoStacks() {
+		log.debug(">>> Entering QueueByTwoStacks()");
         enqueueStk = new Stack<>();
         dequeueStk = new Stack<>();
+		log.debug("<<< Exiting QueueByTwoStacks()");
     }
 
     /**
@@ -34,7 +39,9 @@ public class QueueByTwoStacks<T> {
      * @param item The element to be added to the queue.
      */
     public void put(T item) {
+		log.debug(">>> Entering put(item={})", item);
         enqueueStk.push(item);
+		log.debug("<<< Exiting put(item={})", item);
     }
 
     /**
@@ -47,12 +54,15 @@ public class QueueByTwoStacks<T> {
      * @throws NoSuchElementException If the queue is empty.
      */
     public T get() {
+		log.debug(">>> Entering get()");
         if (dequeueStk.isEmpty()) {
             while (!enqueueStk.isEmpty()) {
                 dequeueStk.push(enqueueStk.pop());
             }
         }
         if (dequeueStk.isEmpty()) {
+			log.warn("Throwing NoSuchElementException from get()");
+		log.debug("<<< Exiting get()");
             throw new NoSuchElementException("Queue is empty");
         }
         return dequeueStk.pop();
@@ -65,6 +75,8 @@ public class QueueByTwoStacks<T> {
      * @return The number of elements in the queue.
      */
     public int size() {
+		log.debug(">>> Entering size()");
+		log.debug("<<< Exiting size()");
         return enqueueStk.size() + dequeueStk.size();
     }
 
@@ -79,10 +91,13 @@ public class QueueByTwoStacks<T> {
      */
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
         Stack<T> tempStack = (Stack<T>) dequeueStk.clone();
         while (!enqueueStk.isEmpty()) {
+			log.debug("toString(): tempStack → {}", tempStack);
             tempStack.push(enqueueStk.pop());
         }
+		log.debug("<<< Exiting toString()");
         return "Queue(" + tempStack + ")";
     }
 }

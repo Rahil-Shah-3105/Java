@@ -1,8 +1,11 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A DynamicProgramming based solution for Edit Distance problem In Java
  * Description of Edit Distance with an Example:
+private static final Logger log = LoggerFactory.getLogger(EditDistance.class);
  *
  * <p>
  * Edit distance is a way of quantifying how dissimilar two strings (e.g.,
@@ -24,13 +27,18 @@ package com.thealgorithms.dynamicprogramming;
  */
 public final class EditDistance {
     private EditDistance() {
+	log.debug(">>> Entering EditDistance()");
     }
 
     public static int minDistance(String word1, String word2) {
+		log.debug(">>> Entering minDistance(word1={},word2={})", word1, word2);
         int len1 = word1.length();
         int len2 = word2.length();
+		log.debug("minDistance(word1={},word2={}): len2 → {}", word1, word2, len2);
+		log.debug("minDistance(word1={},word2={}): len1 → {}", word1, word2, len1);
         // len1+1, len2+1, because finally return dp[len1][len2]
         int[][] dp = new int[len1 + 1][len2 + 1];
+		log.debug("<<< Exiting minDistance(word1={},word2={})", word1, word2);
         /* If second string is empty, the only option is to
     insert all characters of first string into second*/
         for (int i = 0; i <= len1; i++) {
@@ -44,8 +52,10 @@ public final class EditDistance {
         // iterate though, and check last char
         for (int i = 0; i < len1; i++) {
             char c1 = word1.charAt(i);
+			log.debug("minDistance(word1={},word2={}): c1 → {}", word1, word2, c1);
             for (int j = 0; j < len2; j++) {
                 char c2 = word2.charAt(j);
+				log.debug("minDistance(word1={},word2={}): c2 → {}", word1, word2, c2);
                 // if last two chars equal
                 if (c1 == c2) {
                     // update dp value for +1 length
@@ -59,6 +69,7 @@ public final class EditDistance {
 
                     int min = Math.min(replace, insert);
                     min = Math.min(delete, min);
+					log.debug("minDistance(word1={},word2={}): min → {}", word1, word2, min);
                     dp[i + 1][j + 1] = min;
                 }
             }
@@ -69,6 +80,7 @@ public final class EditDistance {
 
     // edit distance problem
     public static int editDistance(String s1, String s2) {
+		log.debug(">>> Entering editDistance(s1={},s2={})", s1, s2);
         int[][] storage = new int[s1.length() + 1][s2.length() + 1];
         return editDistance(s1, s2, storage);
     }

@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code Intersection} class provides a method to compute the intersection of two integer arrays.
@@ -20,6 +22,7 @@ import java.util.Map;
  *
  * <p>
  * Example usage:
+private static final Logger log = LoggerFactory.getLogger(Intersection.class);
  * <pre>{@code
  * int[] array1 = {1, 2, 2, 1};
  * int[] array2 = {2, 2};
@@ -34,7 +37,9 @@ import java.util.Map;
 public final class Intersection {
 
     private Intersection() {
+		log.debug(">>> Entering Intersection()");
         // Utility class; prevent instantiation
+		log.debug("<<< Exiting Intersection()");
     }
 
     /**
@@ -51,16 +56,19 @@ public final class Intersection {
      *         or an empty list if either array is null or empty
      */
     public static List<Integer> intersection(int[] arr1, int[] arr2) {
+		log.debug(">>> Entering intersection(arr1={},arr2={})", arr1, arr2);
         if (arr1 == null || arr2 == null || arr1.length == 0 || arr2.length == 0) {
             return Collections.emptyList();
         }
 
         Map<Integer, Integer> countMap = new HashMap<>();
+		log.debug("intersection(arr1={},arr2={}): countMap → {}", arr1, arr2, countMap);
         for (int num : arr1) {
             countMap.put(num, countMap.getOrDefault(num, 0) + 1);
         }
 
         List<Integer> result = new ArrayList<>();
+		log.debug("intersection(arr1={},arr2={}): result → {}", arr1, arr2, result);
         for (int num : arr2) {
             if (countMap.getOrDefault(num, 0) > 0) {
                 result.add(num);
@@ -68,6 +76,7 @@ public final class Intersection {
             }
         }
 
+		log.debug("<<< Exiting intersection(arr1={},arr2={})", arr1, arr2);
         return result;
     }
 }

@@ -4,6 +4,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Node class representing a node in the Huffman tree.
@@ -11,6 +13,7 @@ import java.util.PriorityQueue;
  * right children.
  */
 class HuffmanNode {
+	private static final Logger log = LoggerFactory.getLogger(Huffman.class);
     int data;
     char c;
     HuffmanNode left;
@@ -23,10 +26,15 @@ class HuffmanNode {
      * @param data the frequency of the character
      */
     HuffmanNode(char c, int data) {
+		log.debug(">>> Entering HuffmanNode(c={},data={})", c, data);
         this.c = c;
+		log.debug("HuffmanNode(c={},data={}): this.c → {}", c, data, this.c);
         this.data = data;
         this.left = null;
         this.right = null;
+		log.debug("<<< Exiting HuffmanNode(c={},data={})", c, data);
+		log.debug("HuffmanNode(c={},data={}): this.left → {}", c, data, this.left);
+		log.debug("HuffmanNode(c={},data={}): right → {}", c, data, right);
     }
 
     /**
@@ -46,6 +54,8 @@ class HuffmanNode {
 class HuffmanComparator implements Comparator<HuffmanNode> {
     @Override
     public int compare(HuffmanNode x, HuffmanNode y) {
+		log.debug(">>> Entering compare(x={},y={})", x, y);
+		log.debug("<<< Exiting compare(x={},y={})", x, y);
         return Integer.compare(x.data, y.data);
     }
 }
@@ -66,6 +76,7 @@ class HuffmanComparator implements Comparator<HuffmanNode> {
  */
 public final class Huffman {
     private Huffman() {
+	log.debug(">>> Entering Huffman()");
     }
 
     /**
@@ -78,7 +89,9 @@ public final class Huffman {
      *                                  lengths
      */
     public static HuffmanNode buildHuffmanTree(char[] charArray, int[] charFreq) {
+		log.debug(">>> Entering buildHuffmanTree(charArray={},charFreq={})", charArray, charFreq);
         if (charArray == null || charFreq == null) {
+			log.warn("Throwing IllegalArgumentException from buildHuffmanTree(charArray={},charFreq={})", charArray, charFreq);
             throw new IllegalArgumentException("Character array and frequency array cannot be null");
         }
         if (charArray.length == 0 || charFreq.length == 0) {
@@ -90,6 +103,7 @@ public final class Huffman {
 
         int n = charArray.length;
         PriorityQueue<HuffmanNode> priorityQueue = new PriorityQueue<>(n, new HuffmanComparator());
+		log.debug("buildHuffmanTree(charArray={},charFreq={}): priorityQueue → {}", charArray, charFreq, priorityQueue);
 
         // Create leaf nodes and add to priority queue
         for (int i = 0; i < n; i++) {
@@ -97,23 +111,32 @@ public final class Huffman {
                 throw new IllegalArgumentException("Frequencies must be non-negative");
             }
             HuffmanNode node = new HuffmanNode(charArray[i], charFreq[i]);
+			log.debug("buildHuffmanTree(charArray={},charFreq={}): node → {}", charArray, charFreq, node);
             priorityQueue.add(node);
         }
 
         // Build the Huffman tree
         while (priorityQueue.size() > 1) {
             HuffmanNode left = priorityQueue.poll();
+			log.debug("buildHuffmanTree(charArray={},charFreq={}): left → {}", charArray, charFreq, left);
             HuffmanNode right = priorityQueue.poll();
+			log.debug("buildHuffmanTree(charArray={},charFreq={}): right → {}", charArray, charFreq, right);
 
             HuffmanNode parent = new HuffmanNode();
+			log.debug("buildHuffmanTree(charArray={},charFreq={}): parent → {}", charArray, charFreq, parent);
+			log.debug("buildHuffmanTree(charArray={},charFreq={}): parent.c → {}", charArray, charFreq, parent.c);
             parent.data = left.data + right.data;
+			log.debug("buildHuffmanTree(charArray={},charFreq={}): parent.data → {}", charArray, charFreq, parent.data);
             parent.c = '-';
             parent.left = left;
             parent.right = right;
 
+			log.debug("buildHuffmanTree(charArray={},charFreq={}): parent.left → {}", charArray, charFreq, parent.left);
+			log.debug("buildHuffmanTree(charArray={},charFreq={}): parent.right → {}", charArray, charFreq, parent.right);
             priorityQueue.add(parent);
         }
 
+		log.debug("<<< Exiting buildHuffmanTree(charArray={},charFreq={})", charArray, charFreq);
         return priorityQueue.poll();
     }
 
@@ -124,10 +147,13 @@ public final class Huffman {
      * @return map of characters to their Huffman codes
      */
     public static Map<Character, String> generateCodes(HuffmanNode root) {
+		log.debug(">>> Entering generateCodes(root={})", root);
         Map<Character, String> huffmanCodes = new HashMap<>();
         if (root != null) {
+			log.debug("generateCodes(root={}): huffmanCodes → {}", root, huffmanCodes);
             generateCodesHelper(root, "", huffmanCodes);
         }
+		log.debug("<<< Exiting generateCodes(root={})", root);
         return huffmanCodes;
     }
 
@@ -139,6 +165,7 @@ public final class Huffman {
      * @param huffmanCodes map to store character-to-code mappings
      */
     private static void generateCodesHelper(HuffmanNode node, String code, Map<Character, String> huffmanCodes) {
+		log.debug(">>> Entering generateCodesHelper(node={},code={},huffmanCodes={})", node, code, huffmanCodes);
         if (node == null) {
             return;
         }
@@ -156,6 +183,7 @@ public final class Huffman {
         if (node.right != null) {
             generateCodesHelper(node.right, code + "1", huffmanCodes);
         }
+		log.debug("<<< Exiting generateCodesHelper(node={},code={},huffmanCodes={})", node, code, huffmanCodes);
     }
 
     /**
@@ -166,6 +194,7 @@ public final class Huffman {
      * @param code current code being built (initially empty string)
      */
     public static void printCode(HuffmanNode root, String code) {
+		log.debug(">>> Entering printCode(root={},code={})", root, code);
         if (root == null) {
             return;
         }
@@ -183,6 +212,7 @@ public final class Huffman {
         if (root.right != null) {
             printCode(root.right, code + "1");
         }
+		log.debug("<<< Exiting printCode(root={},code={})", root, code);
     }
 
     /**
@@ -191,6 +221,7 @@ public final class Huffman {
      * @param args command line arguments (not used)
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         // Sample characters and their frequencies
         char[] charArray = {'a', 'b', 'c', 'd', 'e', 'f'};
         int[] charFreq = {5, 9, 12, 13, 16, 45};
@@ -201,11 +232,14 @@ public final class Huffman {
 
         // Build Huffman tree
         HuffmanNode root = buildHuffmanTree(charArray, charFreq);
+		log.warn("main(args={}): root → {}", args, root);
 
         // Generate and print Huffman codes
         Map<Character, String> codes = generateCodes(root);
+		log.debug("main(args={}): codes → {}", args, codes);
         for (Map.Entry<Character, String> entry : codes.entrySet()) {
             System.out.println(entry.getKey() + ": " + entry.getValue());
         }
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

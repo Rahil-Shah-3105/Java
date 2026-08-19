@@ -1,4 +1,6 @@
 package com.thealgorithms.backtracking;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Problem Statement:
@@ -11,6 +13,7 @@ package com.thealgorithms.backtracking;
  * X is represented by the parameter 'power' in the code.
  */
 public class PowerSum {
+private static final Logger log = LoggerFactory.getLogger(PowerSum.class);
 
     /**
      * Calculates the number of ways to express the target sum as a sum of Xth powers of unique natural numbers.
@@ -20,8 +23,10 @@ public class PowerSum {
      * @return The number of ways to express the target sum
      */
     public int powSum(int targetSum, int power) {
+		log.debug(">>> Entering powSum(targetSum={},power={})", targetSum, power);
         // Special case: when both targetSum and power are zero
         if (targetSum == 0 && power == 0) {
+		log.debug("<<< Exiting powSum(targetSum={},power={})", targetSum, power);
             return 1; // by convention, one way to sum to zero: use nothing
         }
         return sumRecursive(targetSum, power, 1, 0);
@@ -37,12 +42,15 @@ public class PowerSum {
      * @return The number of valid combinations
      */
     private int sumRecursive(int remainingSum, int power, int currentNumber, int currentSum) {
+		log.debug(">>> Entering sumRecursive(remainingSum={},power={},currentNumber={},currentSum={})", remainingSum, power, currentNumber, currentSum);
         int newSum = currentSum + (int) Math.pow(currentNumber, power);
 
+		log.debug("sumRecursive(remainingSum={},power={},currentNumber={},currentSum={}): newSum → {}", remainingSum, power, currentNumber, currentSum, newSum);
         if (newSum == remainingSum) {
             return 1;
         }
         if (newSum > remainingSum) {
+		log.debug("<<< Exiting sumRecursive(remainingSum={},power={},currentNumber={},currentSum={})", remainingSum, power, currentNumber, currentSum);
             return 0;
         }
 

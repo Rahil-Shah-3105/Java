@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.hashmap.hashing;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A generic HashMap implementation that uses separate chaining with linked lists
@@ -10,6 +12,7 @@ package com.thealgorithms.datastructures.hashmap.hashing;
  */
 @SuppressWarnings("rawtypes")
 public class HashMap<K, V> {
+	private static final Logger log = LoggerFactory.getLogger(HashMap.class);
     private final int hashSize;
     private final LinkedList<K, V>[] buckets;
 
@@ -20,12 +23,16 @@ public class HashMap<K, V> {
      */
     @SuppressWarnings("unchecked")
     public HashMap(int hashSize) {
+		log.debug(">>> Entering HashMap(hashSize=<redacted>)");
         this.hashSize = hashSize;
         // Safe to suppress warning because we are creating an array of generic type
+		log.debug("HashMap(hashSize=<redacted>): this.hashSize → {}", this.hashSize);
         this.buckets = new LinkedList[hashSize];
         for (int i = 0; i < hashSize; i++) {
+			log.debug("HashMap(hashSize=<redacted>): this.buckets → {}", this.buckets);
             buckets[i] = new LinkedList<>();
         }
+		log.debug("<<< Exiting HashMap(hashSize=<redacted>)");
     }
 
     /**
@@ -36,10 +43,13 @@ public class HashMap<K, V> {
      * @return the hash code corresponding to the key
      */
     private int computeHash(K key) {
+		log.debug(">>> Entering computeHash(key={})", key);
         if (key == null) {
             return 0; // Use a special bucket (e.g., bucket 0) for null keys
         }
         int hash = key.hashCode() % hashSize;
+		log.debug("computeHash(key={}): hash → {}", key, hash);
+		log.debug("<<< Exiting computeHash(key={})", key);
         return hash < 0 ? hash + hashSize : hash;
     }
 
@@ -53,6 +63,8 @@ public class HashMap<K, V> {
     public void insert(K key, V value) {
         int hash = computeHash(key);
         buckets[hash].insert(key, value);
+		log.debug(">>> Entering insert(key={},value={})", key, value);
+		log.debug("<<< Exiting insert(key={},value={})", key, value);
     }
 
     /**
@@ -63,6 +75,8 @@ public class HashMap<K, V> {
     public void delete(K key) {
         int hash = computeHash(key);
         buckets[hash].delete(key);
+		log.debug(">>> Entering delete(key={})", key);
+		log.debug("<<< Exiting delete(key={})", key);
     }
 
     /**
@@ -72,8 +86,12 @@ public class HashMap<K, V> {
      * @return the value associated with the specified key, or null if the key does not exist
      */
     public V search(K key) {
+		log.debug(">>> Entering search(key={})", key);
         int hash = computeHash(key);
+		log.debug("search(key={}): hash → {}", key, hash);
         Node<K, V> node = buckets[hash].findKey(key);
+		log.debug("search(key={}): node → {}", key, node);
+		log.debug("<<< Exiting search(key={})", key);
         return node != null ? node.getValue() : null;
     }
 
@@ -81,18 +99,22 @@ public class HashMap<K, V> {
      * Displays the contents of the hash map, showing each bucket and its key-value pairs.
      */
     public void display() {
+		log.debug(">>> Entering display()");
         for (int i = 0; i < hashSize; i++) {
             System.out.printf("Bucket %d: %s%n", i, buckets[i].display());
         }
+		log.debug("<<< Exiting display()");
     }
 
     /**
      * Clears the contents of the hash map by reinitializing each bucket.
      */
     public void clear() {
+		log.debug(">>> Entering clear()");
         for (int i = 0; i < hashSize; i++) {
             buckets[i] = new LinkedList<>();
         }
+		log.debug("<<< Exiting clear()");
     }
 
     /**
@@ -101,10 +123,12 @@ public class HashMap<K, V> {
      * @return the number of key-value pairs in the hash map
      */
     public int size() {
+		log.debug(">>> Entering size()");
         int size = 0;
         for (int i = 0; i < hashSize; i++) {
             size += buckets[i].isEmpty() ? 0 : 1;
         }
+		log.debug("<<< Exiting size()");
         return size;
     }
 
@@ -126,17 +150,22 @@ public class HashMap<K, V> {
          * @param value the value to be associated with the key
          */
         public void insert(K key, V value) {
+			log.debug(">>> Entering insert(key={},value={})", key, value);
             Node<K, V> existingNode = findKey(key);
             if (existingNode != null) {
                 existingNode.setValue(value); // Update the value, even if it's null
+				log.debug("insert(key={},value={}): existingNode → {}", key, value, existingNode);
             } else {
                 if (isEmpty()) {
                     head = new Node<>(key, value);
                 } else {
+					log.debug("insert(key={},value={}): head → {}", key, value, head);
                     Node<K, V> temp = findEnd(head);
                     temp.setNext(new Node<>(key, value));
+					log.debug("insert(key={},value={}): temp → {}", key, value, temp);
                 }
             }
+			log.debug("<<< Exiting insert(key={},value={})", key, value);
         }
 
         /**
@@ -146,9 +175,12 @@ public class HashMap<K, V> {
          * @return the last node in the linked list
          */
         private Node<K, V> findEnd(Node<K, V> node) {
+			log.debug(">>> Entering findEnd(node={})", node);
             while (node.getNext() != null) {
                 node = node.getNext();
+				log.debug("findEnd(node={}): node → {}", node, node);
             }
+			log.debug("<<< Exiting findEnd(node={})", node);
             return node;
         }
 
@@ -159,6 +191,7 @@ public class HashMap<K, V> {
          * @return the node associated with the specified key, or null if not found
          */
         public Node<K, V> findKey(K key) {
+			log.debug(">>> Entering findKey(key={})", key);
             Node<K, V> temp = head;
             while (temp != null) {
                 if ((key == null && temp.getKey() == null) || (temp.getKey() != null && temp.getKey().equals(key))) {
@@ -166,6 +199,7 @@ public class HashMap<K, V> {
                 }
                 temp = temp.getNext();
             }
+			log.debug("<<< Exiting findKey(key={})", key);
             return null;
         }
 
@@ -176,6 +210,7 @@ public class HashMap<K, V> {
          * @param key the key whose associated node is to be deleted
          */
         public void delete(K key) {
+			log.debug(">>> Entering delete(key={})", key);
             if (isEmpty()) {
                 return;
             }
@@ -183,6 +218,7 @@ public class HashMap<K, V> {
             // Handle the case where the head node has the key to delete
             if ((key == null && head.getKey() == null) || (head.getKey() != null && head.getKey().equals(key))) {
                 head = head.getNext();
+				log.debug("delete(key={}): head → {}", key, head);
                 return;
             }
 
@@ -191,10 +227,12 @@ public class HashMap<K, V> {
             while (current.getNext() != null) {
                 if ((key == null && current.getNext().getKey() == null) || (current.getNext().getKey() != null && current.getNext().getKey().equals(key))) {
                     current.setNext(current.getNext().getNext());
+					log.debug("delete(key={}): current → {}", key, current);
                     return;
                 }
                 current = current.getNext();
             }
+			log.debug("<<< Exiting delete(key={})", key);
         }
 
         /**
@@ -230,6 +268,8 @@ public class HashMap<K, V> {
          * @return true if the linked list is empty, false otherwise
          */
         public boolean isEmpty() {
+			log.debug(">>> Entering isEmpty()");
+			log.debug("<<< Exiting isEmpty()");
             return head == null;
         }
     }
@@ -252,8 +292,11 @@ public class HashMap<K, V> {
          * @param value the value associated with this node
          */
         public Node(K key, V value) {
+			log.debug(">>> Entering Node(key={},value={})", key, value);
             this.key = key;
+			log.debug("Node(key={},value={}): this.key → {}", key, value, this.key);
             this.value = value;
+			log.debug("<<< Exiting Node(key={},value={})", key, value);
         }
 
         /**
@@ -262,6 +305,8 @@ public class HashMap<K, V> {
          * @return the key associated with this node
          */
         public K getKey() {
+			log.debug(">>> Entering getKey()");
+			log.debug("<<< Exiting getKey()");
             return key;
         }
 
@@ -271,11 +316,15 @@ public class HashMap<K, V> {
          * @return the value associated with this node
          */
         public V getValue() {
+			log.debug(">>> Entering getValue()");
+			log.debug("<<< Exiting getValue()");
             return value;
         }
 
         public void setValue(V value) { // This method allows updating the value
+			log.debug(">>> Entering setValue(value={})", value);
             this.value = value;
+			log.debug("<<< Exiting setValue(value={})", value);
         }
 
         /**
@@ -284,6 +333,8 @@ public class HashMap<K, V> {
          * @return the next node in the linked list
          */
         public Node<K, V> getNext() {
+			log.debug(">>> Entering getNext()");
+			log.debug("<<< Exiting getNext()");
             return next;
         }
 
@@ -293,7 +344,9 @@ public class HashMap<K, V> {
          * @param next the next node to be linked
          */
         public void setNext(Node<K, V> next) {
+			log.debug(">>> Entering setNext(next={})", next);
             this.next = next;
+			log.debug("<<< Exiting setNext(next={})", next);
         }
     }
 }

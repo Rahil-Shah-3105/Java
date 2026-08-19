@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * DFS that visits a successor only when all its predecessors are already visited,
@@ -17,6 +19,7 @@ import java.util.Set;
  *     predecessors have already been visited
  * </p>
  * <p>Related reading:
+private static final Logger log = LoggerFactory.getLogger(PredecessorConstrainedDfs.class);
  * <ul>
  *   <li><a href="https://en.wikipedia.org/wiki/Topological_sorting">Topological sorting</a></li>
  *   <li><a href="https://en.wikipedia.org/wiki/Depth-first_search">Depth-first search</a></li>
@@ -27,7 +30,9 @@ import java.util.Set;
 public final class PredecessorConstrainedDfs {
 
     private PredecessorConstrainedDfs() {
+		log.debug(">>> Entering PredecessorConstrainedDfs()");
         // utility class
+		log.debug("<<< Exiting PredecessorConstrainedDfs()");
     }
 
     /** An event emitted by the traversal: either a VISIT with an order, or a SKIP with a note. */
@@ -42,24 +47,34 @@ public final class PredecessorConstrainedDfs {
 
         /** A visit event with an increasing order (0,1,2,...) */
         public static <T> TraversalEvent<T> visit(T node, int order) {
+			log.debug(">>> Entering visit(node={},order={})", node, order);
+			log.debug("<<< Exiting visit(node={},order={})", node, order);
             return new TraversalEvent<>(node, order, null);
         }
 
         /** A skip event with an explanatory note (e.g., not all parents visited yet). */
         public static <T> TraversalEvent<T> skip(T node, String note) {
+			log.debug(">>> Entering skip(node={},note={})", node, note);
+			log.debug("<<< Exiting skip(node={},note={})", node, note);
             return new TraversalEvent<>(node, null, Objects.requireNonNull(note));
         }
 
         public boolean isVisit() {
+			log.debug(">>> Entering isVisit()");
+			log.debug("<<< Exiting isVisit()");
             return order != null;
         }
 
         public boolean isSkip() {
+			log.debug(">>> Entering isSkip()");
+			log.debug("<<< Exiting isSkip()");
             return order == null;
         }
 
         @Override
         public String toString() {
+			log.debug(">>> Entering toString()");
+			log.debug("<<< Exiting toString()");
             return isVisit() ? "VISIT(" + node + ", order=" + order + ")" : "SKIP(" + node + ", " + note + ")";
         }
     }
@@ -78,7 +93,9 @@ public final class PredecessorConstrainedDfs {
      * @throws IllegalArgumentException if {@code successors} is null
      */
     public static <T> List<TraversalEvent<T>> dfsRecursiveOrder(Map<T, List<T>> successors, T start) {
+		log.debug(">>> Entering dfsRecursiveOrder(successors={},start={})", successors, start);
         if (successors == null) {
+			log.warn("Throwing IllegalArgumentException from dfsRecursiveOrder(successors={},start={})", successors, start);
             throw new IllegalArgumentException("successors must not be null");
         }
         // derive predecessors once
@@ -109,6 +126,7 @@ public final class PredecessorConstrainedDfs {
     }
 
     private static <T> void dfs(T currentNode, Map<T, List<T>> successors, Map<T, List<T>> predecessors, Set<T> visited, int[] order, List<TraversalEvent<T>> result) {
+	log.debug(">>> Entering dfs(currentNode={},successors={},predecessors={},visited={},order={},result={})", currentNode, successors, predecessors, visited, order, result);
 
         if (!visited.add(currentNode)) {
             return; // already visited
@@ -126,18 +144,22 @@ public final class PredecessorConstrainedDfs {
                 // do not mark visited; it may be visited later from another parent
             }
         }
+		log.debug("<<< Exiting dfs(currentNode={},successors={},predecessors={},visited={},order={},result={})", currentNode, successors, predecessors, visited, order, result);
     }
 
     private static <T> boolean allParentsVisited(T node, Set<T> visited, Map<T, List<T>> predecessors) {
+		log.debug(">>> Entering allParentsVisited(node={},visited={},predecessors={})", node, visited, predecessors);
         for (T parent : predecessors.getOrDefault(node, List.of())) {
             if (!visited.contains(parent)) {
                 return false;
             }
         }
+		log.debug("<<< Exiting allParentsVisited(node={},visited={},predecessors={})", node, visited, predecessors);
         return true;
     }
 
     private static <T> boolean appearsAnywhere(Map<T, List<T>> successors, T node) {
+		log.debug(">>> Entering appearsAnywhere(successors={},node={})", successors, node);
         if (successors.containsKey(node)) {
             return true;
         }
@@ -146,10 +168,12 @@ public final class PredecessorConstrainedDfs {
                 return true;
             }
         }
+		log.debug("<<< Exiting appearsAnywhere(successors={},node={})", successors, node);
         return false;
     }
 
     private static <T> Map<T, List<T>> derivePredecessors(Map<T, List<T>> successors) {
+		log.debug(">>> Entering derivePredecessors(successors={})", successors);
         Map<T, List<T>> predecessors = new HashMap<>();
         // ensure keys exist for all nodes appearing anywhere
         for (Map.Entry<T, List<T>> entry : successors.entrySet()) {
@@ -158,6 +182,7 @@ public final class PredecessorConstrainedDfs {
                 predecessors.computeIfAbsent(childNode, key -> new ArrayList<>()).add(entry.getKey());
             }
         }
+		log.debug("<<< Exiting derivePredecessors(successors={})", successors);
         return predecessors;
     }
 }

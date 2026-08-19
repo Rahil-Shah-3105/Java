@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Find the number of subsets present in the given array with a sum equal to target.
@@ -7,7 +9,9 @@ package com.thealgorithms.dynamicprogramming;
  * @author <a href="https://github.com/samratpodder">Samrat Podder</a>
  */
 public final class SubsetCount {
+	private static final Logger log = LoggerFactory.getLogger(SubsetCount.class);
     private SubsetCount() {
+	log.debug(">>> Entering SubsetCount()");
     }
 
     /**
@@ -19,6 +23,7 @@ public final class SubsetCount {
      *
      */
     public static int getCount(int[] arr, int target) {
+		log.debug(">>> Entering getCount(arr={},target={})", arr, target);
         /*
          * Base Cases - If target becomes zero, we have reached the required sum for the subset
          * If we reach the end of the array arr then, either if target==arr[end], then we add one to
@@ -42,6 +47,7 @@ public final class SubsetCount {
                 dp[idx][target] = pick + notpick;
             }
         }
+		log.debug("<<< Exiting getCount(arr={},target={})", arr, target);
         return dp[n - 1][target];
     }
 
@@ -53,6 +59,7 @@ public final class SubsetCount {
      * @param target is the sum of each element of the subset taken together
      */
     public static int getCountSO(int[] arr, int target) {
+		log.debug(">>> Entering getCountSO(arr={},target={})", arr, target);
         int n = arr.length;
         int[] prev = new int[target + 1];
         prev[0] = 1;
@@ -65,13 +72,16 @@ public final class SubsetCount {
             for (int t = 1; t <= target; t++) {
                 int notTaken = prev[t];
                 int taken = 0;
+				log.debug("getCountSO(arr={},target={}): taken → {}", arr, target, taken);
                 if (arr[ind] <= t) {
                     taken = prev[t - arr[ind]];
                 }
                 cur[t] = notTaken + taken;
             }
             prev = cur;
+			log.debug("getCountSO(arr={},target={}): prev → {}", arr, target, prev);
         }
+		log.debug("<<< Exiting getCountSO(arr={},target={})", arr, target);
         return prev[target];
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for linear cross-correlation of two discrete signals
@@ -8,7 +10,9 @@ package com.thealgorithms.maths;
  */
 
 public final class CrossCorrelation {
+	private static final Logger log = LoggerFactory.getLogger(CrossCorrelation.class);
     private CrossCorrelation() {
+	log.debug(">>> Entering CrossCorrelation()");
     }
 
     /**
@@ -20,6 +24,7 @@ public final class CrossCorrelation {
      * @return The result of the cross-correlation of signals x,y. The result is also a signal.
      */
     public static double[] crossCorrelation(double[] x, double[] y) {
+		log.debug(">>> Entering crossCorrelation(x={},y={})", x, y);
         // The result signal's length is the sum of the input signals' lengths minus 1
         double[] result = new double[x.length + y.length - 1];
         int n = result.length;
@@ -70,13 +75,16 @@ public final class CrossCorrelation {
             result[i] = 0;
 
             int kMin = Math.max(i - (y.length - 1), 0);
+			log.debug("crossCorrelation(x={},y={}): kMin → {}", x, y, kMin);
             int kMax = Math.min(i, x.length - 1);
+			log.debug("crossCorrelation(x={},y={}): kMax → {}", x, y, kMax);
 
             if (i < y.length) {
                 yStart--;
             }
 
             int count = 0;
+			log.debug("crossCorrelation(x={},y={}): count → {}", x, y, count);
             for (int k = kMin; k <= kMax; k++) {
                 result[i] += x[k] * y[yStart + count];
                 count++;
@@ -84,6 +92,7 @@ public final class CrossCorrelation {
         }
 
         // The calculated cross-correlation of x & y signals is returned here.
+		log.debug("<<< Exiting crossCorrelation(x={},y={})", x, y);
         return result;
     }
 }

@@ -1,6 +1,8 @@
 package com.thealgorithms.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Calculates the stock span for each day in a series of stock prices.
@@ -21,7 +23,9 @@ import java.util.Stack;
  * [1, 1, 1, 2, 1, 4, 6].
  */
 public final class StockSpanProblem {
+	private static final Logger log = LoggerFactory.getLogger(StockSpanProblem.class);
     private StockSpanProblem() {
+	log.debug(">>> Entering StockSpanProblem()");
     }
 
     /**
@@ -32,12 +36,15 @@ public final class StockSpanProblem {
      * @throws IllegalArgumentException if the input array is null
      */
     public static int[] calculateSpan(int[] prices) {
+		log.debug(">>> Entering calculateSpan(prices={})", prices);
         if (prices == null) {
+			log.warn("Throwing IllegalArgumentException from calculateSpan(prices={})", prices);
             throw new IllegalArgumentException("Input prices cannot be null");
         }
 
         int[] spans = new int[prices.length];
         Stack<Integer> stack = new Stack<>();
+		log.debug("calculateSpan(prices={}): stack → {}", prices, stack);
 
         // Small example:
         // prices = [100, 80, 60, 70]
@@ -62,6 +69,7 @@ public final class StockSpanProblem {
             stack.push(index);
         }
 
+		log.debug("<<< Exiting calculateSpan(prices={})", prices);
         return spans;
     }
 }

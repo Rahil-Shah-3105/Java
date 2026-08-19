@@ -2,6 +2,8 @@ package com.thealgorithms.strings;
 
 import java.util.Set;
 import java.util.TreeSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class to perform string matching using <a href="https://en.wikipedia.org/wiki/Finite-state_machine">finite automata</a>.
@@ -9,12 +11,14 @@ import java.util.TreeSet;
  * @author <a href="https://github.com/prateekKrOraon">Prateek Kumar Oraon</a>
  */
 public final class StringMatchFiniteAutomata {
+private static final Logger log = LoggerFactory.getLogger(StringMatchFiniteAutomata.class);
 
     // Constants
     private static final int CHARS = Character.MAX_VALUE + 1; // Total number of characters in the input alphabet
 
     // Private constructor to prevent instantiation
     private StringMatchFiniteAutomata() {
+	log.debug(">>> Entering StringMatchFiniteAutomata()");
     }
 
     /**
@@ -24,10 +28,14 @@ public final class StringMatchFiniteAutomata {
      * @param pattern The pattern to search for.
      */
     public static Set<Integer> searchPattern(final String text, final String pattern) {
+		log.debug(">>> Entering searchPattern(text={},pattern={})", text, pattern);
         final var stateTransitionTable = computeStateTransitionTable(pattern);
         FiniteAutomata finiteAutomata = new FiniteAutomata(stateTransitionTable);
+		log.debug("searchPattern(text={},pattern={}): finiteAutomata → {}", text, pattern, finiteAutomata);
+		log.debug("searchPattern(text={},pattern={}): stateTransitionTable → {}", text, pattern, stateTransitionTable);
 
         Set<Integer> indexFound = new TreeSet<>();
+		log.debug("searchPattern(text={},pattern={}): indexFound → {}", text, pattern, indexFound);
         for (int i = 0; i < text.length(); i++) {
             finiteAutomata.consume(text.charAt(i));
 
@@ -35,6 +43,7 @@ public final class StringMatchFiniteAutomata {
                 indexFound.add(i - pattern.length() + 1);
             }
         }
+		log.debug("<<< Exiting searchPattern(text={},pattern={})", text, pattern);
         return indexFound;
     }
 
@@ -45,15 +54,19 @@ public final class StringMatchFiniteAutomata {
      * @return The state transition table.
      */
     private static int[][] computeStateTransitionTable(final String pattern) {
+		log.debug(">>> Entering computeStateTransitionTable(pattern={})", pattern);
         final int patternLength = pattern.length();
         int[][] stateTransitionTable = new int[patternLength + 1][CHARS];
+		log.debug("computeStateTransitionTable(pattern={}): patternLength → {}", pattern, patternLength);
 
         for (int state = 0; state <= patternLength; ++state) {
+			log.debug("computeStateTransitionTable(pattern={}): state → {}", pattern, state);
             for (int x = 0; x < CHARS; ++x) {
                 stateTransitionTable[state][x] = getNextState(pattern, patternLength, state, x);
             }
         }
 
+		log.debug("<<< Exiting computeStateTransitionTable(pattern={})", pattern);
         return stateTransitionTable;
     }
 
@@ -67,6 +80,7 @@ public final class StringMatchFiniteAutomata {
      * @return The next state.
      */
     private static int getNextState(final String pattern, final int patternLength, final int state, final int x) {
+		log.debug(">>> Entering getNextState(pattern={},patternLength={},state={},x={})", pattern, patternLength, state, x);
         // If the current state is less than the length of the pattern
         // and the character matches the pattern character, go to the next state
         if (state < patternLength && x == pattern.charAt(state)) {
@@ -77,6 +91,7 @@ public final class StringMatchFiniteAutomata {
         for (int ns = state; ns > 0; ns--) {
             if (pattern.charAt(ns - 1) == x) {
                 boolean match = true;
+				log.debug("getNextState(pattern={},patternLength={},state={},x={}): match → {}", pattern, patternLength, state, x, match);
                 for (int i = 0; i < ns - 1; i++) {
                     if (pattern.charAt(i) != pattern.charAt(state - ns + i + 1)) {
                         match = false;
@@ -90,6 +105,7 @@ public final class StringMatchFiniteAutomata {
         }
 
         // If no prefix which is also a suffix is found, return 0
+		log.debug("<<< Exiting getNextState(pattern={},patternLength={},state={},x={})", pattern, patternLength, state, x);
         return 0;
     }
 
@@ -101,7 +117,9 @@ public final class StringMatchFiniteAutomata {
         private final int[][] stateTransitionTable;
 
         private FiniteAutomata(int[][] stateTransitionTable) {
+			log.debug(">>> Entering FiniteAutomata(stateTransitionTable={})", stateTransitionTable);
             this.stateTransitionTable = stateTransitionTable;
+			log.debug("<<< Exiting FiniteAutomata(stateTransitionTable={})", stateTransitionTable);
         }
 
         /**
@@ -110,7 +128,9 @@ public final class StringMatchFiniteAutomata {
          * @param input The input character.
          */
         private void consume(final char input) {
+			log.debug(">>> Entering consume(input={})", input);
             state = stateTransitionTable[state][input];
+			log.debug("<<< Exiting consume(input={})", input);
         }
 
         /**
@@ -119,6 +139,8 @@ public final class StringMatchFiniteAutomata {
          * @return The current state.
          */
         private int getState() {
+			log.debug(">>> Entering getState()");
+			log.debug("<<< Exiting getState()");
             return state;
         }
     }

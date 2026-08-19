@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * <h1>Binary Search Tree (Recursive) Generic Type Implementation</h1>
@@ -16,6 +18,7 @@ import java.util.List;
  * @author [Udaya Krishnan M](<a href="https://github.com/UdayaKrishnanM/">git-Udaya Krishnan M</a>) {added prettyDisplay() method}
  */
 public class BSTRecursiveGeneric<T extends Comparable<T>> {
+private static final Logger log = LoggerFactory.getLogger(BSTRecursiveGeneric.class);
 
     /**
      * only data member is root of BST
@@ -26,13 +29,16 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * Constructor use to initialize node as null
      */
     public BSTRecursiveGeneric() {
+		log.debug(">>> Entering BSTRecursiveGeneric()");
         root = null;
+		log.debug("<<< Exiting BSTRecursiveGeneric()");
     }
 
     /**
      * Displays the tree is a structured format
      */
     public void prettyDisplay() {
+		log.debug(">>> Entering prettyDisplay()");
         prettyDisplay(root, 0);
     }
 
@@ -56,9 +62,11 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * main function for testing
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         System.out.println("Testing for integer data...");
         // Integer
         BSTRecursiveGeneric<Integer> integerTree = new BSTRecursiveGeneric<Integer>();
+		log.debug("main(args={}): integerTree → {}", args, integerTree);
 
         integerTree.add(5);
         integerTree.add(10);
@@ -95,6 +103,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
         System.out.println("Testing for string data...");
         // String
         BSTRecursiveGeneric<String> stringTree = new BSTRecursiveGeneric<String>();
+		log.debug("main(args={}): stringTree → {}", args, stringTree);
 
         stringTree.add("banana");
         stringTree.add("apple");
@@ -116,6 +125,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
             : "hills was inserted but not found";
         System.out.println("Pretty Display of current tree is:");
         stringTree.prettyDisplay();
+		log.debug("<<< Exiting main(args={})", args);
         /*
      Will print in following order
      banana hills india pineapple
@@ -133,6 +143,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @return Node the updated value of root parameter after delete operation
      */
     private Node<T> delete(Node<T> node, T data) {
+		log.debug(">>> Entering delete(node={},data={})", node, data);
         if (node == null) {
             System.out.println("No such data present in BST.");
         } else if (node.data.compareTo(data) > 0) {
@@ -142,13 +153,16 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
         } else {
             if (node.right == null && node.left == null) { // If it is leaf node
                 node = null;
+				log.debug("delete(node={},data={}): node → {}", node, data, node);
             } else if (node.left == null) { // If only right node is present
                 Node<T> temp = node.right;
                 node.right = null;
+				log.debug("delete(node={},data={}): node.right → {}", node, data, node.right);
                 node = temp;
             } else if (node.right == null) { // Only left node is present
                 Node<T> temp = node.left;
                 node.left = null;
+				log.debug("delete(node={},data={}): node.left → {}", node, data, node.left);
                 node = temp;
             } else { // both child are present
                 Node<T> temp = node.right;
@@ -157,9 +171,11 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
                     temp = temp.left;
                 }
                 node.data = temp.data;
+				log.debug("delete(node={},data={}): node.data → {}", node, data, node.data);
                 node.right = delete(node.right, temp.data);
             }
         }
+		log.debug("<<< Exiting delete(node={},data={})", node, data);
         return node;
     }
 
@@ -172,13 +188,16 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @return the modified value of the root parameter after insertion
      */
     private Node<T> insert(Node<T> node, T data) {
+		log.debug(">>> Entering insert(node={},data={})", node, data);
         if (node == null) {
             node = new Node<>(data);
+			log.debug("insert(node={},data={}): node → {}", node, data, node);
         } else if (node.data.compareTo(data) > 0) {
             node.left = insert(node.left, data);
         } else if (node.data.compareTo(data) < 0) {
             node.right = insert(node.right, data);
         }
+		log.debug("<<< Exiting insert(node={},data={})", node, data);
         return node;
     }
 
@@ -188,6 +207,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @param node the root node
      */
     private void preOrder(Node<T> node) {
+		log.debug(">>> Entering preOrder(node={})", node);
         if (node == null) {
             return;
         }
@@ -198,6 +218,9 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
         if (node.right != null) {
             preOrder(node.right);
         }
+		log.debug(">>> Entering preorder()");
+		log.debug("<<< Exiting preorder()");
+		log.debug("<<< Exiting preOrder(node={})", node);
     }
 
     /**
@@ -206,6 +229,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @param node the root node
      */
     private void postOrder(Node<T> node) {
+		log.debug(">>> Entering postOrder(node={})", node);
         if (node == null) {
             return;
         }
@@ -216,6 +240,9 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
             postOrder(node.right);
         }
         System.out.print(node.data + " ");
+		log.debug(">>> Entering postorder()");
+		log.debug("<<< Exiting postorder()");
+		log.debug("<<< Exiting postOrder(node={})", node);
     }
 
     /**
@@ -224,6 +251,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @param node the root node
      */
     private void inOrder(Node<T> node) {
+		log.debug(">>> Entering inOrder(node={})", node);
         if (node == null) {
             return;
         }
@@ -234,6 +262,9 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
         if (node.right != null) {
             inOrder(node.right);
         }
+		log.debug(">>> Entering inorder()");
+		log.debug("<<< Exiting inorder()");
+		log.debug("<<< Exiting inOrder(node={})", node);
     }
 
     /**
@@ -244,6 +275,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @param sortedList the list to add the srted elements into
      */
     private void inOrderSort(Node<T> node, List<T> sortedList) {
+		log.debug(">>> Entering inOrderSort(node={},sortedList={})", node, sortedList);
         if (node == null) {
             return;
         }
@@ -254,6 +286,9 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
         if (node.right != null) {
             inOrderSort(node.right, sortedList);
         }
+		log.debug(">>> Entering inorderSort()");
+		log.debug("<<< Exiting inorderSort()");
+		log.debug("<<< Exiting inOrderSort(node={},sortedList={})", node, sortedList);
     }
 
     /**
@@ -264,6 +299,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @return boolean if data is present or not
      */
     private boolean search(Node<T> node, T data) {
+		log.debug(">>> Entering search(node={},data={})", node, data);
         if (node == null) {
             return false;
         } else if (node.data.compareTo(data) == 0) {
@@ -271,6 +307,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
         } else if (node.data.compareTo(data) > 0) {
             return search(node.left, data);
         } else {
+			log.debug("<<< Exiting search(node={},data={})", node, data);
             return search(node.right, data);
         }
     }
@@ -282,7 +319,9 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @param data the value to be inserted
      */
     public void add(T data) {
+		log.debug(">>> Entering add(data={})", data);
         this.root = insert(this.root, data);
+		log.debug("<<< Exiting add(data={})", data);
     }
 
     /**
@@ -291,7 +330,9 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @param data the value to be removed
      */
     public void remove(T data) {
+		log.debug(">>> Entering remove(data={})", data);
         this.root = delete(this.root, data);
+		log.debug("<<< Exiting remove(data={})", data);
     }
 
     /**
@@ -310,6 +351,7 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
     public List<T> inorderSort() {
         List<T> sortedList = new ArrayList<>();
         inOrderSort(this.root, sortedList);
+		log.debug("inorderSort(): sortedList → {}", sortedList);
         return sortedList;
     }
 
@@ -337,11 +379,13 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
      * @param data the data to be found for
      */
     public boolean find(T data) {
+		log.debug(">>> Entering find(data={})", data);
         if (search(this.root, data)) {
             System.out.println(data + " is present in given BST.");
             return true;
         }
         System.out.println(data + " not found.");
+		log.debug("<<< Exiting find(data={})", data);
         return false;
     }
 
@@ -358,9 +402,13 @@ public class BSTRecursiveGeneric<T extends Comparable<T>> {
          * Constructor with data as parameter
          */
         Node(T d) {
+			log.debug(">>> Entering Node(d={})", d);
+			log.debug("Node(d={}): right → {}", d, right);
+			log.debug("Node(d={}): left → {}", d, left);
             data = d;
             left = null;
             right = null;
+			log.debug("<<< Exiting Node(d={})", d);
         }
     }
 }

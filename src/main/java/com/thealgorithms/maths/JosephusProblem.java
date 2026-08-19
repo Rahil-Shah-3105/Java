@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * There are n friends that are playing a game. The friends are sitting in a circle and are
@@ -7,6 +9,7 @@ package com.thealgorithms.maths;
  * you to the 1st friend.
 
    The rules of the game are as follows:
+private static final Logger log = LoggerFactory.getLogger(JosephusProblem.class);
 
         1.Start at the 1st friend.
         2.Count the next k friends in the clockwise direction including the friend you started at.
@@ -19,6 +22,7 @@ package com.thealgorithms.maths;
     */
 public final class JosephusProblem {
     private JosephusProblem() {
+	log.debug(">>> Entering JosephusProblem()");
     }
 
     /**
@@ -29,11 +33,15 @@ public final class JosephusProblem {
      */
 
     public static int findTheWinner(int n, int k) {
+		log.debug(">>> Entering findTheWinner(n={},k={})", n, k);
+		log.debug("<<< Exiting findTheWinner(n={},k={})", n, k);
         return winner(n, k) + 1;
     }
 
     public static int winner(int n, int k) {
+		log.debug(">>> Entering winner(n={},k={})", n, k);
         if (n == 1) {
+		log.debug("<<< Exiting winner(n={},k={})", n, k);
             return 0;
         }
         return (winner(n - 1, k) + k) % n;

@@ -2,6 +2,8 @@ package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * ExponentialSearch is an algorithm that efficiently finds the position of a target
@@ -20,6 +22,7 @@ import java.util.Arrays;
  * </p>
  */
 class ExponentialSearch implements SearchAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(ExponentialSearch.class);
 
     /**
      * Finds the index of the specified key in a sorted array using exponential search.
@@ -31,6 +34,7 @@ class ExponentialSearch implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] array, T key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
         if (array.length == 0) {
             return -1;
         }
@@ -42,6 +46,7 @@ class ExponentialSearch implements SearchAlgorithm {
         }
 
         int range = 1;
+		log.debug("find(array={},key={}): range → {}", array, key, range);
         while (range < array.length && array[range].compareTo(key) < 0) {
             range = range * 2;
         }
@@ -49,6 +54,7 @@ class ExponentialSearch implements SearchAlgorithm {
         // The candidate block is the inclusive index range [range / 2, range], so the
         // exclusive upper bound handed to binarySearch has to be range + 1.
         final int index = Arrays.binarySearch(array, range / 2, Math.min(range + 1, array.length), key);
+		log.debug("<<< Exiting find(array={},key={})", array, key);
         return index >= 0 ? index : -1;
     }
 }

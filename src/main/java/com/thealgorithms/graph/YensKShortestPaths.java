@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.PriorityQueue;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Yen's algorithm for finding K loopless shortest paths in a directed graph with non-negative edge weights.
@@ -15,12 +17,14 @@ import java.util.Set;
  * All existing edge weights must be non-negative. Zero-weight edges are allowed.</p>
  *
  * <p>References:
+private static final Logger log = LoggerFactory.getLogger(YensKShortestPaths.class);
  * - Wikipedia: Yen's algorithm (https://en.wikipedia.org/wiki/Yen%27s_algorithm)
  * - Dijkstra's algorithm for the base shortest path computation.</p>
  */
 public final class YensKShortestPaths {
 
     private YensKShortestPaths() {
+	log.debug(">>> Entering YensKShortestPaths()");
     }
 
     private static final int NO_EDGE = -1;
@@ -37,6 +41,7 @@ public final class YensKShortestPaths {
      * @throws IllegalArgumentException on invalid inputs (null, non-square, negatives on existing edges, bad indices, k < 1)
      */
     public static List<List<Integer>> kShortestPaths(int[][] weights, int src, int dst, int k) {
+		log.debug(">>> Entering kShortestPaths(weights={},src={},dst={},k={})", weights, src, dst, k);
         validate(weights, src, dst, k);
         final int n = weights.length;
         // Make a defensive copy to avoid mutating caller's matrix
@@ -46,10 +51,14 @@ public final class YensKShortestPaths {
         }
 
         List<Path> shortestPaths = new ArrayList<>();
+		log.debug("kShortestPaths(weights={},src={},dst={},k={}): shortestPaths → {}", weights, src, dst, k, shortestPaths);
         PriorityQueue<Path> candidates = new PriorityQueue<>(); // min-heap by cost then lexicographic nodes
+		log.debug("kShortestPaths(weights={},src={},dst={},k={}): candidates → {}", weights, src, dst, k, candidates);
         Set<String> seen = new HashSet<>(); // deduplicate candidate paths by node sequence key
+		log.debug("kShortestPaths(weights={},src={},dst={},k={}): seen → {}", weights, src, dst, k, seen);
 
         Path first = dijkstra(weightsCopy, src, dst, new boolean[n]);
+		log.debug("kShortestPaths(weights={},src={},dst={},k={}): first → {}", weights, src, dst, k, first);
         if (first == null) {
             return List.of();
         }
@@ -57,10 +66,13 @@ public final class YensKShortestPaths {
 
         for (int kIdx = 1; kIdx < k; kIdx++) {
             Path lastPath = shortestPaths.get(kIdx - 1);
+			log.debug("kShortestPaths(weights={},src={},dst={},k={}): lastPath → {}", weights, src, dst, k, lastPath);
             List<Integer> lastNodes = lastPath.nodes;
             for (int i = 0; i < lastNodes.size() - 1; i++) {
                 int spurNode = lastNodes.get(i);
+				log.debug("kShortestPaths(weights={},src={},dst={},k={}): spurNode → {}", weights, src, dst, k, spurNode);
                 List<Integer> rootPath = lastNodes.subList(0, i + 1);
+				log.debug("kShortestPaths(weights={},src={},dst={},k={}): rootPath → {}", weights, src, dst, k, rootPath);
 
                 // Build modified graph: remove edges that would recreate same root + next edge as any A path
                 int[][] modifiedWeights = cloneMatrix(weightsCopy);
@@ -68,7 +80,9 @@ public final class YensKShortestPaths {
                 for (Path p : shortestPaths) {
                     if (startsWith(p.nodes, rootPath) && p.nodes.size() > i + 1) {
                         int u = p.nodes.get(i);
+						log.debug("kShortestPaths(weights={},src={},dst={},k={}): u → {}", weights, src, dst, k, u);
                         int v = p.nodes.get(i + 1);
+						log.debug("kShortestPaths(weights={},src={},dst={},k={}): v → {}", weights, src, dst, k, v);
                         modifiedWeights[u][v] = NO_EDGE; // remove edge
                     }
                 }
@@ -79,17 +93,23 @@ public final class YensKShortestPaths {
                 }
 
                 Path spurPath = dijkstra(modifiedWeights, spurNode, dst, blocked);
+				log.debug("kShortestPaths(weights={},src={},dst={},k={}): spurPath → {}", weights, src, dst, k, spurPath);
                 if (spurPath != null) {
                     // concatenate rootPath (excluding spurNode at end) + spurPath
                     List<Integer> totalNodes = new ArrayList<>(rootPath);
+					log.debug("kShortestPaths(weights={},src={},dst={},k={}): totalNodes → {}", weights, src, dst, k, totalNodes);
                     // spurPath.nodes starts with spurNode; avoid duplication
                     for (int idx = 1; idx < spurPath.nodes.size(); idx++) {
+						log.debug("kShortestPaths(weights={},src={},dst={},k={}): idx → {}", weights, src, dst, k, idx);
                         totalNodes.add(spurPath.nodes.get(idx));
                     }
                     long rootCost = pathCost(weightsCopy, rootPath);
+					log.debug("kShortestPaths(weights={},src={},dst={},k={}): rootCost → {}", weights, src, dst, k, rootCost);
                     long totalCost = rootCost + spurPath.cost; // spurPath.cost covers from spurNode to dst
                     Path candidate = new Path(totalNodes, totalCost);
+					log.debug("kShortestPaths(weights={},src={},dst={},k={}): candidate → {}", weights, src, dst, k, candidate);
                     String key = candidate.key();
+					log.warn("kShortestPaths(weights={},src={},dst={},k={}): key → {}", weights, src, dst, k, key);
                     if (seen.add(key)) {
                         candidates.add(candidate);
                     }
@@ -106,11 +126,14 @@ public final class YensKShortestPaths {
         for (Path p : shortestPaths) {
             result.add(new ArrayList<>(p.nodes));
         }
+		log.debug("<<< Exiting kShortestPaths(weights={},src={},dst={},k={})", weights, src, dst, k);
         return result;
     }
 
     private static void validate(int[][] weights, int src, int dst, int k) {
+		log.debug(">>> Entering validate(weights={},src={},dst={},k={})", weights, src, dst, k);
         if (weights == null || weights.length == 0) {
+			log.warn("Throwing IllegalArgumentException from validate(weights={},src={},dst={},k={})", weights, src, dst, k);
             throw new IllegalArgumentException("Weights matrix must not be null or empty");
         }
         int n = weights.length;
@@ -129,11 +152,13 @@ public final class YensKShortestPaths {
             throw new IllegalArgumentException("Invalid src/dst indices");
         }
         if (k < 1) {
+		log.debug("<<< Exiting validate(weights={},src={},dst={},k={})", weights, src, dst, k);
             throw new IllegalArgumentException("k must be >= 1");
         }
     }
 
     private static boolean startsWith(List<Integer> list, List<Integer> prefix) {
+		log.debug(">>> Entering startsWith(list={},prefix={})", list, prefix);
         if (prefix.size() > list.size()) {
             return false;
         }
@@ -142,33 +167,41 @@ public final class YensKShortestPaths {
                 return false;
             }
         }
+		log.debug("<<< Exiting startsWith(list={},prefix={})", list, prefix);
         return true;
     }
 
     private static int[][] cloneMatrix(int[][] a) {
+		log.debug(">>> Entering cloneMatrix(a={})", a);
         int n = a.length;
         int[][] b = new int[n][n];
         for (int i = 0; i < n; i++) {
             b[i] = Arrays.copyOf(a[i], n);
         }
+		log.debug("<<< Exiting cloneMatrix(a={})", a);
         return b;
     }
 
     private static long pathCost(int[][] weights, List<Integer> nodes) {
+		log.debug(">>> Entering pathCost(weights={},nodes={})", weights, nodes);
         long cost = 0;
         for (int i = 0; i + 1 < nodes.size(); i++) {
             int u = nodes.get(i);
+			log.debug("pathCost(weights={},nodes={}): u → {}", weights, nodes, u);
             int v = nodes.get(i + 1);
+			log.debug("pathCost(weights={},nodes={}): v → {}", weights, nodes, v);
             int edgeCost = weights[u][v];
             if (edgeCost < 0) {
                 return INF_COST; // invalid
             }
             cost += edgeCost;
         }
+		log.debug("<<< Exiting pathCost(weights={},nodes={})", weights, nodes);
         return cost;
     }
 
     private static Path dijkstra(int[][] weights, int src, int dst, boolean[] blocked) {
+		log.debug(">>> Entering dijkstra(weights={},src={},dst={},blocked={})", weights, src, dst, blocked);
         int n = weights.length;
         final long inf = INF_COST;
         long[] dist = new long[n];
@@ -176,6 +209,7 @@ public final class YensKShortestPaths {
         Arrays.fill(dist, inf);
         Arrays.fill(parent, -1);
         PriorityQueue<Node> queue = new PriorityQueue<>();
+		log.debug("dijkstra(weights={},src={},dst={},blocked={}): queue → {}", weights, src, dst, blocked, queue);
         if (blocked[src]) {
             return null;
         }
@@ -183,6 +217,7 @@ public final class YensKShortestPaths {
         queue.add(new Node(src, 0));
         while (!queue.isEmpty()) {
             Node current = queue.poll();
+			log.debug("dijkstra(weights={},src={},dst={},blocked={}): current → {}", weights, src, dst, blocked, current);
             if (current.dist != dist[current.u]) {
                 continue;
             }
@@ -205,6 +240,7 @@ public final class YensKShortestPaths {
             // If src==dst and not blocked, the path is trivial with cost 0
             if (src == dst) {
                 List<Integer> nodes = new ArrayList<>();
+				log.debug("dijkstra(weights={},src={},dst={},blocked={}): nodes → {}", weights, src, dst, blocked, nodes);
                 nodes.add(src);
                 return new Path(nodes, 0);
             }
@@ -213,10 +249,12 @@ public final class YensKShortestPaths {
         // Reconstruct path
         List<Integer> nodes = new ArrayList<>();
         int cur = dst;
+		log.debug("dijkstra(weights={},src={},dst={},blocked={}): cur → {}", weights, src, dst, blocked, cur);
         while (cur != -1) {
             nodes.add(0, cur);
             cur = parent[cur];
         }
+		log.debug("<<< Exiting dijkstra(weights={},src={},dst={},blocked={})", weights, src, dst, blocked);
         return new Path(nodes, dist[dst]);
     }
 
@@ -224,10 +262,14 @@ public final class YensKShortestPaths {
         final int u;
         final long dist;
         Node(int u, long dist) {
+			log.debug(">>> Entering Node(u={},dist={})", u, dist);
             this.u = u;
+			log.debug("Node(u={},dist={}): this.u → {}", u, dist, this.u);
             this.dist = dist;
+			log.debug("<<< Exiting Node(u={},dist={})", u, dist);
         }
         public int compareTo(Node o) {
+			log.debug("<<< Exiting compareTo(o={})", o);
             return Long.compare(this.dist, o.dist);
         }
     }
@@ -236,10 +278,14 @@ public final class YensKShortestPaths {
         final List<Integer> nodes;
         final long cost;
         Path(List<Integer> nodes, long cost) {
+			log.debug(">>> Entering Path(nodes={},cost={})", nodes, cost);
             this.nodes = nodes;
+			log.debug("Path(nodes={},cost={}): this.nodes → {}", nodes, cost, this.nodes);
             this.cost = cost;
+			log.debug("<<< Exiting Path(nodes={},cost={})", nodes, cost);
         }
         String key() {
+			log.debug(">>> Entering key()");
             return nodes.toString();
         }
         @Override

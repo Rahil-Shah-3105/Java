@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 
 import java.util.stream.StreamSupport;
 import org.apache.commons.collections4.IterableUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for computing various types of statistical means.
@@ -15,6 +17,7 @@ import org.apache.commons.collections4.IterableUtils;
  *
  * <p>
  * Supported means:
+private static final Logger log = LoggerFactory.getLogger(Means.class);
  * <ul>
  * <li><b>Arithmetic Mean</b>: The sum of all values divided by the count</li>
  * <li><b>Geometric Mean</b>: The nth root of the product of n values</li>
@@ -29,6 +32,7 @@ import org.apache.commons.collections4.IterableUtils;
 public final class Means {
 
     private Means() {
+	log.debug(">>> Entering Means()");
     }
 
     /**
@@ -47,9 +51,13 @@ public final class Means {
      *      Mean</a>
      */
     public static Double arithmetic(final Iterable<Double> numbers) {
+		log.debug(">>> Entering arithmetic(numbers={})", numbers);
         checkIfNotEmpty(numbers);
         double sum = StreamSupport.stream(numbers.spliterator(), false).reduce(0d, (x, y) -> x + y);
+		log.debug("arithmetic(numbers={}): sum → {}", numbers, sum);
         int size = IterableUtils.size(numbers);
+		log.debug("arithmetic(numbers={}): size → {}", numbers, size);
+		log.debug("<<< Exiting arithmetic(numbers={})", numbers);
         return sum / size;
     }
 
@@ -74,9 +82,13 @@ public final class Means {
      *      Mean</a>
      */
     public static Double geometric(final Iterable<Double> numbers) {
+		log.debug(">>> Entering geometric(numbers={})", numbers);
         checkIfNotEmpty(numbers);
         double product = StreamSupport.stream(numbers.spliterator(), false).reduce(1d, (x, y) -> x * y);
+		log.debug("geometric(numbers={}): product → {}", numbers, product);
         int size = IterableUtils.size(numbers);
+		log.debug("geometric(numbers={}): size → {}", numbers, size);
+		log.debug("<<< Exiting geometric(numbers={})", numbers);
         return Math.pow(product, 1.0 / size);
     }
 
@@ -101,9 +113,13 @@ public final class Means {
      * @see <a href="https://en.wikipedia.org/wiki/Harmonic_mean">Harmonic Mean</a>
      */
     public static Double harmonic(final Iterable<Double> numbers) {
+		log.debug(">>> Entering harmonic(numbers={})", numbers);
         checkIfNotEmpty(numbers);
         double sumOfReciprocals = StreamSupport.stream(numbers.spliterator(), false).reduce(0d, (x, y) -> x + 1d / y);
+		log.debug("harmonic(numbers={}): sumOfReciprocals → {}", numbers, sumOfReciprocals);
         int size = IterableUtils.size(numbers);
+		log.debug("harmonic(numbers={}): size → {}", numbers, size);
+		log.debug("<<< Exiting harmonic(numbers={})", numbers);
         return size / sumOfReciprocals;
     }
 
@@ -123,9 +139,13 @@ public final class Means {
      *      Mean</a>
      */
     public static Double quadratic(final Iterable<Double> numbers) {
+		log.debug(">>> Entering quadratic(numbers={})", numbers);
         checkIfNotEmpty(numbers);
         double sumOfSquares = StreamSupport.stream(numbers.spliterator(), false).reduce(0d, (x, y) -> x + y * y);
+		log.debug("quadratic(numbers={}): sumOfSquares → {}", numbers, sumOfSquares);
         int size = IterableUtils.size(numbers);
+		log.debug("quadratic(numbers={}): size → {}", numbers, size);
+		log.debug("<<< Exiting quadratic(numbers={})", numbers);
         return Math.pow(sumOfSquares / size, 0.5);
     }
 
@@ -136,7 +156,10 @@ public final class Means {
      * @throws IllegalArgumentException if the input is empty
      */
     private static void checkIfNotEmpty(final Iterable<Double> numbers) {
+		log.debug(">>> Entering checkIfNotEmpty(numbers={})", numbers);
         if (!numbers.iterator().hasNext()) {
+			log.warn("Throwing IllegalArgumentException from checkIfNotEmpty(numbers={})", numbers);
+		log.debug("<<< Exiting checkIfNotEmpty(numbers={})", numbers);
             throw new IllegalArgumentException("Empty list given for Mean computation.");
         }
     }

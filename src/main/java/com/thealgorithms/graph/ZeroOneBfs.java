@@ -4,6 +4,8 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 0-1 BFS for shortest paths on graphs with edges weighted 0 or 1.
@@ -11,6 +13,7 @@ import java.util.List;
  * <p>Time Complexity: O(V + E). Space Complexity: O(V).
  *
  * <p>References:
+private static final Logger log = LoggerFactory.getLogger(ZeroOneBfs.class);
  * <ul>
  *   <li>https://cp-algorithms.com/graph/01_bfs.html</li>
  * </ul>
@@ -18,7 +21,9 @@ import java.util.List;
 public final class ZeroOneBfs {
 
     private ZeroOneBfs() {
+		log.debug(">>> Entering ZeroOneBfs()");
         // Utility class; do not instantiate.
+		log.debug("<<< Exiting ZeroOneBfs()");
     }
 
     /**
@@ -33,19 +38,24 @@ public final class ZeroOneBfs {
      *                                  or any edge has weight other than 0 or 1
      */
     public static int[] shortestPaths(int n, List<List<int[]>> adj, int src) {
+		log.debug(">>> Entering shortestPaths(n={},adj={},src={})", n, adj, src);
         if (n < 0 || src < 0 || src >= n) {
+			log.warn("Throwing IllegalArgumentException from shortestPaths(n={},adj={},src={})", n, adj, src);
             throw new IllegalArgumentException("Invalid n or src");
         }
         int[] dist = new int[n];
         Arrays.fill(dist, Integer.MAX_VALUE);
         Deque<Integer> dq = new ArrayDeque<>();
+		log.debug("shortestPaths(n={},adj={},src={}): dq → {}", n, adj, src, dq);
 
         dist[src] = 0;
         dq.addFirst(src);
 
         while (!dq.isEmpty()) {
             int u = dq.pollFirst();
+			log.debug("shortestPaths(n={},adj={},src={}): u → {}", n, adj, src, u);
             List<int[]> edges = adj.get(u);
+			log.debug("shortestPaths(n={},adj={},src={}): edges → {}", n, adj, src, edges);
             if (edges == null) {
                 continue;
             }
@@ -72,6 +82,7 @@ public final class ZeroOneBfs {
                 }
             }
         }
+		log.debug("<<< Exiting shortestPaths(n={},adj={},src={})", n, adj, src);
         return dist;
     }
 }

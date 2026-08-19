@@ -1,9 +1,12 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert an octal (base-8) number into its binary (base-2) representation.
  *
  * <p>This class provides methods to:
+private static final Logger log = LoggerFactory.getLogger(OctalToBinary.class);
  * <ul>
  *     <li>Convert an octal number to its binary equivalent</li>
  *     <li>Convert individual octal digits to binary</li>
@@ -24,6 +27,7 @@ package com.thealgorithms.conversions;
  */
 public final class OctalToBinary {
     private OctalToBinary() {
+	log.debug(">>> Entering OctalToBinary()");
     }
 
     /**
@@ -36,12 +40,14 @@ public final class OctalToBinary {
      * @return the binary equivalent as a long
      */
     public static long convertOctalToBinary(int octalNumber) {
+		log.debug(">>> Entering convertOctalToBinary(octalNumber={})", octalNumber);
         long binaryNumber = 0;
         int digitPosition = 1;
 
         while (octalNumber != 0) {
             int octalDigit = octalNumber % 10;
             long binaryDigit = convertOctalDigitToBinary(octalDigit);
+			log.debug("convertOctalToBinary(octalNumber={}): binaryDigit → {}", octalNumber, binaryDigit);
 
             binaryNumber += binaryDigit * digitPosition;
 
@@ -49,6 +55,7 @@ public final class OctalToBinary {
             digitPosition *= 1000;
         }
 
+		log.debug("<<< Exiting convertOctalToBinary(octalNumber={})", octalNumber);
         return binaryNumber;
     }
 
@@ -66,6 +73,7 @@ public final class OctalToBinary {
      * @return the binary equivalent as a long
      */
     public static long convertOctalDigitToBinary(int octalDigit) {
+		log.debug(">>> Entering convertOctalDigitToBinary(octalDigit={})", octalDigit);
         long binaryDigit = 0;
         int binaryMultiplier = 1;
 
@@ -77,6 +85,7 @@ public final class OctalToBinary {
             binaryMultiplier *= 10;
         }
 
+		log.debug("<<< Exiting convertOctalDigitToBinary(octalDigit={})", octalDigit);
         return binaryDigit;
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements a DoublyLinkedList. This is done using the classes
@@ -32,7 +34,9 @@ public final class DoublyLinkedList {
      * Default Constructor
      */
     public DoublyLinkedList() {
+		log.debug(">>> Entering DoublyLinkedList()");
         head = null;
+		log.debug("DoublyLinkedList(): head → {}", head);
         tail = null;
     }
 
@@ -57,6 +61,8 @@ public final class DoublyLinkedList {
      * @return true if list is empty
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return (head == null);
     }
 
@@ -66,6 +72,7 @@ public final class DoublyLinkedList {
     public void display() { // Prints contents of the list
         Link current = head;
         while (current != null) {
+			log.debug(">>> Entering display()");
             current.displayLink();
             current = current.next;
         }
@@ -76,12 +83,15 @@ public final class DoublyLinkedList {
      * Prints the contents of the list in reverse order
      */
     public void displayBackwards() {
+		log.debug(">>> Entering displayBackwards()");
         Link current = tail;
         while (current != null) {
+			log.debug("displayBackwards(): current → {}", current);
             current.displayLink();
             current = current.previous;
         }
         System.out.println();
+		log.debug("<<< Exiting displayBackwards()");
     }
 }
 
@@ -91,6 +101,7 @@ public final class DoublyLinkedList {
  * @author Unknown
  */
 class Link {
+private static final Logger log = LoggerFactory.getLogger(DoublyLinkedList.class);
 
     /**
      * Value of node
@@ -111,14 +122,18 @@ class Link {
      * @param value Value of node
      */
     Link(int value) {
+		log.debug(">>> Entering Link(value={})", value);
         this.value = value;
+		log.debug("<<< Exiting Link(value={})", value);
     }
 
     /**
      * Displays the node
      */
     public void displayLink() {
+		log.debug(">>> Entering displayLink()");
         System.out.print(value + " ");
+		log.debug("<<< Exiting displayLink()");
     }
 
     /**
@@ -127,8 +142,11 @@ class Link {
      * @param args Command line arguments
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         DoublyLinkedList myList = new DoublyLinkedList();
         LinkOperations linkOperations = new LinkOperations();
+		log.debug("main(args={}): linkOperations → {}", args, linkOperations);
+		log.debug("main(args={}): myList → {}", args, myList);
         linkOperations.insertHead(13, myList);
         linkOperations.insertHead(7, myList);
         linkOperations.insertHead(10, myList);
@@ -163,6 +181,7 @@ class Link {
         linkOperations.insertHead(20, myList);
         myList.display();
         myList.displayBackwards();
+		log.debug("<<< Exiting main(args={})", args);
     }
 }
 
@@ -191,15 +210,19 @@ class LinkOperations {
      * @param x Element to be inserted
      */
     public void insertHead(int x, DoublyLinkedList doublyLinkedList) {
+		log.debug(">>> Entering insertHead(x={},doublyLinkedList={})", x, doublyLinkedList);
         Link newLink = new Link(x); // Create a new link with a value attached to it
         if (doublyLinkedList.isEmpty()) { // Set the first element added to be the tail
+			log.debug("insertHead(x={},doublyLinkedList={}): newLink → {}", x, doublyLinkedList, newLink);
             tail = newLink;
+			log.debug("insertHead(x={},doublyLinkedList={}): tail → {}", x, doublyLinkedList, tail);
         } else {
             head.previous = newLink; // newLink <-- currenthead(head)
         }
         newLink.next = head; // newLink <--> currenthead(head)
         head = newLink; // newLink(head) <--> oldhead
         ++size;
+		log.debug("<<< Exiting insertHead(x={},doublyLinkedList={})", x, doublyLinkedList);
     }
 
     /**
@@ -208,17 +231,22 @@ class LinkOperations {
      * @param x Element to be inserted
      */
     public void insertTail(int x, DoublyLinkedList doublyLinkedList) {
+		log.debug(">>> Entering insertTail(x={},doublyLinkedList={})", x, doublyLinkedList);
         Link newLink = new Link(x);
         newLink.next = null; // currentTail(tail)     newlink -->
         if (doublyLinkedList.isEmpty()) { // Check if there are no elements in list then it adds first element
+		log.debug("insertTail(x={},doublyLinkedList={}): newLink → {}", x, doublyLinkedList, newLink);
             tail = newLink;
             head = tail;
+			log.debug("insertTail(x={},doublyLinkedList={}): tail → {}", x, doublyLinkedList, tail);
+			log.debug("insertTail(x={},doublyLinkedList={}): head → {}", x, doublyLinkedList, head);
         } else {
             tail.next = newLink; // currentTail(tail) --> newLink -->
             newLink.previous = tail; // currentTail(tail) <--> newLink -->
             tail = newLink; // oldTail <--> newLink(tail) -->
         }
         ++size;
+		log.debug("<<< Exiting insertTail(x={},doublyLinkedList={})", x, doublyLinkedList);
     }
 
     /**
@@ -228,7 +256,9 @@ class LinkOperations {
      * @param index Index(from start) at which the element x to be inserted
      */
     public void insertElementByIndex(int x, int index, DoublyLinkedList doublyLinkedList) {
+		log.debug(">>> Entering insertElementByIndex(x={},index={},doublyLinkedList={})", x, index, doublyLinkedList);
         if (index > size) {
+			log.warn("Throwing IndexOutOfBoundsException from insertElementByIndex(x={},index={},doublyLinkedList={})", x, index, doublyLinkedList);
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
         if (index == 0) {
@@ -238,18 +268,24 @@ class LinkOperations {
                 insertTail(x, doublyLinkedList);
             } else {
                 Link newLink = new Link(x);
+				log.debug("insertElementByIndex(x={},index={},doublyLinkedList={}): newLink → {}", x, index, doublyLinkedList, newLink);
                 Link previousLink = head; //
                 for (int i = 1; i < index; i++) { // Loop to reach the index
                     previousLink = previousLink.next;
+				log.debug("insertElementByIndex(x={},index={},doublyLinkedList={}): previousLink → {}", x, index, doublyLinkedList, previousLink);
                 }
                 // previousLink is the Link at index - 1 from start
                 previousLink.next.previous = newLink;
                 newLink.next = previousLink.next;
+				log.debug("insertElementByIndex(x={},index={},doublyLinkedList={}): newLink.next → {}", x, index, doublyLinkedList, newLink.next);
+				log.debug("insertElementByIndex(x={},index={},doublyLinkedList={}): previousLink.next → {}", x, index, doublyLinkedList, previousLink.next);
                 newLink.previous = previousLink;
+				log.debug("insertElementByIndex(x={},index={},doublyLinkedList={}): newLink.previous → {}", x, index, doublyLinkedList, newLink.previous);
                 previousLink.next = newLink;
             }
         }
         ++size;
+		log.debug("<<< Exiting insertElementByIndex(x={},index={},doublyLinkedList={})", x, index, doublyLinkedList);
     }
 
     /**
@@ -258,16 +294,19 @@ class LinkOperations {
      * @return The new head
      */
     public Link deleteHead() {
+		log.debug(">>> Entering deleteHead()");
         Link temp = head;
         head = head.next; // oldHead <--> 2ndElement(head)
 
         if (head == null) {
             tail = null;
+			log.debug("deleteHead(): tail → {}", tail);
         } else {
             head.previous = null; // oldHead --> 2ndElement(head) nothing pointing at old head so
                                   // will be removed
         }
         --size;
+		log.debug("<<< Exiting deleteHead()");
         return temp;
     }
 
@@ -277,15 +316,18 @@ class LinkOperations {
      * @return The new tail
      */
     public Link deleteTail() {
+		log.debug(">>> Entering deleteTail()");
         Link temp = tail;
         tail = tail.previous; // 2ndLast(tail) <--> oldTail --> null
 
         if (tail == null) {
             head = null;
+			log.debug("deleteTail(): head → {}", head);
         } else {
             tail.next = null; // 2ndLast(tail) --> null
         }
         --size;
+		log.debug("<<< Exiting deleteTail()");
         return temp;
     }
 
@@ -296,12 +338,15 @@ class LinkOperations {
      * @return Link deleted
      */
     public void delete(int x) {
+		log.debug(">>> Entering delete(x={})", x);
         Link current = head;
 
+		log.debug("delete(x={}): current → {}", x, current);
         while (current.value != x) { // Find the position to delete
             if (current != tail) {
                 current = current.next;
             } else { // If we reach the tail and the element is still not found
+				log.warn("Throwing RuntimeException from delete(x={})", x);
                 throw new RuntimeException("The element to be deleted does not exist!");
             }
         }
@@ -315,6 +360,7 @@ class LinkOperations {
             current.next.previous = current.previous; // 1 <--> 3
         }
         --size;
+		log.debug("<<< Exiting delete(x={})", x);
     }
 
     /**
@@ -323,8 +369,11 @@ class LinkOperations {
      * @param x Element to be added
      */
     public void insertOrdered(int x, DoublyLinkedList doublyLinkedList) {
+		log.debug(">>> Entering insertOrdered(x={},doublyLinkedList={})", x, doublyLinkedList);
         Link newLink = new Link(x);
         Link current = head;
+		log.debug("insertOrdered(x={},doublyLinkedList={}): current → {}", x, doublyLinkedList, current);
+		log.debug("insertOrdered(x={},doublyLinkedList={}): newLink → {}", x, doublyLinkedList, newLink);
         while (current != null && x > current.value) { // Find the position to insert
             current = current.next;
         }
@@ -335,11 +384,13 @@ class LinkOperations {
             insertTail(x, doublyLinkedList);
         } else { // Before: 1 <--> 2(current) <--> 3
             newLink.previous = current.previous; // 1 <-- newLink
+			log.debug("insertOrdered(x={},doublyLinkedList={}): newLink.previous → {}", x, doublyLinkedList, newLink.previous);
             current.previous.next = newLink; // 1 <--> newLink
             newLink.next = current; // 1 <--> newLink --> 2(current) <--> 3
             current.previous = newLink; // 1 <--> newLink <--> 2(current) <--> 3
         }
         ++size;
+		log.debug("<<< Exiting insertOrdered(x={},doublyLinkedList={})", x, doublyLinkedList);
     }
 
     /**
@@ -348,6 +399,7 @@ class LinkOperations {
      * @param z Element to be deleted
      */
     public void deleteNode(Link z) {
+		log.debug(">>> Entering deleteNode(z={})", z);
         if (z.next == null) {
             deleteTail();
         } else if (z == head) {
@@ -357,12 +409,16 @@ class LinkOperations {
             z.next.previous = z.previous; // 1 <--> 3
         }
         --size;
+		log.debug("<<< Exiting deleteNode(z={})", z);
     }
 
     public void removeDuplicates(DoublyLinkedList l) {
+		log.debug(">>> Entering removeDuplicates(l={})", l);
         Link linkOne = l.head;
         while (linkOne.next != null) { // list is present
+			log.debug("removeDuplicates(l={}): linkOne → {}", l, linkOne);
             Link linkTwo = linkOne.next; // second link for comparison
+			log.debug("removeDuplicates(l={}): linkTwo → {}", l, linkTwo);
             while (linkTwo.next != null) {
                 if (linkOne.value == linkTwo.value) { // if there are duplicates values then
                     delete(linkTwo.value); // delete the link
@@ -371,12 +427,14 @@ class LinkOperations {
             }
             linkOne = linkOne.next; // go to link link to iterate the whole list again
         }
+		log.debug("<<< Exiting removeDuplicates(l={})", l);
     }
 
     /**
      * Reverses the list in place
      */
     public void reverse() {
+		log.debug(">>> Entering reverse()");
         // Keep references to the head and tail
         Link thisHead = this.head;
         Link thisTail = this.tail;
@@ -384,27 +442,36 @@ class LinkOperations {
         // Flip the head and tail references
         this.head = thisTail;
         this.tail = thisHead;
+		log.debug("reverse(): this.head → {}", this.head);
 
         // While the link we're visiting is not null, flip the
+		log.debug("reverse(): this.tail → {}", this.tail);
         // next and previous links
         Link nextLink = thisHead;
+		log.debug("reverse(): nextLink → {}", nextLink);
         while (nextLink != null) {
             Link nextLinkNext = nextLink.next;
             Link nextLinkPrevious = nextLink.previous;
             nextLink.next = nextLinkPrevious;
+			log.debug("reverse(): nextLink.next → {}", nextLink.next);
             nextLink.previous = nextLinkNext;
+			log.debug("reverse(): nextLink.previous → {}", nextLink.previous);
 
             // Now, we want to go to the next link
             nextLink = nextLinkNext;
         }
+		log.debug("<<< Exiting reverse()");
     }
 
     /**
      * Clears List
      */
     public void clearList() {
+		log.debug(">>> Entering clearList()");
+		log.debug("clearList(): tail → {}", tail);
         head = null;
         tail = null;
         size = 0;
+		log.debug("<<< Exiting clearList()");
     }
 }

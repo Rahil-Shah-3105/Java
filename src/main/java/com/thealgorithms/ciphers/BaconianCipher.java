@@ -2,6 +2,8 @@ package com.thealgorithms.ciphers;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Baconian Cipher is a substitution cipher where each letter is represented
@@ -12,6 +14,7 @@ import java.util.Map;
  * @author Bennybebo
  */
 public class BaconianCipher {
+private static final Logger log = LoggerFactory.getLogger(BaconianCipher.class);
 
     private static final Map<Character, String> BACONIAN_MAP = new HashMap<>();
     private static final Map<String, Character> REVERSE_BACONIAN_MAP = new HashMap<>();
@@ -38,13 +41,17 @@ public class BaconianCipher {
      * @return The ciphertext as a binary (A/B) sequence.
      */
     public String encrypt(String plaintext) {
+		log.debug(">>> Entering encrypt(plaintext={})", plaintext);
         StringBuilder ciphertext = new StringBuilder();
         plaintext = plaintext.toUpperCase().replaceAll("[^A-Z]", ""); // Remove non-letter characters
+		log.debug("encrypt(plaintext={}): plaintext → {}", plaintext, plaintext);
+		log.debug("encrypt(plaintext={}): ciphertext → {}", plaintext, ciphertext);
 
         for (char letter : plaintext.toCharArray()) {
             ciphertext.append(BACONIAN_MAP.get(letter));
         }
 
+		log.debug("<<< Exiting encrypt(plaintext={})", plaintext);
         return ciphertext.toString();
     }
 
@@ -55,17 +62,22 @@ public class BaconianCipher {
      * @return The decrypted plaintext message.
      */
     public String decrypt(String ciphertext) {
+		log.debug(">>> Entering decrypt(ciphertext={})", ciphertext);
         StringBuilder plaintext = new StringBuilder();
 
+		log.debug("decrypt(ciphertext={}): plaintext → {}", ciphertext, plaintext);
         for (int i = 0; i < ciphertext.length(); i += 5) {
             String code = ciphertext.substring(i, i + 5);
+			log.debug("decrypt(ciphertext={}): code → {}", ciphertext, code);
             if (REVERSE_BACONIAN_MAP.containsKey(code)) {
                 plaintext.append(REVERSE_BACONIAN_MAP.get(code));
             } else {
+				log.warn("Throwing IllegalArgumentException from decrypt(ciphertext={})", ciphertext);
                 throw new IllegalArgumentException("Invalid Baconian code: " + code);
             }
         }
 
+		log.debug("<<< Exiting decrypt(ciphertext={})", ciphertext);
         return plaintext.toString();
     }
 }

@@ -2,6 +2,8 @@ package com.thealgorithms.strings;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An isogram (also called heterogram or nonpattern word) is a word in which no
@@ -26,10 +28,12 @@ import java.util.Set;
  * Reference from https://en.wikipedia.org/wiki/Heterogram_(literature)#Isograms
  */
 public final class Isogram {
+	private static final Logger log = LoggerFactory.getLogger(Isogram.class);
     /**
      * Private constructor to prevent instantiation of utility class.
      */
     private Isogram() {
+	log.debug(">>> Entering Isogram()");
     }
 
     /**
@@ -44,15 +48,19 @@ public final class Isogram {
      *                                  characters
      */
     public static boolean isAlphabeticIsogram(String str) {
+		log.debug(">>> Entering isAlphabeticIsogram(str={})", str);
         if (str == null || str.isEmpty()) {
             return true;
         }
 
         str = str.toLowerCase();
+		log.debug("isAlphabeticIsogram(str={}): str → {}", str, str);
 
         for (int i = 0; i < str.length(); i++) {
             char ch = str.charAt(i);
+			log.debug("isAlphabeticIsogram(str={}): ch → {}", str, ch);
             if (ch < 'a' || ch > 'z') {
+				log.warn("Throwing IllegalArgumentException from isAlphabeticIsogram(str={})", str);
                 throw new IllegalArgumentException("Input contains non-alphabetic character: '" + ch + "'");
             }
         }
@@ -66,6 +74,7 @@ public final class Isogram {
             }
             seenChars[index] = true;
         }
+		log.debug("<<< Exiting isAlphabeticIsogram(str={})", str);
         return true;
     }
 
@@ -78,15 +87,19 @@ public final class Isogram {
      * @return true if the string is an isogram, false otherwise
      */
     public static boolean isFullIsogram(String str) {
+		log.debug(">>> Entering isFullIsogram(str={})", str);
         if (str == null || str.isEmpty()) {
             return true;
         }
         str = str.toLowerCase();
+		log.debug("isFullIsogram(str={}): str → {}", str, str);
 
         Set<Character> uniqueChars = new HashSet<>();
+		log.debug("isFullIsogram(str={}): uniqueChars → {}", str, uniqueChars);
         for (char ch : str.toCharArray()) {
             uniqueChars.add(ch);
         }
+		log.debug("<<< Exiting isFullIsogram(str={})", str);
         return uniqueChars.size() == str.length();
     }
 }

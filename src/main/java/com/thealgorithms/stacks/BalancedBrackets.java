@@ -1,6 +1,8 @@
 package com.thealgorithms.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The nested brackets problem is a problem that determines if a sequence of
@@ -17,7 +19,9 @@ import java.util.Stack;
  * @author shellhub
  */
 final class BalancedBrackets {
+	private static final Logger log = LoggerFactory.getLogger(BalancedBrackets.class);
     private BalancedBrackets() {
+	log.debug(">>> Entering BalancedBrackets()");
     }
 
     /**
@@ -29,6 +33,7 @@ final class BalancedBrackets {
      * paired, otherwise {@code false}
      */
     public static boolean isPaired(char leftBracket, char rightBracket) {
+		log.debug(">>> Entering isPaired(leftBracket={},rightBracket={})", leftBracket, rightBracket);
         char[][] pairedBrackets = {
             {'(', ')'},
             {'[', ']'},
@@ -40,6 +45,7 @@ final class BalancedBrackets {
                 return true;
             }
         }
+		log.debug("<<< Exiting isPaired(leftBracket={},rightBracket={})", leftBracket, rightBracket);
         return false;
     }
 
@@ -51,10 +57,13 @@ final class BalancedBrackets {
      * {@code false}
      */
     public static boolean isBalanced(String brackets) {
+		log.debug(">>> Entering isBalanced(brackets={})", brackets);
         if (brackets == null) {
+			log.warn("Throwing IllegalArgumentException from isBalanced(brackets={})", brackets);
             throw new IllegalArgumentException("brackets is null");
         }
         Stack<Character> bracketsStack = new Stack<>();
+		log.debug("isBalanced(brackets={}): bracketsStack → {}", brackets, bracketsStack);
         for (char bracket : brackets.toCharArray()) {
             switch (bracket) {
             case '(':
@@ -75,6 +84,7 @@ final class BalancedBrackets {
                 return false;
             }
         }
+		log.debug("<<< Exiting isBalanced(brackets={})", brackets);
         return bracketsStack.isEmpty();
     }
 }

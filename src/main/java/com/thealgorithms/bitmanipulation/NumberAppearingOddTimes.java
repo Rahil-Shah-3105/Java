@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to find the element that appears an
@@ -6,6 +8,7 @@ package com.thealgorithms.bitmanipulation;
  * must appear an even number of times for the logic to work.
  *
  * The solution uses the XOR operation, which has the following properties:
+private static final Logger log = LoggerFactory.getLogger(NumberAppearingOddTimes.class);
  * - a ^ a = 0 (XOR-ing the same numbers cancels them out)
  * - a ^ 0 = a
  * - XOR is commutative and associative.
@@ -22,6 +25,7 @@ package com.thealgorithms.bitmanipulation;
 
 public final class NumberAppearingOddTimes {
     private NumberAppearingOddTimes() {
+	log.debug(">>> Entering NumberAppearingOddTimes()");
     }
 
     /**
@@ -32,10 +36,13 @@ public final class NumberAppearingOddTimes {
      * @return the integer that appears an odd number of times.
      */
     public static int findOddOccurrence(int[] arr) {
+		log.debug(">>> Entering findOddOccurrence(arr={})", arr);
         int result = 0;
         for (int num : arr) {
+			log.debug("findOddOccurrence(arr={}): result → {}", arr, result);
             result ^= num;
         }
+		log.debug("<<< Exiting findOddOccurrence(arr={})", arr);
         return result;
     }
 }

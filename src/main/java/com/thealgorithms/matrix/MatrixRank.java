@@ -1,11 +1,14 @@
 package com.thealgorithms.matrix;
 
 import static com.thealgorithms.matrix.utils.MatrixUtil.validateInputMatrix;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to compute the rank of a matrix.
  * In linear algebra, the rank of a matrix is the maximum number of linearly independent rows or columns in the matrix.
  * For example, consider the following 3x3 matrix:
+private static final Logger log = LoggerFactory.getLogger(MatrixRank.class);
  * 1 2 3
  * 2 4 6
  * 3 6 9
@@ -18,6 +21,7 @@ import static com.thealgorithms.matrix.utils.MatrixUtil.validateInputMatrix;
 public final class MatrixRank {
 
     private MatrixRank() {
+	log.debug(">>> Entering MatrixRank()");
     }
 
     private static final double EPSILON = 1e-10;
@@ -29,6 +33,7 @@ public final class MatrixRank {
      * @return The rank of the input matrix
      */
     public static int computeRank(double[][] matrix) {
+		log.debug(">>> Entering computeRank(matrix={})", matrix);
         validateInputMatrix(matrix);
 
         int numRows = matrix.length;
@@ -41,6 +46,7 @@ public final class MatrixRank {
 
         for (int colIndex = 0; colIndex < numColumns; ++colIndex) {
             int pivotRow = findPivotRow(matrixCopy, rowMarked, colIndex);
+			log.debug("computeRank(matrix={}): pivotRow → {}", matrix, pivotRow);
             if (pivotRow != numRows) {
                 ++rank;
                 rowMarked[pivotRow] = true;
@@ -48,20 +54,25 @@ public final class MatrixRank {
                 eliminateRows(matrixCopy, pivotRow, colIndex);
             }
         }
+		log.debug("<<< Exiting computeRank(matrix={})", matrix);
         return rank;
     }
 
     private static boolean isZero(double value) {
+		log.debug(">>> Entering isZero(value={})", value);
+		log.debug("<<< Exiting isZero(value={})", value);
         return Math.abs(value) < EPSILON;
     }
 
     private static double[][] deepCopy(double[][] matrix) {
+		log.debug(">>> Entering deepCopy(matrix={})", matrix);
         int numRows = matrix.length;
         int numColumns = matrix[0].length;
         double[][] matrixCopy = new double[numRows][numColumns];
         for (int rowIndex = 0; rowIndex < numRows; ++rowIndex) {
             System.arraycopy(matrix[rowIndex], 0, matrixCopy[rowIndex], 0, numColumns);
         }
+		log.debug("<<< Exiting deepCopy(matrix={})", matrix);
         return matrixCopy;
     }
 
@@ -78,12 +89,14 @@ public final class MatrixRank {
      * @return The pivot row index, or the number of rows if no suitable pivot row was found
      */
     private static int findPivotRow(double[][] matrix, boolean[] rowMarked, int colIndex) {
+		log.debug(">>> Entering findPivotRow(matrix={},rowMarked={},colIndex={})", matrix, rowMarked, colIndex);
         int numRows = matrix.length;
         for (int pivotRow = 0; pivotRow < numRows; ++pivotRow) {
             if (!rowMarked[pivotRow] && !isZero(matrix[pivotRow][colIndex])) {
                 return pivotRow;
             }
         }
+		log.debug("<<< Exiting findPivotRow(matrix={},rowMarked={},colIndex={})", matrix, rowMarked, colIndex);
         return numRows;
     }
 
@@ -96,10 +109,12 @@ public final class MatrixRank {
      * @param colIndex The column index
      */
     private static void normalizePivotRow(double[][] matrix, int pivotRow, int colIndex) {
+		log.debug(">>> Entering normalizePivotRow(matrix={},pivotRow={},colIndex={})", matrix, pivotRow, colIndex);
         int numColumns = matrix[0].length;
         for (int nextCol = colIndex + 1; nextCol < numColumns; ++nextCol) {
             matrix[pivotRow][nextCol] /= matrix[pivotRow][colIndex];
         }
+		log.debug("<<< Exiting normalizePivotRow(matrix={},pivotRow={},colIndex={})", matrix, pivotRow, colIndex);
     }
 
     /**
@@ -112,6 +127,7 @@ public final class MatrixRank {
      * @param colIndex The column index
      */
     private static void eliminateRows(double[][] matrix, int pivotRow, int colIndex) {
+		log.debug(">>> Entering eliminateRows(matrix={},pivotRow={},colIndex={})", matrix, pivotRow, colIndex);
         int numRows = matrix.length;
         int numColumns = matrix[0].length;
         for (int otherRow = 0; otherRow < numRows; ++otherRow) {
@@ -121,5 +137,6 @@ public final class MatrixRank {
                 }
             }
         }
+		log.debug("<<< Exiting eliminateRows(matrix={},pivotRow={},colIndex={})", matrix, pivotRow, colIndex);
     }
 }

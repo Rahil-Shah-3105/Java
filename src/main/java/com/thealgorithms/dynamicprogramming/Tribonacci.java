@@ -1,11 +1,15 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code Tribonacci} class provides a method to compute the n-th number in the Tribonacci sequence.
  * N-th Tribonacci Number - https://leetcode.com/problems/n-th-tribonacci-number/description/
  */
 public final class Tribonacci {
+	private static final Logger log = LoggerFactory.getLogger(Tribonacci.class);
     private Tribonacci() {
+	log.debug(">>> Entering Tribonacci()");
     }
 
     /**
@@ -15,6 +19,7 @@ public final class Tribonacci {
      * @return the n-th Tribonacci number
      */
     public static int compute(int n) {
+		log.debug(">>> Entering compute(n={})", n);
         if (n == 0) {
             return 0;
         }
@@ -23,8 +28,11 @@ public final class Tribonacci {
         }
 
         int first = 0;
+		log.debug("compute(n={}): first → {}", n, first);
         int second = 1;
+		log.debug("compute(n={}): second → {}", n, second);
         int third = 1;
+		log.debug("compute(n={}): third → {}", n, third);
 
         for (int i = 3; i <= n; i++) {
             int next = first + second + third;
@@ -33,6 +41,7 @@ public final class Tribonacci {
             third = next;
         }
 
+		log.debug("<<< Exiting compute(n={})", n);
         return third;
     }
 }

@@ -2,6 +2,8 @@ package com.thealgorithms.prefixsum;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implements an algorithm to count the number of continuous subarrays
@@ -15,6 +17,7 @@ import java.util.Map;
  * <p>
  * Let prefixSum[i] be the sum of elements from index 0 to i.
  * A subarray (j + 1) to i has sum k if:
+private static final Logger log = LoggerFactory.getLogger(SubarraySumEqualsK.class);
  *
  * <pre>
  * prefixSum[i] - prefixSum[j] = k
@@ -36,7 +39,9 @@ import java.util.Map;
 public final class SubarraySumEqualsK {
 
     private SubarraySumEqualsK() {
+		log.debug(">>> Entering SubarraySumEqualsK()");
         // Utility class; prevent instantiation
+		log.debug("<<< Exiting SubarraySumEqualsK()");
     }
 
     /**
@@ -48,15 +53,19 @@ public final class SubarraySumEqualsK {
      * @throws IllegalArgumentException if nums is null.
      */
     public static int countSubarrays(int[] nums, int k) {
+		log.debug(">>> Entering countSubarrays(nums={},k={})", nums, k);
         if (nums == null) {
+			log.warn("Throwing IllegalArgumentException from countSubarrays(nums={},k={})", nums, k);
             throw new IllegalArgumentException("Input array cannot be null");
         }
 
         Map<Long, Integer> prefixSumFrequency = new HashMap<>();
+		log.debug("countSubarrays(nums={},k={}): prefixSumFrequency → {}", nums, k, prefixSumFrequency);
         prefixSumFrequency.put(0L, 1);
 
         long prefixSum = 0;
         int count = 0;
+		log.debug("countSubarrays(nums={},k={}): count → {}", nums, k, count);
 
         for (int num : nums) {
             prefixSum += num;
@@ -67,6 +76,7 @@ public final class SubarraySumEqualsK {
             prefixSumFrequency.put(prefixSum, prefixSumFrequency.getOrDefault(prefixSum, 0) + 1);
         }
 
+		log.debug("<<< Exiting countSubarrays(nums={},k={})", nums, k);
         return count;
     }
 }

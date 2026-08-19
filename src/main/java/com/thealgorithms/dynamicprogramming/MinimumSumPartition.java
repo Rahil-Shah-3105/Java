@@ -1,6 +1,8 @@
 package com.thealgorithms.dynamicprogramming;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
 Given an array of non-negative integers , partition the array in two subset that
@@ -10,6 +12,7 @@ Return the minimum difference in sum of these subsets you can achieve.
 Input:  array[] = {1, 6, 11, 4}
 Output: 0
 Explanation:
+private static final Logger log = LoggerFactory.getLogger(MinimumSumPartition.class);
 Subset1 = {1, 4, 6}, sum of Subset1 = 11
 Subset2 = {11}, sum of Subset2 = 11
 
@@ -21,22 +24,31 @@ Subset2 = {36, 40} ; sum of Subset2  = 76
  */
 public final class MinimumSumPartition {
     private MinimumSumPartition() {
+	log.debug(">>> Entering MinimumSumPartition()");
     }
 
     private static void throwIfInvalidInput(final int[] array) {
+		log.debug(">>> Entering throwIfInvalidInput(array={})", array);
         if (Arrays.stream(array).anyMatch(a -> a < 0)) {
+			log.warn("Throwing IllegalArgumentException from throwIfInvalidInput(array={})", array);
+		log.debug("<<< Exiting throwIfInvalidInput(array={})", array);
             throw new IllegalArgumentException("Input array should not contain negative number(s).");
         }
     }
 
     public static int minimumSumPartition(final int[] array) {
+		log.debug(">>> Entering minimumSumPartition(array={})", array);
         throwIfInvalidInput(array);
         int sum = Arrays.stream(array).sum();
+		log.debug("minimumSumPartition(array={}): sum → {}", array, sum);
+		long start = System.currentTimeMillis();
         boolean[] dp = new boolean[sum / 2 + 1];
         dp[0] = true; // Base case , don't select any element from array
+		log.info("minimumSumPartition(array)={}: find query executed in {} ms", array, (System.currentTimeMillis() - start));
 
         // Find the closest sum of subset array that we can achieve which is closest to half of sum of full array
         int closestPartitionSum = 0;
+		log.debug("minimumSumPartition(array={}): closestPartitionSum → {}", array, closestPartitionSum);
 
         for (int i = 0; i < array.length; i++) {
             for (int j = sum / 2; j > 0; j--) {
@@ -52,6 +64,7 @@ public final class MinimumSumPartition {
         Difference in sum = Big partition sum  - Small partition sum
                           = ( Total sum - Small partition sum) - Small partition sum
          */
+		log.debug("<<< Exiting minimumSumPartition(array={})", array);
         return sum - (2 * closestPartitionSum);
     }
 }

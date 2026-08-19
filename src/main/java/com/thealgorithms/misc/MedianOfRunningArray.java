@@ -2,6 +2,8 @@ package com.thealgorithms.misc;
 
 import java.util.Collections;
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A generic abstract class to compute the median of a dynamically growing stream of numbers.
@@ -9,6 +11,7 @@ import java.util.PriorityQueue;
  * @param <T> the number type, must extend Number and be Comparable
  *
  * Usage:
+private static final Logger log = LoggerFactory.getLogger(MedianOfRunningArray.class);
  * Extend this class and implement {@code calculateAverage(T a, T b)} to define how averaging is done.
  */
 public abstract class MedianOfRunningArray<T extends Number & Comparable<T>> {
@@ -17,8 +20,10 @@ public abstract class MedianOfRunningArray<T extends Number & Comparable<T>> {
     private final PriorityQueue<T> minHeap; // Upper half (min-heap)
 
     public MedianOfRunningArray() {
+		log.debug(">>> Entering MedianOfRunningArray()");
         this.maxHeap = new PriorityQueue<>(Collections.reverseOrder());
         this.minHeap = new PriorityQueue<>();
+		log.debug("<<< Exiting MedianOfRunningArray()");
     }
 
     /**
@@ -27,6 +32,7 @@ public abstract class MedianOfRunningArray<T extends Number & Comparable<T>> {
      * @param element the number to insert
      */
     public final void insert(final T element) {
+		log.debug(">>> Entering insert(element={})", element);
         if (!minHeap.isEmpty() && element.compareTo(minHeap.peek()) < 0) {
             maxHeap.offer(element);
             balanceHeapsIfNeeded();
@@ -34,6 +40,7 @@ public abstract class MedianOfRunningArray<T extends Number & Comparable<T>> {
             minHeap.offer(element);
             balanceHeapsIfNeeded();
         }
+		log.debug("<<< Exiting insert(element={})", element);
     }
 
     /**
@@ -43,11 +50,14 @@ public abstract class MedianOfRunningArray<T extends Number & Comparable<T>> {
      * @throws IllegalArgumentException if no elements have been inserted
      */
     public final T getMedian() {
+		log.debug(">>> Entering getMedian()");
         if (maxHeap.isEmpty() && minHeap.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from getMedian()");
             throw new IllegalArgumentException("Median is undefined for an empty data set.");
         }
 
         if (maxHeap.size() == minHeap.size()) {
+		log.debug("<<< Exiting getMedian()");
             return calculateAverage(maxHeap.peek(), minHeap.peek());
         }
 
@@ -68,10 +78,12 @@ public abstract class MedianOfRunningArray<T extends Number & Comparable<T>> {
      * Balances the two heaps so that their sizes differ by at most 1.
      */
     private void balanceHeapsIfNeeded() {
+		log.debug(">>> Entering balanceHeapsIfNeeded()");
         if (maxHeap.size() > minHeap.size() + 1) {
             minHeap.offer(maxHeap.poll());
         } else if (minHeap.size() > maxHeap.size() + 1) {
             maxHeap.offer(minHeap.poll());
         }
+		log.debug("<<< Exiting balanceHeapsIfNeeded()");
     }
 }

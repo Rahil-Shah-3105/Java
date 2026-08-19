@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.trees;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Centroid Decomposition is a divide-and-conquer technique for trees.
@@ -15,6 +17,7 @@ import java.util.List;
  *
  * <p>
  * Applications:
+private static final Logger log = LoggerFactory.getLogger(CentroidDecomposition.class);
  * - Distance queries on trees
  * - Path counting problems
  * - Nearest neighbor searches
@@ -26,6 +29,7 @@ import java.util.List;
 public final class CentroidDecomposition {
 
     private CentroidDecomposition() {
+	log.debug(">>> Entering CentroidDecomposition()");
     }
 
     /**
@@ -46,19 +50,26 @@ public final class CentroidDecomposition {
          * @throws IllegalArgumentException if tree is empty or null
          */
         public CentroidTree(List<List<Integer>> adj) {
+			log.debug(">>> Entering CentroidTree(adj={})", adj);
             if (adj == null || adj.isEmpty()) {
+				log.warn("Throwing IllegalArgumentException from CentroidTree(adj={})", adj);
                 throw new IllegalArgumentException("Tree cannot be empty or null");
             }
 
             this.n = adj.size();
+			log.debug("CentroidTree(adj={}): n → {}", adj, n);
             this.adj = adj;
             this.parent = new int[n];
+			log.debug("CentroidTree(adj={}): this.adj → {}", adj, this.adj);
             this.subtreeSize = new int[n];
             this.removed = new boolean[n];
+			log.debug("CentroidTree(adj={}): this.parent → {}", adj, this.parent);
             Arrays.fill(parent, -1);
 
+			log.debug("CentroidTree(adj={}): this.subtreeSize → {}", adj, this.subtreeSize);
             // Build centroid tree starting from node 0
             this.root = decompose(0, -1);
+			log.debug("<<< Exiting CentroidTree(adj={})", adj);
         }
 
         /**
@@ -69,8 +80,11 @@ public final class CentroidDecomposition {
          * @return centroid of current component
          */
         private int decompose(int u, int p) {
+			log.debug(">>> Entering decompose(u={},p={})", u, p);
             int size = getSubtreeSize(u, -1);
             int centroid = findCentroid(u, -1, size);
+			log.debug("decompose(u={},p={}): centroid → {}", u, p, centroid);
+			log.debug("decompose(u={},p={}): size → {}", u, p, size);
 
             removed[centroid] = true;
             parent[centroid] = p;
@@ -82,6 +96,7 @@ public final class CentroidDecomposition {
                 }
             }
 
+			log.debug("<<< Exiting decompose(u={},p={})", u, p);
             return centroid;
         }
 
@@ -93,12 +108,14 @@ public final class CentroidDecomposition {
          * @return size of subtree rooted at u
          */
         private int getSubtreeSize(int u, int p) {
+			log.debug(">>> Entering getSubtreeSize(u={},p={})", u, p);
             subtreeSize[u] = 1;
             for (int v : adj.get(u)) {
                 if (v != p && !removed[v]) {
                     subtreeSize[u] += getSubtreeSize(v, u);
                 }
             }
+			log.debug("<<< Exiting getSubtreeSize(u={},p={})", u, p);
             return subtreeSize[u];
         }
 
@@ -112,11 +129,13 @@ public final class CentroidDecomposition {
          * @return centroid node
          */
         private int findCentroid(int u, int p, int totalSize) {
+			log.debug(">>> Entering findCentroid(u={},p={},totalSize={})", u, p, totalSize);
             for (int v : adj.get(u)) {
                 if (v != p && !removed[v] && subtreeSize[v] > totalSize / 2) {
                     return findCentroid(v, u, totalSize);
                 }
             }
+			log.debug("<<< Exiting findCentroid(u={},p={},totalSize={})", u, p, totalSize);
             return u;
         }
 
@@ -127,7 +146,10 @@ public final class CentroidDecomposition {
          * @return parent node in centroid tree, or -1 if root
          */
         public int getParent(int node) {
+			log.debug(">>> Entering getParent(node={})", node);
             if (node < 0 || node >= n) {
+				log.warn("Throwing IllegalArgumentException from getParent(node={})", node);
+			log.debug("<<< Exiting getParent(node={})", node);
                 throw new IllegalArgumentException("Invalid node: " + node);
             }
             return parent[node];
@@ -139,6 +161,8 @@ public final class CentroidDecomposition {
          * @return root node
          */
         public int getRoot() {
+			log.debug(">>> Entering getRoot()");
+			log.debug("<<< Exiting getRoot()");
             return root;
         }
 
@@ -148,6 +172,8 @@ public final class CentroidDecomposition {
          * @return number of nodes
          */
         public int size() {
+			log.debug(">>> Entering size()");
+			log.debug("<<< Exiting size()");
             return n;
         }
 
@@ -159,8 +185,10 @@ public final class CentroidDecomposition {
          */
         @Override
         public String toString() {
+			log.debug(">>> Entering toString()");
             StringBuilder sb = new StringBuilder("Centroid Tree:\n");
             for (int i = 0; i < n; i++) {
+				log.debug("toString(): sb → {}", sb);
                 sb.append("Node ").append(i).append(" -> ");
                 if (parent[i] == -1) {
                     sb.append("ROOT");
@@ -169,6 +197,7 @@ public final class CentroidDecomposition {
                 }
                 sb.append("\n");
             }
+			log.debug("<<< Exiting toString()");
             return sb.toString();
         }
     }
@@ -182,7 +211,9 @@ public final class CentroidDecomposition {
      * @throws IllegalArgumentException if n &lt;= 0 or edges is invalid
      */
     public static CentroidTree buildFromEdges(int n, int[][] edges) {
+		log.debug(">>> Entering buildFromEdges(n={},edges={})", n, edges);
         if (n <= 0) {
+			log.warn("Throwing IllegalArgumentException from buildFromEdges(n={},edges={})", n, edges);
             throw new IllegalArgumentException("Number of nodes must be positive");
         }
         if (edges == null) {
@@ -212,6 +243,7 @@ public final class CentroidDecomposition {
             adj.get(v).add(u);
         }
 
+		log.debug("<<< Exiting buildFromEdges(n={},edges={})", n, edges);
         return new CentroidTree(adj);
     }
 }

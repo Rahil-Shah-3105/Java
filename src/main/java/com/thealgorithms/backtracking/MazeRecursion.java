@@ -1,4 +1,6 @@
 package com.thealgorithms.backtracking;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class contains methods to solve a maze using recursive backtracking.
@@ -9,8 +11,10 @@ package com.thealgorithms.backtracking;
  * (map[6][5]) while navigating through the maze.
  */
 public final class MazeRecursion {
+private static final Logger log = LoggerFactory.getLogger(MazeRecursion.class);
 
     private MazeRecursion() {
+	log.debug(">>> Entering MazeRecursion()");
     }
 
     /**
@@ -21,7 +25,9 @@ public final class MazeRecursion {
      * @return The solved maze with paths marked, or null if no solution exists.
      */
     public static int[][] solveMazeUsingFirstStrategy(int[][] map) {
+		log.debug(">>> Entering solveMazeUsingFirstStrategy(map={})", map);
         if (setWay(map, 1, 1)) {
+		log.debug("<<< Exiting solveMazeUsingFirstStrategy(map={})", map);
             return map;
         }
         return null;
@@ -35,7 +41,9 @@ public final class MazeRecursion {
      * @return The solved maze with paths marked, or null if no solution exists.
      */
     public static int[][] solveMazeUsingSecondStrategy(int[][] map) {
+		log.debug(">>> Entering solveMazeUsingSecondStrategy(map={})", map);
         if (setWay2(map, 1, 1)) {
+		log.debug("<<< Exiting solveMazeUsingSecondStrategy(map={})", map);
             return map;
         }
         return null;
@@ -51,6 +59,7 @@ public final class MazeRecursion {
      * @return True if a path is found to (6,5), otherwise false
      */
     private static boolean setWay(int[][] map, int i, int j) {
+		log.debug(">>> Entering setWay(map={},i={},j={})", map, i, j);
         if (map[6][5] == 2) {
             return true;
         }
@@ -78,6 +87,7 @@ public final class MazeRecursion {
             }
 
             map[i][j] = 3; // Mark as dead end (3) if no direction worked
+		log.debug("<<< Exiting setWay(map={},i={},j={})", map, i, j);
             return false;
         }
         return false;
@@ -93,6 +103,7 @@ public final class MazeRecursion {
      * @return True if a path is found to (6,5), otherwise false
      */
     private static boolean setWay2(int[][] map, int i, int j) {
+		log.debug(">>> Entering setWay2(map={},i={},j={})", map, i, j);
         if (map[6][5] == 2) {
             return true;
         }
@@ -118,6 +129,7 @@ public final class MazeRecursion {
             }
 
             map[i][j] = 3; // Mark as dead end (3) if no direction worked
+		log.debug("<<< Exiting setWay2(map={},i={},j={})", map, i, j);
             return false;
         }
         return false;

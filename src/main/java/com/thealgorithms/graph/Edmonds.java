@@ -3,6 +3,8 @@ package com.thealgorithms.graph;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of Edmonds's algorithm (also known as the Chu–Liu/Edmonds algorithm)
@@ -13,6 +15,7 @@ import java.util.List;
  * weights of its edges is minimized.
  *
  * <p>The algorithm works recursively:
+private static final Logger log = LoggerFactory.getLogger(Edmonds.class);
  * <ol>
  * <li>For each vertex other than the root, select the incoming edge with the minimum weight.</li>
  * <li>If the selected edges form a spanning arborescence, it is the MSA.</li>
@@ -32,6 +35,7 @@ import java.util.List;
 public final class Edmonds {
 
     private Edmonds() {
+	log.debug(">>> Entering Edmonds()");
     }
 
     /**
@@ -50,9 +54,13 @@ public final class Edmonds {
          * @param weight edge weight
          */
         public Edge(int from, int to, long weight) {
+			log.debug(">>> Entering Edge(from={},to={},weight={})", from, to, weight);
+			log.debug("Edge(from={},to={},weight={}): to → {}", from, to, weight, to);
             this.from = from;
             this.to = to;
+			log.debug("Edge(from={},to={},weight={}): this.from → {}", from, to, weight, this.from);
             this.weight = weight;
+			log.debug("<<< Exiting Edge(from={},to={},weight={})", from, to, weight);
         }
     }
 
@@ -68,10 +76,13 @@ public final class Edmonds {
      * @throws IllegalArgumentException if {@code numVertices <= 0} or {@code root} is out of range.
      */
     public static long findMinimumSpanningArborescence(int numVertices, List<Edge> edges, int root) {
+		log.debug(">>> Entering findMinimumSpanningArborescence(numVertices={},edges={},root={})", numVertices, edges, root);
         if (root < 0 || root >= numVertices) {
+			log.warn("Throwing IllegalArgumentException from findMinimumSpanningArborescence(numVertices={},edges={},root={})", numVertices, edges, root);
             throw new IllegalArgumentException("Invalid number of vertices or root");
         }
         if (numVertices == 1) {
+		log.debug("<<< Exiting findMinimumSpanningArborescence(numVertices={},edges={},root={})", numVertices, edges, root);
             return 0;
         }
 
@@ -82,6 +93,7 @@ public final class Edmonds {
      * Recursive helper method for finding MSA.
      */
     private static long findMSARecursive(int n, List<Edge> edges, int root) {
+		log.debug(">>> Entering findMSARecursive(n={},edges={},root={})", n, edges, root);
         long[] minWeightEdge = new long[n];
         int[] predecessor = new int[n];
         Arrays.fill(minWeightEdge, Long.MAX_VALUE);
@@ -110,7 +122,9 @@ public final class Edmonds {
             }
 
             List<Integer> path = new ArrayList<>();
+			log.debug("findMSARecursive(n={},edges={},root={}): path → {}", n, edges, root, path);
             int curr = i;
+			log.debug("findMSARecursive(n={},edges={},root={}): curr → {}", n, edges, root, curr);
 
             // Follow predecessor chain
             while (curr != -1 && !visited[curr]) {
@@ -122,6 +136,7 @@ public final class Edmonds {
             // If we hit a visited node, check if it forms a cycle
             if (curr != -1) {
                 boolean inCycle = false;
+				log.debug("findMSARecursive(n={},edges={},root={}): inCycle → {}", n, edges, root, inCycle);
                 for (int node : path) {
                     if (node == curr) {
                         inCycle = true;
@@ -174,6 +189,7 @@ public final class Edmonds {
 
         // Build contracted graph
         List<Edge> newEdges = new ArrayList<>();
+		log.debug("findMSARecursive(n={},edges={},root={}): newEdges → {}", n, edges, root, newEdges);
         for (Edge edge : edges) {
             int uCycleId = cycleId[edge.from];
             int vCycleId = cycleId[edge.to];
@@ -196,6 +212,7 @@ public final class Edmonds {
                 newEdges.add(new Edge(newU, newV, newWeight));
             }
         }
+		log.debug("<<< Exiting findMSARecursive(n={},edges={},root={})", n, edges, root);
         return cycleWeightSum + findMSARecursive(newN, newEdges, newRoot);
     }
 }

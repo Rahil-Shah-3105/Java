@@ -1,4 +1,6 @@
 package com.thealgorithms.slidingwindow;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Counts the number of "nice subarrays".
@@ -7,6 +9,7 @@ package com.thealgorithms.slidingwindow;
  * This implementation uses the sliding window technique.
  *
  * Reference:
+private static final Logger log = LoggerFactory.getLogger(CountNiceSubarrays.class);
  * https://leetcode.com/problems/count-number-of-nice-subarrays/
  *
  * Time Complexity: O(n)
@@ -16,6 +19,7 @@ public final class CountNiceSubarrays {
 
     // Private constructor to prevent instantiation
     private CountNiceSubarrays() {
+	log.debug(">>> Entering CountNiceSubarrays()");
     }
 
     /**
@@ -26,6 +30,7 @@ public final class CountNiceSubarrays {
      * @return number of nice subarrays
      */
     public static int countNiceSubarrays(int[] nums, int k) {
+	log.debug(">>> Entering countNiceSubarrays(nums={},k={})", nums, k);
 
         int n = nums.length;
 
@@ -37,6 +42,7 @@ public final class CountNiceSubarrays {
 
         // Final answer: total number of nice subarrays
         int result = 0;
+		log.debug("countNiceSubarrays(nums={},k={}): result → {}", nums, k, result);
 
         /*
          * memo[i] stores how many valid starting positions exist
@@ -75,6 +81,7 @@ public final class CountNiceSubarrays {
                  */
                 if (memo[left] == 0) {
                     int count = 0;
+					log.debug("countNiceSubarrays(nums={},k={}): count → {}", nums, k, count);
                     int temp = left;
 
                     // Count consecutive even numbers
@@ -94,6 +101,7 @@ public final class CountNiceSubarrays {
                 result += memo[left];
             }
         }
+		log.debug("<<< Exiting countNiceSubarrays(nums={},k={})", nums, k);
         return result;
     }
 }

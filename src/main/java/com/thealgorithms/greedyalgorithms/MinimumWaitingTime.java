@@ -1,6 +1,8 @@
 package com.thealgorithms.greedyalgorithms;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The MinimumWaitingTime class provides a method to calculate the minimum
@@ -9,7 +11,9 @@ import java.util.Arrays;
  * @author Hardvan
  */
 public final class MinimumWaitingTime {
+	private static final Logger log = LoggerFactory.getLogger(MinimumWaitingTime.class);
     private MinimumWaitingTime() {
+	log.debug(">>> Entering MinimumWaitingTime()");
     }
 
     /**
@@ -21,6 +25,7 @@ public final class MinimumWaitingTime {
      * @return the minimum waiting time in picoseconds
      */
     public static int minimumWaitingTime(int[] queries) {
+		log.debug(">>> Entering minimumWaitingTime(queries={})", queries);
         int n = queries.length;
         if (n <= 1) {
             return 0;
@@ -32,6 +37,7 @@ public final class MinimumWaitingTime {
         for (int i = 0; i < n; i++) {
             totalWaitingTime += queries[i] * (n - i - 1);
         }
+		log.debug("<<< Exiting minimumWaitingTime(queries={})", queries);
         return totalWaitingTime;
     }
 }

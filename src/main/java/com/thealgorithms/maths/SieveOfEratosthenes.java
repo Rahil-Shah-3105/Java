@@ -2,12 +2,15 @@ package com.thealgorithms.maths;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Sieve of Eratosthenes Algorithm
  * An efficient algorithm to find all prime numbers up to a given limit.
  *
  * Algorithm:
+private static final Logger log = LoggerFactory.getLogger(SieveOfEratosthenes.class);
  * 1. Create a boolean array of size n+1, initially all true
  * 2. Mark 0 and 1 as not prime
  * 3. For each number i from 2 to sqrt(n):
@@ -24,7 +27,9 @@ import java.util.List;
 public final class SieveOfEratosthenes {
 
     private SieveOfEratosthenes() {
+		log.debug(">>> Entering SieveOfEratosthenes()");
         // Utility class, prevent instantiation
+		log.debug("<<< Exiting SieveOfEratosthenes()");
     }
 
     /**
@@ -35,7 +40,9 @@ public final class SieveOfEratosthenes {
      * @throws IllegalArgumentException if n is negative
      */
     public static List<Integer> findPrimes(int n) {
+		log.debug(">>> Entering findPrimes(n={})", n);
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from findPrimes(n={})", n);
             throw new IllegalArgumentException("Input must be non-negative");
         }
 
@@ -61,12 +68,14 @@ public final class SieveOfEratosthenes {
 
         // Collect all prime numbers
         List<Integer> primes = new ArrayList<>();
+		log.debug("findPrimes(n={}): primes → {}", n, primes);
         for (int i = 2; i <= n; i++) {
             if (isPrime[i]) {
                 primes.add(i);
             }
         }
 
+		log.debug("<<< Exiting findPrimes(n={})", n);
         return primes;
     }
 
@@ -77,6 +86,8 @@ public final class SieveOfEratosthenes {
      * @return count of prime numbers from 2 to n
      */
     public static int countPrimes(int n) {
+		log.debug(">>> Entering countPrimes(n={})", n);
+		log.debug("<<< Exiting countPrimes(n={})", n);
         return findPrimes(n).size();
     }
 }

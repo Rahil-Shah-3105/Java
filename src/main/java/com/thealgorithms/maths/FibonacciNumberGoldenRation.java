@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides methods for calculating Fibonacci numbers using Binet's formula.
@@ -7,6 +9,7 @@ package com.thealgorithms.maths;
  * This specific implementation provides a closed-form solution with an expected {@code O(1)} time complexity.
  * <p>
  * For alternative approaches to compute or verify Fibonacci numbers, see:
+private static final Logger log = LoggerFactory.getLogger(FibonacciNumberGoldenRation.class);
  * <ul>
  * <li>{@link com.thealgorithms.maths.FibonacciLoop} - Standard Iterative (Loop) approach</li>
  * <li>{@link com.thealgorithms.recursion.FibonacciSeries} - Naive Recursive approach</li>
@@ -20,7 +23,9 @@ package com.thealgorithms.maths;
  */
 public final class FibonacciNumberGoldenRation {
     private FibonacciNumberGoldenRation() {
+		log.debug(">>> Entering FibonacciNumberGoldenRation()");
         // Private constructor to prevent instantiation of this utility class.
+		log.debug("<<< Exiting FibonacciNumberGoldenRation()");
     }
 
     /**
@@ -38,7 +43,9 @@ public final class FibonacciNumberGoldenRation {
      * @throws IllegalArgumentException if the input 'n' is negative or exceeds the range of a long data type.
      */
     public static long compute(int n) {
+		log.debug(">>> Entering compute(n={})", n);
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from compute(n={})", n);
             throw new IllegalArgumentException("Input 'n' must be a non-negative integer.");
         }
 
@@ -52,11 +59,16 @@ public final class FibonacciNumberGoldenRation {
 
         // Calculate the nth Fibonacci number using the golden ratio formula
         final double sqrt5 = Math.sqrt(5);
+		log.debug("compute(n={}): sqrt5 → {}", n, sqrt5);
         final double phi = (1 + sqrt5) / 2;
+		log.debug("compute(n={}): phi → {}", n, phi);
         final double psi = (1 - sqrt5) / 2;
+		log.debug("compute(n={}): psi → {}", n, psi);
         final double result = (Math.pow(phi, n) - Math.pow(psi, n)) / sqrt5;
+		log.debug("compute(n={}): result → {}", n, result);
 
         // Round to the nearest integer and return as a long
+		log.debug("<<< Exiting compute(n={})", n);
         return Math.round(result);
     }
 }

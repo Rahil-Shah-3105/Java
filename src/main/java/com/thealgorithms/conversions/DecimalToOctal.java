@@ -1,14 +1,18 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class converts Decimal numbers to Octal Numbers
  */
 public final class DecimalToOctal {
+	private static final Logger log = LoggerFactory.getLogger(DecimalToOctal.class);
     private static final int OCTAL_BASE = 8;
     private static final int INITIAL_OCTAL_VALUE = 0;
     private static final int INITIAL_PLACE_VALUE = 1;
 
     private DecimalToOctal() {
+	log.debug(">>> Entering DecimalToOctal()");
     }
 
     /**
@@ -19,7 +23,9 @@ public final class DecimalToOctal {
      * @throws IllegalArgumentException if the decimal number is negative.
      */
     public static int convertToOctal(int decimal) {
+		log.debug(">>> Entering convertToOctal(decimal={})", decimal);
         if (decimal < 0) {
+			log.warn("Throwing IllegalArgumentException from convertToOctal(decimal={})", decimal);
             throw new IllegalArgumentException("Decimal number cannot be negative.");
         }
 
@@ -33,6 +39,7 @@ public final class DecimalToOctal {
             placeValue *= 10;
         }
 
+		log.debug("<<< Exiting convertToOctal(decimal={})", decimal);
         return octal;
     }
 }

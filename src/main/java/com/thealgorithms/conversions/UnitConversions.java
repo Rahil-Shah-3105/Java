@@ -4,11 +4,14 @@ import static java.util.Map.entry;
 
 import java.util.Map;
 import org.apache.commons.lang3.tuple.Pair;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to perform unit conversions between different measurement systems.
  *
  * <p>Currently, the class supports temperature conversions between several scales:
+private static final Logger log = LoggerFactory.getLogger(UnitConversions.class);
  * Celsius, Fahrenheit, Kelvin, Réaumur, Delisle, and Rankine.
  *
  * <h2>Example Usage</h2>
@@ -33,6 +36,7 @@ import org.apache.commons.lang3.tuple.Pair;
  */
 public final class UnitConversions {
     private UnitConversions() {
+	log.debug(">>> Entering UnitConversions()");
     }
 
     /**

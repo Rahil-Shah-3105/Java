@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class refers to the Optimal Job Scheduling problem with the following constrains:
@@ -10,6 +12,7 @@ package com.thealgorithms.dynamicprogramming;
  * @author georgioct@csd.auth.gr
  */
 public class OptimalJobScheduling {
+private static final Logger log = LoggerFactory.getLogger(OptimalJobScheduling.class);
 
     private final int numberProcesses;
     private final int numberMachines;
@@ -26,25 +29,32 @@ public class OptimalJobScheduling {
      *     machines
      */
     public OptimalJobScheduling(int numberProcesses, int numberMachines, int[][] run, int[][] transfer) {
+		log.debug(">>> Entering OptimalJobScheduling(numberProcesses={},numberMachines={},run={},transfer={})", numberProcesses, numberMachines, run, transfer);
         this.numberProcesses = numberProcesses;
+		log.debug("OptimalJobScheduling(numberProcesses={},numberMachines={},run={},transfer={}): this.numberProcesses → {}", numberProcesses, numberMachines, run, transfer, this.numberProcesses);
         this.numberMachines = numberMachines;
         this.run = run;
         this.transfer = transfer;
+		log.debug("OptimalJobScheduling(numberProcesses={},numberMachines={},run={},transfer={}): this.numberMachines → {}", numberProcesses, numberMachines, run, transfer, this.numberMachines);
         this.cost = new int[numberProcesses][numberMachines];
+		log.debug("<<< Exiting OptimalJobScheduling(numberProcesses={},numberMachines={},run={},transfer={})", numberProcesses, numberMachines, run, transfer);
     }
 
     /**
      * Function which computes the cost of process scheduling to a number of VMs.
      */
     public void execute() {
+		log.debug(">>> Entering execute()");
         this.calculateCost();
         this.showResults();
+		log.debug("<<< Exiting execute()");
     }
 
     /**
      * Function which computes the cost of running each Process to each and every Machine
      */
     private void calculateCost() {
+	log.debug(">>> Entering calculateCost()");
 
         for (int i = 0; i < numberProcesses; i++) { // for each Process
 
@@ -53,6 +63,7 @@ public class OptimalJobScheduling {
                 cost[i][j] = runningCost(i, j);
             }
         }
+		log.debug("<<< Exiting calculateCost()");
     }
 
     /**
@@ -68,6 +79,7 @@ public class OptimalJobScheduling {
      * @return the minimum cost of executing the process to the certain machine.
      */
     private int runningCost(int process, int machine) {
+	log.debug(">>> Entering runningCost(process={},machine={})", process, machine);
 
         if (process == 0) { // refers to the first process,which does not require for a previous one
             // to have been executed
@@ -82,6 +94,7 @@ public class OptimalJobScheduling {
                 runningCosts[k] = cost[process - 1][k] + transfer[k][machine] + run[process][machine]; // transferring the result to our Machine and executing
                 // the Process to our Machine
             }
+			log.debug("<<< Exiting runningCost(process={},machine={})", process, machine);
             return findMin(runningCosts); // returns the minimum running cost
         }
     }
@@ -93,8 +106,10 @@ public class OptimalJobScheduling {
      * @return the minimum cost
      */
     private int findMin(int[] costArr) {
+	log.debug(">>> Entering findMin(costArr={})", costArr);
 
         int min = 0;
+		log.debug("findMin(costArr={}): min → {}", costArr, min);
 
         for (int i = 1; i < costArr.length; i++) {
 
@@ -102,6 +117,7 @@ public class OptimalJobScheduling {
                 min = i;
             }
         }
+		log.debug("<<< Exiting findMin(costArr={})", costArr);
         return costArr[min];
     }
 
@@ -109,6 +125,7 @@ public class OptimalJobScheduling {
      * Method used in order to present the overall costs.
      */
     private void showResults() {
+	log.debug(">>> Entering showResults()");
 
         for (int i = 0; i < numberProcesses; i++) {
 
@@ -120,12 +137,15 @@ public class OptimalJobScheduling {
             System.out.println();
         }
         System.out.println();
+		log.debug("<<< Exiting showResults()");
     }
 
     /**
      * Getter for the running Cost of i process on j machine.
      */
     public int getCost(int process, int machine) {
+		log.debug(">>> Entering getCost(process={},machine={})", process, machine);
+		log.debug("<<< Exiting getCost(process={},machine={})", process, machine);
         return cost[process][machine];
     }
 }

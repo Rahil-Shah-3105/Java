@@ -1,15 +1,19 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class is the nodes of the SinglyLinked List. They consist of a value and
  * a pointer to the node after them.
  */
 class SinglyLinkedListNode {
+private static final Logger log = LoggerFactory.getLogger(SinglyLinkedListNode.class);
 
     int value;
     SinglyLinkedListNode next = null;
 
     SinglyLinkedListNode() {
+	log.debug(">>> Entering SinglyLinkedListNode()");
     }
 
     /**

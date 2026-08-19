@@ -1,4 +1,6 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Finds the longest substring that occurs at least twice in a given string.
@@ -13,8 +15,10 @@ package com.thealgorithms.strings;
  * @see SuffixArray
  */
 public final class LongestRepeatedSubstring {
+private static final Logger log = LoggerFactory.getLogger(LongestRepeatedSubstring.class);
 
     private LongestRepeatedSubstring() {
+	log.debug(">>> Entering LongestRepeatedSubstring()");
     }
 
     /**
@@ -24,6 +28,7 @@ public final class LongestRepeatedSubstring {
      * @return the longest repeated substring, or an empty string if none exists
      */
     public static String longestRepeatedSubstring(String text) {
+		log.debug(">>> Entering longestRepeatedSubstring(text={})", text);
         if (text == null || text.length() <= 1) {
             return "";
         }
@@ -32,7 +37,9 @@ public final class LongestRepeatedSubstring {
         final int[] lcp = buildLcpArray(text, suffixArray);
 
         int maxLen = 0;
+		log.debug("longestRepeatedSubstring(text={}): maxLen → {}", text, maxLen);
         int maxIdx = 0;
+		log.debug("longestRepeatedSubstring(text={}): maxIdx → {}", text, maxIdx);
         for (int i = 0; i < lcp.length; i++) {
             if (lcp[i] > maxLen) {
                 maxLen = lcp[i];
@@ -40,6 +47,7 @@ public final class LongestRepeatedSubstring {
             }
         }
 
+		log.debug("<<< Exiting longestRepeatedSubstring(text={})", text);
         return text.substring(maxIdx, maxIdx + maxLen);
     }
 
@@ -54,8 +62,10 @@ public final class LongestRepeatedSubstring {
      * @return the LCP array of length n-1
      */
     static int[] buildLcpArray(String text, int[] suffixArray) {
+		log.debug(">>> Entering buildLcpArray(text={},suffixArray={})", text, suffixArray);
         final int n = text.length();
         final int[] rank = new int[n];
+		log.debug("buildLcpArray(text={},suffixArray={}): n → {}", text, suffixArray, n);
         final int[] lcp = new int[n - 1];
 
         for (int i = 0; i < n; i++) {
@@ -78,6 +88,7 @@ public final class LongestRepeatedSubstring {
             }
         }
 
+		log.debug("<<< Exiting buildLcpArray(text={},suffixArray={})", text, suffixArray);
         return lcp;
     }
 }
