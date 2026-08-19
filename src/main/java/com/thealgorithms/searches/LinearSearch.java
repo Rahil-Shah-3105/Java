@@ -2,6 +2,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Linear Search is a simple searching algorithm that checks
@@ -47,6 +49,7 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
  * @see SearchAlgorithm
  */
 public class LinearSearch implements SearchAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(LinearSearch.class);
 
     /**
      * Generic Linear search method that searches for a value
@@ -58,6 +61,7 @@ public class LinearSearch implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] array, T value) {
+	log.debug(">>> Entering find(array={},value={})", array, value);
 
         if (array == null || array.length == 0 || value == null) {
             return -1;
@@ -70,6 +74,7 @@ public class LinearSearch implements SearchAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting find(array={},value={})", array, value);
         return -1;
     }
 }

@@ -2,6 +2,8 @@ package com.thealgorithms.compression;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Lempel-Ziv 77 (LZ77) compression algorithm.
@@ -21,6 +23,7 @@ import java.util.List;
  * </p>
  * <p>
  * References:
+private static final Logger log = LoggerFactory.getLogger(LZ77.class);
  * <ul>
  * <li><a href="https://en.wikipedia.org/wiki/LZ77_and_LZ78#LZ77">Wikipedia: LZ77</a></li>
  * </ul>
@@ -32,6 +35,7 @@ public final class LZ77 {
     private static final int DEFAULT_LOOKAHEAD_BUFFER_SIZE = 16;
     private static final char END_OF_STREAM = '\u0000';
     private LZ77() {
+	log.debug(">>> Entering LZ77()");
     }
 
     /**
@@ -52,24 +56,31 @@ public final class LZ77 {
      * @throws IllegalArgumentException if windowSize or lookaheadBufferSize are not positive.
      */
     public static List<Token> compress(String text, int windowSize, int lookaheadBufferSize) {
+		log.debug(">>> Entering compress(text={},windowSize={},lookaheadBufferSize={})", text, windowSize, lookaheadBufferSize);
         if (text == null) {
             return new ArrayList<>();
         }
         if (windowSize <= 0 || lookaheadBufferSize <= 0) {
+			log.warn("Throwing IllegalArgumentException from compress(text={},windowSize={},lookaheadBufferSize={})", text, windowSize, lookaheadBufferSize);
             throw new IllegalArgumentException("Window size and lookahead buffer size must be positive.");
         }
 
         List<Token> compressedOutput = new ArrayList<>();
+		log.debug("compress(text={},windowSize={},lookaheadBufferSize={}): compressedOutput → {}", text, windowSize, lookaheadBufferSize, compressedOutput);
         int currentPosition = 0;
 
         while (currentPosition < text.length()) {
             int bestMatchDistance = 0;
+			log.debug("compress(text={},windowSize={},lookaheadBufferSize={}): bestMatchDistance → {}", text, windowSize, lookaheadBufferSize, bestMatchDistance);
             int bestMatchLength = 0;
+			log.debug("compress(text={},windowSize={},lookaheadBufferSize={}): bestMatchLength → {}", text, windowSize, lookaheadBufferSize, bestMatchLength);
 
             // Define the start of the search window
             int searchBufferStart = Math.max(0, currentPosition - windowSize);
+			log.debug("compress(text={},windowSize={},lookaheadBufferSize={}): searchBufferStart → {}", text, windowSize, lookaheadBufferSize, searchBufferStart);
             // Define the end of the lookahead buffer (don't go past text length)
             int lookaheadEnd = Math.min(currentPosition + lookaheadBufferSize, text.length());
+			log.debug("compress(text={},windowSize={},lookaheadBufferSize={}): lookaheadEnd → {}", text, windowSize, lookaheadBufferSize, lookaheadEnd);
 
             // Search for the longest match in the window
             for (int i = searchBufferStart; i < currentPosition; i++) {
@@ -79,6 +90,7 @@ public final class LZ77 {
                 // This allows for overlapping matches (e.g., "aaa" can match with offset 1)
                 while (currentPosition + currentMatchLength < lookaheadEnd) {
                     int sourceIndex = i + currentMatchLength;
+					log.debug("compress(text={},windowSize={},lookaheadBufferSize={}): sourceIndex → {}", text, windowSize, lookaheadBufferSize, sourceIndex);
 
                     // Handle overlapping matches (run-length encoding within LZ77)
                     // When we've matched beyond our starting position, wrap around using modulo
@@ -106,6 +118,7 @@ public final class LZ77 {
                 nextChar = text.charAt(currentPosition + bestMatchLength);
             } else {
                 nextChar = END_OF_STREAM;
+				log.debug("compress(text={},windowSize={},lookaheadBufferSize={}): nextChar → {}", text, windowSize, lookaheadBufferSize, nextChar);
             }
 
             // Add the token to the output
@@ -120,6 +133,7 @@ public final class LZ77 {
             }
         }
 
+		log.debug("<<< Exiting compress(text={},windowSize={},lookaheadBufferSize={})", text, windowSize, lookaheadBufferSize);
         return compressedOutput;
     }
 
@@ -140,16 +154,19 @@ public final class LZ77 {
      * @return The original, uncompressed string.
      */
     public static String decompress(List<Token> compressedData) {
+		log.debug(">>> Entering decompress(compressedData={})", compressedData);
         if (compressedData == null) {
             return "";
         }
 
         StringBuilder decompressedText = new StringBuilder();
+		log.debug("decompress(compressedData={}): decompressedText → {}", compressedData, decompressedText);
 
         for (Token token : compressedData) {
             // Copy matched characters from the sliding window
             if (token.length > 0) {
                 int startIndex = decompressedText.length() - token.offset;
+				log.debug("decompress(compressedData={}): startIndex → {}", compressedData, startIndex);
 
                 // Handle overlapping matches (e.g., when length > offset)
                 for (int i = 0; i < token.length; i++) {
@@ -163,6 +180,7 @@ public final class LZ77 {
             }
         }
 
+		log.debug("<<< Exiting decompress(compressedData={})", compressedData);
         return decompressedText.toString();
     }
 }

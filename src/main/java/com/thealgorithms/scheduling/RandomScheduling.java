@@ -5,6 +5,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * RandomScheduling is an algorithm that assigns tasks in a random order.
@@ -17,6 +19,7 @@ import java.util.Random;
  * @author Hardvan
  */
 public final class RandomScheduling {
+private static final Logger log = LoggerFactory.getLogger(RandomScheduling.class);
 
     private final List<String> tasks;
     private final Random random;
@@ -28,8 +31,11 @@ public final class RandomScheduling {
      * @param random A Random instance for generating random numbers.
      */
     public RandomScheduling(Collection<String> tasks, Random random) {
+		log.debug(">>> Entering RandomScheduling(tasks={},random={})", tasks, random);
+		log.debug("RandomScheduling(tasks={},random={}): random → {}", tasks, random, random);
         this.tasks = new ArrayList<>(tasks);
         this.random = random;
+		log.debug("<<< Exiting RandomScheduling(tasks={},random={})", tasks, random);
     }
 
     /**
@@ -38,8 +44,11 @@ public final class RandomScheduling {
      * @return A list representing the tasks in their randomized execution order.
      */
     public List<String> schedule() {
+		log.debug(">>> Entering schedule()");
         List<String> shuffledTasks = new ArrayList<>(tasks);
         Collections.shuffle(shuffledTasks, random);
+		log.debug("schedule(): shuffledTasks → {}", shuffledTasks);
+		log.debug("<<< Exiting schedule()");
         return shuffledTasks;
     }
 }

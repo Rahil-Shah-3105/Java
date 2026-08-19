@@ -1,6 +1,8 @@
 package com.thealgorithms.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Solves the celebrity problem using a stack-based algorithm.
@@ -11,7 +13,9 @@ import java.util.Stack;
  * @author Hardvan
  */
 public final class CelebrityFinder {
+	private static final Logger log = LoggerFactory.getLogger(CelebrityFinder.class);
     private CelebrityFinder() {
+	log.debug(">>> Entering CelebrityFinder()");
     }
 
     /**
@@ -21,9 +25,11 @@ public final class CelebrityFinder {
      * @return The index of the celebrity, or -1 if there is no celebrity.
      */
     public static int findCelebrity(int[][] party) {
+	log.debug(">>> Entering findCelebrity(party={})", party);
 
         // Push all people onto the stack
         Stack<Integer> stack = new Stack<>();
+		log.debug("findCelebrity(party={}): stack → {}", party, stack);
         for (int i = 0; i < party.length; i++) {
             stack.push(i);
         }
@@ -31,7 +37,9 @@ public final class CelebrityFinder {
         // Find the potential celebrity by comparing pairs
         while (stack.size() > 1) {
             int person1 = stack.pop();
+			log.debug("findCelebrity(party={}): person1 → {}", party, person1);
             int person2 = stack.pop();
+			log.debug("findCelebrity(party={}): person2 → {}", party, person2);
 
             if (party[person1][person2] == 1) {
                 stack.push(person2); // person1 knows person2, so person2 might be the celebrity
@@ -42,11 +50,13 @@ public final class CelebrityFinder {
 
         // Verify the candidate
         int candidate = stack.pop();
+		log.debug("findCelebrity(party={}): candidate → {}", party, candidate);
         for (int i = 0; i < party.length; i++) {
             if (i != candidate && (party[candidate][i] == 1 || party[i][candidate] == 0)) {
                 return -1;
             }
         }
+		log.debug("<<< Exiting findCelebrity(party={})", party);
         return candidate;
     }
 }

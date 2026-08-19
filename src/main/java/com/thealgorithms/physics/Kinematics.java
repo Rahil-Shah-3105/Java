@@ -1,4 +1,6 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * Implements the fundamental "SUVAT" equations for motion
  * under constant acceleration.
@@ -7,7 +9,9 @@ package com.thealgorithms.physics;
  * @see <a href="https://en.wikipedia.org/wiki/Equations_of_motion#Uniform_acceleration">Wikipedia</a>
  */
 public final class Kinematics {
+	private static final Logger log = LoggerFactory.getLogger(Kinematics.class);
     private Kinematics() {
+	log.debug(">>> Entering Kinematics()");
     }
 
     /**
@@ -21,6 +25,8 @@ public final class Kinematics {
      */
 
     public static double calculateFinalVelocity(double u, double a, double t) {
+		log.debug(">>> Entering calculateFinalVelocity(u={},a={},t={})", u, a, t);
+		log.debug("<<< Exiting calculateFinalVelocity(u={},a={},t={})", u, a, t);
         return u + a * t;
     }
 
@@ -35,6 +41,8 @@ public final class Kinematics {
      */
 
     public static double calculateDisplacement(double u, double a, double t) {
+		log.debug(">>> Entering calculateDisplacement(u={},a={},t={})", u, a, t);
+		log.debug("<<< Exiting calculateDisplacement(u={},a={},t={})", u, a, t);
         return u * t + 0.5 * a * t * t;
     }
 
@@ -49,6 +57,8 @@ public final class Kinematics {
      */
 
     public static double calculateFinalVelocitySquared(double u, double a, double s) {
+		log.debug(">>> Entering calculateFinalVelocitySquared(u={},a={},s={})", u, a, s);
+		log.debug("<<< Exiting calculateFinalVelocitySquared(u={},a={},s={})", u, a, s);
         return u * u + 2 * a * s;
     }
 
@@ -63,7 +73,9 @@ public final class Kinematics {
      */
 
     public static double calculateDisplacementFromVelocities(double u, double v, double t) {
+		log.debug(">>> Entering calculateDisplacementFromVelocities(u={},v={},t={})", u, v, t);
         double velocitySum = u + v;
+		log.debug("<<< Exiting calculateDisplacementFromVelocities(u={},v={},t={})", u, v, t);
         return velocitySum / 2 * t;
     }
 }

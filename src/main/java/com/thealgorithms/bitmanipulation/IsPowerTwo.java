@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for checking if a number is a power of two.
@@ -8,7 +10,9 @@ package com.thealgorithms.bitmanipulation;
  * @author Bama Charan Chhandogi (https://github.com/BamaCharanChhandogi)
  */
 public final class IsPowerTwo {
+	private static final Logger log = LoggerFactory.getLogger(IsPowerTwo.class);
     private IsPowerTwo() {
+	log.debug(">>> Entering IsPowerTwo()");
     }
 
     /**
@@ -23,10 +27,12 @@ public final class IsPowerTwo {
      * @return true if the number is a power of two, false otherwise
      */
     public static boolean isPowerTwo(int number) {
+		log.debug(">>> Entering isPowerTwo(number={})", number);
         if (number <= 0) {
             return false;
         }
         int ans = number & (number - 1);
+		log.debug("<<< Exiting isPowerTwo(number={})", number);
         return ans == 0;
     }
 }

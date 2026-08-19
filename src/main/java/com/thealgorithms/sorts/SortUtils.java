@@ -3,9 +3,13 @@ package com.thealgorithms.sorts;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 final class SortUtils {
+	private static final Logger log = LoggerFactory.getLogger(SortUtils.class);
     private SortUtils() {
+	log.debug(">>> Entering SortUtils()");
     }
 
     /**
@@ -17,11 +21,13 @@ final class SortUtils {
      * @param <T>   the type of elements in the array
      */
     public static <T> void swap(T[] array, int i, int j) {
+		log.debug(">>> Entering swap(array={},i={},j={})", array, i, j);
         if (i != j) {
             final T temp = array[i];
             array[i] = array[j];
             array[j] = temp;
         }
+		log.debug("<<< Exiting swap(array={},i={},j={})", array, i, j);
     }
 
     /**
@@ -32,6 +38,8 @@ final class SortUtils {
      * @return true if the first element is less than the second, false otherwise
      */
     public static <T extends Comparable<T>> boolean less(T firstElement, T secondElement) {
+		log.debug(">>> Entering less(firstElement={},secondElement={})", firstElement, secondElement);
+		log.debug("<<< Exiting less(firstElement={},secondElement={})", firstElement, secondElement);
         return firstElement.compareTo(secondElement) < 0;
     }
 
@@ -43,6 +51,8 @@ final class SortUtils {
      * @return true if the first element is greater than the second, false otherwise
      */
     public static <T extends Comparable<T>> boolean greater(T firstElement, T secondElement) {
+		log.debug(">>> Entering greater(firstElement={},secondElement={})", firstElement, secondElement);
+		log.debug("<<< Exiting greater(firstElement={},secondElement={})", firstElement, secondElement);
         return firstElement.compareTo(secondElement) > 0;
     }
 
@@ -54,6 +64,8 @@ final class SortUtils {
      * @return true if the first element is greater than or equal to the second, false otherwise
      */
     static <T extends Comparable<T>> boolean greaterOrEqual(T firstElement, T secondElement) {
+		log.debug(">>> Entering greaterOrEqual(firstElement={},secondElement={})", firstElement, secondElement);
+		log.debug("<<< Exiting greaterOrEqual(firstElement={},secondElement={})", firstElement, secondElement);
         return firstElement.compareTo(secondElement) >= 0;
     }
 
@@ -63,8 +75,11 @@ final class SortUtils {
      * @param listToPrint the list to print
      */
     static void print(List<?> listToPrint) {
+		log.debug(">>> Entering print(listToPrint={})", listToPrint);
         String result = listToPrint.stream().map(Object::toString).collect(Collectors.joining(" "));
+		log.debug("print(listToPrint={}): result → {}", listToPrint, result);
         System.out.println(result);
+		log.debug("<<< Exiting print(listToPrint={})", listToPrint);
     }
 
     /**
@@ -84,9 +99,11 @@ final class SortUtils {
      * @param right the right boundary of the range to be flipped (inclusive)
      */
     public static <T extends Comparable<T>> void flip(T[] array, int left, int right) {
+		log.debug(">>> Entering flip(array={},left={},right={})", array, left, right);
         while (left <= right) {
             swap(array, left++, right--);
         }
+		log.debug("<<< Exiting flip(array={},left={},right={})", array, left, right);
     }
 
     /**
@@ -96,6 +113,7 @@ final class SortUtils {
      * @return true if the array is sorted in ascending order, false otherwise
      */
     public static <T extends Comparable<T>> boolean isSorted(T[] array) {
+		log.debug(">>> Entering isSorted(array={})", array);
         for (int i = 1; i < array.length; i++) {
             if (less(array[i], array[i - 1])) {
                 return false;

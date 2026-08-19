@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * CreateAndDetectLoop provides utility methods for creating and detecting loops
@@ -7,11 +9,14 @@ package com.thealgorithms.datastructures.lists;
  * forming a cycle.
  */
 public final class CreateAndDetectLoop {
+private static final Logger log = LoggerFactory.getLogger(CreateAndDetectLoop.class);
 
     /**
      * Private constructor to prevent instantiation of this utility class.
      */
     private CreateAndDetectLoop() {
+		log.debug(">>> Entering CreateAndDetectLoop()");
+		log.debug("<<< Exiting CreateAndDetectLoop()");
         throw new UnsupportedOperationException("Utility class");
     }
 
@@ -24,8 +29,11 @@ public final class CreateAndDetectLoop {
         Node next;
 
         Node(int data) {
+			log.debug(">>> Entering Node(data={})", data);
             this.data = data;
+			log.debug("Node(data={}): this.data → {}", data, this.data);
             next = null;
+			log.debug("<<< Exiting Node(data={})", data);
         }
     }
 
@@ -40,12 +48,15 @@ public final class CreateAndDetectLoop {
      * @param position2 the position in the list where the loop should start
      */
     static void createLoop(Node head, int position1, int position2) {
+		log.debug(">>> Entering createLoop(head={},position1={},position2={})", head, position1, position2);
         if (position1 == 0 || position2 == 0) {
             return;
         }
 
         Node node1 = head;
+		log.debug("createLoop(head={},position1={},position2={}): node1 → {}", head, position1, position2, node1);
         Node node2 = head;
+		log.debug("createLoop(head={},position1={},position2={}): node2 → {}", head, position1, position2, node2);
 
         int count1 = 1;
         int count2 = 1;
@@ -64,7 +75,9 @@ public final class CreateAndDetectLoop {
         // If both nodes are valid, create the loop
         if (node1 != null && node2 != null) {
             node2.next = node1;
+			log.debug("createLoop(head={},position1={},position2={}): node2.next → {}", head, position1, position2, node2.next);
         }
+		log.debug("<<< Exiting createLoop(head={},position1={},position2={})", head, position1, position2);
     }
 
     /**
@@ -77,8 +90,11 @@ public final class CreateAndDetectLoop {
      *     Floyd's Cycle Detection Algorithm</a>
      */
     static boolean detectLoop(Node head) {
+		log.debug(">>> Entering detectLoop(head={})", head);
         Node sptr = head;
         Node fptr = head;
+		log.debug("detectLoop(head={}): fptr → {}", head, fptr);
+		log.debug("detectLoop(head={}): sptr → {}", head, sptr);
 
         while (fptr != null && fptr.next != null) {
             sptr = sptr.next;
@@ -87,6 +103,7 @@ public final class CreateAndDetectLoop {
                 return true;
             }
         }
+		log.debug("<<< Exiting detectLoop(head={})", head);
         return false;
     }
 }

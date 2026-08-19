@@ -3,6 +3,8 @@ package com.thealgorithms.stacks;
 import java.util.Stack;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for converting an infix arithmetic expression
@@ -13,8 +15,10 @@ import java.util.regex.Pattern;
  * </p>
  */
 public final class InfixToPrefix {
+private static final Logger log = LoggerFactory.getLogger(InfixToPrefix.class);
 
     private InfixToPrefix() {
+	log.debug(">>> Entering InfixToPrefix()");
     }
 
     /**
@@ -35,24 +39,31 @@ public final class InfixToPrefix {
      * @throws NullPointerException     if the input expression is null
      */
     public static String infix2Prefix(String infixExpression) {
+		log.debug(">>> Entering infix2Prefix(infixExpression={})", infixExpression);
         if (infixExpression == null) {
+			log.warn("Throwing NullPointerException from infix2Prefix(infixExpression={})", infixExpression);
             throw new NullPointerException("Input expression cannot be null.");
         }
 
         infixExpression = infixExpression.trim();
+		log.debug("infix2Prefix(infixExpression={}): infixExpression → {}", infixExpression, infixExpression);
         if (infixExpression.isEmpty()) {
             return "";
         }
 
         if (!BalancedBrackets.isBalanced(filterBrackets(infixExpression))) {
+			log.warn("Throwing IllegalArgumentException from infix2Prefix(infixExpression={})", infixExpression);
             throw new IllegalArgumentException("Invalid expression: unbalanced brackets.");
         }
 
         StringBuilder output = new StringBuilder();
+		log.debug("infix2Prefix(infixExpression={}): output → {}", infixExpression, output);
         Stack<Character> operatorStack = new Stack<>();
+		log.debug("infix2Prefix(infixExpression={}): operatorStack → {}", infixExpression, operatorStack);
 
         // Reverse the infix expression to facilitate prefix conversion
         String reversedInfix = new StringBuilder(infixExpression).reverse().toString();
+		log.debug("infix2Prefix(infixExpression={}): reversedInfix → {}", infixExpression, reversedInfix);
 
         for (char token : reversedInfix.toCharArray()) {
             if (Character.isLetterOrDigit(token)) {
@@ -71,6 +82,8 @@ public final class InfixToPrefix {
                 // Pop operators with higher precedence before pushing current operator
                 while (!operatorStack.isEmpty() && precedence(token) < precedence(operatorStack.peek())) {
                     output.append(operatorStack.pop());
+					log.debug(">>> Entering precedence(operator={})", operator);
+					log.debug("<<< Exiting precedence(operator={})", operator);
                 }
                 operatorStack.push(token);
             }
@@ -82,6 +95,7 @@ public final class InfixToPrefix {
         }
 
         // Reverse the output to obtain the final prefix expression
+		log.debug("<<< Exiting infix2Prefix(infixExpression={})", infixExpression);
         return output.reverse().toString();
     }
 
@@ -93,6 +107,7 @@ public final class InfixToPrefix {
      *         or -1 if the character is not a recognized operator
      */
     private static int precedence(char operator) {
+		log.debug(">>> Entering precedence(operator={})", operator);
         return switch (operator) {
             case '+', '-' -> 0;
             case '*', '/' -> 1;
@@ -109,8 +124,12 @@ public final class InfixToPrefix {
      * @return a string containing only bracket characters from the input
      */
     private static String filterBrackets(String input) {
+		log.debug(">>> Entering filterBrackets(input={})", input);
         Pattern pattern = Pattern.compile("[^(){}\\[\\]<>]");
+		log.debug("filterBrackets(input={}): pattern → {}", input, pattern);
         Matcher matcher = pattern.matcher(input);
+		log.debug("filterBrackets(input={}): matcher → {}", input, matcher);
+		log.debug("<<< Exiting filterBrackets(input={})", input);
         return matcher.replaceAll("");
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.devutils.nodes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Base class for any tree node which holds a reference to the parent node.
@@ -10,6 +12,7 @@ package com.thealgorithms.devutils.nodes;
  * @author <a href="https://github.com/aitorfi">aitorfi</a>
  */
 public abstract class TreeNode<E> extends Node<E> {
+private static final Logger log = LoggerFactory.getLogger(TreeNode.class);
 
     /**
      * Reference to the parent Node.
@@ -25,7 +28,9 @@ public abstract class TreeNode<E> extends Node<E> {
      */
     public TreeNode() {
         super();
+		log.debug(">>> Entering TreeNode()");
         depth = 0;
+		log.debug("<<< Exiting TreeNode()");
     }
 
     /**
@@ -60,19 +65,27 @@ public abstract class TreeNode<E> extends Node<E> {
      * @return True if the node is the root node, otherwise false.
      */
     public boolean isRootNode() {
+		log.debug(">>> Entering isRootNode()");
+		log.debug("<<< Exiting isRootNode()");
         return (parentNode == null);
     }
 
     public TreeNode<E> getParent() {
+		log.debug(">>> Entering getParent()");
+		log.debug("<<< Exiting getParent()");
         return parentNode;
     }
 
     public void setParent(TreeNode<E> parentNode) {
+		log.debug(">>> Entering setParent(parentNode={})", parentNode);
+		log.debug("setParent(parentNode={}): depth → {}", parentNode, depth);
         this.parentNode = parentNode;
         depth = this.parentNode.getDepth() + 1;
+		log.debug("<<< Exiting setParent(parentNode={})", parentNode);
     }
 
     public int getDepth() {
+		log.debug(">>> Entering getDepth()");
         return depth;
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.matrix;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to perform matrix multiplication.
@@ -8,6 +10,7 @@ package com.thealgorithms.matrix;
  * matrix multiplication.
  *
  * <p>For more details:
+private static final Logger log = LoggerFactory.getLogger(MatrixMultiplication.class);
  * https://www.geeksforgeeks.org/java/java-program-to-multiply-two-matrices-of-any-size/
  * https://en.wikipedia.org/wiki/Matrix_multiplication
  *
@@ -23,6 +26,7 @@ package com.thealgorithms.matrix;
 
 public final class MatrixMultiplication {
     private MatrixMultiplication() {
+	log.debug(">>> Entering MatrixMultiplication()");
     }
 
     /**
@@ -34,8 +38,10 @@ public final class MatrixMultiplication {
      * @throws IllegalArgumentException if the matrices cannot be multiplied
      */
     public static double[][] multiply(double[][] matrixA, double[][] matrixB) {
+		log.debug(">>> Entering multiply(matrixA={},matrixB={})", matrixA, matrixB);
         // Check the input matrices are not null
         if (matrixA == null || matrixB == null) {
+			log.warn("Throwing IllegalArgumentException from multiply(matrixA={},matrixB={})", matrixA, matrixB);
             throw new IllegalArgumentException("Input matrices cannot be null");
         }
 
@@ -64,6 +70,7 @@ public final class MatrixMultiplication {
                 }
             }
         }
+		log.debug("<<< Exiting multiply(matrixA={},matrixB={})", matrixA, matrixB);
         return result;
     }
 }

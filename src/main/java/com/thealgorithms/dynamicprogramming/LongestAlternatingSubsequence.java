@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for finding the length of the longest alternating subsequence in an array.
@@ -6,6 +8,7 @@ package com.thealgorithms.dynamicprogramming;
  * <p>An alternating sequence is a sequence of numbers where the elements alternate
  * between increasing and decreasing. Specifically, a sequence is alternating if its elements
  * satisfy one of the following relations:
+private static final Logger log = LoggerFactory.getLogger(LongestAlternatingSubsequence.class);
  *
  * <ul>
  *   <li>{@code x1 < x2 > x3 < x4 > x5 < ... < xn}</li>
@@ -17,6 +20,7 @@ package com.thealgorithms.dynamicprogramming;
  */
 public final class LongestAlternatingSubsequence {
     private LongestAlternatingSubsequence() {
+	log.debug(">>> Entering LongestAlternatingSubsequence()");
     }
 
     /**
@@ -40,6 +44,7 @@ public final class LongestAlternatingSubsequence {
      * The result is the maximum value found in the {@code las} array.
      */
     static int alternatingLength(int[] arr, int n) {
+		log.debug(">>> Entering alternatingLength(arr={},n={})", arr, n);
         int[][] las = new int[n][2]; // las = LongestAlternatingSubsequence
 
         // Initialize the dp array
@@ -49,6 +54,7 @@ public final class LongestAlternatingSubsequence {
         }
 
         int result = 1; // Initialize result
+		log.debug("alternatingLength(arr={},n={}): result → {}", arr, n, result);
 
         // Compute values in a bottom-up manner
         for (int i = 1; i < n; i++) {
@@ -68,6 +74,7 @@ public final class LongestAlternatingSubsequence {
             result = Math.max(result, Math.max(las[i][0], las[i][1]));
         }
 
+		log.debug("<<< Exiting alternatingLength(arr={},n={})", arr, n);
         return result;
     }
 }

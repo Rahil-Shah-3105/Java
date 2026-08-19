@@ -1,6 +1,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Binary search is one of the most popular algorithms.
@@ -9,6 +11,7 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
  * <p>Iterative binary search avoids recursion overhead and uses constant space.
  *
  * <p>Performance:
+private static final Logger log = LoggerFactory.getLogger(IterativeBinarySearch.class);
  * <ul>
  *   <li>Best-case: O(1)</li>
  *   <li>Average-case: O(log n)</li>
@@ -33,16 +36,21 @@ public final class IterativeBinarySearch implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] array, T key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
         if (array == null || array.length == 0 || key == null) {
             return -1;
         }
 
         int left = 0;
+		log.debug("find(array={},key={}): left → {}", array, key, left);
         int right = array.length - 1;
+		log.debug("find(array={},key={}): right → {}", array, key, right);
 
         while (left <= right) {
             int mid = (left + right) >>> 1;
+			log.debug("find(array={},key={}): mid → {}", array, key, mid);
             int cmp = key.compareTo(array[mid]);
+			log.debug("find(array={},key={}): cmp → {}", array, key, cmp);
 
             if (cmp == 0) {
                 return mid;
@@ -53,6 +61,7 @@ public final class IterativeBinarySearch implements SearchAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting find(array={},key={})", array, key);
         return -1;
     }
 }

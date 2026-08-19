@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to find the next higher number
@@ -7,7 +9,9 @@ package com.thealgorithms.bitmanipulation;
  * @author Hardvan
  */
 public final class NextHigherSameBitCount {
+	private static final Logger log = LoggerFactory.getLogger(NextHigherSameBitCount.class);
     private NextHigherSameBitCount() {
+	log.debug(">>> Entering NextHigherSameBitCount()");
     }
 
     /**
@@ -23,8 +27,10 @@ public final class NextHigherSameBitCount {
      * @return the next higher integer with the same set bit count
      */
     public static int nextHigherSameBitCount(int n) {
+		log.debug(">>> Entering nextHigherSameBitCount(n={})", n);
         int c = n & -n;
         int r = n + c;
+		log.debug("<<< Exiting nextHigherSameBitCount(n={})", n);
         return (((r ^ n) >> 2) / c) | r;
     }
 }

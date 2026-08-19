@@ -3,6 +3,8 @@ package com.thealgorithms.searches;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Union-Find data structure, also known as Disjoint Set Union (DSU),
@@ -16,6 +18,7 @@ import java.util.List;
  * and union by rank in the `union` operation for efficiency.
  */
 public class UnionFind {
+private static final Logger log = LoggerFactory.getLogger(UnionFind.class);
 
     private final int[] p; // Parent array
     private final int[] r; // Rank array
@@ -27,12 +30,14 @@ public class UnionFind {
      * @param n the number of elements
      */
     public UnionFind(int n) {
+		log.debug(">>> Entering UnionFind(n={})", n);
         p = new int[n];
         r = new int[n];
 
         for (int i = 0; i < n; i++) {
             p[i] = i;
         }
+		log.debug("<<< Exiting UnionFind(n={})", n);
     }
 
     /**
@@ -43,6 +48,7 @@ public class UnionFind {
      * @return the root of the set
      */
     public int find(int i) {
+		log.debug(">>> Entering find(i={})", i);
         int parent = p[i];
 
         if (i == parent) {
@@ -51,7 +57,9 @@ public class UnionFind {
 
         // Path compression
         final int result = find(parent);
+		log.debug("find(i={}): result → {}", i, result);
         p[i] = result;
+		log.debug("<<< Exiting find(i={})", i);
         return result;
     }
 
@@ -63,8 +71,11 @@ public class UnionFind {
      * @param y the second element
      */
     public void union(int x, int y) {
+		log.debug(">>> Entering union(x={},y={})", x, y);
         int r0 = find(x);
         int r1 = find(y);
+		log.debug("union(x={},y={}): r1 → {}", x, y, r1);
+		log.debug("union(x={},y={}): r0 → {}", x, y, r0);
 
         if (r1 == r0) {
             return;
@@ -79,6 +90,7 @@ public class UnionFind {
             p[r1] = r0;
             r[r0]++;
         }
+		log.debug("<<< Exiting union(x={},y={})", x, y);
     }
 
     /**
@@ -87,18 +99,24 @@ public class UnionFind {
      * @return the number of disjoint sets
      */
     public int count() {
+		log.debug(">>> Entering count()");
         List<Integer> parents = new ArrayList<>();
         for (int i = 0; i < p.length; i++) {
+			log.debug("count(): parents → {}", parents);
             int root = find(i);
+			log.warn("count(): root → {}", root);
             if (!parents.contains(root)) {
                 parents.add(root);
             }
         }
+		log.debug("<<< Exiting count()");
         return parents.size();
     }
 
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
+		log.debug("<<< Exiting toString()");
         return "p " + Arrays.toString(p) + " r " + Arrays.toString(r) + "\n";
     }
 }

@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.heaps;
 
 import java.util.ArrayList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements a Leftist Heap, which is a type of priority queue
@@ -21,6 +23,7 @@ import java.util.ArrayList;
  * </p>
  */
 public class LeftistHeap {
+	private static final Logger log = LoggerFactory.getLogger(LeftistHeap.class);
     // Node class representing each element in the Leftist Heap
     private static final class Node {
         private final int element;
@@ -30,10 +33,14 @@ public class LeftistHeap {
 
         // Node constructor that initializes the element and sets child pointers to null
         private Node(int element) {
+			log.debug(">>> Entering Node(element={})", element);
             this.element = element;
+			log.debug("Node(element={}): this.element → {}", element, this.element);
             left = null;
             right = null;
+			log.debug("Node(element={}): left → {}", element, left);
             npl = 0;
+			log.debug("<<< Exiting Node(element={})", element);
         }
     }
 
@@ -41,7 +48,9 @@ public class LeftistHeap {
 
     // Constructor initializing an empty Leftist Heap
     public LeftistHeap() {
+		log.debug(">>> Entering LeftistHeap()");
         root = null;
+		log.debug("<<< Exiting LeftistHeap()");
     }
 
     /**
@@ -50,6 +59,8 @@ public class LeftistHeap {
      * @return true if the heap is empty; false otherwise
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return root == null;
     }
 
@@ -57,7 +68,9 @@ public class LeftistHeap {
      * Resets the heap to its initial state, effectively clearing all elements.
      */
     public void clear() {
+		log.debug(">>> Entering clear()");
         root = null; // Set root to null to clear the heap
+		log.debug("<<< Exiting clear()");
     }
 
     /**
@@ -66,9 +79,11 @@ public class LeftistHeap {
      * @param h1 the LeftistHeap to be merged into this heap
      */
     public void merge(LeftistHeap h1) {
+		log.debug(">>> Entering merge(h1={})", h1);
         // Merge the current heap with the provided heap and set the provided heap's root to null
         root = merge(root, h1.root);
         h1.root = null;
+		log.warn("merge(h1={}): root → {}", h1, root);
     }
 
     /**
@@ -118,7 +133,9 @@ public class LeftistHeap {
      * @param a the element to be inserted
      */
     public void insert(int a) {
+		log.debug(">>> Entering insert(a={})", a);
         root = merge(new Node(a), root);
+		log.debug("<<< Exiting insert(a={})", a);
     }
 
     /**
@@ -127,12 +144,14 @@ public class LeftistHeap {
      * @return the minimum element in the heap, or -1 if the heap is empty
      */
     public int extractMin() {
+		log.debug(">>> Entering extractMin()");
         if (isEmpty()) {
             return -1;
         }
 
         int min = root.element;
         root = merge(root.left, root.right);
+		log.debug("<<< Exiting extractMin()");
         return min;
     }
 
@@ -142,8 +161,11 @@ public class LeftistHeap {
      * @return an ArrayList containing the elements in in-order
      */
     public ArrayList<Integer> inOrder() {
+		log.debug(">>> Entering inOrder()");
         ArrayList<Integer> lst = new ArrayList<>();
         inOrderAux(root, lst);
+		log.debug("inOrder(): lst → {}", lst);
+		log.debug("<<< Exiting inOrder()");
         return new ArrayList<>(lst);
     }
 
@@ -154,11 +176,13 @@ public class LeftistHeap {
      * @param lst the list to store the elements in in-order
      */
     private void inOrderAux(Node n, ArrayList<Integer> lst) {
+		log.debug(">>> Entering inOrderAux(n={},lst={})", n, lst);
         if (n == null) {
             return;
         }
         inOrderAux(n.left, lst);
         lst.add(n.element);
         inOrderAux(n.right, lst);
+		log.debug("<<< Exiting inOrderAux(n={},lst={})", n, lst);
     }
 }

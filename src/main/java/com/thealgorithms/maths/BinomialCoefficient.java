@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * Java program for Binomial Coefficients
@@ -11,7 +13,9 @@ package com.thealgorithms.maths;
  * */
 
 public final class BinomialCoefficient {
+	private static final Logger log = LoggerFactory.getLogger(BinomialCoefficient.class);
     private BinomialCoefficient() {
+	log.debug(">>> Entering BinomialCoefficient()");
     }
 
     /**
@@ -24,6 +28,7 @@ public final class BinomialCoefficient {
      */
 
     public static int binomialCoefficient(int totalObjects, int numberOfObjects) {
+		log.debug(">>> Entering binomialCoefficient(totalObjects={},numberOfObjects={})", totalObjects, numberOfObjects);
         // Base Case
         if (numberOfObjects > totalObjects) {
             return 0;
@@ -31,6 +36,7 @@ public final class BinomialCoefficient {
 
         // Base Case
         if (numberOfObjects == 0 || numberOfObjects == totalObjects) {
+		log.debug("<<< Exiting binomialCoefficient(totalObjects={},numberOfObjects={})", totalObjects, numberOfObjects);
             return 1;
         }
 

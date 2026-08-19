@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Checks whether a number is even
@@ -6,9 +8,13 @@ package com.thealgorithms.bitmanipulation;
  */
 
 public final class IsEven {
+	private static final Logger log = LoggerFactory.getLogger(IsEven.class);
     private IsEven() {
+	log.debug(">>> Entering IsEven()");
     }
     public static boolean isEven(int number) {
+		log.debug(">>> Entering isEven(number={})", number);
+		log.debug("<<< Exiting isEven(number={})", number);
         return (number & 1) == 0;
     }
 }

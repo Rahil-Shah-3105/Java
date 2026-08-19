@@ -1,6 +1,8 @@
 package com.thealgorithms.strings;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for string operations.
@@ -12,8 +14,10 @@ import java.util.Arrays;
  * @see <a href="https://en.wikipedia.org/wiki/Longest_common_prefix">Longest Common Prefix - Wikipedia</a>
  */
 public final class LongestCommonPrefix {
+private static final Logger log = LoggerFactory.getLogger(LongestCommonPrefix.class);
 
     private LongestCommonPrefix() {
+	log.debug(">>> Entering LongestCommonPrefix()");
     }
 
     /**
@@ -24,6 +28,7 @@ public final class LongestCommonPrefix {
      * @return the longest common prefix, or empty string if none exists
      */
     public static String longestCommonPrefix(String[] strs) {
+		log.debug(">>> Entering longestCommonPrefix(strs={})", strs);
         if (strs == null || strs.length == 0) {
             return "";
         }
@@ -37,6 +42,7 @@ public final class LongestCommonPrefix {
             index++;
         }
 
+		log.debug("<<< Exiting longestCommonPrefix(strs={})", strs);
         return first.substring(0, index);
     }
 }

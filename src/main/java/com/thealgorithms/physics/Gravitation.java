@@ -1,4 +1,6 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implements Newton's Law of Universal Gravitation.
@@ -8,6 +10,7 @@ package com.thealgorithms.physics;
  * @see <a href="https://en.wikipedia.org/wiki/Newton%27s_law_of_universal_gravitation">Wikipedia</a>
  */
 public final class Gravitation {
+private static final Logger log = LoggerFactory.getLogger(Gravitation.class);
 
     /** Gravitational constant in m^3 kg^-1 s^-2 */
     public static final double GRAVITATIONAL_CONSTANT = 6.67430e-11;
@@ -16,6 +19,7 @@ public final class Gravitation {
      * Private constructor to prevent instantiation of this utility class.
      */
     private Gravitation() {
+	log.debug(">>> Entering Gravitation()");
     }
 
     /**
@@ -30,6 +34,7 @@ public final class Gravitation {
      * @return A double array `[fx, fy]` representing the force vector on the second body.
      */
     public static double[] calculateGravitationalForce(double m1, double x1, double y1, double m2, double x2, double y2) {
+		log.debug(">>> Entering calculateGravitationalForce(m1={},x1={},y1={},m2={},x2={},y2={})", m1, x1, y1, m2, x2, y2);
         double dx = x1 - x2;
         double dy = y1 - y2;
         double distanceSq = dx * dx + dy * dy;
@@ -40,12 +45,16 @@ public final class Gravitation {
         }
 
         double distance = Math.sqrt(distanceSq);
+		log.debug("calculateGravitationalForce(m1={},x1={},y1={},m2={},x2={},y2={}): distance → {}", m1, x1, y1, m2, x2, y2, distance);
         double forceMagnitude = GRAVITATIONAL_CONSTANT * m1 * m2 / distanceSq;
 
         // Calculate the components of the force vector
         double fx = forceMagnitude * (dx / distance);
+		log.debug("calculateGravitationalForce(m1={},x1={},y1={},m2={},x2={},y2={}): fx → {}", m1, x1, y1, m2, x2, y2, fx);
         double fy = forceMagnitude * (dy / distance);
+		log.debug("calculateGravitationalForce(m1={},x1={},y1={},m2={},x2={},y2={}): fy → {}", m1, x1, y1, m2, x2, y2, fy);
 
+		log.debug("<<< Exiting calculateGravitationalForce(m1={},x1={},y1={},m2={},x2={},y2={})", m1, x1, y1, m2, x2, y2);
         return new double[] {fx, fy};
     }
 
@@ -58,7 +67,10 @@ public final class Gravitation {
      * @throws IllegalArgumentException if mass or radius are not positive.
      */
     public static double calculateCircularOrbitVelocity(double centralMass, double radius) {
+		log.debug(">>> Entering calculateCircularOrbitVelocity(centralMass={},radius={})", centralMass, radius);
         if (centralMass <= 0 || radius <= 0) {
+			log.warn("Throwing IllegalArgumentException from calculateCircularOrbitVelocity(centralMass={},radius={})", centralMass, radius);
+		log.debug("<<< Exiting calculateCircularOrbitVelocity(centralMass={},radius={})", centralMass, radius);
             throw new IllegalArgumentException("Mass and radius must be positive.");
         }
         return Math.sqrt(GRAVITATIONAL_CONSTANT * centralMass / radius);

@@ -2,6 +2,8 @@ package com.thealgorithms.machinelearning;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Multinomial Naive Bayes classifier.
@@ -20,6 +22,7 @@ import java.util.Map;
  * @author Vraj Prajapati(Rosander0)
  */
 public final class MultinomialNaiveBayesClassifier {
+private static final Logger log = LoggerFactory.getLogger(MultinomialNaiveBayesClassifier.class);
 
     private final double alpha;
     private final Map<Integer, Double> logPriors;
@@ -33,12 +36,16 @@ public final class MultinomialNaiveBayesClassifier {
      *              corresponds to standard Laplace smoothing.
      */
     public MultinomialNaiveBayesClassifier(double alpha) {
+		log.debug(">>> Entering MultinomialNaiveBayesClassifier(alpha={})", alpha);
         if (alpha <= 0) {
+			log.warn("Throwing IllegalArgumentException from MultinomialNaiveBayesClassifier(alpha={})", alpha);
             throw new IllegalArgumentException("alpha must be greater than 0");
         }
         this.alpha = alpha;
         this.logPriors = new HashMap<>();
+		log.debug("MultinomialNaiveBayesClassifier(alpha={}): this.alpha → {}", alpha, this.alpha);
         this.logLikelihoods = new HashMap<>();
+		log.debug("<<< Exiting MultinomialNaiveBayesClassifier(alpha={})", alpha);
     }
 
     /** Constructs a classifier using the standard Laplace smoothing constant of 1.0. */
@@ -54,23 +61,30 @@ public final class MultinomialNaiveBayesClassifier {
      * @param labels   class label for each row of {@code features}
      */
     public void fit(double[][] features, int[] labels) {
+		log.debug(">>> Entering fit(features={},labels={})", features, labels);
         if (features.length == 0 || features.length != labels.length) {
+			log.warn("Throwing IllegalArgumentException from fit(features={},labels={})", features, labels);
             throw new IllegalArgumentException("features and labels must be non-empty and of equal length");
         }
         logPriors.clear();
         logLikelihoods.clear();
         numFeatures = features[0].length;
+		log.debug("fit(features={},labels={}): numFeatures → {}", features, labels, numFeatures);
 
         Map<Integer, Integer> classCounts = new HashMap<>();
+		log.debug("fit(features={},labels={}): classCounts → {}", features, labels, classCounts);
         Map<Integer, double[]> featureSums = new HashMap<>();
         Map<Integer, Double> totalFeatureCount = new HashMap<>();
+		log.debug("fit(features={},labels={}): totalFeatureCount → {}", features, labels, totalFeatureCount);
 
         for (int i = 0; i < features.length; i++) {
             int label = labels[i];
             classCounts.merge(label, 1, Integer::sum);
             double[] sums = featureSums.computeIfAbsent(label, k -> new double[numFeatures]);
+			log.debug("fit(features={},labels={}): label → {}", features, labels, label);
             double total = totalFeatureCount.getOrDefault(label, 0.0);
             for (int j = 0; j < numFeatures; j++) {
+				log.debug("fit(features={},labels={}): total → {}", features, labels, total);
                 sums[j] += features[i][j];
                 total += features[i][j];
             }
@@ -82,6 +96,7 @@ public final class MultinomialNaiveBayesClassifier {
             int label = entry.getKey();
             double[] sums = entry.getValue();
             int count = classCounts.getOrDefault(label, 0);
+			log.debug("fit(features={},labels={}): count → {}", features, labels, count);
             double total = totalFeatureCount.getOrDefault(label, 0.0);
 
             logPriors.put(label, Math.log((double) count / totalSamples));
@@ -93,6 +108,7 @@ public final class MultinomialNaiveBayesClassifier {
             }
             logLikelihoods.put(label, logLikelihood);
         }
+		log.debug("<<< Exiting fit(features={},labels={})", features, labels);
     }
 
     /**
@@ -102,20 +118,27 @@ public final class MultinomialNaiveBayesClassifier {
      * @return the predicted class label
      */
     public int predict(double[] sample) {
+		log.debug(">>> Entering predict(sample={})", sample);
         if (logPriors.isEmpty()) {
+			log.warn("Throwing IllegalStateException from predict(sample={})", sample);
             throw new IllegalStateException("classifier has not been fitted");
         }
         if (sample.length != numFeatures) {
+			log.warn("Throwing IllegalArgumentException from predict(sample={})", sample);
             throw new IllegalArgumentException("sample length must match training feature count");
         }
 
         int bestLabel = -1;
+		log.debug("predict(sample={}): bestLabel → {}", sample, bestLabel);
         double bestScore = Double.NEGATIVE_INFINITY;
+		log.debug("predict(sample={}): bestScore → {}", sample, bestScore);
 
         for (Map.Entry<Integer, double[]> entry : logLikelihoods.entrySet()) {
             int label = entry.getKey();
+			log.debug("predict(sample={}): label → {}", sample, label);
             double[] logLikelihood = entry.getValue();
             double score = logPriors.getOrDefault(label, Double.NEGATIVE_INFINITY);
+			log.debug("predict(sample={}): score → {}", sample, score);
             for (int j = 0; j < numFeatures; j++) {
                 score += sample[j] * logLikelihood[j];
             }

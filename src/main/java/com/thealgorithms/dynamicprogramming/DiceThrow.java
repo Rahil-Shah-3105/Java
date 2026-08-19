@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Given N dice each with M faces, numbered from 1 to M, find the number of ways to get sum X.
 // X is the summation of values on each face when all the dice are thrown.
@@ -15,12 +17,16 @@ Following is implementation of Dynamic Programming approach. */
 // Java program to find number of ways to get sum 'x' with 'n'
 // dice where every dice has 'm' faces
 final class DP {
+	private static final Logger log = LoggerFactory.getLogger(DiceThrow.class);
     private DP() {
+	log.debug(">>> Entering DP()");
     }
 
     /* The main function that returns the number of ways to get sum 'x' with 'n' dice and 'm' with m
      * faces. */
     public static long findWays(int m, int n, int x) {
+		log.debug(">>> Entering findWays(m={},n={},x={})", m, n, x);
+		log.debug("<<< Exiting findWays(m={},n={},x={})", m, n, x);
         /* Create a table to store the results of subproblems.
     One extra row and column are used for simplicity
     (Number of dice is directly used as row index and sum is directly used as column index).

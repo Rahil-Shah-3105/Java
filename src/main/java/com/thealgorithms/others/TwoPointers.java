@@ -1,4 +1,6 @@
 package com.thealgorithms.others;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The two-pointer technique is a useful tool to utilize when searching for
@@ -8,8 +10,10 @@ package com.thealgorithms.others;
  * Link: https://www.geeksforgeeks.org/two-pointers-technique/
  */
 public final class TwoPointers {
+private static final Logger log = LoggerFactory.getLogger(TwoPointers.class);
 
     private TwoPointers() {
+	log.debug(">>> Entering TwoPointers()");
     }
 
     /**
@@ -21,7 +25,9 @@ public final class TwoPointers {
      * @throws IllegalArgumentException if {@code arr} is {@code null}
      */
     public static boolean isPairedSum(int[] arr, int key) {
+		log.debug(">>> Entering isPairedSum(arr={},key={})", arr, key);
         if (arr == null) {
+			log.warn("Throwing IllegalArgumentException from isPairedSum(arr={},key={})", arr, key);
             throw new IllegalArgumentException("Input array must not be null.");
         }
 
@@ -40,6 +46,7 @@ public final class TwoPointers {
                 right--;
             }
         }
+		log.debug("<<< Exiting isPairedSum(arr={},key={})", arr, key);
         return false;
     }
 }

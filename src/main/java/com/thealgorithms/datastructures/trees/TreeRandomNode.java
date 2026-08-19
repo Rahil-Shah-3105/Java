@@ -21,10 +21,13 @@ package com.thealgorithms.datastructures.trees;
  */
 
 import java.util.ArrayList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Using auxiliary array to find the random node in a given binary tree
 
 public class TreeRandomNode {
+private static final Logger log = LoggerFactory.getLogger(TreeRandomNode.class);
 
     private final class Node {
 
@@ -39,11 +42,14 @@ public class TreeRandomNode {
     Node root;
 
     TreeRandomNode() {
+		log.debug(">>> Entering TreeRandomNode()");
         root = null;
+		log.debug("<<< Exiting TreeRandomNode()");
     }
 
     // Now lets find the inorder traversal of the given binary tree
     static void inOrder(Node node) {
+		log.debug(">>> Entering inOrder(node={})", node);
         if (node == null) {
             return;
         }
@@ -54,19 +60,25 @@ public class TreeRandomNode {
         list.add(node.item);
         // traverse the right child
         inOrder(node.right);
+		log.debug("<<< Exiting inOrder(node={})", node);
     }
 
     public void getRandom(Node val) {
+		log.debug(">>> Entering getRandom(val={})", val);
         inOrder(val);
         // getting the count of node of the binary tree
         int n = list.size();
+		log.debug("getRandom(val={}): n → {}", val, n);
         int min = 0;
         int max = n - 1;
         // Generate random int value from 0 to n-1
         int b = (int) (Math.random() * (max - min + 1) + min);
+		log.debug("getRandom(val={}): b → {}", val, b);
         // displaying the value at the generated index
         int random = list.get(b);
+		log.debug("getRandom(val={}): random → {}", val, random);
         System.out.println("Random Node : " + random);
+		log.debug("<<< Exiting getRandom(val={})", val);
     }
 }
 /* Explanation of the Approach :

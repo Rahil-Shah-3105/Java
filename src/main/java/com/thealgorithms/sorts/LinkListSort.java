@@ -1,13 +1,17 @@
 package com.thealgorithms.sorts;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * @author <a href="https://github.com/siddhant2002">Siddhant Swarup Mallick</a>
  * Program description - To sort the LinkList as per sorting technique
  */
 public class LinkListSort {
+private static final Logger log = LoggerFactory.getLogger(LinkListSort.class);
 
     public static boolean isSorted(int[] p, int option) {
+		log.debug(">>> Entering isSorted()");
         int[] a = p;
         // Array is taken as input from test class
         int[] b = p;
@@ -124,6 +128,7 @@ public class LinkListSort {
      * Auxiliary Space Complexity : O(n)
      */
     boolean compare(int[] a, int[] b) {
+		log.debug(">>> Entering compare()");
         for (int i = 0; i < a.length; i++) {
             if (a[i] != b[i]) {
                 return false;
@@ -147,6 +152,7 @@ class Task {
     private int[] a;
 
     public Node sortByMergeSort(Node head) {
+		log.debug(">>> Entering sortByMergeSort()");
         if (head == null || head.next == null) {
             return head;
         }
@@ -180,6 +186,7 @@ class Task {
     }
 
     void task(int[] n, int i, int j) {
+		log.debug(">>> Entering task()");
         if (i < j) {
             int m = (i + j) / 2;
             task(n, i, m);
@@ -190,6 +197,7 @@ class Task {
     }
 
     void task1(int[] n, int s, int m, int e) {
+		log.debug(">>> Entering task1()");
         int i = s;
         int k = 0;
         int j = m + 1;
@@ -218,6 +226,7 @@ class Task {
 class Task1 {
 
     public Node sortByInsertionSort(Node head) {
+		log.debug(">>> Entering sortByInsertionSort()");
         if (head == null || head.next == null) {
             return head;
         }
@@ -260,6 +269,7 @@ class Task1 {
 class Task2 {
 
     public Node sortByHeapSort(Node head) {
+		log.debug(">>> Entering sortByHeapSort()");
         if (head == null || head.next == null) {
             return head;
         }

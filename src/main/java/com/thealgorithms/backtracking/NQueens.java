@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Problem statement: Given a N x N chess board. Return all arrangements in
@@ -18,6 +20,7 @@ import java.util.Set;
  * Arrangement: 4 "....Q.", "..Q...", "Q.....", ".....Q", "...Q..", ".Q...."
  *
  * Solution: Brute Force approach:
+private static final Logger log = LoggerFactory.getLogger(NQueens.class);
  *
  * Generate all possible arrangement to place N queens on N*N board. Check each
  * board if queens are placed safely. If it is safe, include arrangement in
@@ -51,15 +54,19 @@ public final class NQueens {
     private static final Set<Integer> OCANTIDIAG = new HashSet<>();
 
     private NQueens() {
+	log.debug(">>> Entering NQueens()");
     }
 
     public static List<List<String>> getNQueensArrangements(int queens) {
+		log.debug(">>> Entering getNQueensArrangements(queens={})", queens);
         List<List<String>> arrangements = new ArrayList<>();
         getSolution(queens, arrangements, new int[queens], 0);
+		log.debug("<<< Exiting getNQueensArrangements(queens={})", queens);
         return arrangements;
     }
 
     public static void placeQueens(final int queens) {
+		log.debug(">>> Entering placeQueens(queens={})", queens);
         List<List<String>> arrangements = new ArrayList<>();
         getSolution(queens, arrangements, new int[queens], 0);
         if (arrangements.isEmpty()) {
@@ -71,6 +78,7 @@ public final class NQueens {
             arrangement.forEach(System.out::println);
             System.out.println();
         }
+		log.debug("<<< Exiting placeQueens(queens={})", queens);
     }
 
     /**
@@ -82,11 +90,14 @@ public final class NQueens {
      * @param columnIndex: This is the column in which queen is being placed
      */
     private static void getSolution(int boardSize, List<List<String>> solutions, int[] columns, int columnIndex) {
+		log.debug(">>> Entering getSolution(boardSize={},solutions={},columns={},columnIndex={})", boardSize, solutions, columns, columnIndex);
         if (columnIndex == boardSize) {
             // this means that all queens have been placed
             List<String> sol = new ArrayList<>();
+			log.debug("getSolution(boardSize={},solutions={},columns={},columnIndex={}): sol → {}", boardSize, solutions, columns, columnIndex, sol);
             for (int i = 0; i < boardSize; i++) {
                 StringBuilder sb = new StringBuilder();
+				log.debug("getSolution(boardSize={},solutions={},columns={},columnIndex={}): sb → {}", boardSize, solutions, columns, columnIndex, sb);
                 for (int j = 0; j < boardSize; j++) {
                     sb.append(j == columns[i] ? "Q" : ".");
                 }
@@ -102,8 +113,10 @@ public final class NQueens {
 
             // Skip current position if row or diagonal is already occupied
             boolean isROp = OCROWS.contains(rowIndex);
+			log.debug("getSolution(boardSize={},solutions={},columns={},columnIndex={}): isROp → {}", boardSize, solutions, columns, columnIndex, isROp);
 
             boolean isDOp = OCDIAG.contains(rowIndex - columnIndex) || OCANTIDIAG.contains(rowIndex + columnIndex);
+			log.debug("getSolution(boardSize={},solutions={},columns={},columnIndex={}): isDOp → {}", boardSize, solutions, columns, columnIndex, isDOp);
 
             if (isROp || isDOp) {
                 continue;
@@ -123,5 +136,6 @@ public final class NQueens {
             OCDIAG.remove(rowIndex - columnIndex);
             OCANTIDIAG.remove(rowIndex + columnIndex);
         }
+		log.debug("<<< Exiting getSolution(boardSize={},solutions={},columns={},columnIndex={})", boardSize, solutions, columns, columnIndex);
     }
 }

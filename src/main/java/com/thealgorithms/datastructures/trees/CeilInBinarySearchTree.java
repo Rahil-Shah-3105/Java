@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.trees;
 
 import com.thealgorithms.datastructures.trees.BinaryTree.Node;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Problem Statement Ceil value for any number x in a collection is a number y
@@ -41,10 +43,13 @@ import com.thealgorithms.datastructures.trees.BinaryTree.Node;
  * otherwise the root is ceil
  */
 public final class CeilInBinarySearchTree {
+	private static final Logger log = LoggerFactory.getLogger(CeilInBinarySearchTree.class);
     private CeilInBinarySearchTree() {
+	log.debug(">>> Entering CeilInBinarySearchTree()");
     }
 
     public static Node getCeil(Node root, int key) {
+		log.debug(">>> Entering getCeil(root={},key={})", root, key);
         if (root == null) {
             return null;
         }
@@ -62,9 +67,11 @@ public final class CeilInBinarySearchTree {
         // if root value is greater than key then ceil can be in left subtree or if
         // it is not in left subtree then current node will be ceil
         Node result = getCeil(root.left, key);
+		log.debug("getCeil(root={},key={}): result → {}", root, key, result);
 
         // if result is null it means that there is no ceil in children subtrees
         // and the root is the ceil otherwise the returned node is the ceil.
+		log.debug("<<< Exiting getCeil(root={},key={})", root, key);
         return result == null ? root : result;
     }
 }

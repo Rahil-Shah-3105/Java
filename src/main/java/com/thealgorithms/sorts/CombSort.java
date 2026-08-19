@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Comb Sort algorithm implementation
@@ -16,6 +18,7 @@ package com.thealgorithms.sorts;
  * @see SortAlgorithm
  */
 class CombSort implements SortAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(CombSort.class);
     private static final double SHRINK_FACTOR = 1.3;
 
     /**
@@ -25,7 +28,10 @@ class CombSort implements SortAlgorithm {
      * @return the next gap value
      */
     private int getNextGap(int gap) {
+		log.debug(">>> Entering getNextGap(gap={})", gap);
         gap = (int) (gap / SHRINK_FACTOR);
+		log.debug("getNextGap(gap={}): gap → {}", gap, gap);
+		log.debug("<<< Exiting getNextGap(gap={})", gap);
         return Math.max(gap, 1);
     }
 
@@ -38,14 +44,18 @@ class CombSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(T[] arr) {
+		log.debug(">>> Entering sort(arr={})", arr);
         int gap = arr.length;
         boolean swapped = true;
+		log.debug("sort(arr={}): swapped → {}", arr, swapped);
+		log.debug("sort(arr={}): gap → {}", arr, gap);
 
         while (gap != 1 || swapped) {
             gap = getNextGap(gap);
             swapped = performSwaps(arr, gap);
         }
 
+		log.debug("<<< Exiting sort(arr={})", arr);
         return arr;
     }
 
@@ -58,8 +68,10 @@ class CombSort implements SortAlgorithm {
      * @return true if a swap occurred, false otherwise
      */
     private <T extends Comparable<T>> boolean performSwaps(final T[] arr, final int gap) {
+		log.debug(">>> Entering performSwaps(arr={},gap={})", arr, gap);
         boolean swapped = false;
 
+		log.debug("performSwaps(arr={},gap={}): swapped → {}", arr, gap, swapped);
         for (int i = 0; i < arr.length - gap; i++) {
             if (SortUtils.less(arr[i + gap], arr[i])) {
                 SortUtils.swap(arr, i, i + gap);
@@ -67,6 +79,7 @@ class CombSort implements SortAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting performSwaps(arr={},gap={})", arr, gap);
         return swapped;
     }
 }

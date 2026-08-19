@@ -1,7 +1,10 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
 Given the following grid with length m and width n:
+private static final Logger log = LoggerFactory.getLogger(MinimumPathSum.class);
 \---\---\---\ (n)
 \ 1 \ 3 \ 1 \
 \---\---\---\
@@ -27,9 +30,11 @@ For more information see https://www.geeksforgeeks.org/maximum-path-sum-matrix/
 public final class MinimumPathSum {
 
     private MinimumPathSum() {
+	log.debug(">>> Entering MinimumPathSum()");
     }
 
     public static int minimumPathSum(final int[][] grid) {
+		log.debug(">>> Entering minimumPathSum(grid={})", grid);
         int numRows = grid.length;
         int numCols = grid[0].length;
 
@@ -59,6 +64,7 @@ public final class MinimumPathSum {
         }
 
         // Return the minimum path sum for the last cell in the grid
+		log.debug("<<< Exiting minimumPathSum(grid={})", grid);
         return dp[numCols - 1];
     }
 }

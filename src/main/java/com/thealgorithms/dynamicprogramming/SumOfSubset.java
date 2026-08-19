@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class that contains the Sum of Subset problem solution using
@@ -10,8 +12,10 @@ package com.thealgorithms.dynamicprogramming;
  * Wikipedia: https://en.wikipedia.org/wiki/Subset_sum_problem
  */
 public final class SumOfSubset {
+private static final Logger log = LoggerFactory.getLogger(SumOfSubset.class);
 
     private SumOfSubset() {
+	log.debug(">>> Entering SumOfSubset()");
     }
 
     /**
@@ -31,6 +35,7 @@ public final class SumOfSubset {
      *         can sum up to the target without this element.
      */
     public static boolean subsetSum(int[] arr, int num, int key) {
+		log.debug(">>> Entering subsetSum(arr={},num={},key={})", arr, num, key);
         if (key == 0) {
             return true;
         }
@@ -39,7 +44,10 @@ public final class SumOfSubset {
         }
 
         boolean include = subsetSum(arr, num - 1, key - arr[num]);
+		log.debug("subsetSum(arr={},num={},key={}): include → {}", arr, num, key, include);
         boolean exclude = subsetSum(arr, num - 1, key);
+		log.debug("subsetSum(arr={},num={},key={}): exclude → {}", arr, num, key, exclude);
+		log.debug("<<< Exiting subsetSum(arr={},num={},key={})", arr, num, key);
         return include || exclude;
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Longest Common Substring finds the longest string that is a
@@ -11,9 +13,12 @@ package com.thealgorithms.strings;
  * author: Vraj Prajapati @Rosander0
  */
 public final class LongestCommonSubstring {
+private static final Logger log = LoggerFactory.getLogger(LongestCommonSubstring.class);
 
     private LongestCommonSubstring() {
+		log.debug(">>> Entering LongestCommonSubstring()");
         // Utility class
+		log.debug("<<< Exiting LongestCommonSubstring()");
     }
 
     /**
@@ -25,13 +30,16 @@ public final class LongestCommonSubstring {
      *     If multiple substrings share the maximum length, the first one found is returned.
      */
     public static String longestCommonSubstring(final String a, final String b) {
+		log.debug(">>> Entering longestCommonSubstring(a={},b={})", a, b);
         if (a == null || b == null || a.isEmpty() || b.isEmpty()) {
             return "";
         }
 
         int[][] dp = new int[a.length() + 1][b.length() + 1];
         int maxLength = 0;
+		log.debug("longestCommonSubstring(a={},b={}): maxLength → {}", a, b, maxLength);
         int endIndex = 0;
+		log.debug("longestCommonSubstring(a={},b={}): endIndex → {}", a, b, endIndex);
 
         for (int i = 1; i <= a.length(); i++) {
             for (int j = 1; j <= b.length(); j++) {
@@ -48,6 +56,7 @@ public final class LongestCommonSubstring {
         }
 
         if (maxLength == 0) {
+		log.debug("<<< Exiting longestCommonSubstring(a={},b={})", a, b);
             return "";
         }
         return a.substring(endIndex - maxLength, endIndex);

@@ -3,9 +3,12 @@ package com.thealgorithms.greedyalgorithms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Problem Statement:
+private static final Logger log = LoggerFactory.getLogger(MergeIntervals.class);
  * Given an array of intervals where intervals[i] = [starti, endi].
  *
  * Merge all overlapping intervals and return an array of the non-overlapping
@@ -18,6 +21,7 @@ public final class MergeIntervals {
      * Private constructor to prevent instantiation of this utility class.
      */
     private MergeIntervals() {
+	log.debug(">>> Entering MergeIntervals()");
     }
 
     /**
@@ -39,6 +43,7 @@ public final class MergeIntervals {
      *         Output: {{1, 6}, {8, 10}, {15, 18}}
      */
     public static int[][] merge(int[][] intervals) {
+		log.debug(">>> Entering merge(intervals={})", intervals);
         // Sort the intervals by their start time (ascending order)
         Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
 
@@ -59,6 +64,7 @@ public final class MergeIntervals {
         }
 
         // Convert the list of merged intervals back to a 2D array and return it
+		log.debug("<<< Exiting merge(intervals={})", intervals);
         return merged.toArray(new int[merged.size()][]);
     }
 }

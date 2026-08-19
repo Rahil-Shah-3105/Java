@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.queues;
 
 import java.util.Deque;
 import java.util.LinkedList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code SlidingWindowMaximum} class provides a method to efficiently compute
@@ -14,7 +16,9 @@ import java.util.LinkedList;
  * @author Hardvan
  */
 public final class SlidingWindowMaximum {
+	private static final Logger log = LoggerFactory.getLogger(SlidingWindowMaximum.class);
     private SlidingWindowMaximum() {
+	log.debug(">>> Entering SlidingWindowMaximum()");
     }
 
     /**
@@ -31,6 +35,7 @@ public final class SlidingWindowMaximum {
      * @return an array containing the maximum element for each sliding window
      */
     public static int[] maxSlidingWindow(int[] nums, int k) {
+		log.debug(">>> Entering maxSlidingWindow(nums={},k={})", nums, k);
         int n = nums.length;
         if (n < k || k == 0) {
             return new int[0];
@@ -38,6 +43,7 @@ public final class SlidingWindowMaximum {
 
         int[] result = new int[n - k + 1];
         Deque<Integer> deque = new LinkedList<>();
+		log.debug("maxSlidingWindow(nums={},k={}): deque → {}", nums, k, deque);
         for (int i = 0; i < n; i++) {
             // Remove elements from the front of the deque if they are out of the current window
             if (!deque.isEmpty() && deque.peekFirst() < i - k + 1) {
@@ -58,6 +64,7 @@ public final class SlidingWindowMaximum {
             }
         }
 
+		log.debug("<<< Exiting maxSlidingWindow(nums={},k={})", nums, k);
         return result;
     }
 }

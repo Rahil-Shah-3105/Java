@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * A dynamic programming solution for the "Climbing Stairs" problem.
@@ -7,6 +9,7 @@ package com.thealgorithms.dynamicprogramming;
  *
  * For example, if there are 5 steps, the possible ways to climb the
  * staircase are:
+private static final Logger log = LoggerFactory.getLogger(ClimbingStairs.class);
  * 1. 1-1-1-1-1
  * 2. 1-1-1-2
  * 3. 1-2-1-1
@@ -20,6 +23,7 @@ package com.thealgorithms.dynamicprogramming;
 public final class ClimbingStairs {
 
     private ClimbingStairs() {
+	log.debug(">>> Entering ClimbingStairs()");
     }
 
     /**
@@ -32,6 +36,7 @@ public final class ClimbingStairs {
      *         - For n > 1, it returns the total no. of ways to climb.
      */
     public static int numberOfWays(int n) {
+	log.debug(">>> Entering numberOfWays(n={})", n);
 
         // Base case: if there are no steps or only one step, return n.
         if (n == 1 || n == 0) {
@@ -41,15 +46,19 @@ public final class ClimbingStairs {
         int prev = 1; // Ways to reach the step before the current one (step 1)
         int curr = 1; // Ways to reach the current step (step 2)
         int next; // Total ways to reach the next step
+		log.debug("numberOfWays(n={}): prev → {}", n, prev);
+		log.debug("numberOfWays(n={}): curr → {}", n, curr);
 
         for (int i = 2; i <= n; i++) { // step 2 to n
             next = curr + prev;
+			log.debug("numberOfWays(n={}): next → {}", n, next);
 
             // Move the pointers to the next step
             prev = curr;
             curr = next;
         }
 
+		log.debug("<<< Exiting numberOfWays(n={})", n);
         return curr; // Ways to reach the nth step
     }
 }

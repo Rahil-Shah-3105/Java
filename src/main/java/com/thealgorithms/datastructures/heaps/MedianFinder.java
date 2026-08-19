@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.heaps;
 
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class maintains the median of a dynamically changing data stream using
@@ -9,6 +11,7 @@ import java.util.PriorityQueue;
  * This data structure ensures that retrieving the median is efficient.
  *
  * Time Complexity:
+private static final Logger log = LoggerFactory.getLogger(MedianFinder.class);
  * - Adding a number: O(log n) due to heap insertion.
  * - Finding the median: O(1).
  *
@@ -18,6 +21,7 @@ import java.util.PriorityQueue;
  */
 public final class MedianFinder {
     MedianFinder() {
+	log.debug(">>> Entering MedianFinder()");
     }
 
     private PriorityQueue<Integer> minHeap = new PriorityQueue<>();
@@ -30,6 +34,7 @@ public final class MedianFinder {
      * @param num the number to be added to the data stream
      */
     public void addNum(int num) {
+		log.debug(">>> Entering addNum(num={})", num);
         if (maxHeap.isEmpty() || num <= maxHeap.peek()) {
             maxHeap.offer(num);
         } else {
@@ -41,6 +46,7 @@ public final class MedianFinder {
         } else if (minHeap.size() > maxHeap.size()) {
             maxHeap.offer(minHeap.poll());
         }
+		log.debug("<<< Exiting addNum(num={})", num);
     }
 
     /**
@@ -51,7 +57,9 @@ public final class MedianFinder {
      * @return the median of the numbers in the data stream
      */
     public double findMedian() {
+		log.debug(">>> Entering findMedian()");
         if (maxHeap.size() == minHeap.size()) {
+		log.debug("<<< Exiting findMedian()");
             return (maxHeap.peek() + minHeap.peek()) / 2.0;
         }
         return maxHeap.peek();

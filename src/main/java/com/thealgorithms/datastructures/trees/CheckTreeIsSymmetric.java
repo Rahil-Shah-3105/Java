@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.trees;
 
 import com.thealgorithms.datastructures.trees.BinaryTree.Node;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Check if a binary tree is symmetric or not.
@@ -20,6 +22,7 @@ import com.thealgorithms.datastructures.trees.BinaryTree.Node;
  *      3                    5         4                3
  * <p>
  * Approach:
+private static final Logger log = LoggerFactory.getLogger(CheckTreeIsSymmetric.class);
  * Recursively check for left and right subtree of root
  * 1. left subtrees root's values should be equal right subtree's root value
  * 2. recursively check with left subtrees' left child VS right subtree's right child AND
@@ -32,9 +35,11 @@ import com.thealgorithms.datastructures.trees.BinaryTree.Node;
  */
 public final class CheckTreeIsSymmetric {
     private CheckTreeIsSymmetric() {
+	log.debug(">>> Entering CheckTreeIsSymmetric()");
     }
 
     public static boolean isSymmetric(Node root) {
+		log.debug(">>> Entering isSymmetric(root={})", root);
         if (root == null) {
             return true;
         }
@@ -54,6 +59,8 @@ public final class CheckTreeIsSymmetric {
     }
 
     private static boolean isInvalidSubtree(Node leftSubtreeRoot, Node rightSubtreeRoot) {
+		log.debug(">>> Entering isInvalidSubtree(leftSubtreeRoot={},rightSubtreeRoot={})", leftSubtreeRoot, rightSubtreeRoot);
+		log.debug("<<< Exiting isInvalidSubtree(leftSubtreeRoot={},rightSubtreeRoot={})", leftSubtreeRoot, rightSubtreeRoot);
         return leftSubtreeRoot == null || rightSubtreeRoot == null || leftSubtreeRoot.data != rightSubtreeRoot.data;
     }
 }

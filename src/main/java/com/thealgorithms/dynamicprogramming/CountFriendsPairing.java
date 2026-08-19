@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author <a href="https://github.com/siddhant2002">Siddhant Swarup Mallick</a>
@@ -10,10 +12,13 @@ package com.thealgorithms.dynamicprogramming;
  * Program description - To find the Golomb sequence upto n
  */
 public final class CountFriendsPairing {
+	private static final Logger log = LoggerFactory.getLogger(CountFriendsPairing.class);
     private CountFriendsPairing() {
+	log.debug(">>> Entering CountFriendsPairing()");
     }
 
     public static boolean countFriendsPairing(int n, int[] a) {
+		log.debug(">>> Entering countFriendsPairing(n={},a={})", n, a);
         int[] dp = new int[n + 1];
         // array of n+1 size is created
         dp[0] = 1;
@@ -28,6 +33,7 @@ public final class CountFriendsPairing {
                 // checks whether the calculated answer matches with the expected answer
             }
         }
+		log.debug("<<< Exiting countFriendsPairing(n={},a={})", n, a);
         return true;
         // returns true if calculated answer matches with the expected answer
     }

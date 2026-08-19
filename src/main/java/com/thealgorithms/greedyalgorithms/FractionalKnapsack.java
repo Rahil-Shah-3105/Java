@@ -2,6 +2,8 @@ package com.thealgorithms.greedyalgorithms;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The FractionalKnapsack class provides a method to solve the fractional knapsack problem
@@ -15,7 +17,9 @@ import java.util.Comparator;
  * Problem Link: https://en.wikipedia.org/wiki/Continuous_knapsack_problem
  */
 public final class FractionalKnapsack {
+	private static final Logger log = LoggerFactory.getLogger(FractionalKnapsack.class);
     private FractionalKnapsack() {
+	log.debug(">>> Entering FractionalKnapsack()");
     }
 
     /**
@@ -27,6 +31,7 @@ public final class FractionalKnapsack {
      * @return the maximum value that can be obtained by including the items in the knapsack
      */
     public static int fractionalKnapsack(int[] weight, int[] value, int capacity) {
+		log.debug(">>> Entering fractionalKnapsack(weight={},value={},capacity={})", weight, value, capacity);
         double[][] ratio = new double[weight.length][2];
 
         for (int i = 0; i < weight.length; i++) {
@@ -49,6 +54,7 @@ public final class FractionalKnapsack {
                 break;
             }
         }
+		log.debug("<<< Exiting fractionalKnapsack(weight={},value={},capacity={})", weight, value, capacity);
         return finalValue;
     }
 }

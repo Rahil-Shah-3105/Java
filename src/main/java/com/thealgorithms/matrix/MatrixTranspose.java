@@ -1,4 +1,6 @@
 package com.thealgorithms.matrix;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  *
@@ -17,7 +19,9 @@ package com.thealgorithms.matrix;
  * @since 2014-03-31
  */
 public final class MatrixTranspose {
+	private static final Logger log = LoggerFactory.getLogger(MatrixTranspose.class);
     private MatrixTranspose() {
+	log.debug(">>> Entering MatrixTranspose()");
     }
 
     /**
@@ -29,7 +33,9 @@ public final class MatrixTranspose {
      * @return The transposed matrix
      */
     public static int[][] transpose(int[][] matrix) {
+		log.debug(">>> Entering transpose(matrix={})", matrix);
         if (matrix == null || matrix.length == 0) {
+			log.warn("Throwing IllegalArgumentException from transpose(matrix={})", matrix);
             throw new IllegalArgumentException("Matrix is empty");
         }
 
@@ -41,6 +47,7 @@ public final class MatrixTranspose {
                 transposedMatrix[i][j] = matrix[j][i];
             }
         }
+		log.debug("<<< Exiting transpose(matrix={})", matrix);
         return transposedMatrix;
     }
 }

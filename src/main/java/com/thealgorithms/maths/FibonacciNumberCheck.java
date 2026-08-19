@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Fibonacci: 0 1 1 2 3 5 8 13 21 ...
@@ -8,6 +10,7 @@ package com.thealgorithms.maths;
  * This class serves as a <b>verification utility</b> rather than a generation algorithm.
  * <p>
  * For approaches that actively compute the n-th Fibonacci number, see:
+private static final Logger log = LoggerFactory.getLogger(FibonacciNumberCheck.class);
  * <ul>
  * <li>{@link com.thealgorithms.maths.FibonacciLoop} - Standard Iterative (Loop) approach</li>
  * <li>{@link com.thealgorithms.recursion.FibonacciSeries} - Naive Recursive approach</li>
@@ -19,6 +22,7 @@ package com.thealgorithms.maths;
  */
 public final class FibonacciNumberCheck {
     private FibonacciNumberCheck() {
+	log.debug(">>> Entering FibonacciNumberCheck()");
     }
     /**
      * Check if a number is perfect square number
@@ -28,7 +32,10 @@ public final class FibonacciNumberCheck {
      *         <tt>false</tt>
      */
     public static boolean isPerfectSquare(long number) {
+		log.debug(">>> Entering isPerfectSquare(number={})", number);
         long sqrt = (long) Math.sqrt(number);
+		log.debug("isPerfectSquare(number={}): sqrt → {}", number, sqrt);
+		log.debug("<<< Exiting isPerfectSquare(number={})", number);
         return sqrt * sqrt == number;
     }
 
@@ -42,8 +49,10 @@ public final class FibonacciNumberCheck {
      * @link https://en.wikipedia.org/wiki/Fibonacci_number#Identification
      */
     public static boolean isFibonacciNumber(long number) {
+		log.debug(">>> Entering isFibonacciNumber(number={})", number);
         long value1 = 5 * number * number + 4;
         long value2 = 5 * number * number - 4;
+		log.debug("<<< Exiting isFibonacciNumber(number={})", number);
         return isPerfectSquare(value1) || isPerfectSquare(value2);
     }
 }

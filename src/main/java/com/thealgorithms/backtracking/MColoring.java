@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Node class represents a graph node. Each node is associated with a color
@@ -13,6 +15,7 @@ import java.util.Set;
  * @author Bama Charan Chhandogi (https://github.com/BamaCharanChhandogi)
  */
 class Node {
+	private static final Logger log = LoggerFactory.getLogger(MColoring.class);
     int color = 1; // Initial color for each node
     Set<Integer> edges = new HashSet<Integer>(); // Set of edges representing adjacent nodes
 }
@@ -25,6 +28,7 @@ class Node {
 public final class MColoring {
 
     private MColoring() {
+	log.debug(">>> Entering MColoring()");
     } // Prevent instantiation of utility class
 
     /**
@@ -36,9 +40,11 @@ public final class MColoring {
      * @return true if the graph can be colored using M colors, false otherwise.
      */
     static boolean isColoringPossible(ArrayList<Node> nodes, int n, int m) {
+	log.debug(">>> Entering isColoringPossible(nodes={},n={},m={})", nodes, n, m);
 
         // Visited array keeps track of whether each node has been processed.
         ArrayList<Integer> visited = new ArrayList<Integer>();
+		log.debug("isColoringPossible(nodes={},n={},m={}): visited → {}", nodes, n, m, visited);
         for (int i = 0; i < n + 1; i++) {
             visited.add(0); // Initialize all nodes as unvisited (0)
         }
@@ -46,6 +52,7 @@ public final class MColoring {
         // The number of colors used so far (initially set to 1, since all nodes
         // start with color 1).
         int maxColors = 1;
+		log.debug("isColoringPossible(nodes={},n={},m={}): maxColors → {}", nodes, n, m, maxColors);
 
         // Loop through all the nodes to ensure every node is visited, in case the
         // graph is disconnected.
@@ -57,11 +64,13 @@ public final class MColoring {
             // If the node is unvisited, mark it as visited and add it to the queue for BFS.
             visited.set(sv, 1);
             Queue<Integer> q = new LinkedList<>();
+			log.debug("isColoringPossible(nodes={},n={},m={}): q → {}", nodes, n, m, q);
             q.add(sv);
 
             // Perform BFS to process all nodes and their adjacent nodes
             while (q.size() != 0) {
                 int top = q.peek(); // Get the current node from the queue
+				log.debug("isColoringPossible(nodes={},n={},m={}): top → {}", nodes, n, m, top);
                 q.remove();
 
                 // Check all adjacent nodes of the current node
@@ -91,6 +100,7 @@ public final class MColoring {
             }
         }
 
+		log.debug("<<< Exiting isColoringPossible(nodes={},n={},m={})", nodes, n, m);
         return true; // Possible to color the entire graph with M or fewer colors.
     }
 }

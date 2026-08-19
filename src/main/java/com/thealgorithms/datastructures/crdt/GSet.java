@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.crdt;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * GSet (Grow-only Set) is a state-based CRDT (Conflict-free Replicated Data Type)
@@ -15,13 +17,16 @@ import java.util.Set;
  */
 
 public class GSet<T> {
+	private static final Logger log = LoggerFactory.getLogger(GSet.class);
     private final Set<T> elements;
 
     /**
      * Constructs an empty G-Set.
      */
     public GSet() {
+		log.debug(">>> Entering GSet()");
         this.elements = new HashSet<>();
+		log.debug("<<< Exiting GSet()");
     }
 
     /**
@@ -30,7 +35,9 @@ public class GSet<T> {
      * @param e the element to be added
      */
     public void addElement(T e) {
+		log.debug(">>> Entering addElement(e={})", e);
         elements.add(e);
+		log.debug("<<< Exiting addElement(e={})", e);
     }
 
     /**
@@ -40,6 +47,8 @@ public class GSet<T> {
      * @return true if the element is present, false otherwise
      */
     public boolean lookup(T e) {
+		log.debug(">>> Entering lookup(e={})", e);
+		log.debug("<<< Exiting lookup(e={})", e);
         return elements.contains(e);
     }
 
@@ -50,6 +59,8 @@ public class GSet<T> {
      * @return true if the current G-Set is a subset of the other, false otherwise
      */
     public boolean compare(GSet<T> other) {
+		log.debug(">>> Entering compare(other={})", other);
+		log.debug("<<< Exiting compare(other={})", other);
         return other.elements.containsAll(elements);
     }
 
@@ -60,6 +71,8 @@ public class GSet<T> {
      * @param other the G-Set to merge with
      */
     public void merge(GSet<T> other) {
+		log.debug(">>> Entering merge(other={})", other);
         elements.addAll(other.elements);
+		log.debug("<<< Exiting merge(other={})", other);
     }
 }

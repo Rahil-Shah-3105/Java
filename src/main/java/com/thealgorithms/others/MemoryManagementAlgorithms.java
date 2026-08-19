@@ -1,6 +1,8 @@
 package com.thealgorithms.others;
 
 import java.util.ArrayList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * @author Alexandros Lemonaris
  */
@@ -39,6 +41,7 @@ public abstract class MemoryManagementAlgorithms {
  * @author Dekas Dimitrios
  */
 class BestFitCPU extends MemoryManagementAlgorithms {
+private static final Logger log = LoggerFactory.getLogger(MemoryManagementAlgorithms.class);
 
     /**
      * Method to find the maximum valued element of an array filled with
@@ -48,12 +51,15 @@ class BestFitCPU extends MemoryManagementAlgorithms {
      * @return the maximum valued element of the array.
      */
     private static int findMaxElement(int[] array) {
+		log.debug(">>> Entering findMaxElement(array={})", array);
         int max = -1;
         for (int value : array) {
+			log.debug("findMaxElement(array={}): max → {}", array, max);
             if (value > max) {
                 max = value;
             }
         }
+		log.debug("<<< Exiting findMaxElement(array={})", array);
         return max;
     }
 
@@ -67,9 +73,11 @@ class BestFitCPU extends MemoryManagementAlgorithms {
      * exists.
      */
     private static int findBestFit(int[] blockSizes, int processSize) {
+		log.debug(">>> Entering findBestFit(blockSizes={},processSize={})", blockSizes, processSize);
         // Initialize minDiff with an unreachable value by a difference between a blockSize and the
         // processSize.
         int minDiff = findMaxElement(blockSizes);
+		log.debug("findBestFit(blockSizes={},processSize={}): minDiff → {}", blockSizes, processSize, minDiff);
         int index = NO_ALLOCATION; // If there is no block that can fit the process, return
                                    // NO_ALLOCATION as the
         // result.
@@ -79,6 +87,7 @@ class BestFitCPU extends MemoryManagementAlgorithms {
                 index = i;
             }
         }
+		log.debug("<<< Exiting findBestFit(blockSizes={},processSize={})", blockSizes, processSize);
         return index;
     }
 
@@ -106,6 +115,7 @@ class BestFitCPU extends MemoryManagementAlgorithms {
                 sizeOfBlocks[chosenBlockIdx] -= processSize; // resize the block based on the process size
             }
         }
+		log.debug("<<< Exiting fitProcess(sizeOfBlocks={},sizeOfProcesses={})", sizeOfBlocks, sizeOfProcesses);
         return memAlloc;
     }
 }
@@ -125,8 +135,10 @@ class WorstFitCPU extends MemoryManagementAlgorithms {
      * exists.
      */
     private static int findWorstFit(int[] blockSizes, int processSize) {
+		log.debug(">>> Entering findWorstFit(blockSizes={},processSize={})", blockSizes, processSize);
         int max = -1;
         int index = -1;
+		log.debug("findWorstFit(blockSizes={},processSize={}): max → {}", blockSizes, processSize, max);
         for (int i = 0; i < blockSizes.length; i++) { // Find the index of the biggest memory block available.
             if (blockSizes[i] > max) {
                 max = blockSizes[i];
@@ -135,6 +147,7 @@ class WorstFitCPU extends MemoryManagementAlgorithms {
         }
         // If the biggest memory block cannot fit the process, return -255 as the result
         if (processSize > blockSizes[index]) {
+		log.debug("<<< Exiting findWorstFit(blockSizes={},processSize={})", blockSizes, processSize);
             return NO_ALLOCATION;
         }
         return index;
@@ -183,12 +196,14 @@ class FirstFitCPU extends MemoryManagementAlgorithms {
      * exists.
      */
     private static int findFirstFit(int[] blockSizes, int processSize) {
+		log.debug(">>> Entering findFirstFit(blockSizes={},processSize={})", blockSizes, processSize);
         for (int i = 0; i < blockSizes.length; i++) {
             if (blockSizes[i] >= processSize) {
                 return i;
             }
         }
         // If there is not a block that can fit the process, return -255 as the result
+		log.debug("<<< Exiting findFirstFit(blockSizes={},processSize={})", blockSizes, processSize);
         return NO_ALLOCATION;
     }
 
@@ -239,6 +254,7 @@ class NextFit extends MemoryManagementAlgorithms {
      * exists.
      */
     private int findNextFit(int[] blockSizes, int processSize) {
+		log.debug(">>> Entering findNextFit(blockSizes={},processSize={})", blockSizes, processSize);
         for (int i = 0; i < blockSizes.length; i++) {
             if (counter + i >= blockSizes.length) {
                 counter = -i; // starts from the start of the array
@@ -250,6 +266,7 @@ class NextFit extends MemoryManagementAlgorithms {
         }
         // If there is not a block that can fit the process, return -255 as the result
         counter += blockSizes.length; // counter keeps its last value
+		log.debug("<<< Exiting findNextFit(blockSizes={},processSize={})", blockSizes, processSize);
         return NO_ALLOCATION;
     }
 

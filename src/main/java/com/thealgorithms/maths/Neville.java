@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * In numerical analysis, Neville's algorithm is an algorithm used for
@@ -15,8 +17,10 @@ import java.util.Set;
  * @author Mitrajit Ghorui(KeyKyrios)
  */
 public final class Neville {
+private static final Logger log = LoggerFactory.getLogger(Neville.class);
 
     private Neville() {
+	log.debug(">>> Entering Neville()");
     }
 
     /**
@@ -31,7 +35,9 @@ public final class Neville {
      * different, if the arrays are empty, or if x-coordinates are not unique.
      */
     public static double interpolate(double[] x, double[] y, double target) {
+		log.debug(">>> Entering interpolate(x={},y={},target={})", x, y, target);
         if (x.length != y.length) {
+			log.warn("Throwing IllegalArgumentException from interpolate(x={},y={},target={})", x, y, target);
             throw new IllegalArgumentException("x and y arrays must have the same length.");
         }
         if (x.length == 0) {
@@ -40,6 +46,7 @@ public final class Neville {
 
         // Check for duplicate x-coordinates to prevent division by zero
         Set<Double> seenX = new HashSet<>();
+		log.debug("interpolate(x={},y={},target={}): seenX → {}", x, y, target, seenX);
         for (double val : x) {
             if (!seenX.add(val)) {
                 throw new IllegalArgumentException("Input x-coordinates must be unique.");
@@ -56,6 +63,7 @@ public final class Neville {
             }
         }
 
+		log.debug("<<< Exiting interpolate(x={},y={},target={})", x, y, target);
         return p[0];
     }
 }

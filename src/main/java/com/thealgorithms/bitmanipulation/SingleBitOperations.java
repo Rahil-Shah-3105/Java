@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for performing single-bit operations on integers.
@@ -9,6 +11,7 @@ package com.thealgorithms.bitmanipulation;
  * These methods leverage bitwise operations for optimal performance.
  *
  * Examples:
+private static final Logger log = LoggerFactory.getLogger(SingleBitOperations.class);
  * - `flipBit(3, 1)` flips the bit at index 1 in binary `11` (result: `1`).
  * - `setBit(4, 0)` sets the bit at index 0 in `100` (result: `101` or 5).
  * - `clearBit(7, 1)` clears the bit at index 1 in `111` (result: `101` or 5).
@@ -20,6 +23,7 @@ package com.thealgorithms.bitmanipulation;
  */
 public final class SingleBitOperations {
     private SingleBitOperations() {
+	log.debug(">>> Entering SingleBitOperations()");
     }
 
     /**
@@ -30,6 +34,8 @@ public final class SingleBitOperations {
      * @return the new number after flipping the specified bit
      */
     public static int flipBit(final int num, final int bit) {
+		log.debug(">>> Entering flipBit(num={},bit={})", num, bit);
+		log.debug("<<< Exiting flipBit(num={},bit={})", num, bit);
         return num ^ (1 << bit);
     }
 
@@ -41,6 +47,8 @@ public final class SingleBitOperations {
      * @return the new number after setting the specified bit to 1
      */
     public static int setBit(final int num, final int bit) {
+		log.debug(">>> Entering setBit(num={},bit={})", num, bit);
+		log.debug("<<< Exiting setBit(num={},bit={})", num, bit);
         return num | (1 << bit);
     }
 
@@ -52,6 +60,8 @@ public final class SingleBitOperations {
      * @return the new number after clearing the specified bit
      */
     public static int clearBit(final int num, final int bit) {
+		log.debug(">>> Entering clearBit(num={},bit={})", num, bit);
+		log.debug("<<< Exiting clearBit(num={},bit={})", num, bit);
         return num & ~(1 << bit);
     }
 
@@ -63,6 +73,8 @@ public final class SingleBitOperations {
      * @return 1 if the bit is set, 0 otherwise
      */
     public static int getBit(final int num, final int bit) {
+		log.debug(">>> Entering getBit(num={},bit={})", num, bit);
+		log.debug("<<< Exiting getBit(num={},bit={})", num, bit);
         return (num >> bit) & 1;
     }
 }

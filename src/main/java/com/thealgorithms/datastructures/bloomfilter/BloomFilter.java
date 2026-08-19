@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.bloomfilter;
 
 import java.util.Arrays;
 import java.util.BitSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A generic BloomFilter implementation for probabilistic membership checking.
@@ -17,6 +19,7 @@ import java.util.BitSet;
  */
 @SuppressWarnings("rawtypes")
 public class BloomFilter<T> {
+private static final Logger log = LoggerFactory.getLogger(BloomFilter.class);
 
     private final int numberOfHashFunctions;
     private final BitSet bitArray;
@@ -34,13 +37,18 @@ public class BloomFilter<T> {
      */
     @SuppressWarnings("unchecked")
     public BloomFilter(int numberOfHashFunctions, int bitArraySize) {
+		log.debug(">>> Entering BloomFilter(numberOfHashFunctions=<redacted>,bitArraySize={})", bitArraySize);
         if (numberOfHashFunctions < 1 || bitArraySize < 1) {
+			log.warn("Throwing IllegalArgumentException from BloomFilter(numberOfHashFunctions=<redacted>,bitArraySize={})", bitArraySize);
             throw new IllegalArgumentException("Number of hash functions and bit array size must be greater than 0");
         }
         this.numberOfHashFunctions = numberOfHashFunctions;
         this.bitArray = new BitSet(bitArraySize);
+		log.debug("BloomFilter(numberOfHashFunctions=<redacted>,bitArraySize={}): this.numberOfHashFunctions → {}", bitArraySize, this.numberOfHashFunctions);
+		log.debug("BloomFilter(numberOfHashFunctions=<redacted>,bitArraySize={}): bitArray → {}", bitArraySize, bitArray);
         this.hashFunctions = new Hash[numberOfHashFunctions];
         initializeHashFunctions();
+		log.debug("<<< Exiting BloomFilter(numberOfHashFunctions=<redacted>,bitArraySize={})", bitArraySize);
     }
 
     /**
@@ -48,9 +56,11 @@ public class BloomFilter<T> {
      * hashing.
      */
     private void initializeHashFunctions() {
+		log.debug(">>> Entering initializeHashFunctions()");
         for (int i = 0; i < numberOfHashFunctions; i++) {
             hashFunctions[i] = new Hash<>(i);
         }
+		log.debug("<<< Exiting initializeHashFunctions()");
     }
 
     /**
@@ -64,10 +74,13 @@ public class BloomFilter<T> {
      * @param key the element to insert into the Bloom filter
      */
     public void insert(T key) {
+		log.debug(">>> Entering insert(key={})", key);
         for (Hash<T> hash : hashFunctions) {
             int position = Math.abs(hash.compute(key) % bitArray.size());
+			log.debug("insert(key={}): position → {}", key, position);
             bitArray.set(position);
         }
+		log.debug("<<< Exiting insert(key={})", key);
     }
 
     /**
@@ -85,12 +98,15 @@ public class BloomFilter<T> {
      *         {@code false} if it is definitely not
      */
     public boolean contains(T key) {
+		log.debug(">>> Entering contains(key={})", key);
         for (Hash<T> hash : hashFunctions) {
             int position = Math.abs(hash.compute(key) % bitArray.size());
+			log.debug("contains(key={}): position → {}", key, position);
             if (!bitArray.get(position)) {
                 return false;
             }
         }
+		log.debug("<<< Exiting contains(key={})", key);
         return true;
     }
 
@@ -113,7 +129,9 @@ public class BloomFilter<T> {
          * @param index the index of this hash function, used to create a unique hash
          */
         Hash(int index) {
+			log.debug(">>> Entering Hash(index={})", index);
             this.index = index;
+			log.debug("<<< Exiting Hash(index={})", index);
         }
 
         /**
@@ -127,6 +145,8 @@ public class BloomFilter<T> {
          * @return the computed hash value
          */
         public int compute(T key) {
+			log.debug(">>> Entering compute(key={})", key);
+			log.debug("<<< Exiting compute(key={})", key);
             return index * contentHash(key);
         }
 
@@ -141,10 +161,12 @@ public class BloomFilter<T> {
          * @return the sum of ASCII values of the characters in the string
          */
         private int asciiString(String word) {
+			log.debug(">>> Entering asciiString(word={})", word);
             int sum = 0;
             for (char c : word.toCharArray()) {
                 sum += c;
             }
+			log.debug("<<< Exiting asciiString(word={})", word);
             return sum;
         }
 
@@ -152,6 +174,7 @@ public class BloomFilter<T> {
          * Computes a content-based hash for arrays; falls back to ASCII-sum of String value otherwise.
          */
         private int contentHash(Object key) {
+			log.debug(">>> Entering contentHash(key={})", key);
             if (key instanceof int[]) {
                 return Arrays.hashCode((int[]) key);
             } else if (key instanceof long[]) {
@@ -169,6 +192,7 @@ public class BloomFilter<T> {
             } else if (key instanceof double[]) {
                 return Arrays.hashCode((double[]) key);
             } else if (key instanceof Object[]) {
+			log.debug("<<< Exiting contentHash(key={})", key);
                 return Arrays.deepHashCode((Object[]) key);
             }
             return asciiString(String.valueOf(key));

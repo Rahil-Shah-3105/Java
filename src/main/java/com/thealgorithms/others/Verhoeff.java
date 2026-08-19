@@ -1,6 +1,8 @@
 package com.thealgorithms.others;
 
 import java.util.Objects;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Verhoeff algorithm is a checksum formula for error detection developed by
@@ -24,7 +26,9 @@ import java.util.Objects;
  * Verhoeff algorithm</a>
  */
 public final class Verhoeff {
+	private static final Logger log = LoggerFactory.getLogger(Verhoeff.class);
     private Verhoeff() {
+	log.debug(">>> Entering Verhoeff()");
     }
 
     /**
@@ -93,6 +97,7 @@ public final class Verhoeff {
      * @throws NullPointerException if input is null
      */
     public static boolean verhoeffCheck(String digits) {
+		log.debug(">>> Entering verhoeffCheck(digits={})", digits);
         checkInput(digits);
         int[] numbers = toIntArray(digits);
 
@@ -104,6 +109,7 @@ public final class Verhoeff {
             checksum = MULTIPLICATION_TABLE[checksum][b];
         }
 
+		log.debug("<<< Exiting verhoeffCheck(digits={})", digits);
         return checksum == 0;
     }
 
@@ -118,14 +124,17 @@ public final class Verhoeff {
      * @throws NullPointerException if input is null
      */
     public static String addVerhoeffChecksum(String initialDigits) {
+		log.debug(">>> Entering addVerhoeffChecksum(initialDigits={})", initialDigits);
         checkInput(initialDigits);
 
         // Add zero to end of input value
         var modifiedDigits = initialDigits + "0";
+		log.debug("addVerhoeffChecksum(initialDigits={}): modifiedDigits → {}", initialDigits, modifiedDigits);
 
         int[] numbers = toIntArray(modifiedDigits);
 
         int checksum = 0;
+		log.debug("addVerhoeffChecksum(initialDigits={}): checksum → {}", initialDigits, checksum);
         for (int i = 0; i < numbers.length; i++) {
             int index = numbers.length - i - 1;
             byte b = PERMUTATION_TABLE[i % 8][numbers[index]];
@@ -133,39 +142,56 @@ public final class Verhoeff {
         }
         checksum = MULTIPLICATIVE_INVERSE[checksum];
 
+		log.debug("<<< Exiting addVerhoeffChecksum(initialDigits={})", initialDigits);
         return initialDigits + checksum;
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         System.out.println("Verhoeff algorithm usage examples:");
         var validInput = "2363";
+		log.debug("main(args={}): validInput → {}", args, validInput);
         var invalidInput = "2364";
+		log.debug("main(args={}): invalidInput → {}", args, invalidInput);
         checkAndPrint(validInput);
         checkAndPrint(invalidInput);
 
         System.out.println("\nCheck digit generation example:");
         var input = "236";
+		log.debug("main(args={}): input → {}", args, input);
         generateAndPrint(input);
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     private static void checkAndPrint(String input) {
+		log.debug(">>> Entering checkAndPrint(input={})", input);
         String validationResult = Verhoeff.verhoeffCheck(input) ? "valid" : "not valid";
+		log.debug("checkAndPrint(input={}): validationResult → {}", input, validationResult);
         System.out.println("Input '" + input + "' is " + validationResult);
+		log.debug("<<< Exiting checkAndPrint(input={})", input);
     }
 
     private static void generateAndPrint(String input) {
+		log.debug(">>> Entering generateAndPrint(input={})", input);
         String result = addVerhoeffChecksum(input);
+		log.debug("generateAndPrint(input={}): result → {}", input, result);
         System.out.println("Generate and add checksum to initial value '" + input + "'. Result: '" + result + "'");
+		log.debug("<<< Exiting generateAndPrint(input={})", input);
     }
 
     private static void checkInput(String input) {
+		log.debug(">>> Entering checkInput(input={})", input);
         Objects.requireNonNull(input);
         if (!input.matches("\\d+")) {
+			log.warn("Throwing IllegalArgumentException from checkInput(input={})", input);
+		log.debug("<<< Exiting checkInput(input={})", input);
             throw new IllegalArgumentException("Input '" + input + "' contains not only digits");
         }
     }
 
     private static int[] toIntArray(String string) {
+		log.debug(">>> Entering toIntArray(string={})", string);
+		log.debug("<<< Exiting toIntArray(string={})", string);
         return string.chars().map(i -> Character.digit(i, 10)).toArray();
     }
 }

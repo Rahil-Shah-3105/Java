@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * BinaryInsertionSort class implements the SortAlgorithm interface using the binary insertion sort technique.
@@ -6,6 +8,7 @@ package com.thealgorithms.sorts;
  * location to insert the new element, reducing the number of comparisons in the insertion step.
  */
 public class BinaryInsertionSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(BinaryInsertionSort.class);
 
     /**
      * Sorts the given array using the Binary Insertion Sort algorithm.
@@ -15,13 +18,17 @@ public class BinaryInsertionSort implements SortAlgorithm {
      * @return the sorted array
      */
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         for (int i = 1; i < array.length; i++) {
             final T temp = array[i];
             int low = 0;
+			log.debug("sort(array={}): low → {}", array, low);
             int high = i - 1;
+			log.debug("sort(array={}): high → {}", array, high);
 
             while (low <= high) {
                 final int mid = (low + high) >>> 1;
+				log.debug("sort(array={}): mid → {}", array, mid);
                 if (SortUtils.less(temp, array[mid])) {
                     high = mid - 1;
                 } else {
@@ -35,6 +42,7 @@ public class BinaryInsertionSort implements SortAlgorithm {
 
             array[low] = temp;
         }
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 }

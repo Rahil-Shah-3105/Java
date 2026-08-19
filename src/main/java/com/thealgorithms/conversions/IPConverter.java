@@ -1,4 +1,6 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Converts an IPv4 address to its binary equivalent and vice-versa.
@@ -11,7 +13,9 @@ package com.thealgorithms.conversions;
  * @author Hardvan
  */
 public final class IPConverter {
+	private static final Logger log = LoggerFactory.getLogger(IPConverter.class);
     private IPConverter() {
+	log.debug(">>> Entering IPConverter()");
     }
 
     /**
@@ -20,10 +24,13 @@ public final class IPConverter {
      * @return The binary equivalent of the IPv4 address.
      */
     public static String ipToBinary(String ip) {
+		log.debug(">>> Entering ipToBinary(ip={})", ip);
         StringBuilder binary = new StringBuilder();
         for (String octet : ip.split("\\.")) {
+			log.debug("ipToBinary(ip={}): binary → {}", ip, binary);
             binary.append(octetToBinary(Integer.parseInt(octet))).append(".");
         }
+		log.debug("<<< Exiting ipToBinary(ip={})", ip);
         return binary.substring(0, binary.length() - 1);
     }
 
@@ -33,6 +40,7 @@ public final class IPConverter {
      * @return The 8-bit binary representation as a String.
      */
     private static String octetToBinary(int octet) {
+		log.debug(">>> Entering octetToBinary(octet={})", octet);
         char[] binary = {'0', '0', '0', '0', '0', '0', '0', '0'};
         for (int i = 7; i >= 0; i--) {
             if ((octet & 1) == 1) {
@@ -40,6 +48,7 @@ public final class IPConverter {
             }
             octet >>>= 1;
         }
+		log.debug("<<< Exiting octetToBinary(octet={})", octet);
         return new String(binary);
     }
 
@@ -49,10 +58,13 @@ public final class IPConverter {
      * @return The IPv4 address of the binary equivalent.
      */
     public static String binaryToIP(String binary) {
+		log.debug(">>> Entering binaryToIP(binary={})", binary);
         StringBuilder ip = new StringBuilder();
         for (String octet : binary.split("\\.")) {
+			log.debug("binaryToIP(binary={}): ip → {}", binary, ip);
             ip.append(Integer.parseInt(octet, 2)).append(".");
         }
+		log.debug("<<< Exiting binaryToIP(binary={})", binary);
         return ip.substring(0, ip.length() - 1);
     }
 }

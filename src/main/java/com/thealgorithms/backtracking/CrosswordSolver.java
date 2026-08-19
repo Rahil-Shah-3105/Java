@@ -3,10 +3,13 @@ package com.thealgorithms.backtracking;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class to solve a crossword puzzle using backtracking.
  * Example:
+private static final Logger log = LoggerFactory.getLogger(CrosswordSolver.class);
  * Input:
  *  puzzle = {
  *      {' ', ' ', ' '},
@@ -24,6 +27,7 @@ import java.util.List;
  */
 public final class CrosswordSolver {
     private CrosswordSolver() {
+	log.debug(">>> Entering CrosswordSolver()");
     }
 
     /**
@@ -37,6 +41,7 @@ public final class CrosswordSolver {
      * @return true if the word can be placed, false otherwise.
      */
     public static boolean isValid(char[][] puzzle, String word, int row, int col, boolean vertical) {
+		log.debug(">>> Entering isValid(puzzle={},word={},row={},col={},vertical={})", puzzle, word, row, col, vertical);
         for (int i = 0; i < word.length(); i++) {
             if (vertical) {
                 if (row + i >= puzzle.length || puzzle[row + i][col] != ' ') {
@@ -48,6 +53,7 @@ public final class CrosswordSolver {
                 }
             }
         }
+		log.debug("<<< Exiting isValid(puzzle={},word={},row={},col={},vertical={})", puzzle, word, row, col, vertical);
         return true;
     }
 
@@ -61,6 +67,7 @@ public final class CrosswordSolver {
      * @param vertical If true, the word is placed vertically; otherwise, horizontally.
      */
     public static void placeWord(char[][] puzzle, String word, int row, int col, boolean vertical) {
+		log.debug(">>> Entering placeWord(puzzle={},word={},row={},col={},vertical={})", puzzle, word, row, col, vertical);
         for (int i = 0; i < word.length(); i++) {
             if (vertical) {
                 puzzle[row + i][col] = word.charAt(i);
@@ -68,6 +75,7 @@ public final class CrosswordSolver {
                 puzzle[row][col + i] = word.charAt(i);
             }
         }
+		log.debug("<<< Exiting placeWord(puzzle={},word={},row={},col={},vertical={})", puzzle, word, row, col, vertical);
     }
 
     /**
@@ -80,6 +88,7 @@ public final class CrosswordSolver {
      * @param vertical If true, the word was placed vertically; otherwise, horizontally.
      */
     public static void removeWord(char[][] puzzle, String word, int row, int col, boolean vertical) {
+		log.debug(">>> Entering removeWord(puzzle={},word={},row={},col={},vertical={})", puzzle, word, row, col, vertical);
         for (int i = 0; i < word.length(); i++) {
             if (vertical) {
                 puzzle[row + i][col] = ' ';
@@ -87,6 +96,7 @@ public final class CrosswordSolver {
                 puzzle[row][col + i] = ' ';
             }
         }
+		log.debug("<<< Exiting removeWord(puzzle={},word={},row={},col={},vertical={})", puzzle, word, row, col, vertical);
     }
 
     /**
@@ -97,8 +107,10 @@ public final class CrosswordSolver {
      * @return true if the crossword is solved, false otherwise.
      */
     public static boolean solveCrossword(char[][] puzzle, Collection<String> words) {
+		log.debug(">>> Entering solveCrossword(puzzle={},words={})", puzzle, words);
         // Create a mutable copy of the words list
         List<String> remainingWords = new ArrayList<>(words);
+		log.debug("solveCrossword(puzzle={},words={}): remainingWords → {}", puzzle, words, remainingWords);
 
         for (int row = 0; row < puzzle.length; row++) {
             for (int col = 0; col < puzzle[0].length; col++) {
@@ -120,6 +132,7 @@ public final class CrosswordSolver {
                 }
             }
         }
+		log.debug("<<< Exiting solveCrossword(puzzle={},words={})", puzzle, words);
         return true;
     }
 }

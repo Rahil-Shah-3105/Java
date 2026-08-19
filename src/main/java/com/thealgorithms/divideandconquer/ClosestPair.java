@@ -1,10 +1,13 @@
 package com.thealgorithms.divideandconquer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * For a set of points in a coordinates system (10000 maximum), ClosestPair
  * class calculates the two closest points.
  */
 public final class ClosestPair {
+private static final Logger log = LoggerFactory.getLogger(ClosestPair.class);
 
     /**
      * Number of points
@@ -28,11 +31,15 @@ public final class ClosestPair {
     private static double minNum = Double.MAX_VALUE;
 
     public static void setMinNum(double minNum) {
+		log.debug(">>> Entering setMinNum(minNum={})", minNum);
         ClosestPair.minNum = minNum;
+		log.debug("<<< Exiting setMinNum(minNum={})", minNum);
     }
 
     public static void setSecondCount(int secondCount) {
+		log.debug(">>> Entering setSecondCount(secondCount={})", secondCount);
         ClosestPair.secondCount = secondCount;
+		log.debug("<<< Exiting setSecondCount(secondCount={})", secondCount);
     }
 
     /**
@@ -44,8 +51,10 @@ public final class ClosestPair {
      * Constructor.
      */
     ClosestPair(int points) {
+		log.debug(">>> Entering ClosestPair(points={})", points);
         numberPoints = points;
         array = new Location[numberPoints];
+		log.debug("<<< Exiting ClosestPair(points={})", points);
     }
 
     /**
@@ -61,12 +70,17 @@ public final class ClosestPair {
          * @param ypar (IN Parameter) y coordinate <br>
          */
         Location(final double xpar, final double ypar) { // Save x, y coordinates
+			log.debug(">>> Entering Location(xpar={},ypar={})", xpar, ypar);
             this.x = xpar;
+			log.debug("Location(xpar={},ypar={}): this.x → {}", xpar, ypar, this.x);
             this.y = ypar;
+			log.debug("<<< Exiting Location(xpar={},ypar={})", xpar, ypar);
         }
     }
 
     public Location buildLocation(double x, double y) {
+		log.debug(">>> Entering buildLocation(x={},y={})", x, y);
+		log.debug("<<< Exiting buildLocation(x={},y={})", x, y);
         return new Location(x, y);
     }
 
@@ -79,6 +93,7 @@ public final class ClosestPair {
      * @return pivot index
      */
     public int xPartition(final Location[] a, final int first, final int last) {
+		log.debug(">>> Entering xPartition(a={},first={},last={})", a, first, last);
         Location pivot = a[last]; // pivot
         int i = first - 1;
         Location temp; // Temporarily store value for position transformation
@@ -94,6 +109,7 @@ public final class ClosestPair {
         temp = a[i]; // array[pivot] <-> array[i]
         a[i] = a[last];
         a[last] = temp;
+		log.debug("<<< Exiting xPartition(a={},first={},last={})", a, first, last);
         return i; // pivot index
     }
 
@@ -106,6 +122,7 @@ public final class ClosestPair {
      * @return pivot index
      */
     public int yPartition(final Location[] a, final int first, final int last) {
+		log.debug(">>> Entering yPartition(a={},first={},last={})", a, first, last);
         Location pivot = a[last]; // pivot
         int i = first - 1;
         Location temp; // Temporarily store value for position transformation
@@ -121,6 +138,7 @@ public final class ClosestPair {
         temp = a[i]; // array[pivot] <-> array[i]
         a[i] = a[last];
         a[last] = temp;
+		log.debug("<<< Exiting yPartition(a={},first={},last={})", a, first, last);
         return i; // pivot index
     }
 
@@ -132,11 +150,14 @@ public final class ClosestPair {
      * @param last (IN Parameter) last point <br>
      */
     public void xQuickSort(final Location[] a, final int first, final int last) {
+		log.debug(">>> Entering xQuickSort(a={},first={},last={})", a, first, last);
         if (first < last) {
             int q = xPartition(a, first, last); // pivot
+			log.debug("xQuickSort(a={},first={},last={}): q → {}", a, first, last, q);
             xQuickSort(a, first, q - 1); // Left
             xQuickSort(a, q + 1, last); // Right
         }
+		log.debug("<<< Exiting xQuickSort(a={},first={},last={})", a, first, last);
     }
 
     /**
@@ -147,11 +168,14 @@ public final class ClosestPair {
      * @param last (IN Parameter) last point <br>
      */
     public void yQuickSort(final Location[] a, final int first, final int last) {
+		log.debug(">>> Entering yQuickSort(a={},first={},last={})", a, first, last);
         if (first < last) {
             int q = yPartition(a, first, last); // pivot
+			log.debug("yQuickSort(a={},first={},last={}): q → {}", a, first, last, q);
             yQuickSort(a, first, q - 1); // Left
             yQuickSort(a, q + 1, last); // Right
         }
+		log.debug("<<< Exiting yQuickSort(a={},first={},last={})", a, first, last);
     }
 
     /**
@@ -162,6 +186,7 @@ public final class ClosestPair {
      * @return minimum distance <br>
      */
     public double closestPair(final Location[] a, final int indexNum) {
+		log.debug(">>> Entering closestPair(a={},indexNum={})", a, indexNum);
         Location[] divideArray = new Location[indexNum];
         System.arraycopy(a, 0, divideArray, 0, indexNum); // Copy previous array
         int divideX = indexNum / 2; // Intermediate value for divide
@@ -181,14 +206,18 @@ public final class ClosestPair {
         double minValue; // Minimum length
 
         minLeftArea = closestPair(leftArray, divideX); // recursive closestPair
+		log.debug("closestPair(a={},indexNum={}): minLeftArea → {}", a, indexNum, minLeftArea);
         minRightArea = closestPair(rightArray, indexNum - divideX);
         // window size (= minimum length)
+		log.debug("closestPair(a={},indexNum={}): minRightArea → {}", a, indexNum, minRightArea);
         minValue = Math.min(minLeftArea, minRightArea);
 
+		log.debug("closestPair(a={},indexNum={}): minValue → {}", a, indexNum, minValue);
         // Create window.  Set the size for creating a window
         // and creating a new array for the coordinates in the window
         for (int i = 0; i < indexNum; i++) {
             double xGap = Math.abs(divideArray[divideX].x - divideArray[i].x);
+			log.debug("closestPair(a={},indexNum={}): xGap → {}", a, indexNum, xGap);
             if (xGap < minValue) {
                 ClosestPair.setSecondCount(secondCount + 1); // size of the array
             } else {
@@ -219,9 +248,11 @@ public final class ClosestPair {
             for (int j = (i + 1); j < secondCount; j++) {
                 double xGap = Math.abs(firstWindow[i].x - firstWindow[j].x);
                 double yGap = Math.abs(firstWindow[i].y - firstWindow[j].y);
+				log.debug("closestPair(a={},indexNum={}): yGap → {}", a, indexNum, yGap);
                 if (yGap < minValue) {
                     length = Math.sqrt(Math.pow(xGap, 2) + Math.pow(yGap, 2));
                     // If measured distance is less than current min distance
+					log.debug("closestPair(a={},indexNum={}): length → {}", a, indexNum, length);
                     if (length < minValue) {
                         // Change minimum distance to current distance
                         minValue = length;
@@ -229,7 +260,9 @@ public final class ClosestPair {
                         if (length < minNum) {
                             ClosestPair.setMinNum(length);
                             point1 = firstWindow[i];
+							log.debug("closestPair(a={},indexNum={}): point1 → {}", a, indexNum, point1);
                             point2 = firstWindow[j];
+							log.debug("closestPair(a={},indexNum={}): point2 → {}", a, indexNum, point2);
                         }
                     }
                 } else {
@@ -238,6 +271,7 @@ public final class ClosestPair {
             }
         }
         ClosestPair.setSecondCount(0);
+		log.debug("<<< Exiting closestPair(a={},indexNum={})", a, indexNum);
         return minValue;
     }
 
@@ -248,20 +282,26 @@ public final class ClosestPair {
      * @return <br>
      */
     public double bruteForce(final Location[] arrayParam) {
+		log.debug(">>> Entering bruteForce(arrayParam={})", arrayParam);
         double minValue = Double.MAX_VALUE; // minimum distance
         double length;
+		log.debug("bruteForce(arrayParam={}): minValue → {}", arrayParam, minValue);
         double xGap; // Difference between x coordinates
         double yGap; // Difference between y coordinates
         double result = 0;
+		log.debug("bruteForce(arrayParam={}): result → {}", arrayParam, result);
 
         if (arrayParam.length == 2) {
             // Difference between x coordinates
             xGap = (arrayParam[0].x - arrayParam[1].x);
             // Difference between y coordinates
+			log.debug("bruteForce(arrayParam={}): xGap → {}", arrayParam, xGap);
             yGap = (arrayParam[0].y - arrayParam[1].y);
             // distance between coordinates
+			log.debug("bruteForce(arrayParam={}): yGap → {}", arrayParam, yGap);
             length = Math.sqrt(Math.pow(xGap, 2) + Math.pow(yGap, 2));
             // Conditional statement for registering final coordinate
+			log.debug("bruteForce(arrayParam={}): length → {}", arrayParam, length);
             if (length < minNum) {
                 ClosestPair.setMinNum(length);
             }
@@ -293,6 +333,7 @@ public final class ClosestPair {
             }
             result = minValue;
         }
+		log.debug("<<< Exiting bruteForce(arrayParam={})", arrayParam);
         return result; // If only one point returns 0.
     }
 
@@ -302,8 +343,10 @@ public final class ClosestPair {
      * @param args (IN Parameter) <br>
      */
     public static void main(final String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         // Input data consists of one x-coordinate and one y-coordinate
         ClosestPair cp = new ClosestPair(12);
+		log.debug("main(args={}): cp → {}", args, cp);
         cp.array[0] = cp.buildLocation(2, 3);
         cp.array[1] = cp.buildLocation(2, 16);
         cp.array[2] = cp.buildLocation(3, 9);
@@ -328,11 +371,13 @@ public final class ClosestPair {
         double result; // minimum distance
 
         result = cp.closestPair(cp.array, cp.array.length);
+		log.debug("main(args={}): result → {}", args, result);
         // ClosestPair start
         // minimum distance coordinates and distance output
         System.out.println("Output Data");
         System.out.println("(" + cp.point1.x + ", " + cp.point1.y + ")");
         System.out.println("(" + cp.point2.x + ", " + cp.point2.y + ")");
         System.out.println("Minimum Distance : " + result);
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

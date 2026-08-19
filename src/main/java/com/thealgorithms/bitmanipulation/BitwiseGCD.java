@@ -1,6 +1,8 @@
 package com.thealgorithms.bitmanipulation;
 
 import java.math.BigInteger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Bitwise GCD implementation with full-range support utilities.
@@ -12,6 +14,7 @@ import java.math.BigInteger;
  * (e.g., gcd(Long.MIN_VALUE, 0) = 2^63), use the BigInteger API {@code gcdBig}.
  *
  * <p>Behaviour:
+private static final Logger log = LoggerFactory.getLogger(BitwiseGCD.class);
  * <ul>
  *   <li>{@code gcd(long,long)} : returns non-negative {@code long} gcd for inputs whose
  *       absolute values fit in signed {@code long} (i.e., not causing an unsigned 2^63 result).
@@ -25,6 +28,7 @@ import java.math.BigInteger;
 public final class BitwiseGCD {
 
     private BitwiseGCD() {
+	log.debug(">>> Entering BitwiseGCD()");
     }
 
     /**
@@ -39,6 +43,7 @@ public final class BitwiseGCD {
      * @throws ArithmeticException when the exact gcd does not fit into a signed {@code long}
      */
     public static long gcd(long a, long b) {
+		log.debug(">>> Entering gcd(a={},b={})", a, b);
         // Trivial cases
         if (a == 0L) {
             return absOrThrowIfOverflow(b);
@@ -51,15 +56,19 @@ public final class BitwiseGCD {
         if (a == Long.MIN_VALUE || b == Long.MIN_VALUE) {
             // Delegate to BigInteger and try to return a long if it fits
             BigInteger g = gcdBig(BigInteger.valueOf(a), BigInteger.valueOf(b));
+			log.debug("gcd(a={},b={}): g → {}", a, b, g);
             return g.longValueExact();
         }
 
         // Work with non-negative long values now (safe because we excluded Long.MIN_VALUE)
         a = (a < 0) ? -a : a;
+		log.debug("gcd(a={},b={}): a → {}", a, b, a);
         b = (b < 0) ? -b : b;
+		log.debug("gcd(a={},b={}): b → {}", a, b, b);
 
         // Count common factors of 2
         int commonTwos = Long.numberOfTrailingZeros(a | b);
+		log.debug("gcd(a={},b={}): commonTwos → {}", a, b, commonTwos);
 
         // Remove all factors of 2 from a
         a >>= Long.numberOfTrailingZeros(a);
@@ -80,6 +89,7 @@ public final class BitwiseGCD {
         }
 
         // Restore common powers of two
+		log.debug("<<< Exiting gcd(a={},b={})", a, b);
         return a << commonTwos;
     }
 
@@ -88,8 +98,11 @@ public final class BitwiseGCD {
      * case we delegate to BigInteger and throw to indicate overflow.
      */
     private static long absOrThrowIfOverflow(long x) {
+		log.debug(">>> Entering absOrThrowIfOverflow(x={})", x);
         if (x == Long.MIN_VALUE) {
             // |Long.MIN_VALUE| = 2^63 which does not fit into signed long
+			log.warn("Throwing ArithmeticException from absOrThrowIfOverflow(x={})", x);
+		log.debug("<<< Exiting absOrThrowIfOverflow(x={})", x);
             throw new ArithmeticException("Absolute value of Long.MIN_VALUE does not fit into signed long. Use gcdBig() for full-range support.");
         }
         return (x < 0) ? -x : x;
@@ -124,8 +137,11 @@ public final class BitwiseGCD {
      * @return non-negative gcd as a {@link BigInteger}
      */
     public static BigInteger gcdBig(BigInteger a, BigInteger b) {
+	log.debug(">>> Entering gcdBig(a={},b={})", a, b);
 
         if (a == null || b == null) {
+			log.warn("Throwing NullPointerException from gcdBig(a={},b={})", a, b);
+		log.debug("<<< Exiting gcdBig(a={},b={})", a, b);
             throw new NullPointerException("Arguments must not be null");
         }
         return a.abs().gcd(b.abs());

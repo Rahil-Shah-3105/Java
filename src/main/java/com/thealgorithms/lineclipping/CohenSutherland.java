@@ -2,6 +2,8 @@ package com.thealgorithms.lineclipping;
 
 import com.thealgorithms.lineclipping.utils.Line;
 import com.thealgorithms.lineclipping.utils.Point;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author shikarisohan
@@ -21,6 +23,7 @@ import com.thealgorithms.lineclipping.utils.Point;
  * fully inside the clipping window.
  */
 public class CohenSutherland {
+private static final Logger log = LoggerFactory.getLogger(CohenSutherland.class);
 
     // Region codes for the 9 regions
     private static final int INSIDE = 0; // 0000
@@ -36,14 +39,18 @@ public class CohenSutherland {
     double yMax;
 
     public CohenSutherland(double xMin, double yMin, double xMax, double yMax) {
+		log.debug(">>> Entering CohenSutherland(xMin={},yMin={},xMax={},yMax={})", xMin, yMin, xMax, yMax);
         this.xMin = xMin;
+		log.debug("CohenSutherland(xMin={},yMin={},xMax={},yMax={}): this.xMin → {}", xMin, yMin, xMax, yMax, this.xMin);
         this.yMin = yMin;
         this.xMax = xMax;
         this.yMax = yMax;
+		log.debug("<<< Exiting CohenSutherland(xMin={},yMin={},xMax={},yMax={})", xMin, yMin, xMax, yMax);
     }
 
     // Compute the region code for a point (x, y)
     private int computeCode(double x, double y) {
+		log.debug(">>> Entering computeCode(x={},y={})", x, y);
         int code = INSIDE;
 
         if (x < xMin) // to the left of rectangle
@@ -61,19 +68,28 @@ public class CohenSutherland {
             code |= TOP;
         }
 
+		log.debug("<<< Exiting computeCode(x={},y={})", x, y);
         return code;
     }
 
     // Cohen-Sutherland algorithm to return the clipped line
     public Line cohenSutherlandClip(Line line) {
+		log.debug(">>> Entering cohenSutherlandClip(line={})", line);
         double x1 = line.start.x;
         double y1 = line.start.y;
+		log.debug("cohenSutherlandClip(line={}): y1 → {}", line, y1);
         double x2 = line.end.x;
+		log.debug("cohenSutherlandClip(line={}): x2 → {}", line, x2);
         double y2 = line.end.y;
+		log.debug("cohenSutherlandClip(line={}): y2 → {}", line, y2);
+		log.debug("cohenSutherlandClip(line={}): x1 → {}", line, x1);
 
         int code1 = computeCode(x1, y1);
+		log.debug("cohenSutherlandClip(line={}): code1 → {}", line, code1);
         int code2 = computeCode(x2, y2);
+		log.debug("cohenSutherlandClip(line={}): code2 → {}", line, code2);
         boolean accept = false;
+		log.debug("cohenSutherlandClip(line={}): accept → {}", line, accept);
 
         while (true) {
             if ((code1 == 0) && (code2 == 0)) {
@@ -86,10 +102,13 @@ public class CohenSutherland {
             } else {
                 // Some segment of the line is inside the rectangle
                 double x = 0;
+				log.debug("cohenSutherlandClip(line={}): x → {}", line, x);
                 double y = 0;
+				log.debug("cohenSutherlandClip(line={}): y → {}", line, y);
 
                 // Pick an endpoint that is outside the rectangle
                 int codeOut = (code1 != 0) ? code1 : code2;
+				log.debug("cohenSutherlandClip(line={}): codeOut → {}", line, codeOut);
 
                 // Find the intersection point using the line equation
                 if ((codeOut & TOP) != 0) {
@@ -127,6 +146,7 @@ public class CohenSutherland {
             return new Line(new Point(x1, y1), new Point(x2, y2));
         } else {
 
+			log.debug("<<< Exiting cohenSutherlandClip(line={})", line);
             return null; // The line is fully rejected
         }
     }

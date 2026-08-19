@@ -2,11 +2,14 @@ package com.thealgorithms.strings;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides methods for generating all permutations of a given string using a backtracking algorithm.
  * <p>
  * The algorithm works as follows:
+private static final Logger log = LoggerFactory.getLogger(PermuteString.class);
  * <ol>
  *     <li>Fix a character in the current position and swap it with each of the remaining characters.
  *         For example, for the string "ABC":
@@ -28,6 +31,7 @@ import java.util.Set;
  */
 public final class PermuteString {
     private PermuteString() {
+	log.debug(">>> Entering PermuteString()");
     }
 
     /**
@@ -43,8 +47,11 @@ public final class PermuteString {
      *         are returned.
      */
     public static Set<String> getPermutations(String str) {
+		log.debug(">>> Entering getPermutations(str={})", str);
         Set<String> permutations = new HashSet<>();
         generatePermutations(str, 0, str.length(), permutations);
+		log.debug("getPermutations(str={}): permutations → {}", str, permutations);
+		log.debug("<<< Exiting getPermutations(str={})", str);
         return permutations;
     }
 
@@ -57,18 +64,21 @@ public final class PermuteString {
      * @param permutations the set to collect all unique permutations
      */
     private static void generatePermutations(String str, int start, int end, Set<String> permutations) {
+		log.debug(">>> Entering generatePermutations(str={},start={},end={},permutations={})", str, start, end, permutations);
         if (start == end - 1) {
             permutations.add(str);
         } else {
             for (int currentIndex = start; currentIndex < end; currentIndex++) {
                 // Swap the current character with the character at the start index
                 str = swapCharacters(str, start, currentIndex);
+				log.debug("generatePermutations(str={},start={},end={},permutations={}): str → {}", str, start, end, permutations, str);
                 // Recursively generate permutations for the remaining characters
                 generatePermutations(str, start + 1, end, permutations);
                 // Backtrack: swap the characters back to their original positions
                 str = swapCharacters(str, start, currentIndex);
             }
         }
+		log.debug("<<< Exiting generatePermutations(str={},start={},end={},permutations={})", str, start, end, permutations);
     }
 
     /**
@@ -80,10 +90,12 @@ public final class PermuteString {
      * @return a new string with the characters at positions i and j swapped
      */
     private static String swapCharacters(String str, int i, int j) {
+		log.debug(">>> Entering swapCharacters(str={},i={},j={})", str, i, j);
         char[] chars = str.toCharArray();
         char temp = chars[i];
         chars[i] = chars[j];
         chars[j] = temp;
+		log.debug("<<< Exiting swapCharacters(str={},i={},j={})", str, i, j);
         return new String(chars);
     }
 }

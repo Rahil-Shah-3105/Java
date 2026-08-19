@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Lempel-Ziv 78 (LZ78) compression algorithm.
@@ -24,6 +26,7 @@ import java.util.Map;
  * </p>
  * <p>
  * References:
+private static final Logger log = LoggerFactory.getLogger(LZ78.class);
  * <ul>
  * <li><a href="https://en.wikipedia.org/wiki/LZ77_and_LZ78#LZ78">Wikipedia: LZ78</a></li>
  * </ul>
@@ -40,6 +43,7 @@ public final class LZ78 {
      * Private constructor to prevent instantiation of this utility class.
      */
     private LZ78() {
+	log.debug(">>> Entering LZ78()");
     }
 
     /**
@@ -66,19 +70,25 @@ public final class LZ78 {
      * @return A list of {@link Token} objects representing the compressed data.
      */
     public static List<Token> compress(String text) {
+		log.debug(">>> Entering compress(text={})", text);
         if (text == null || text.isEmpty()) {
             return new ArrayList<>();
         }
 
         List<Token> compressedOutput = new ArrayList<>();
+		log.debug("compress(text={}): compressedOutput → {}", text, compressedOutput);
         TrieNode root = new TrieNode();
+		log.warn("compress(text={}): root → {}", text, root);
         int nextDictionaryIndex = 1;
 
         TrieNode currentNode = root;
+		log.debug("compress(text={}): currentNode → {}", text, currentNode);
         int lastMatchedIndex = 0;
+		log.debug("compress(text={}): lastMatchedIndex → {}", text, lastMatchedIndex);
 
         for (int i = 0; i < text.length(); i++) {
             char currentChar = text.charAt(i);
+			log.debug("compress(text={}): currentChar → {}", text, currentChar);
 
             if (currentNode.children.containsKey(currentChar)) {
                 currentNode = currentNode.children.get(currentChar);
@@ -88,7 +98,9 @@ public final class LZ78 {
                 compressedOutput.add(new Token(lastMatchedIndex, currentChar));
 
                 TrieNode newNode = new TrieNode();
+				log.debug("compress(text={}): newNode → {}", text, newNode);
                 newNode.index = nextDictionaryIndex++;
+				log.debug("compress(text={}): newNode.index → {}", text, newNode.index);
                 currentNode.children.put(currentChar, newNode);
 
                 currentNode = root;
@@ -101,6 +113,7 @@ public final class LZ78 {
             compressedOutput.add(new Token(lastMatchedIndex, END_OF_STREAM));
         }
 
+		log.debug("<<< Exiting compress(text={})", text);
         return compressedOutput;
     }
 
@@ -111,16 +124,20 @@ public final class LZ78 {
      * @return The original, uncompressed string.
      */
     public static String decompress(List<Token> compressedData) {
+		log.debug(">>> Entering decompress(compressedData={})", compressedData);
         if (compressedData == null || compressedData.isEmpty()) {
             return "";
         }
 
         StringBuilder decompressedText = new StringBuilder();
+		log.debug("decompress(compressedData={}): decompressedText → {}", compressedData, decompressedText);
         Map<Integer, String> dictionary = new HashMap<>();
+		log.debug("decompress(compressedData={}): dictionary → {}", compressedData, dictionary);
         int nextDictionaryIndex = 1;
 
         for (Token token : compressedData) {
             String prefix = (token.index == 0) ? "" : dictionary.get(token.index);
+			log.debug("decompress(compressedData={}): prefix → {}", compressedData, prefix);
 
             if (token.nextChar == END_OF_STREAM) {
                 decompressedText.append(prefix);
@@ -131,6 +148,7 @@ public final class LZ78 {
             }
         }
 
+		log.debug("<<< Exiting decompress(compressedData={})", compressedData);
         return decompressedText.toString();
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class that provides methods to calculate the length of the shortest
@@ -6,7 +8,9 @@ package com.thealgorithms.dynamicprogramming;
  * that contains both given strings as subsequences.
  */
 final class ShortestCommonSupersequenceLength {
+	private static final Logger log = LoggerFactory.getLogger(ShortestCommonSupersequenceLength.class);
     private ShortestCommonSupersequenceLength() {
+	log.debug(">>> Entering ShortestCommonSupersequenceLength()");
     }
 
     /**
@@ -19,14 +23,19 @@ final class ShortestCommonSupersequenceLength {
      * @return The length of the shortest supersequence of the two strings.
      */
     static int shortestSuperSequence(String x, String y) {
+		log.debug(">>> Entering shortestSuperSequence(x={},y={})", x, y);
         int m = x.length();
         int n = y.length();
+		log.debug("shortestSuperSequence(x={},y={}): n → {}", x, y, n);
+		log.debug("shortestSuperSequence(x={},y={}): m → {}", x, y, m);
 
         // find lcs
         int l = lcs(x, y, m, n);
+		log.debug("shortestSuperSequence(x={},y={}): l → {}", x, y, l);
 
         // Result is sum of input string
         // lengths - length of lcs
+		log.debug("<<< Exiting shortestSuperSequence(x={},y={})", x, y);
         return m + n - l;
     }
 
@@ -42,6 +51,7 @@ final class ShortestCommonSupersequenceLength {
      * @return The length of the longest common subsequence of the two strings.
      */
     static int lcs(String x, String y, int m, int n) {
+		log.debug(">>> Entering lcs(x={},y={},m={},n={})", x, y, m, n);
         int[][] lN = new int[m + 1][n + 1];
         int i;
         int j;
@@ -64,6 +74,7 @@ final class ShortestCommonSupersequenceLength {
 
         // lN[m][n] contains length of LCS
         // for x[0..n - 1] and y[0..m - 1]
+		log.debug("<<< Exiting lcs(x={},y={},m={},n={})", x, y, m, n);
         return lN[m][n];
     }
 }

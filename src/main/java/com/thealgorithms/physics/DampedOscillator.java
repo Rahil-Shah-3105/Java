@@ -1,9 +1,12 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Models a damped harmonic oscillator, capturing the behavior of a mass-spring-damper system.
  *
  * <p>The system is defined by the second-order differential equation:
+private static final Logger log = LoggerFactory.getLogger(DampedOscillator.class);
  *     x'' + 2 * gamma * x' + omega₀² * x = 0
  * where:
  * <ul>
@@ -35,6 +38,7 @@ public final class DampedOscillator {
     private final double gamma;
 
     private DampedOscillator() {
+		log.debug(">>> Entering DampedOscillator()");
         throw new AssertionError("No instances.");
     }
 
@@ -66,7 +70,10 @@ public final class DampedOscillator {
      * @return the displacement x(t)
      */
     public double displacementAnalytical(double amplitude, double phase, double time) {
+		log.debug(">>> Entering displacementAnalytical(amplitude={},phase={},time={})", amplitude, phase, time);
         double omegaD = Math.sqrt(Math.max(0.0, omega0 * omega0 - gamma * gamma));
+		log.debug("displacementAnalytical(amplitude={},phase={},time={}): omegaD → {}", amplitude, phase, time, omegaD);
+		log.debug("<<< Exiting displacementAnalytical(amplitude={},phase={},time={})", amplitude, phase, time);
         return amplitude * Math.exp(-gamma * time) * Math.cos(omegaD * time + phase);
     }
 
@@ -80,7 +87,9 @@ public final class DampedOscillator {
      * @throws IllegalArgumentException if the state array is invalid or dt is non-positive
      */
     public double[] stepEuler(double[] state, double dt) {
+		log.debug(">>> Entering stepEuler(state={},dt={})", state, dt);
         if (state == null || state.length != 2) {
+			log.warn("Throwing IllegalArgumentException from stepEuler(state={},dt={})", state, dt);
             throw new IllegalArgumentException("State must be a non-null array of length 2.");
         }
         if (dt <= 0) {
@@ -94,16 +103,21 @@ public final class DampedOscillator {
         double xNext = x + dt * v;
         double vNext = v + dt * acceleration;
 
+		log.debug("<<< Exiting stepEuler(state={},dt={})", state, dt);
         return new double[] {xNext, vNext};
     }
 
     /** @return the natural (undamped) angular frequency (rad/s). */
     public double getOmega0() {
+		log.debug(">>> Entering getOmega0()");
+		log.debug("<<< Exiting getOmega0()");
         return omega0;
     }
 
     /** @return the damping coefficient (s⁻¹). */
     public double getGamma() {
+		log.debug(">>> Entering getGamma()");
+		log.debug("<<< Exiting getGamma()");
         return gamma;
     }
 }

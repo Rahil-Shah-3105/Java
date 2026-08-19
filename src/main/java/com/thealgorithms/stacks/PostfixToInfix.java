@@ -1,6 +1,8 @@
 package com.thealgorithms.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Postfix to Infix implementation via Stack
@@ -17,7 +19,9 @@ import java.util.Stack;
  */
 
 public final class PostfixToInfix {
+	private static final Logger log = LoggerFactory.getLogger(PostfixToInfix.class);
     private PostfixToInfix() {
+	log.debug(">>> Entering PostfixToInfix()");
     }
 
     /**
@@ -27,6 +31,8 @@ public final class PostfixToInfix {
      * @return true if the character is an operator, false otherwise
      */
     public static boolean isOperator(char token) {
+		log.debug(">>> Entering isOperator(token=<redacted>)");
+		log.debug("<<< Exiting isOperator(token=<redacted>)");
         return token == '+' || token == '-' || token == '/' || token == '*' || token == '^';
     }
 
@@ -41,6 +47,7 @@ public final class PostfixToInfix {
      * @return true if the expression is valid, false otherwise
      */
     public static boolean isValidPostfixExpression(String postfix) {
+		log.debug(">>> Entering isValidPostfixExpression(postfix={})", postfix);
         if (postfix.length() == 1 && (Character.isAlphabetic(postfix.charAt(0)))) {
             return true;
         }
@@ -63,6 +70,7 @@ public final class PostfixToInfix {
             }
         }
 
+		log.debug("<<< Exiting isValidPostfixExpression(postfix={})", postfix);
         return operandCount == operatorCount + 1;
     }
 
@@ -74,15 +82,18 @@ public final class PostfixToInfix {
      * @throws IllegalArgumentException if the postfix expression is invalid
      */
     public static String getPostfixToInfix(String postfix) {
+		log.debug(">>> Entering getPostfixToInfix(postfix={})", postfix);
         if (postfix.isEmpty()) {
             return "";
         }
 
         if (!isValidPostfixExpression(postfix)) {
+			log.warn("Throwing IllegalArgumentException from getPostfixToInfix(postfix={})", postfix);
             throw new IllegalArgumentException("Invalid Postfix Expression");
         }
 
         Stack<String> stack = new Stack<>();
+		log.debug("getPostfixToInfix(postfix={}): stack → {}", postfix, stack);
         StringBuilder valueString = new StringBuilder();
 
         for (char token : postfix.toCharArray()) {
@@ -90,13 +101,17 @@ public final class PostfixToInfix {
                 stack.push(Character.toString(token));
             } else {
                 String operandB = stack.pop();
+				log.debug("getPostfixToInfix(postfix={}): operandB → {}", postfix, operandB);
                 String operandA = stack.pop();
+				log.debug("getPostfixToInfix(postfix={}): operandA → {}", postfix, operandA);
                 valueString.append('(').append(operandA).append(token).append(operandB).append(')');
                 stack.push(valueString.toString());
                 valueString.setLength(0);
+				log.debug("getPostfixToInfix(postfix={}): valueString → {}", postfix, valueString);
             }
         }
 
+		log.debug("<<< Exiting getPostfixToInfix(postfix={})", postfix);
         return stack.pop();
     }
 }

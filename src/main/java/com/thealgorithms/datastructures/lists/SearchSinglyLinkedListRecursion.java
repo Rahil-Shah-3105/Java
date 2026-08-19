@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The SearchSinglyLinkedListRecursion class extends SinglyLinkedList and provides
@@ -22,6 +24,7 @@ package com.thealgorithms.datastructures.lists;
  * </p>
  */
 public class SearchSinglyLinkedListRecursion extends SinglyLinkedList {
+private static final Logger log = LoggerFactory.getLogger(SearchSinglyLinkedListRecursion.class);
 
     /**
      * Recursively searches for a given value in the linked list.
@@ -31,6 +34,8 @@ public class SearchSinglyLinkedListRecursion extends SinglyLinkedList {
      * @return {@code true} if the value `key` is present in the list; otherwise, {@code false}.
      */
     private boolean searchRecursion(SinglyLinkedListNode node, int key) {
+		log.debug(">>> Entering searchRecursion(node={},key={})", node, key);
+		log.debug("<<< Exiting searchRecursion(node={},key={})", node, key);
         return (node != null && (node.value == key || searchRecursion(node.next, key)));
     }
 
@@ -42,6 +47,8 @@ public class SearchSinglyLinkedListRecursion extends SinglyLinkedList {
      */
     @Override
     public boolean search(int key) {
+		log.debug(">>> Entering search(key={})", key);
+		log.debug("<<< Exiting search(key={})", key);
         return searchRecursion(getHead(), key);
     }
 }

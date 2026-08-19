@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The MaximumProductSubarray class implements the algorithm to find the
@@ -15,9 +17,12 @@ package com.thealgorithms.dynamicprogramming;
  * large arrays.</p>
  */
 public final class MaximumProductSubarray {
+private static final Logger log = LoggerFactory.getLogger(MaximumProductSubarray.class);
 
     private MaximumProductSubarray() {
+		log.debug(">>> Entering MaximumProductSubarray()");
         // Prevent instantiation
+		log.debug("<<< Exiting MaximumProductSubarray()");
     }
 
     /**
@@ -29,13 +34,17 @@ public final class MaximumProductSubarray {
      *         array is null or empty.
      */
     public static int maxProduct(int[] nums) {
+		log.debug(">>> Entering maxProduct(nums={})", nums);
         if (nums == null || nums.length == 0) {
             return 0;
         }
 
         long maxProduct = nums[0];
+		log.debug("maxProduct(nums={}): maxProduct → {}", nums, maxProduct);
         long currentMax = nums[0];
+		log.debug("maxProduct(nums={}): currentMax → {}", nums, currentMax);
         long currentMin = nums[0];
+		log.debug("maxProduct(nums={}): currentMin → {}", nums, currentMin);
 
         for (int i = 1; i < nums.length; i++) {
             // Swap currentMax and currentMin if current number is negative
@@ -53,6 +62,7 @@ public final class MaximumProductSubarray {
             maxProduct = Math.max(maxProduct, currentMax);
         }
 
+		log.debug("<<< Exiting maxProduct(nums={})", nums);
         return (int) maxProduct;
     }
 }

@@ -2,6 +2,8 @@ package com.thealgorithms.others;
 
 import java.util.Random;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility for generating 2D value-noise blended across octaves (commonly known
@@ -9,6 +11,7 @@ import java.util.Scanner;
  *
  * <p>
  * The implementation follows the classic approach of:
+private static final Logger log = LoggerFactory.getLogger(PerlinNoise.class);
  * <ol>
  * <li>Generate a base grid of random values in [0, 1).</li>
  * <li>For each octave k, compute a layer by bilinear interpolation of the base
@@ -37,6 +40,7 @@ import java.util.Scanner;
 
 public final class PerlinNoise {
     private PerlinNoise() {
+	log.debug(">>> Entering PerlinNoise()");
     }
 
     /**
@@ -51,7 +55,9 @@ public final class PerlinNoise {
      *         1]
      */
     static float[][] generatePerlinNoise(int width, int height, int octaveCount, float persistence, long seed) {
+		log.debug(">>> Entering generatePerlinNoise(width={},height={},octaveCount={},persistence={},seed={})", width, height, octaveCount, persistence, seed);
         if (width <= 0 || height <= 0) {
+			log.warn("Throwing IllegalArgumentException from generatePerlinNoise(width={},height={},octaveCount={},persistence={},seed={})", width, height, octaveCount, persistence, seed);
             throw new IllegalArgumentException("width and height must be > 0");
         }
 
@@ -63,32 +69,39 @@ public final class PerlinNoise {
         }
         final float[][] base = createBaseGrid(width, height, seed);
         final float[][][] layers = createLayers(base, width, height, octaveCount);
+		log.debug("<<< Exiting generatePerlinNoise(width={},height={},octaveCount={},persistence={},seed={})", width, height, octaveCount, persistence, seed);
         return blendAndNormalize(layers, width, height, persistence);
     }
 
     /** Create the base random lattice values in [0,1). */
     static float[][] createBaseGrid(int width, int height, long seed) {
+		log.debug(">>> Entering createBaseGrid(width={},height={},seed={})", width, height, seed);
         final float[][] base = new float[width][height];
         Random random = new Random(seed);
+		log.debug("createBaseGrid(width={},height={},seed={}): random → {}", width, height, seed, random);
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 base[x][y] = random.nextFloat();
             }
         }
+		log.debug("<<< Exiting createBaseGrid(width={},height={},seed={})", width, height, seed);
         return base;
     }
 
     /** Pre-compute each octave layer at increasing frequency. */
     static float[][][] createLayers(float[][] base, int width, int height, int octaveCount) {
+		log.debug(">>> Entering createLayers(base={},width={},height={},octaveCount={})", base, width, height, octaveCount);
         final float[][][] noiseLayers = new float[octaveCount][][];
         for (int octave = 0; octave < octaveCount; octave++) {
             noiseLayers[octave] = generatePerlinNoiseLayer(base, width, height, octave);
         }
+		log.debug("<<< Exiting createLayers(base={},width={},height={},octaveCount={})", base, width, height, octaveCount);
         return noiseLayers;
     }
 
     /** Blend layers using geometric amplitudes and normalize to [0,1]. */
     static float[][] blendAndNormalize(float[][][] layers, int width, int height, float persistence) {
+		log.debug(">>> Entering blendAndNormalize(layers={},width={},height={},persistence={})", layers, width, height, persistence);
         final int octaveCount = layers.length;
         final float[][] out = new float[width][height];
         float amplitude = 1f;
@@ -106,6 +119,7 @@ public final class PerlinNoise {
         }
 
         if (totalAmplitude <= 0f || Float.isInfinite(totalAmplitude) || Float.isNaN(totalAmplitude)) {
+			log.warn("Throwing IllegalStateException from blendAndNormalize(layers={},width={},height={},persistence={})", layers, width, height, persistence);
             throw new IllegalStateException("Invalid totalAmplitude computed during normalization");
         }
 
@@ -115,6 +129,7 @@ public final class PerlinNoise {
                 out[x][y] *= invTotal;
             }
         }
+		log.debug("<<< Exiting blendAndNormalize(layers={},width={},height={},persistence={})", layers, width, height, persistence);
         return out;
     }
 
@@ -129,6 +144,7 @@ public final class PerlinNoise {
      * @return float array containing the octave's interpolated values
      */
     static float[][] generatePerlinNoiseLayer(float[][] base, int width, int height, int octave) {
+		log.debug(">>> Entering generatePerlinNoiseLayer(base={},width={},height={},octave={})", base, width, height, octave);
         float[][] perlinNoiseLayer = new float[width][height];
 
         // Calculate period (wavelength) for different shapes.
@@ -138,26 +154,35 @@ public final class PerlinNoise {
         for (int x = 0; x < width; x++) {
             // Calculate the horizontal sampling indices.
             int x0 = (x / period) * period;
+			log.debug("generatePerlinNoiseLayer(base={},width={},height={},octave={}): x0 → {}", base, width, height, octave, x0);
             int x1 = (x0 + period) % width;
+			log.debug("generatePerlinNoiseLayer(base={},width={},height={},octave={}): x1 → {}", base, width, height, octave, x1);
             float horizontalBlend = (x - x0) * frequency;
+			log.debug("generatePerlinNoiseLayer(base={},width={},height={},octave={}): horizontalBlend → {}", base, width, height, octave, horizontalBlend);
 
             for (int y = 0; y < height; y++) {
                 // Calculate the vertical sampling indices.
                 int y0 = (y / period) * period;
+				log.debug("generatePerlinNoiseLayer(base={},width={},height={},octave={}): y0 → {}", base, width, height, octave, y0);
                 int y1 = (y0 + period) % height;
+				log.debug("generatePerlinNoiseLayer(base={},width={},height={},octave={}): y1 → {}", base, width, height, octave, y1);
                 float verticalBlend = (y - y0) * frequency;
+				log.debug("generatePerlinNoiseLayer(base={},width={},height={},octave={}): verticalBlend → {}", base, width, height, octave, verticalBlend);
 
                 // Blend top corners.
                 float top = interpolate(base[x0][y0], base[x1][y0], horizontalBlend);
+				log.debug("generatePerlinNoiseLayer(base={},width={},height={},octave={}): top → {}", base, width, height, octave, top);
 
                 // Blend bottom corners.
                 float bottom = interpolate(base[x0][y1], base[x1][y1], horizontalBlend);
+				log.debug("generatePerlinNoiseLayer(base={},width={},height={},octave={}): bottom → {}", base, width, height, octave, bottom);
 
                 // Blend top and bottom interpolation to get the final value for this cell.
                 perlinNoiseLayer[x][y] = interpolate(top, bottom, verticalBlend);
             }
         }
 
+		log.debug("<<< Exiting generatePerlinNoiseLayer(base={},width={},height={},octave={})", base, width, height, octave);
         return perlinNoiseLayer;
     }
 
@@ -170,6 +195,8 @@ public final class PerlinNoise {
      * @return interpolated value {@code (1 - alpha) * a + alpha * b}
      */
     static float interpolate(float a, float b, float alpha) {
+		log.debug(">>> Entering interpolate(a={},b={},alpha={})", a, b, alpha);
+		log.debug("<<< Exiting interpolate(a={},b={},alpha={})", a, b, alpha);
         return a * (1 - alpha) + alpha * b;
     }
 
@@ -178,8 +205,10 @@ public final class PerlinNoise {
      * character set.
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         Scanner in = new Scanner(System.in);
 
+		log.debug("main(args={}): in → {}", args, in);
         final int width;
         final int height;
         final int octaveCount;
@@ -191,23 +220,30 @@ public final class PerlinNoise {
         System.out.println("Width (int): ");
         width = in.nextInt();
 
+		log.debug("main(args={}): width → {}", args, width);
         System.out.println("Height (int): ");
         height = in.nextInt();
 
+		log.debug("main(args={}): height → {}", args, height);
         System.out.println("Octave count (int): ");
         octaveCount = in.nextInt();
 
+		log.debug("main(args={}): octaveCount → {}", args, octaveCount);
         System.out.println("Persistence (float): ");
         persistence = in.nextFloat();
 
+		log.debug("main(args={}): persistence → {}", args, persistence);
         System.out.println("Seed (long): ");
         seed = in.nextLong();
 
+		log.debug("main(args={}): seed → {}", args, seed);
         System.out.println("Charset (String): ");
         charset = in.next();
 
+		log.debug("main(args={}): charset → {}", args, charset);
         perlinNoise = generatePerlinNoise(width, height, octaveCount, persistence, seed);
         final char[] chars = charset.toCharArray();
+		log.debug("main(args={}): perlinNoise → {}", args, perlinNoise);
         final int length = chars.length;
         final float step = 1f / length;
         // Output based on charset thresholds.
@@ -229,5 +265,6 @@ public final class PerlinNoise {
             System.out.println();
         }
         in.close();
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

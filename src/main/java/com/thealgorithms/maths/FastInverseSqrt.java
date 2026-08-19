@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author <a href="https://github.com/siddhant2002">Siddhant Swarup Mallick</a>
@@ -6,7 +8,9 @@ package com.thealgorithms.maths;
  * <a href="https://en.wikipedia.org/wiki/Fast_inverse_square_root">Wikipedia</a>
  */
 public final class FastInverseSqrt {
+	private static final Logger log = LoggerFactory.getLogger(FastInverseSqrt.class);
     private FastInverseSqrt() {
+	log.debug(">>> Entering FastInverseSqrt()");
     }
     /**
      * Returns the inverse square root of the given number upto 6 - 8 decimal places.
@@ -28,6 +32,7 @@ public final class FastInverseSqrt {
         i = 0x5f3759df - (i >> 1);
         x = Float.intBitsToFloat(i);
         x = x * (1.5f - xhalf * x * x);
+		log.debug("<<< Exiting inverseSqrt(number={})", number);
         return x == ((float) 1 / (float) Math.sqrt(number));
     }
 

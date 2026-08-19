@@ -1,6 +1,8 @@
 package com.thealgorithms.strings;
 
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Vowel Count is a system whereby character strings are placed in order based
@@ -8,9 +10,11 @@ import java.util.Set;
  * alphabet. Wikipedia: https://en.wikipedia.org/wiki/Alphabetical_order
  */
 public final class CheckVowels {
+	private static final Logger log = LoggerFactory.getLogger(CheckVowels.class);
     private static final Set<Character> VOWELS = Set.of('a', 'e', 'i', 'o', 'u');
 
     private CheckVowels() {
+	log.debug(">>> Entering CheckVowels()");
     }
 
     /**
@@ -20,6 +24,7 @@ public final class CheckVowels {
      * @return {@code true} if the given string contains at least one vowel, otherwise {@code false}
      */
     public static boolean hasVowels(String input) {
+		log.debug(">>> Entering hasVowels(input={})", input);
         if (input == null || input.isEmpty()) {
             return false;
         }
@@ -29,6 +34,7 @@ public final class CheckVowels {
                 return true;
             }
         }
+		log.debug("<<< Exiting hasVowels(input={})", input);
         return false;
     }
 }

@@ -4,12 +4,15 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given tree is traversed in a 'pre-order' way: ROOT -> LEFT -> RIGHT.
  * Below are given the recursive and iterative implementations.
  *
  * Complexities:
+private static final Logger log = LoggerFactory.getLogger(PreOrderTraversal.class);
  * Recursive: O(n) - time, O(n) - space, where 'n' is the number of nodes in a tree.
  *
  * Iterative: O(n) - time, O(h) - space, where 'n' is the number of nodes in a tree
@@ -27,23 +30,31 @@ import java.util.List;
  */
 public final class PreOrderTraversal {
     private PreOrderTraversal() {
+	log.debug(">>> Entering PreOrderTraversal()");
     }
     public static List<Integer> recursivePreOrder(BinaryTree.Node root) {
+		log.debug(">>> Entering recursivePreOrder(root={})", root);
         List<Integer> result = new ArrayList<>();
         recursivePreOrder(root, result);
+		log.debug("recursivePreOrder(root={}): result → {}", root, result);
+		log.debug("<<< Exiting recursivePreOrder(root={})", root);
         return result;
     }
 
     public static List<Integer> iterativePreOrder(BinaryTree.Node root) {
+		log.debug(">>> Entering iterativePreOrder(root={})", root);
         List<Integer> result = new ArrayList<>();
         if (root == null) {
+			log.debug("iterativePreOrder(root={}): result → {}", root, result);
             return result;
         }
 
         Deque<BinaryTree.Node> stack = new LinkedList<>();
+		log.debug("iterativePreOrder(root={}): stack → {}", root, stack);
         stack.push(root);
         while (!stack.isEmpty()) {
             BinaryTree.Node node = stack.pop();
+			log.debug("iterativePreOrder(root={}): node → {}", root, node);
             result.add(node.data);
             if (node.right != null) {
                 stack.push(node.right);
@@ -53,6 +64,7 @@ public final class PreOrderTraversal {
             }
         }
 
+		log.debug("<<< Exiting iterativePreOrder(root={})", root);
         return result;
     }
 

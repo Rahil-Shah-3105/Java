@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author <a href="https://github.com/skmodi649">Suraj Kumar Modi</a>
@@ -6,6 +8,7 @@ package com.thealgorithms.maths;
  * DigitalRoot of a number is the recursive sum of its digits until we get a single digit number.
  *
  * Test Case 1:
+private static final Logger log = LoggerFactory.getLogger(DigitalRoot.class);
  * Input:
  * n = 1
  * Output:  1
@@ -37,13 +40,16 @@ package com.thealgorithms.maths;
  */
 final class DigitalRoot {
     private DigitalRoot() {
+	log.debug(">>> Entering DigitalRoot()");
     }
 
     public static int digitalRoot(int n) {
+		log.debug(">>> Entering digitalRoot(n={})", n);
         if (single(n) <= 9) { // If n is already single digit than simply call single method and
                               // return the value
             return single(n);
         } else {
+			log.debug("<<< Exiting digitalRoot(n={})", n);
             return digitalRoot(single(n));
         }
     }
@@ -55,9 +61,11 @@ final class DigitalRoot {
 
     // This function is used for finding the sum of the digits of number
     public static int single(int n) {
+		log.debug(">>> Entering single(n={})", n);
         if (n <= 9) { // if n becomes less than 10 than return n
             return n;
         } else {
+			log.debug("<<< Exiting single(n={})", n);
             return (n % 10) + single(n / 10); // n % 10 for extracting digits one by one
         }
     } // n / 10 is the number obtained after removing the digit one by one

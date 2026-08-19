@@ -1,10 +1,13 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to swap every pair of adjacent bits in a given integer.
  * This operation shifts the even-positioned bits to odd positions and vice versa.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(SwapAdjacentBits.class);
  * - Input: 2 (binary: `10`) → Output: 1 (binary: `01`)
  * - Input: 43 (binary: `101011`) → Output: 23 (binary: `010111`)
  *
@@ -27,6 +30,7 @@ package com.thealgorithms.bitmanipulation;
  */
 public final class SwapAdjacentBits {
     private SwapAdjacentBits() {
+	log.debug(">>> Entering SwapAdjacentBits()");
     }
 
     /**
@@ -41,6 +45,7 @@ public final class SwapAdjacentBits {
      * @return the integer after swapping every pair of adjacent bits
      */
     public static int swapAdjacentBits(int num) {
+		log.debug(">>> Entering swapAdjacentBits(num={})", num);
         // mask the even bits (0xAAAAAAAA => 10101010...)
         int evenBits = num & 0xAAAAAAAA;
 
@@ -52,6 +57,7 @@ public final class SwapAdjacentBits {
         oddBits <<= 1;
 
         // combine shifted bits
+		log.debug("<<< Exiting swapAdjacentBits(num={})", num);
         return evenBits | oddBits;
     }
 }

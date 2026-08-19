@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for solving the Subset Sum problem using a space-optimized dynamic programming approach.
@@ -9,7 +11,9 @@ package com.thealgorithms.dynamicprogramming;
  * <p><b>Space Complexity:</b> O(sum)</p>
  */
 public final class SubsetSumSpaceOptimized {
+	private static final Logger log = LoggerFactory.getLogger(SubsetSumSpaceOptimized.class);
     private SubsetSumSpaceOptimized() {
+	log.debug(">>> Entering SubsetSumSpaceOptimized()");
     }
 
     /**
@@ -21,6 +25,7 @@ public final class SubsetSumSpaceOptimized {
      * @return {@code true} if such a subset exists, {@code false} otherwise
      */
     public static boolean isSubsetSum(int[] nums, int targetSum) {
+		log.debug(">>> Entering isSubsetSum(nums={},targetSum={})", nums, targetSum);
         if (targetSum < 0) {
             return false; // Subset sum can't be negative
         }
@@ -34,6 +39,7 @@ public final class SubsetSumSpaceOptimized {
             }
         }
 
+		log.debug("<<< Exiting isSubsetSum(nums={},targetSum={})", nums, targetSum);
         return dp[targetSum];
     }
 }

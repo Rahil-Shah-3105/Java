@@ -1,7 +1,11 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class AbsoluteMin {
+	private static final Logger log = LoggerFactory.getLogger(AbsoluteMin.class);
     private AbsoluteMin() {
+	log.debug(">>> Entering AbsoluteMin()");
     }
 
     /**
@@ -11,17 +15,21 @@ public final class AbsoluteMin {
      * @return The absolute min value
      */
     public static int getMinValue(int... numbers) {
+		log.debug(">>> Entering getMinValue(numbers={})", numbers);
         if (numbers == null || numbers.length == 0) {
+			log.warn("Throwing IllegalArgumentException from getMinValue(numbers={})", numbers);
             throw new IllegalArgumentException("Numbers array cannot be empty or null");
         }
 
         long absMin = numbers[0];
+		log.debug("getMinValue(numbers={}): absMin → {}", numbers, absMin);
         for (int i = 1; i < numbers.length; i++) {
             long current = numbers[i];
             if (Math.abs(current) < Math.abs(absMin) || (Math.abs(current) == Math.abs(absMin) && current < absMin)) {
                 absMin = current;
             }
         }
+		log.debug("<<< Exiting getMinValue(numbers={})", numbers);
         return (int) absMin;
     }
 }

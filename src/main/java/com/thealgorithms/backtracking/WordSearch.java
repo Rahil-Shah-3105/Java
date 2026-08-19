@@ -1,4 +1,6 @@
 package com.thealgorithms.backtracking;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Word Search Problem
@@ -35,6 +37,7 @@ package com.thealgorithms.backtracking;
  *  - Stack space for the recursive DFS function, where L is the maximum depth of recursion (length of the word).
  */
 public class WordSearch {
+private static final Logger log = LoggerFactory.getLogger(WordSearch.class);
 
     /**
      * Performs Depth First Search (DFS) from the cell (x, y)
@@ -47,6 +50,7 @@ public class WordSearch {
      */
 
     private boolean dfs(char[][] board, int x, int y, String word, int idx) {
+		log.debug(">>> Entering dfs(board={},x={},y={},word={},idx={})", board, x, y, word, idx);
         if (idx == word.length()) {
             return true;
         }
@@ -59,9 +63,11 @@ public class WordSearch {
         board[x][y] = '#';
 
         boolean found = dfs(board, x + 1, y, word, idx + 1) || dfs(board, x - 1, y, word, idx + 1) || dfs(board, x, y + 1, word, idx + 1) || dfs(board, x, y - 1, word, idx + 1);
+		log.debug("dfs(board={},x={},y={},word={},idx={}): found → {}", board, x, y, word, idx, found);
 
         board[x][y] = temp;
 
+		log.debug("<<< Exiting dfs(board={},x={},y={},word={},idx={})", board, x, y, word, idx);
         return found;
     }
 
@@ -75,6 +81,7 @@ public class WordSearch {
      */
 
     public boolean exist(char[][] board, String word) {
+	log.debug(">>> Entering exist(board={},word={})", board, word);
 
         int m = board.length;
         int n = board[0].length;
@@ -88,6 +95,7 @@ public class WordSearch {
             }
         }
 
+		log.debug("<<< Exiting exist(board={},word={})", board, word);
         return false;
     }
 }

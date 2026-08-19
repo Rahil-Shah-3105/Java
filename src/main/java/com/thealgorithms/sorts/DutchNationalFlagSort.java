@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Dutch National Flag Sort sorts a sequence of values into three permutations which are defined
@@ -10,9 +12,12 @@ package com.thealgorithms.sorts;
  * https://en.wikipedia.org/wiki/Dutch_national_flag_problem
  */
 public class DutchNationalFlagSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(DutchNationalFlagSort.class);
 
     @Override
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
+		log.debug("<<< Exiting sort(array={})", array);
         return dutchNationalFlagSort(array, array[(int) Math.ceil((array.length) / 2.0) - 1]);
     }
 
@@ -21,6 +26,7 @@ public class DutchNationalFlagSort implements SortAlgorithm {
     }
 
     private <T extends Comparable<T>> T[] dutchNationalFlagSort(final T[] array, final T intendedMiddle) {
+		log.debug(">>> Entering dutchNationalFlagSort(array={},intendedMiddle={})", array, intendedMiddle);
         int i = 0;
         int j = 0;
         int k = array.length - 1;
@@ -37,6 +43,7 @@ public class DutchNationalFlagSort implements SortAlgorithm {
                 j++;
             }
         }
+		log.debug("<<< Exiting dutchNationalFlagSort(array={},intendedMiddle={})", array, intendedMiddle);
         return array;
     }
 }

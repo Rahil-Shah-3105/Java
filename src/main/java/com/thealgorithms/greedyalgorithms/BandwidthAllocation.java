@@ -1,11 +1,14 @@
 package com.thealgorithms.greedyalgorithms;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class to solve the Bandwidth Allocation Problem.
  * The goal is to maximize the value gained by allocating bandwidth to users.
  * Example:
+private static final Logger log = LoggerFactory.getLogger(BandwidthAllocation.class);
  * Bandwidth = 10
  * Users = [3, 5, 7]
  * Values = [10, 20, 30]
@@ -15,6 +18,7 @@ import java.util.Arrays;
  */
 public final class BandwidthAllocation {
     private BandwidthAllocation() {
+	log.debug(">>> Entering BandwidthAllocation()");
     }
 
     /**
@@ -32,6 +36,7 @@ public final class BandwidthAllocation {
      * @return the maximum value achievable
      */
     public static int maxValue(int bandwidth, int[] users, int[] values) {
+		log.debug(">>> Entering maxValue(bandwidth={},users={},values={})", bandwidth, users, values);
         int n = users.length;
         double[][] ratio = new double[n][2]; // {index, ratio}
 
@@ -53,6 +58,7 @@ public final class BandwidthAllocation {
                 break;
             }
         }
+		log.debug("<<< Exiting maxValue(bandwidth={},users={},values={})", bandwidth, users, values);
         return maxValue;
     }
 }

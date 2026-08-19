@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to perform fast exponentiation (exponentiation by squaring),
@@ -6,6 +8,7 @@ package com.thealgorithms.maths;
  *
  * <p>The algorithm works by repeatedly squaring the base and reducing the exponent
  * by half at each step. It exploits the fact that:
+private static final Logger log = LoggerFactory.getLogger(FastExponentiation.class);
  * <ul>
  *   <li>If exp is even, (base^exp) = (base^(exp/2))^2</li>
  *   <li>If exp is odd, (base^exp) = base * (base^(exp-1))</li>
@@ -23,6 +26,7 @@ public final class FastExponentiation {
      * Private constructor to hide the implicit public one.
      */
     private FastExponentiation() {
+	log.debug(">>> Entering FastExponentiation()");
     }
 
     /**
@@ -40,16 +44,21 @@ public final class FastExponentiation {
      * @throws ArithmeticException if the exponent is negative (not supported in this implementation)
      */
     public static long fastExponentiation(long base, long exp, long mod) {
+		log.debug(">>> Entering fastExponentiation(base={},exp={},mod={})", base, exp, mod);
         if (mod <= 0) {
+			log.warn("Throwing IllegalArgumentException from fastExponentiation(base={},exp={},mod={})", base, exp, mod);
             throw new IllegalArgumentException("Modulus must be positive.");
         }
 
         if (exp < 0) {
+			log.warn("Throwing ArithmeticException from fastExponentiation(base={},exp={},mod={})", base, exp, mod);
             throw new ArithmeticException("Negative exponent is not supported.");
         }
 
         long result = 1;
+		log.debug("fastExponentiation(base={},exp={},mod={}): result → {}", base, exp, mod, result);
         base = base % mod; // Take the modulus of the base to handle large base values
+		log.debug("fastExponentiation(base={},exp={},mod={}): base → {}", base, exp, mod, base);
 
         // Fast exponentiation by squaring algorithm
         while (exp > 0) {
@@ -62,6 +71,7 @@ public final class FastExponentiation {
             exp >>= 1; // Right shift exp to divide it by 2
         }
 
+		log.debug("<<< Exiting fastExponentiation(base={},exp={},mod={})", base, exp, mod);
         return result;
     }
 }

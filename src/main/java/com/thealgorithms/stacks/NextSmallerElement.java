@@ -2,6 +2,8 @@ package com.thealgorithms.stacks;
 
 import java.util.Arrays;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class to find the next smaller element for each element in a given integer array.
@@ -16,7 +18,9 @@ import java.util.Stack;
  * </pre>
  */
 public final class NextSmallerElement {
+	private static final Logger log = LoggerFactory.getLogger(NextSmallerElement.class);
     private NextSmallerElement() {
+	log.debug(">>> Entering NextSmallerElement()");
     }
 
     /**
@@ -28,12 +32,15 @@ public final class NextSmallerElement {
      * @throws IllegalArgumentException if the input array is null
      */
     public static int[] findNextSmallerElements(int[] array) {
+		log.debug(">>> Entering findNextSmallerElements(array={})", array);
         if (array == null) {
+			log.warn("Throwing IllegalArgumentException from findNextSmallerElements(array={})", array);
             throw new IllegalArgumentException("Input array cannot be null");
         }
 
         int[] result = new int[array.length];
         Stack<Integer> stack = new Stack<>();
+		log.debug("findNextSmallerElements(array={}): stack → {}", array, stack);
 
         // Initialize all elements to -1 (in case there is no smaller element)
         Arrays.fill(result, -1);
@@ -54,6 +61,7 @@ public final class NextSmallerElement {
             stack.push(array[i]);
         }
 
+		log.debug("<<< Exiting findNextSmallerElements(array={})", array);
         return result;
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The ParityCheck class provides a method to check the parity of a given number.
@@ -14,7 +16,9 @@ package com.thealgorithms.bitmanipulation;
  * @author Hardvan
  */
 public final class ParityCheck {
+	private static final Logger log = LoggerFactory.getLogger(ParityCheck.class);
     private ParityCheck() {
+	log.debug(">>> Entering ParityCheck()");
     }
 
     /**
@@ -24,11 +28,14 @@ public final class ParityCheck {
      * @return true if the number has even parity, false otherwise
      */
     public static boolean checkParity(int n) {
+		log.debug(">>> Entering checkParity(n={})", n);
         int count = 0;
         while (n > 0) {
+			log.debug("checkParity(n={}): count → {}", n, count);
             count += n & 1;
             n >>= 1;
         }
+		log.debug("<<< Exiting checkParity(n={})", n);
         return count % 2 == 0;
     }
 }

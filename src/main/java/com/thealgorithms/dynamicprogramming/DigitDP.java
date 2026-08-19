@@ -1,5 +1,7 @@
 package com.thealgorithms.dynamicprogramming;
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A generalized template for the Digit Dynamic Programming (Digit DP)
@@ -11,6 +13,7 @@ import java.util.Arrays;
  *
  * <p>
  * Example:
+private static final Logger log = LoggerFactory.getLogger(DigitDP.class);
  * countRangeWithDigitSum(1, 100, 5) returns 6 (numbers: 5, 14, 23, 32, 41, 50)
  */
 public final class DigitDP {
@@ -20,7 +23,9 @@ public final class DigitDP {
     private static final int MAX_DIGIT_SUM = 171;
 
     private DigitDP() {
+		log.debug(">>> Entering DigitDP()");
         // Prevent instantiation for utility/algorithm template class
+		log.debug("<<< Exiting DigitDP()");
     }
 
     /**
@@ -33,20 +38,27 @@ public final class DigitDP {
      * @return The count of valid integers.
      */
     public static long countRangeWithDigitSum(long l, long r, int target) {
+		log.debug(">>> Entering countRangeWithDigitSum(l={},r={},target={})", l, r, target);
         if (l > r || target < 0 || target > MAX_DIGIT_SUM) {
             return 0;
         }
         long countR = countWithDigitSum(r, target);
+		log.debug("countRangeWithDigitSum(l={},r={},target={}): countR → {}", l, r, target, countR);
         long countLMinus1 = countWithDigitSum(l - 1, target);
+		log.debug("countRangeWithDigitSum(l={},r={},target={}): countLMinus1 → {}", l, r, target, countLMinus1);
+		log.debug("<<< Exiting countRangeWithDigitSum(l={},r={},target={})", l, r, target);
         return countR - countLMinus1;
     }
 
     private static long countWithDigitSum(long number, int target) {
+		log.debug(">>> Entering countWithDigitSum(number={},target={})", number, target);
         if (number < 0) {
             return 0;
         }
         String numStr = Long.toString(number);
+		log.debug("countWithDigitSum(number={},target={}): numStr → {}", number, target, numStr);
         int length = numStr.length();
+		log.debug("countWithDigitSum(number={},target={}): length → {}", number, target, length);
 
         // dp[index][current_sum][tight]
         long[][][] dp = new long[length][MAX_DIGIT_SUM + 1][2];
@@ -56,6 +68,7 @@ public final class DigitDP {
             }
         }
 
+		log.debug("<<< Exiting countWithDigitSum(number={},target={})", number, target);
         return solve(0, 0, 1, numStr, target, dp);
     }
 
@@ -76,6 +89,7 @@ public final class DigitDP {
      * @return Total valid combinations from the current state configuration.
      */
     private static long solve(int index, int currentSum, int tight, String numStr, int target, long[][][] dp) {
+		log.debug(">>> Entering solve(index={},currentSum={},tight={},numStr={},target={},dp={})", index, currentSum, tight, numStr, target, dp);
         // Base case: If we have processed all digits
         if (index == numStr.length()) {
             return currentSum == target ? 1 : 0;
@@ -89,6 +103,7 @@ public final class DigitDP {
         long ans = 0;
         // Determine the maximum limit for the current position digit
         int limit = (tight == 1) ? (numStr.charAt(index) - '0') : 9;
+		log.debug("solve(index={},currentSum={},tight={},numStr={},target={},dp={}): limit → {}", index, currentSum, tight, numStr, target, dp, limit);
 
         // Iterate through all possible valid digits for this position
         for (int digit = 0; digit <= limit; digit++) {
@@ -102,10 +117,12 @@ public final class DigitDP {
             // Next state remains tight only if current state is tight and we place the
             // exact limit digit
             int nextTight = (tight == 1 && digit == limit) ? 1 : 0;
+			log.debug("solve(index={},currentSum={},tight={},numStr={},target={},dp={}): nextTight → {}", index, currentSum, tight, numStr, target, dp, nextTight);
             ans += solve(index + 1, nextSum, nextTight, numStr, target, dp);
         }
 
         dp[index][currentSum][tight] = ans;
+		log.debug("<<< Exiting solve(index={},currentSum={},tight={},numStr={},target={},dp={})", index, currentSum, tight, numStr, target, dp);
         return ans;
     }
 }

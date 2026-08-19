@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Bell numbers count the number of partitions of a set.
@@ -15,8 +17,10 @@ package com.thealgorithms.maths;
  * @see <a href="https://en.wikipedia.org/wiki/Bell_number">Bell Number (Wikipedia)</a>
  */
 public final class BellNumbers {
+private static final Logger log = LoggerFactory.getLogger(BellNumbers.class);
 
     private BellNumbers() {
+	log.debug(">>> Entering BellNumbers()");
     }
 
     /**
@@ -27,7 +31,9 @@ public final class BellNumbers {
      * @throws IllegalArgumentException if n is negative or n > 25
      */
     public static long compute(int n) {
+		log.debug(">>> Entering compute(n={})", n);
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from compute(n={})", n);
             throw new IllegalArgumentException("n must be non-negative");
         }
         if (n == 0) {
@@ -54,6 +60,7 @@ public final class BellNumbers {
         }
 
         // The Bell number B_n is the first number in the n-th row
+		log.debug("<<< Exiting compute(n={})", n);
         return bellTriangle[n][0];
     }
 }

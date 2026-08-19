@@ -1,10 +1,13 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class that provides a solution to the abbreviation problem.
  *
  * Problem: Given two strings, `a` and `b`, determine if string `a` can be
  * transformed into string `b` by performing the following operations:
+private static final Logger log = LoggerFactory.getLogger(Abbreviation.class);
  * 1. Capitalize zero or more of `a`'s lowercase letters (i.e., convert them to uppercase).
  * 2. Delete any of the remaining lowercase letters from `a`.
  *
@@ -14,6 +17,7 @@ package com.thealgorithms.dynamicprogramming;
  */
 public final class Abbreviation {
     private Abbreviation() {
+	log.debug(">>> Entering Abbreviation()");
     }
 
     /**
@@ -29,8 +33,11 @@ public final class Abbreviation {
      * Space Complexity: O(n * m) due to the dynamic programming table.
      */
     public static boolean abbr(String a, String b) {
+		log.debug(">>> Entering abbr(a={},b={})", a, b);
         int n = a.length();
         int m = b.length();
+		log.debug("abbr(a={},b={}): m → {}", a, b, m);
+		log.debug("abbr(a={},b={}): n → {}", a, b, n);
 
         boolean[][] dp = new boolean[n + 1][m + 1];
 
@@ -51,6 +58,7 @@ public final class Abbreviation {
             }
         }
 
+		log.debug("<<< Exiting abbr(a={},b={})", a, b);
         return dp[n][m];
     }
 }

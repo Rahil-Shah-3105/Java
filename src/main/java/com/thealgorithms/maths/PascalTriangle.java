@@ -1,7 +1,11 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class PascalTriangle {
+	private static final Logger log = LoggerFactory.getLogger(PascalTriangle.class);
     private PascalTriangle() {
+	log.debug(">>> Entering PascalTriangle()");
     }
 
     /**
@@ -37,6 +41,7 @@ public final class PascalTriangle {
      */
 
     public static int[][] pascal(int n) {
+		log.debug(">>> Entering pascal(n={})", n);
         /*
          * @param arr  An auxiliary array to store generated pascal triangle values
          * @return
@@ -60,6 +65,7 @@ public final class PascalTriangle {
             }
         }
 
+		log.debug("<<< Exiting pascal(n={})", n);
         return arr;
     }
 }

@@ -1,6 +1,9 @@
 package com.thealgorithms.datastructures.disjointsetunion;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Node<T> {
+private static final Logger log = LoggerFactory.getLogger(Node.class);
 
     /**
      * The rank of the node, used for optimizing union operations.
@@ -19,7 +22,10 @@ public class Node<T> {
     public T data;
 
     public Node(final T data) {
+		log.debug(">>> Entering Node(data={})", data);
         this.data = data;
+		log.debug("Node(data={}): this.data → {}", data, this.data);
         parent = this; // Initially, a node is its own parent.
+		log.debug("<<< Exiting Node(data={})", data);
     }
 }

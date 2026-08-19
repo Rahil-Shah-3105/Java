@@ -1,6 +1,8 @@
 package com.thealgorithms.stacks;
 
 import java.util.LinkedList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class that implements a palindrome checker using a stack.
@@ -17,13 +19,16 @@ import java.util.LinkedList;
  * @see com.thealgorithms.maths.PalindromeNumber
  */
 public class PalindromeWithStack {
+	private static final Logger log = LoggerFactory.getLogger(PalindromeWithStack.class);
     private LinkedList<Character> stack;
 
     /**
      * Constructs an empty stack that stores characters.
      */
     public PalindromeWithStack() {
+		log.debug(">>> Entering PalindromeWithStack()");
         stack = new LinkedList<Character>();
+		log.debug("<<< Exiting PalindromeWithStack()");
     }
 
     /**
@@ -36,14 +41,18 @@ public class PalindromeWithStack {
      * @param string The string to check if it is palindrome or not.
      */
     public boolean checkPalindrome(String string) {
+		log.debug(">>> Entering checkPalindrome(string={})", string);
         // Create a StringBuilder to build the string from left to right
         StringBuilder stringBuilder = new StringBuilder(string.length());
+		log.debug("checkPalindrome(string={}): stringBuilder → {}", string, stringBuilder);
         // Convert all characters to lowercase
         String lowercase = string.toLowerCase();
+		log.debug("checkPalindrome(string={}): lowercase → {}", string, lowercase);
 
         // Iterate through the string
         for (int i = 0; i < lowercase.length(); ++i) {
             char c = lowercase.charAt(i);
+			log.debug("checkPalindrome(string={}): c → {}", string, c);
             // Build the string from L->R
             stringBuilder.append(c);
             // Push to the stack
@@ -52,6 +61,7 @@ public class PalindromeWithStack {
 
         // The stack contains the reverse order of the string
         StringBuilder reverseString = new StringBuilder(stack.size());
+		log.debug("checkPalindrome(string={}): reverseString → {}", string, reverseString);
         // Until the stack is not empty
         while (!stack.isEmpty()) {
             // Build the string from R->L
@@ -59,6 +69,7 @@ public class PalindromeWithStack {
         }
 
         // Finally, compare the L->R string with the R->L string
+		log.debug("<<< Exiting checkPalindrome(string={})", string);
         return reverseString.toString().equals(stringBuilder.toString());
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.prefixsum;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implements an algorithm to efficiently compute the sum of elements
@@ -12,6 +14,7 @@ package com.thealgorithms.prefixsum;
  * <p>
  * Let prefixSum[i] be the sum of elements from index 0 to i-1.
  * The sum of elements from left to right is:
+private static final Logger log = LoggerFactory.getLogger(RangeSumQuery.class);
  *
  * <pre>
  * prefixSum[right + 1] - prefixSum[left]
@@ -28,7 +31,9 @@ package com.thealgorithms.prefixsum;
 public final class RangeSumQuery {
 
     private RangeSumQuery() {
+		log.debug(">>> Entering RangeSumQuery()");
         // Utility class; prevent instantiation
+		log.debug("<<< Exiting RangeSumQuery()");
     }
 
     /**
@@ -39,7 +44,9 @@ public final class RangeSumQuery {
      * @throws IllegalArgumentException if nums is null.
      */
     public static int[] buildPrefixSum(int[] nums) {
+		log.debug(">>> Entering buildPrefixSum(nums={})", nums);
         if (nums == null) {
+			log.warn("Throwing IllegalArgumentException from buildPrefixSum(nums={})", nums);
             throw new IllegalArgumentException("Input array cannot be null");
         }
 
@@ -48,6 +55,7 @@ public final class RangeSumQuery {
         for (int i = 0; i < n; i++) {
             prefixSum[i + 1] = prefixSum[i] + nums[i];
         }
+		log.debug("<<< Exiting buildPrefixSum(nums={})", nums);
         return prefixSum;
     }
 
@@ -62,10 +70,13 @@ public final class RangeSumQuery {
      * @throws IllegalArgumentException if indices are invalid.
      */
     public static int sumRange(int[] prefixSum, int left, int right) {
+		log.debug(">>> Entering sumRange(prefixSum={},left={},right={})", prefixSum, left, right);
         if (prefixSum == null) {
+			log.warn("Throwing IllegalArgumentException from sumRange(prefixSum={},left={},right={})", prefixSum, left, right);
             throw new IllegalArgumentException("Prefix sum array cannot be null");
         }
         if (left < 0 || right >= prefixSum.length - 1 || left > right) {
+		log.debug("<<< Exiting sumRange(prefixSum={},left={},right={})", prefixSum, left, right);
             throw new IllegalArgumentException("Invalid range indices");
         }
         return prefixSum[right + 1] - prefixSum[left];

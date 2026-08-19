@@ -2,6 +2,8 @@ package com.thealgorithms.divideandconquer;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author dimgrichr
@@ -10,6 +12,7 @@ import java.util.Comparator;
  * conquer algorithm
  */
 public class SkylineAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(SkylineAlgorithm.class);
 
     private ArrayList<Point> points;
 
@@ -18,13 +21,17 @@ public class SkylineAlgorithm {
      * represents the sum of all edges.
      */
     public SkylineAlgorithm() {
+		log.debug(">>> Entering SkylineAlgorithm()");
         points = new ArrayList<>();
+		log.debug("<<< Exiting SkylineAlgorithm()");
     }
 
     /**
      * @return points, the ArrayList that includes all points.
      */
     public ArrayList<Point> getPoints() {
+		log.debug(">>> Entering getPoints()");
+		log.debug("<<< Exiting getPoints()");
         return points;
     }
 
@@ -45,8 +52,10 @@ public class SkylineAlgorithm {
      * @see Point
      */
     public ArrayList<Point> produceSubSkyLines(ArrayList<Point> list) {
+		log.debug(">>> Entering produceSubSkyLines(list={})", list);
         // part where function exits flashback
         int size = list.size();
+		log.debug("produceSubSkyLines(list={}): size → {}", list, size);
         if (size == 1) {
             return list;
         } else if (size == 2) {
@@ -62,7 +71,9 @@ public class SkylineAlgorithm {
 
         // recursive part of the function
         ArrayList<Point> leftHalf = new ArrayList<>();
+		log.debug("produceSubSkyLines(list={}): leftHalf → {}", list, leftHalf);
         ArrayList<Point> rightHalf = new ArrayList<>();
+		log.debug("produceSubSkyLines(list={}): rightHalf → {}", list, rightHalf);
         for (int i = 0; i < list.size(); i++) {
             if (i < list.size() / 2) {
                 leftHalf.add(list.get(i));
@@ -71,9 +82,12 @@ public class SkylineAlgorithm {
             }
         }
         ArrayList<Point> leftSubSkyLine = produceSubSkyLines(leftHalf);
+		log.debug("produceSubSkyLines(list={}): leftSubSkyLine → {}", list, leftSubSkyLine);
         ArrayList<Point> rightSubSkyLine = produceSubSkyLines(rightHalf);
+		log.debug("produceSubSkyLines(list={}): rightSubSkyLine → {}", list, rightSubSkyLine);
 
         // skyline is produced
+		log.debug("<<< Exiting produceSubSkyLines(list={})", list);
         return produceFinalSkyLine(leftSubSkyLine, rightSubSkyLine);
     }
 
@@ -93,6 +107,7 @@ public class SkylineAlgorithm {
      * @return left the final skyline
      */
     public ArrayList<Point> produceFinalSkyLine(ArrayList<Point> left, ArrayList<Point> right) {
+		log.debug(">>> Entering produceFinalSkyLine(left={},right={})", left, right);
         // dominated points of ArrayList left are removed
         for (int i = 0; i < left.size() - 1; i++) {
             if (left.get(i).x == left.get(i + 1).x && left.get(i).y > left.get(i + 1).y) {
@@ -103,6 +118,7 @@ public class SkylineAlgorithm {
 
         // minimum y-value is found
         int min = left.get(0).y;
+		log.debug("produceFinalSkyLine(left={},right={}): min → {}", left, right, min);
         for (int i = 1; i < left.size(); i++) {
             if (min > left.get(i).y) {
                 min = left.get(i).y;
@@ -122,6 +138,7 @@ public class SkylineAlgorithm {
 
         // final skyline found and returned
         left.addAll(right);
+		log.debug("<<< Exiting produceFinalSkyLine(left={},right={})", left, right);
         return left;
     }
 
@@ -138,14 +155,19 @@ public class SkylineAlgorithm {
          * @param y the point's y-value.
          */
         public Point(int x, int y) {
+			log.debug(">>> Entering Point(x={},y={})", x, y);
             this.x = x;
+			log.debug("Point(x={},y={}): this.x → {}", x, y, this.x);
             this.y = y;
+			log.debug("<<< Exiting Point(x={},y={})", x, y);
         }
 
         /**
          * @return x, the x-value
          */
         public int getX() {
+			log.debug(">>> Entering getX()");
+			log.debug("<<< Exiting getX()");
             return x;
         }
 
@@ -153,6 +175,8 @@ public class SkylineAlgorithm {
          * @return y, the y-value
          */
         public int getY() {
+			log.debug(">>> Entering getY()");
+			log.debug("<<< Exiting getY()");
             return y;
         }
 
@@ -165,7 +189,9 @@ public class SkylineAlgorithm {
          * otherwise.
          */
         public boolean dominates(Point p1) {
+			log.debug(">>> Entering dominates(p1={})", p1);
             // checks if p1 is dominated
+			log.debug("<<< Exiting dominates(p1={})", p1);
             return ((this.x < p1.x && this.y <= p1.y) || (this.x <= p1.x && this.y < p1.y));
         }
     }
@@ -178,6 +204,8 @@ public class SkylineAlgorithm {
 
         @Override
         public int compare(Point a, Point b) {
+			log.debug(">>> Entering compare(a={},b={})", a, b);
+			log.debug("<<< Exiting compare(a={},b={})", a, b);
             return Integer.compare(a.x, b.x);
         }
     }

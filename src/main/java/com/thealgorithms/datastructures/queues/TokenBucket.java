@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.queues;
 
 import java.util.concurrent.TimeUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * TokenBucket implements a token bucket rate limiter algorithm.
@@ -13,6 +15,7 @@ import java.util.concurrent.TimeUnit;
  * @author Hardvan
  */
 public final class TokenBucket {
+	private static final Logger log = LoggerFactory.getLogger(TokenBucket.class);
     private final int maxTokens;
     private final int refillRate; // tokens per second
     private int tokens;
@@ -25,10 +28,13 @@ public final class TokenBucket {
      * @param refillRate The rate at which tokens are refilled (tokens per second).
      */
     public TokenBucket(int maxTokens, int refillRate) {
+		log.debug(">>> Entering TokenBucket(maxTokens=<redacted>,refillRate={})", refillRate);
         this.maxTokens = maxTokens;
+		log.debug("TokenBucket(maxTokens=<redacted>,refillRate={}): this.maxTokens → {}", refillRate, this.maxTokens);
         this.refillRate = refillRate;
         this.tokens = maxTokens;
         this.lastRefill = System.nanoTime();
+		log.debug("<<< Exiting TokenBucket(maxTokens=<redacted>,refillRate={})", refillRate);
     }
 
     /**
@@ -39,9 +45,11 @@ public final class TokenBucket {
      * @return true if the request is allowed, false if the request is denied.
      */
     public synchronized boolean allowRequest() {
+		log.debug(">>> Entering allowRequest()");
         refillTokens();
         if (tokens > 0) {
             tokens--;
+		log.debug("<<< Exiting allowRequest()");
             return true;
         }
         return false;
@@ -53,9 +61,13 @@ public final class TokenBucket {
      * and the refill rate, ensuring the total does not exceed maxTokens.
      */
     private void refillTokens() {
+		log.debug(">>> Entering refillTokens()");
+		log.debug("refillTokens(): tokens → {}", tokens);
         long now = System.nanoTime();
         long tokensToAdd = (now - lastRefill) / TimeUnit.SECONDS.toNanos(1) * refillRate;
+		log.debug("refillTokens(): tokensToAdd → {}", tokensToAdd);
         tokens = Math.min(maxTokens, tokens + (int) tokensToAdd);
         lastRefill = now;
+		log.debug("<<< Exiting refillTokens()");
     }
 }

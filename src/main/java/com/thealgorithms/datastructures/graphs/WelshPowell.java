@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.stream.IntStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Welsh-Powell algorithm is a graph coloring algorithm that aims to color a graph
@@ -11,6 +13,7 @@ import java.util.stream.IntStream;
  *
  * <p>
  * The algorithm works by:
+private static final Logger log = LoggerFactory.getLogger(WelshPowell.class);
  * <ol>
  * <li>Sorting the vertices in descending order based on their degrees (number of edges connected).</li>
  * <li>Iterating through each vertex and assigning it the smallest available color that has not been used by its adjacent vertices.</li>
@@ -27,6 +30,7 @@ public final class WelshPowell {
     private static final int BLANK_COLOR = -1; // Constant representing an uncolored state
 
     private WelshPowell() {
+	log.debug(">>> Entering WelshPowell()");
     }
 
     /**
@@ -42,12 +46,16 @@ public final class WelshPowell {
          * @throws IllegalArgumentException if the number of vertices is negative
          */
         private Graph(int vertices) {
+			log.debug(">>> Entering Graph(vertices={})", vertices);
             if (vertices < 0) {
+				log.warn("Throwing IllegalArgumentException from Graph(vertices={})", vertices);
                 throw new IllegalArgumentException("Number of vertices cannot be negative");
             }
 
             adjacencyLists = new HashSet[vertices];
+			log.debug("Graph(vertices={}): adjacencyLists → {}", vertices, adjacencyLists);
             Arrays.setAll(adjacencyLists, i -> new HashSet<>());
+			log.debug("<<< Exiting Graph(vertices={})", vertices);
         }
 
         /**
@@ -58,13 +66,16 @@ public final class WelshPowell {
          * @throws IllegalArgumentException if the vertices are out of bounds or if a self-loop is attempted
          */
         private void addEdge(int nodeA, int nodeB) {
+			log.debug(">>> Entering addEdge(nodeA={},nodeB={})", nodeA, nodeB);
             validateVertex(nodeA);
             validateVertex(nodeB);
             if (nodeA == nodeB) {
+				log.warn("Throwing IllegalArgumentException from addEdge(nodeA={},nodeB={})", nodeA, nodeB);
                 throw new IllegalArgumentException("Self-loops are not allowed");
             }
             adjacencyLists[nodeA].add(nodeB);
             adjacencyLists[nodeB].add(nodeA);
+			log.debug("<<< Exiting addEdge(nodeA={},nodeB={})", nodeA, nodeB);
         }
 
         /**
@@ -74,7 +85,10 @@ public final class WelshPowell {
          * @throws IllegalArgumentException if the vertex is out of bounds
          */
         private void validateVertex(int vertex) {
+			log.debug(">>> Entering validateVertex(vertex={})", vertex);
             if (vertex < 0 || vertex >= getNumVertices()) {
+				log.warn("Throwing IllegalArgumentException from validateVertex(vertex={})", vertex);
+			log.debug("<<< Exiting validateVertex(vertex={})", vertex);
                 throw new IllegalArgumentException("Vertex " + vertex + " is out of bounds");
             }
         }
@@ -86,6 +100,8 @@ public final class WelshPowell {
          * @return the set of adjacent vertices
          */
         HashSet<Integer> getAdjacencyList(int vertex) {
+			log.debug(">>> Entering getAdjacencyList(vertex={})", vertex);
+			log.debug("<<< Exiting getAdjacencyList(vertex={})", vertex);
             return adjacencyLists[vertex];
         }
 
@@ -95,6 +111,8 @@ public final class WelshPowell {
          * @return the number of vertices
          */
         int getNumVertices() {
+			log.debug(">>> Entering getNumVertices()");
+			log.debug("<<< Exiting getNumVertices()");
             return adjacencyLists.length;
         }
     }
@@ -108,13 +126,17 @@ public final class WelshPowell {
      * @throws IllegalArgumentException if the edge array is invalid or vertices are out of bounds
      */
     public static Graph makeGraph(int numberOfVertices, int[][] listOfEdges) {
+		log.debug(">>> Entering makeGraph(numberOfVertices={},listOfEdges={})", numberOfVertices, listOfEdges);
         Graph graph = new Graph(numberOfVertices);
         for (int[] edge : listOfEdges) {
+			log.debug("makeGraph(numberOfVertices={},listOfEdges={}): graph → {}", numberOfVertices, listOfEdges, graph);
             if (edge.length != 2) {
+				log.warn("Throwing IllegalArgumentException from makeGraph(numberOfVertices={},listOfEdges={})", numberOfVertices, listOfEdges);
                 throw new IllegalArgumentException("Edge array must have exactly two elements");
             }
             graph.addEdge(edge[0], edge[1]);
         }
+		log.debug("<<< Exiting makeGraph(numberOfVertices={},listOfEdges={})", numberOfVertices, listOfEdges);
         return graph;
     }
 
@@ -125,12 +147,14 @@ public final class WelshPowell {
      * @return an array of integers where each index represents a vertex and the value represents the color assigned
      */
     public static int[] findColoring(Graph graph) {
+		log.debug(">>> Entering findColoring(graph={})", graph);
         int[] colors = initializeColors(graph.getNumVertices());
         Integer[] sortedVertices = getSortedNodes(graph);
         for (int vertex : sortedVertices) {
             if (isBlank(colors[vertex])) {
                 boolean[] usedColors = computeUsedColors(graph, vertex, colors);
                 final var newColor = firstUnusedColor(usedColors);
+				log.debug("findColoring(graph={}): newColor → {}", graph, newColor);
                 colors[vertex] = newColor;
                 Arrays.stream(sortedVertices).forEach(otherVertex -> {
                     if (isBlank(colors[otherVertex]) && !isAdjacentToColored(graph, otherVertex, colors)) {
@@ -139,6 +163,7 @@ public final class WelshPowell {
                 });
             }
         }
+		log.debug("<<< Exiting findColoring(graph={})", graph);
         return colors;
     }
 
@@ -149,6 +174,8 @@ public final class WelshPowell {
      * @return {@code true} if the color is unassigned, {@code false} otherwise
      */
     private static boolean isBlank(int color) {
+		log.debug(">>> Entering isBlank(color={})", color);
+		log.debug("<<< Exiting isBlank(color={})", color);
         return color == BLANK_COLOR;
     }
 
@@ -161,6 +188,8 @@ public final class WelshPowell {
      * @return {@code true} if the vertex has adjacent colored vertices, {@code false} otherwise
      */
     private static boolean isAdjacentToColored(Graph graph, int vertex, int[] colors) {
+		log.debug(">>> Entering isAdjacentToColored(graph={},vertex={},colors={})", graph, vertex, colors);
+		log.debug("<<< Exiting isAdjacentToColored(graph={},vertex={},colors={})", graph, vertex, colors);
         return graph.getAdjacencyList(vertex).stream().anyMatch(otherVertex -> !isBlank(colors[otherVertex]));
     }
 
@@ -171,8 +200,10 @@ public final class WelshPowell {
      * @return an array of integers representing the colors assigned to the vertices
      */
     private static int[] initializeColors(int numberOfVertices) {
+		log.debug(">>> Entering initializeColors(numberOfVertices={})", numberOfVertices);
         int[] colors = new int[numberOfVertices];
         Arrays.fill(colors, BLANK_COLOR);
+		log.debug("<<< Exiting initializeColors(numberOfVertices={})", numberOfVertices);
         return colors;
     }
 
@@ -183,6 +214,8 @@ public final class WelshPowell {
      * @return an array of integers representing the vertices sorted by degree
      */
     private static Integer[] getSortedNodes(final Graph graph) {
+		log.debug(">>> Entering getSortedNodes(graph={})", graph);
+		log.debug("<<< Exiting getSortedNodes(graph={})", graph);
         return IntStream.range(0, graph.getNumVertices()).boxed().sorted(Comparator.comparingInt(v -> - graph.getAdjacencyList(v).size())).toArray(Integer[] ::new);
     }
 
@@ -195,8 +228,10 @@ public final class WelshPowell {
      * @return an array of booleans representing the colors used by the adjacent vertices
      */
     private static boolean[] computeUsedColors(final Graph graph, final int vertex, final int[] colors) {
+		log.debug(">>> Entering computeUsedColors(graph={},vertex={},colors={})", graph, vertex, colors);
         boolean[] usedColors = new boolean[graph.getNumVertices()];
         graph.getAdjacencyList(vertex).stream().map(neighbor -> colors[neighbor]).filter(color -> !isBlank(color)).forEach(color -> usedColors[color] = true);
+		log.debug("<<< Exiting computeUsedColors(graph={},vertex={},colors={})", graph, vertex, colors);
         return usedColors;
     }
 
@@ -207,6 +242,8 @@ public final class WelshPowell {
      * @return the first unused color
      */
     private static int firstUnusedColor(boolean[] usedColors) {
+		log.debug(">>> Entering firstUnusedColor(usedColors={})", usedColors);
+		log.debug("<<< Exiting firstUnusedColor(usedColors={})", usedColors);
         return IntStream.range(0, usedColors.length).filter(color -> !usedColors[color]).findFirst().getAsInt();
     }
 }

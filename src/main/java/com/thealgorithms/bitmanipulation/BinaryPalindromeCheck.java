@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class contains a method to check if the binary representation of a number is a palindrome.
@@ -17,7 +19,9 @@ package com.thealgorithms.bitmanipulation;
  * @see com.thealgorithms.maths.PalindromeNumber
  */
 public final class BinaryPalindromeCheck {
+	private static final Logger log = LoggerFactory.getLogger(BinaryPalindromeCheck.class);
     private BinaryPalindromeCheck() {
+	log.debug(">>> Entering BinaryPalindromeCheck()");
     }
 
     /**
@@ -27,7 +31,10 @@ public final class BinaryPalindromeCheck {
      * @return True if the binary representation is a palindrome, otherwise false.
      */
     public static boolean isBinaryPalindrome(int x) {
+		log.debug(">>> Entering isBinaryPalindrome(x={})", x);
         int reversed = reverseBits(x);
+		log.debug("isBinaryPalindrome(x={}): reversed → {}", x, reversed);
+		log.debug("<<< Exiting isBinaryPalindrome(x={})", x);
         return x == reversed;
     }
 
@@ -38,12 +45,15 @@ public final class BinaryPalindromeCheck {
      * @return The number with reversed bits.
      */
     private static int reverseBits(int x) {
+		log.debug(">>> Entering reverseBits(x={})", x);
         int result = 0;
         while (x > 0) {
+			log.debug("reverseBits(x={}): result → {}", x, result);
             result <<= 1;
             result |= (x & 1);
             x >>= 1;
         }
+		log.debug("<<< Exiting reverseBits(x={})", x);
         return result;
     }
 }

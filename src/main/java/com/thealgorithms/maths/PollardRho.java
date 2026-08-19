@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * Java program for pollard rho algorithm
@@ -11,6 +13,7 @@ package com.thealgorithms.maths;
  * but nowadays it is more common to use g(x) = ((x ^ 2) + 1 ) mod n.
  * The output is either a non-trivial factor of n, or failure.
  * It performs the following steps:
+private static final Logger log = LoggerFactory.getLogger(PollardRho.class);
  *     x ← 2
  *     y ← 2
  *     d ← 1
@@ -37,6 +40,7 @@ package com.thealgorithms.maths;
  * */
 public final class PollardRho {
     private PollardRho() {
+	log.debug(">>> Entering PollardRho()");
     }
 
     /**
@@ -48,6 +52,8 @@ public final class PollardRho {
      * @return Integer (((base * base) - 1) % modulus)
      */
     static int g(int base, int modulus) {
+		log.debug(">>> Entering g(base={},modulus={})", base, modulus);
+		log.debug("<<< Exiting g(base={},modulus={})", base, modulus);
         return ((base * base) - 1) % modulus;
     }
 
@@ -59,9 +65,13 @@ public final class PollardRho {
      * @throws RuntimeException object if GCD of given number cannot be found
      */
     static int pollardRho(int number) {
+		log.debug(">>> Entering pollardRho(number={})", number);
         int x = 2;
         int y = 2;
+		log.debug("pollardRho(number={}): y → {}", number, y);
         int d = 1;
+		log.debug("pollardRho(number={}): d → {}", number, d);
+		log.debug("pollardRho(number={}): x → {}", number, x);
         while (d == 1) {
             // tortoise move
             x = g(x, number);
@@ -73,6 +83,8 @@ public final class PollardRho {
             d = GCD.gcd(Math.abs(x - y), number);
         }
         if (d == number) {
+			log.warn("Throwing RuntimeException from pollardRho(number={})", number);
+		log.debug("<<< Exiting pollardRho(number={})", number);
             throw new RuntimeException("GCD cannot be found.");
         }
         return d;

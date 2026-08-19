@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to compute the Two's Complement of a given binary number.
@@ -9,6 +11,7 @@ package com.thealgorithms.bitmanipulation;
  * correct for all binary inputs, including edge cases like all zeroes and all ones.
  *
  * <p>For more information on Two's Complement:
+private static final Logger log = LoggerFactory.getLogger(TwosComplement.class);
  * @see <a href="https://en.wikipedia.org/wiki/Two%27s_complement">Wikipedia - Two's Complement</a>
  *
  * <p>Algorithm originally suggested by Jon von Neumann.
@@ -17,6 +20,7 @@ package com.thealgorithms.bitmanipulation;
  */
 public final class TwosComplement {
     private TwosComplement() {
+	log.debug(">>> Entering TwosComplement()");
     }
 
     /**
@@ -32,21 +36,26 @@ public final class TwosComplement {
      * @throws IllegalArgumentException If the input contains non-binary characters.
      */
     public static String twosComplement(String binary) {
+		log.debug(">>> Entering twosComplement(binary={})", binary);
         if (!binary.matches("[01]+")) {
+			log.warn("Throwing IllegalArgumentException from twosComplement(binary={})", binary);
             throw new IllegalArgumentException("Input must contain only '0' and '1'.");
         }
 
         StringBuilder onesComplement = new StringBuilder();
+		log.debug("twosComplement(binary={}): onesComplement → {}", binary, onesComplement);
         for (char bit : binary.toCharArray()) {
             onesComplement.append(bit == '0' ? '1' : '0');
         }
 
         StringBuilder twosComplement = new StringBuilder(onesComplement);
         boolean carry = true;
+		log.debug("twosComplement(binary={}): carry → {}", binary, carry);
 
         for (int i = onesComplement.length() - 1; i >= 0 && carry; i--) {
             if (onesComplement.charAt(i) == '1') {
                 twosComplement.setCharAt(i, '0');
+				log.debug("twosComplement(binary={}): twosComplement → {}", binary, twosComplement);
             } else {
                 twosComplement.setCharAt(i, '1');
                 carry = false;
@@ -57,6 +66,7 @@ public final class TwosComplement {
             twosComplement.insert(0, '1');
         }
 
+		log.debug("<<< Exiting twosComplement(binary={})", binary);
         return twosComplement.toString();
     }
 }

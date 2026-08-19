@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Point is a simple class that represents a point in 2D space.
@@ -10,12 +12,16 @@ import java.util.List;
  * @author <a href="https://github.com/sailok">Sailok Chinta</a>
  */
 class Point {
+	private static final Logger log = LoggerFactory.getLogger(QuadTree.class);
     public double x;
     public double y;
 
     Point(double x, double y) {
+		log.debug(">>> Entering Point(x={},y={})", x, y);
         this.x = x;
+		log.debug("Point(x={},y={}): this.x → {}", x, y, this.x);
         this.y = y;
+		log.debug("<<< Exiting Point(x={},y={})", x, y);
     }
 }
 
@@ -30,8 +36,11 @@ class BoundingBox {
     public double halfWidth;
 
     BoundingBox(Point center, double halfWidth) {
+		log.debug(">>> Entering BoundingBox(center={},halfWidth={})", center, halfWidth);
         this.center = center;
+		log.debug("BoundingBox(center={},halfWidth={}): this.center → {}", center, halfWidth, this.center);
         this.halfWidth = halfWidth;
+		log.debug("<<< Exiting BoundingBox(center={},halfWidth={})", center, halfWidth);
     }
 
     /**
@@ -41,6 +50,8 @@ class BoundingBox {
      * @return true if the point is inside the bounding box, false otherwise
      */
     public boolean containsPoint(Point point) {
+		log.debug(">>> Entering containsPoint(point={})", point);
+		log.debug("<<< Exiting containsPoint(point={})", point);
         return point.x >= center.x - halfWidth && point.x <= center.x + halfWidth && point.y >= center.y - halfWidth && point.y <= center.y + halfWidth;
     }
 
@@ -51,6 +62,8 @@ class BoundingBox {
      * @return true if the bounding box intersects with the other bounding box, false otherwise
      */
     public boolean intersectsBoundingBox(BoundingBox otherBoundingBox) {
+		log.debug(">>> Entering intersectsBoundingBox(otherBoundingBox={})", otherBoundingBox);
+		log.debug("<<< Exiting intersectsBoundingBox(otherBoundingBox={})", otherBoundingBox);
         return otherBoundingBox.center.x - otherBoundingBox.halfWidth <= center.x + halfWidth && otherBoundingBox.center.x + otherBoundingBox.halfWidth >= center.x - halfWidth && otherBoundingBox.center.y - otherBoundingBox.halfWidth <= center.y + halfWidth
             && otherBoundingBox.center.y + otherBoundingBox.halfWidth >= center.y - halfWidth;
     }
@@ -77,15 +90,21 @@ public class QuadTree {
     private QuadTree southEast;
 
     public QuadTree(BoundingBox boundary, int capacity) {
+		log.debug(">>> Entering QuadTree(boundary={},capacity={})", boundary, capacity);
         this.boundary = boundary;
+		log.debug("QuadTree(boundary={},capacity={}): this.boundary → {}", boundary, capacity, this.boundary);
         this.capacity = capacity;
 
         this.pointList = new ArrayList<>();
+		log.debug("QuadTree(boundary={},capacity={}): this.capacity → {}", boundary, capacity, this.capacity);
+		log.debug("QuadTree(boundary={},capacity={}): pointList → {}", boundary, capacity, pointList);
         this.divided = false;
         this.northWest = null;
         this.northEast = null;
+		log.debug("QuadTree(boundary={},capacity={}): this.divided → {}", boundary, capacity, this.divided);
         this.southWest = null;
         this.southEast = null;
+		log.debug("<<< Exiting QuadTree(boundary={},capacity={})", boundary, capacity);
     }
 
     /**
@@ -95,6 +114,7 @@ public class QuadTree {
      * @return true if the point is successfully inserted, false otherwise
      */
     public boolean insert(Point point) {
+		log.debug(">>> Entering insert(point={})", point);
         if (point == null) {
             return false;
         }
@@ -129,6 +149,7 @@ public class QuadTree {
         }
 
         if (southEast.insert(point)) {
+		log.debug("<<< Exiting insert(point={})", point);
             return true;
         }
 
@@ -139,13 +160,19 @@ public class QuadTree {
      * Create four children that fully divide this quad into four quads of equal area
      */
     private void subDivide() {
+		log.debug(">>> Entering subDivide()");
+		log.debug("subDivide(): northEast → {}", northEast);
+		log.debug("subDivide(): northWest → {}", northWest);
         double quadrantHalfWidth = boundary.halfWidth / 2;
 
         northWest = new QuadTree(new BoundingBox(new Point(boundary.center.x - quadrantHalfWidth, boundary.center.y + quadrantHalfWidth), quadrantHalfWidth), this.capacity);
         northEast = new QuadTree(new BoundingBox(new Point(boundary.center.x + quadrantHalfWidth, boundary.center.y + quadrantHalfWidth), quadrantHalfWidth), this.capacity);
         southWest = new QuadTree(new BoundingBox(new Point(boundary.center.x - quadrantHalfWidth, boundary.center.y - quadrantHalfWidth), quadrantHalfWidth), this.capacity);
+		log.debug("subDivide(): southWest → {}", southWest);
         southEast = new QuadTree(new BoundingBox(new Point(boundary.center.x + quadrantHalfWidth, boundary.center.y - quadrantHalfWidth), quadrantHalfWidth), this.capacity);
+		log.debug("subDivide(): southEast → {}", southEast);
         divided = true;
+		log.debug("<<< Exiting subDivide()");
     }
 
     /**
@@ -155,8 +182,10 @@ public class QuadTree {
      * @return List of points that intersect with the other bounding box
      */
     public List<Point> query(BoundingBox otherBoundingBox) {
+		log.debug(">>> Entering query(otherBoundingBox={})", otherBoundingBox);
         List<Point> points = new ArrayList<>();
 
+		log.debug("query(otherBoundingBox={}): points → {}", otherBoundingBox, points);
         if (!boundary.intersectsBoundingBox(otherBoundingBox)) {
             return points;
         }
@@ -171,6 +200,7 @@ public class QuadTree {
             points.addAll(southEast.query(otherBoundingBox));
         }
 
+		log.debug("<<< Exiting query(otherBoundingBox={})", otherBoundingBox);
         return points;
     }
 }

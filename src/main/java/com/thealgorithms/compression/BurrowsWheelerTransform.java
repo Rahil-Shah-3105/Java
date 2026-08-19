@@ -3,6 +3,8 @@ package com.thealgorithms.compression;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Burrows-Wheeler Transform (BWT) and its inverse.
@@ -14,6 +16,7 @@ import java.util.Map;
  * </p>
  *
  * <p>The transform works by:
+private static final Logger log = LoggerFactory.getLogger(BurrowsWheelerTransform.class);
  * <ol>
  *   <li>Generating all rotations of the input string</li>
  *   <li>Sorting these rotations lexicographically</li>
@@ -52,6 +55,7 @@ import java.util.Map;
 public final class BurrowsWheelerTransform {
 
     private BurrowsWheelerTransform() {
+	log.debug(">>> Entering BurrowsWheelerTransform()");
     }
 
     /**
@@ -76,12 +80,16 @@ public final class BurrowsWheelerTransform {
          * @param originalIndex the index of the original string in sorted rotations
          */
         public BWTResult(String transformed, int originalIndex) {
+			log.debug(">>> Entering BWTResult(transformed={},originalIndex={})", transformed, originalIndex);
             this.transformed = transformed;
+			log.debug("BWTResult(transformed={},originalIndex={}): this.transformed → {}", transformed, originalIndex, this.transformed);
             this.originalIndex = originalIndex;
+			log.debug("<<< Exiting BWTResult(transformed={},originalIndex={})", transformed, originalIndex);
         }
 
         @Override
         public boolean equals(Object obj) {
+			log.debug(">>> Entering equals(obj={})", obj);
             if (this == obj) {
                 return true;
             }
@@ -89,16 +97,22 @@ public final class BurrowsWheelerTransform {
                 return false;
             }
             BWTResult bwtResult = (BWTResult) obj;
+			log.debug("equals(obj={}): bwtResult → {}", obj, bwtResult);
+			log.debug("<<< Exiting equals(obj={})", obj);
             return originalIndex == bwtResult.originalIndex && transformed.equals(bwtResult.transformed);
         }
 
         @Override
         public int hashCode() {
+			log.debug(">>> Entering hashCode()");
+			log.debug("<<< Exiting hashCode()");
             return 31 * transformed.hashCode() + originalIndex;
         }
 
         @Override
         public String toString() {
+			log.debug(">>> Entering toString()");
+			log.debug("<<< Exiting toString()");
             return "BWTResult[transformed=" + transformed + ", originalIndex=" + originalIndex + "]";
         }
     }
@@ -122,11 +136,13 @@ public final class BurrowsWheelerTransform {
      * @throws NullPointerException if {@code text} is {@code null}
      */
     public static BWTResult transform(String text) {
+		log.debug(">>> Entering transform(text={})", text);
         if (text == null || text.isEmpty()) {
             return new BWTResult("", -1);
         }
 
         int n = text.length();
+		log.debug("transform(text={}): n → {}", text, n);
 
         // Generate all rotations of the input string
         String[] rotations = new String[n];
@@ -137,11 +153,14 @@ public final class BurrowsWheelerTransform {
         // Sort rotations lexicographically
         Arrays.sort(rotations);
         int originalIndex = Arrays.binarySearch(rotations, text);
+		log.debug("transform(text={}): originalIndex → {}", text, originalIndex);
         StringBuilder lastColumn = new StringBuilder(n);
+		log.debug("transform(text={}): lastColumn → {}", text, lastColumn);
         for (int i = 0; i < n; i++) {
             lastColumn.append(rotations[i].charAt(n - 1));
         }
 
+		log.debug("<<< Exiting transform(text={})", text);
         return new BWTResult(lastColumn.toString(), originalIndex);
     }
 
@@ -169,12 +188,15 @@ public final class BurrowsWheelerTransform {
      * @throws IllegalArgumentException if {@code originalIndex} is out of valid range (except -1)
      */
     public static String inverseTransform(String bwtString, int originalIndex) {
+		log.debug(">>> Entering inverseTransform(bwtString={},originalIndex={})", bwtString, originalIndex);
         if (bwtString == null || bwtString.isEmpty() || originalIndex == -1) {
             return "";
         }
 
         int n = bwtString.length();
+		log.debug("inverseTransform(bwtString={},originalIndex={}): n → {}", bwtString, originalIndex, n);
         if (originalIndex < 0 || originalIndex >= n) {
+			log.warn("Throwing IllegalArgumentException from inverseTransform(bwtString={},originalIndex={})", bwtString, originalIndex);
             throw new IllegalArgumentException("Original index must be between 0 and " + (n - 1) + ", got: " + originalIndex);
         }
 
@@ -188,9 +210,11 @@ public final class BurrowsWheelerTransform {
 
         // Track the count of each character seen so far in the last column
         Map<Character, Integer> countMap = new HashMap<>();
+		log.debug("inverseTransform(bwtString={},originalIndex={}): countMap → {}", bwtString, originalIndex, countMap);
 
         // Store the first occurrence index of each character in the first column
         Map<Character, Integer> firstOccurrence = new HashMap<>();
+		log.debug("inverseTransform(bwtString={},originalIndex={}): firstOccurrence → {}", bwtString, originalIndex, firstOccurrence);
 
         for (int i = 0; i < n; i++) {
             if (!firstOccurrence.containsKey(firstColumn[i])) {
@@ -202,19 +226,24 @@ public final class BurrowsWheelerTransform {
         for (int i = 0; i < n; i++) {
             char c = lastColumn[i];
             int count = countMap.getOrDefault(c, 0);
+			log.debug("inverseTransform(bwtString={},originalIndex={}): count → {}", bwtString, originalIndex, count);
             int firstIndex = firstOccurrence.get(c);
+			log.debug("inverseTransform(bwtString={},originalIndex={}): firstIndex → {}", bwtString, originalIndex, firstIndex);
             next[firstIndex + count] = i;
             countMap.put(c, count + 1);
         }
 
         // Reconstruct the original string by following the LF-mapping
         StringBuilder originalString = new StringBuilder(n);
+		log.debug("inverseTransform(bwtString={},originalIndex={}): originalString → {}", bwtString, originalIndex, originalString);
         int currentRow = originalIndex;
+		log.debug("inverseTransform(bwtString={},originalIndex={}): currentRow → {}", bwtString, originalIndex, currentRow);
         for (int i = 0; i < n; i++) {
             originalString.append(firstColumn[currentRow]);
             currentRow = next[currentRow];
         }
 
+		log.debug("<<< Exiting inverseTransform(bwtString={},originalIndex={})", bwtString, originalIndex);
         return originalString.toString();
     }
 }

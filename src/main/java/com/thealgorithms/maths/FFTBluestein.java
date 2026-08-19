@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for calculating the Fast Fourier Transform (FFT) of a discrete signal
@@ -11,7 +13,9 @@ import java.util.List;
  * @version 1.0
  */
 public final class FFTBluestein {
+	private static final Logger log = LoggerFactory.getLogger(FFTBluestein.class);
     private FFTBluestein() {
+	log.debug(">>> Entering FFTBluestein()");
     }
 
     /**
@@ -27,11 +31,15 @@ public final class FFTBluestein {
      * @param inverse True if you want to find the inverse FFT.
      */
     public static void fftBluestein(List<FFT.Complex> x, boolean inverse) {
+		log.debug(">>> Entering fftBluestein(x={},inverse={})", x, inverse);
         int n = x.size();
         int bnSize = 2 * n - 1;
+		log.debug("fftBluestein(x={},inverse={}): n → {}", x, inverse, n);
         int direction = inverse ? -1 : 1;
         ArrayList<FFT.Complex> an = new ArrayList<>();
+		log.debug("fftBluestein(x={},inverse={}): an → {}", x, inverse, an);
         ArrayList<FFT.Complex> bn = new ArrayList<>();
+		log.debug("fftBluestein(x={},inverse={}): bn → {}", x, inverse, bn);
 
         /* Initialization of the b(n) sequence (see Wikipedia's article above for the symbols
          * used)*/
@@ -52,11 +60,13 @@ public final class FFTBluestein {
         }
 
         ArrayList<FFT.Complex> convolution = ConvolutionFFT.convolutionFFT(an, bn);
+		log.debug("fftBluestein(x={},inverse={}): convolution → {}", x, inverse, convolution);
 
         /* The final multiplication of the convolution with the b*(k) factor  */
         for (int i = 0; i < n; i++) {
             double angle = -1 * i * i * Math.PI / n * direction;
             FFT.Complex bk = new FFT.Complex(Math.cos(angle), Math.sin(angle));
+			log.debug("fftBluestein(x={},inverse={}): bk → {}", x, inverse, bk);
             x.set(i, bk.multiply(convolution.get(i + n - 1)));
         }
 
@@ -64,8 +74,10 @@ public final class FFTBluestein {
         if (inverse) {
             for (int i = 0; i < n; i++) {
                 FFT.Complex z = x.get(i);
+				log.debug("fftBluestein(x={},inverse={}): z → {}", x, inverse, z);
                 x.set(i, z.divide(n));
             }
         }
+		log.debug("<<< Exiting fftBluestein(x={},inverse={})", x, inverse);
     }
 }

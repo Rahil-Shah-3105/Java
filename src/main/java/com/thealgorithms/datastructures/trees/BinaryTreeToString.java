@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.trees;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Leetcode 606: Construct String from Binary Tree:
@@ -45,6 +47,7 @@ package com.thealgorithms.datastructures.trees;
  * @see BinaryTree
  */
 public class BinaryTreeToString {
+private static final Logger log = LoggerFactory.getLogger(BinaryTreeToString.class);
 
     /** String builder used to accumulate the string representation. */
     private StringBuilder sb;
@@ -57,14 +60,17 @@ public class BinaryTreeToString {
      *         the tree is null
      */
     public String tree2str(BinaryTree.Node root) {
+		log.debug(">>> Entering tree2str(root={})", root);
         if (root == null) {
             return "";
         }
 
         sb = new StringBuilder();
+		log.debug("tree2str(root={}): sb → {}", root, sb);
         dfs(root);
 
         // Remove the leading and trailing parentheses added by the root call
+		log.debug("<<< Exiting tree2str(root={})", root);
         return sb.substring(1, sb.length() - 1);
     }
 
@@ -76,6 +82,7 @@ public class BinaryTreeToString {
      * @param node the current node being processed
      */
     private void dfs(BinaryTree.Node node) {
+		log.debug(">>> Entering dfs(node={})", node);
         if (node == null) {
             return;
         }
@@ -96,5 +103,6 @@ public class BinaryTreeToString {
         }
 
         sb.append(")");
+		log.debug("<<< Exiting dfs(node={})", node);
     }
 }

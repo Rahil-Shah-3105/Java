@@ -1,12 +1,15 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Searches for a key in a sorted array that has been rotated at an unknown pivot.
  *
  * <p>
  * Example:
+private static final Logger log = LoggerFactory.getLogger(RotatedBinarySearch.class);
  * {@code [8, 9, 10, 1, 2, 3, 4, 5, 6, 7]}
  *
  * <p>
@@ -21,12 +24,17 @@ public final class RotatedBinarySearch implements SearchAlgorithm {
 
     @Override
     public <T extends Comparable<T>> int find(T[] array, T key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
         int left = 0;
         int right = array.length - 1;
+		log.debug("find(array={},key={}): right → {}", array, key, right);
+		log.debug("find(array={},key={}): left → {}", array, key, left);
 
         while (left <= right) {
             int middle = (left + right) >>> 1;
+			log.debug("find(array={},key={}): middle → {}", array, key, middle);
             int cmp = key.compareTo(array[middle]);
+			log.debug("find(array={},key={}): cmp → {}", array, key, cmp);
             if (cmp == 0) {
                 return middle;
             }
@@ -55,6 +63,7 @@ public final class RotatedBinarySearch implements SearchAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting find(array={},key={})", array, key);
         return -1;
     }
 }

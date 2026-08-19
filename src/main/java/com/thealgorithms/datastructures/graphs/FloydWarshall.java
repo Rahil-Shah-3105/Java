@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.graphs;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code FloydWarshall} class provides an implementation of the Floyd-Warshall algorithm
@@ -15,6 +17,7 @@ package com.thealgorithms.datastructures.graphs;
  * Reference: <a href="https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm">Floyd-Warshall Algorithm</a>
  */
 public class FloydWarshall {
+private static final Logger log = LoggerFactory.getLogger(FloydWarshall.class);
 
     private int[][] distanceMatrix;
     private int numberofvertices;
@@ -27,9 +30,13 @@ public class FloydWarshall {
      * @param numberofvertices The number of vertices in the graph.
      */
     public FloydWarshall(int numberofvertices) {
+		log.debug(">>> Entering FloydWarshall(numberofvertices={})", numberofvertices);
+		log.debug("FloydWarshall(numberofvertices={}): numberofvertices → {}", numberofvertices, numberofvertices);
         distanceMatrix = new int[numberofvertices + 1][numberofvertices + 1];
         // The matrix is initialized with 0's by default
+		log.debug("FloydWarshall(numberofvertices={}): distanceMatrix → {}", numberofvertices, distanceMatrix);
         this.numberofvertices = numberofvertices;
+		log.debug("<<< Exiting FloydWarshall(numberofvertices={})", numberofvertices);
     }
 
     /**
@@ -40,6 +47,7 @@ public class FloydWarshall {
      *                        A value of 0 means no direct edge between the vertices, except for diagonal elements which are 0 (distance to self).
      */
     public void floydwarshall(int[][] adjacencyMatrix) {
+		log.debug(">>> Entering floydwarshall(adjacencyMatrix={})", adjacencyMatrix);
         // Initialize the distance matrix with the adjacency matrix.
         for (int source = 1; source <= numberofvertices; source++) {
             System.arraycopy(adjacencyMatrix[source], 1, distanceMatrix[source], 1, numberofvertices);
@@ -56,6 +64,7 @@ public class FloydWarshall {
         }
 
         printDistanceMatrix();
+		log.debug("<<< Exiting floydwarshall(adjacencyMatrix={})", adjacencyMatrix);
     }
 
     /**
@@ -63,6 +72,7 @@ public class FloydWarshall {
      * The rows and columns correspond to the source and destination vertices.
      */
     private void printDistanceMatrix() {
+		log.debug(">>> Entering printDistanceMatrix()");
         // Print header for vertices
         for (int source = 1; source <= numberofvertices; source++) {
             System.out.print("\t" + source);
@@ -77,9 +87,12 @@ public class FloydWarshall {
             }
             System.out.println();
         }
+		log.debug("<<< Exiting printDistanceMatrix()");
     }
 
     public Object[] getDistanceMatrix() {
+		log.debug(">>> Entering getDistanceMatrix()");
+		log.debug("<<< Exiting getDistanceMatrix()");
         return distanceMatrix;
     }
 }

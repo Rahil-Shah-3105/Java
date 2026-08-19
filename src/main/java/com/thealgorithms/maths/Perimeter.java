@@ -1,8 +1,12 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Perimeter of different 2D geometrical shapes
 public final class Perimeter {
+	private static final Logger log = LoggerFactory.getLogger(Perimeter.class);
     private Perimeter() {
+	log.debug(">>> Entering Perimeter()");
     }
 
     /**
@@ -15,6 +19,8 @@ public final class Perimeter {
      * @return Perimeter of given polygon
      */
     public static float perimeterRegularPolygon(int n, float side) {
+		log.debug(">>> Entering perimeterRegularPolygon(n={},side={})", n, side);
+		log.debug("<<< Exiting perimeterRegularPolygon(n={},side={})", n, side);
         return n * side;
     }
 
@@ -30,10 +36,12 @@ public final class Perimeter {
      * @return Perimeter of given irregular polygon.
      */
     public static float perimeterIrregularPolygon(float side1, float side2, float side3, float... sides) {
+		log.debug(">>> Entering perimeterIrregularPolygon(side1={},side2={},side3={},sides={})", side1, side2, side3, sides);
         float perimeter = side1 + side2 + side3;
         for (float side : sides) {
             perimeter += side;
         }
+		log.debug("<<< Exiting perimeterIrregularPolygon(side1={},side2={},side3={},sides={})", side1, side2, side3, sides);
         return perimeter;
     }
 
@@ -45,6 +53,8 @@ public final class Perimeter {
      * @return Perimeter of given rectangle
      */
     public static float perimeterRectangle(float length, float breadth) {
+		log.debug(">>> Entering perimeterRectangle(length={},breadth={})", length, breadth);
+		log.debug("<<< Exiting perimeterRectangle(length={},breadth={})", length, breadth);
         return 2 * (length + breadth);
     }
 
@@ -55,6 +65,8 @@ public final class Perimeter {
      * @return circumference of given circle.
      */
     public static double perimeterCircle(float r) {
+		log.debug(">>> Entering perimeterCircle(r={})", r);
+		log.debug("<<< Exiting perimeterCircle(r={})", r);
         return 2 * Math.PI * r;
     }
 }

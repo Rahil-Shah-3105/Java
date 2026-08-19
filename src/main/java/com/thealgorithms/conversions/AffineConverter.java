@@ -1,7 +1,10 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to perform affine transformations of the form:
+private static final Logger log = LoggerFactory.getLogger(AffineConverter.class);
  * y = slope * x + intercept.
  *
  * This class supports inversion and composition of affine transformations.
@@ -19,11 +22,15 @@ public final class AffineConverter {
      * @throws IllegalArgumentException if either parameter is NaN.
      */
     public AffineConverter(final double inSlope, final double inIntercept) {
+		log.debug(">>> Entering AffineConverter(inSlope={},inIntercept={})", inSlope, inIntercept);
         if (Double.isNaN(inSlope) || Double.isNaN(inIntercept)) {
+			log.warn("Throwing IllegalArgumentException from AffineConverter(inSlope={},inIntercept={})", inSlope, inIntercept);
             throw new IllegalArgumentException("Slope and intercept must be valid numbers.");
         }
         slope = inSlope;
+		log.debug("AffineConverter(inSlope={},inIntercept={}): slope → {}", inSlope, inIntercept, slope);
         intercept = inIntercept;
+		log.debug("<<< Exiting AffineConverter(inSlope={},inIntercept={})", inSlope, inIntercept);
     }
 
     /**
@@ -34,6 +41,8 @@ public final class AffineConverter {
      * @return The transformed value.
      */
     public double convert(final double inValue) {
+		log.debug(">>> Entering convert(inValue={})", inValue);
+		log.debug("<<< Exiting convert(inValue={})", inValue);
         return slope * inValue + intercept;
     }
 
@@ -45,7 +54,9 @@ public final class AffineConverter {
      * @throws AssertionError if the slope is zero, as the inverse would be undefined.
      */
     public AffineConverter invert() {
+		log.debug(">>> Entering invert()");
         assert slope != 0.0 : "Slope cannot be zero for inversion.";
+		log.debug("<<< Exiting invert()");
         return new AffineConverter(1.0 / slope, -intercept / slope);
     }
 
@@ -57,8 +68,10 @@ public final class AffineConverter {
      * @return A new AffineConverter representing the composition of the two transformations.
      */
     public AffineConverter compose(final AffineConverter other) {
+		log.debug(">>> Entering compose(other={})", other);
         double newSlope = slope * other.slope;
         double newIntercept = slope * other.intercept + intercept;
+		log.debug("<<< Exiting compose(other={})", other);
         return new AffineConverter(newSlope, newIntercept);
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * CocktailShakerSort class implements the Cocktail Shaker Sort algorithm,
@@ -10,6 +12,7 @@ package com.thealgorithms.sorts;
  * @author Podshivalov Nikita (https://github.com/nikitap492)
  */
 class CocktailShakerSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(CocktailShakerSort.class);
 
     /**
      * Sorts the given array using the Cocktail Shaker Sort algorithm.
@@ -20,18 +23,22 @@ class CocktailShakerSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(final T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         if (array.length == 0) {
             return array;
         }
 
         int left = 0;
+		log.debug("sort(array={}): left → {}", array, left);
         int right = array.length - 1;
+		log.debug("sort(array={}): right → {}", array, right);
 
         while (left < right) {
             right = performForwardPass(array, left, right);
             left = performBackwardPass(array, left, right);
         }
 
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
@@ -45,8 +52,10 @@ class CocktailShakerSort implements SortAlgorithm {
      * @return The index of the last swapped element during this pass
      */
     private <T extends Comparable<T>> int performForwardPass(final T[] array, final int left, final int right) {
+		log.debug(">>> Entering performForwardPass(array={},left={},right={})", array, left, right);
         int lastSwappedIndex = left;
 
+		log.debug("performForwardPass(array={},left={},right={}): lastSwappedIndex → {}", array, left, right, lastSwappedIndex);
         for (int i = left; i < right; i++) {
             if (SortUtils.less(array[i + 1], array[i])) {
                 SortUtils.swap(array, i, i + 1);
@@ -54,6 +63,7 @@ class CocktailShakerSort implements SortAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting performForwardPass(array={},left={},right={})", array, left, right);
         return lastSwappedIndex;
     }
 
@@ -67,8 +77,10 @@ class CocktailShakerSort implements SortAlgorithm {
      * @return The index of the last swapped element during this pass
      */
     private <T extends Comparable<T>> int performBackwardPass(final T[] array, final int left, final int right) {
+		log.debug(">>> Entering performBackwardPass(array={},left={},right={})", array, left, right);
         int lastSwappedIndex = right;
 
+		log.debug("performBackwardPass(array={},left={},right={}): lastSwappedIndex → {}", array, left, right, lastSwappedIndex);
         for (int i = right; i > left; i--) {
             if (SortUtils.less(array[i], array[i - 1])) {
                 SortUtils.swap(array, i - 1, i);
@@ -76,6 +88,7 @@ class CocktailShakerSort implements SortAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting performBackwardPass(array={},left={},right={})", array, left, right);
         return lastSwappedIndex;
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for converting hexadecimal numbers to binary representation.
@@ -21,6 +23,7 @@ package com.thealgorithms.conversions;
  * <p>This class assumes that the input hexadecimal string is valid.</p>
  */
 public class HexaDecimalToBinary {
+private static final Logger log = LoggerFactory.getLogger(HexaDecimalToBinary.class);
 
     /**
      * Converts a hexadecimal string to its binary string equivalent.
@@ -38,8 +41,12 @@ public class HexaDecimalToBinary {
      * @return the binary string representation, padded to 8 bits (e.g., "10100001")
      */
     public String convert(String numHex) {
+		log.debug(">>> Entering convert(numHex={})", numHex);
         int conHex = Integer.parseInt(numHex, 16);
+		log.debug("convert(numHex={}): conHex → {}", numHex, conHex);
         String binary = Integer.toBinaryString(conHex);
+		log.debug("convert(numHex={}): binary → {}", numHex, binary);
+		log.debug("<<< Exiting convert(numHex={})", numHex);
         return completeDigits(binary);
     }
 
@@ -51,12 +58,16 @@ public class HexaDecimalToBinary {
      * @return the padded binary string with a minimum length of 8
      */
     public String completeDigits(String binNum) {
+		log.debug(">>> Entering completeDigits(binNum={})", binNum);
         final int byteSize = 8;
         StringBuilder binNumBuilder = new StringBuilder(binNum);
+		log.debug("completeDigits(binNum={}): binNumBuilder → {}", binNum, binNumBuilder);
         while (binNumBuilder.length() < byteSize) {
             binNumBuilder.insert(0, "0");
         }
         binNum = binNumBuilder.toString();
+		log.debug("completeDigits(binNum={}): binNum → {}", binNum, binNum);
+		log.debug("<<< Exiting completeDigits(binNum={})", binNum);
         return binNum;
     }
 }

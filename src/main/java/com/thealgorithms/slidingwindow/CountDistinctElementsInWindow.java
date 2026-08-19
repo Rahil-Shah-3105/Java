@@ -2,6 +2,8 @@ package com.thealgorithms.slidingwindow;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Counts the number of distinct elements in every window of size k.
@@ -9,8 +11,10 @@ import java.util.Map;
  * @see <a href="https://www.geeksforgeeks.org/count-distinct-elements-in-every-window-of-size-k/">Reference</a>
  */
 public final class CountDistinctElementsInWindow {
+private static final Logger log = LoggerFactory.getLogger(CountDistinctElementsInWindow.class);
 
     private CountDistinctElementsInWindow() {
+	log.debug(">>> Entering CountDistinctElementsInWindow()");
     }
 
     /**
@@ -22,13 +26,16 @@ public final class CountDistinctElementsInWindow {
      * @return array of distinct element counts per window
      */
     public static int[] countDistinct(int[] arr, int k) {
+		log.debug(">>> Entering countDistinct(arr={},k={})", arr, k);
         if (arr == null || arr.length == 0 || k <= 0 || k > arr.length) {
+			log.warn("Throwing IllegalArgumentException from countDistinct(arr={},k={})", arr, k);
             throw new IllegalArgumentException("Invalid input");
         }
 
         int n = arr.length;
         int[] result = new int[n - k + 1];
         Map<Integer, Integer> freqMap = new HashMap<>();
+		log.debug("countDistinct(arr={},k={}): freqMap → {}", arr, k, freqMap);
 
         for (int i = 0; i < k; i++) {
             freqMap.merge(arr[i], 1, Integer::sum);
@@ -41,6 +48,7 @@ public final class CountDistinctElementsInWindow {
             int outgoing = arr[i - k];
 
             Integer count = freqMap.get(outgoing);
+			log.debug("countDistinct(arr={},k={}): count → {}", arr, k, count);
             if (count != null) {
                 if (count == 1) {
                     freqMap.remove(outgoing);
@@ -52,6 +60,7 @@ public final class CountDistinctElementsInWindow {
             result[i - k + 1] = freqMap.size();
         }
 
+		log.debug("<<< Exiting countDistinct(arr={},k={})", arr, k);
         return result;
     }
 }

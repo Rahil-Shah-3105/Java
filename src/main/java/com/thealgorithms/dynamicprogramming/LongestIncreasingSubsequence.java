@@ -1,15 +1,21 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author Afrizal Fikri (https://github.com/icalF)
  */
 public final class LongestIncreasingSubsequence {
+	private static final Logger log = LoggerFactory.getLogger(LongestIncreasingSubsequence.class);
     private LongestIncreasingSubsequence() {
+	log.debug(">>> Entering LongestIncreasingSubsequence()");
     }
 
     private static int upperBound(int[] ar, int l, int r, int key) {
+		log.debug(">>> Entering upperBound(ar={},l={},r={},key={})", ar, l, r, key);
         while (l < r - 1) {
             int m = (l + r) >>> 1;
+			log.debug("upperBound(ar={},l={},r={},key={}): m → {}", ar, l, r, key, m);
             if (ar[m] >= key) {
                 r = m;
             } else {
@@ -17,10 +23,12 @@ public final class LongestIncreasingSubsequence {
             }
         }
 
+		log.debug("<<< Exiting upperBound(ar={},l={},r={},key={})", ar, l, r, key);
         return r;
     }
 
     public static int lis(int[] array) {
+		log.debug(">>> Entering lis(array={})", array);
         int len = array.length;
         if (len == 0) {
             return 0;
@@ -49,6 +57,7 @@ public final class LongestIncreasingSubsequence {
             }
         }
 
+		log.debug("<<< Exiting lis(array={})", array);
         return length;
     }
 
@@ -57,6 +66,7 @@ public final class LongestIncreasingSubsequence {
      */
     // A function for finding the length of the LIS algorithm in O(nlogn) complexity.
     public static int findLISLen(int[] a) {
+		log.debug(">>> Entering findLISLen(a={})", a);
         final int size = a.length;
         if (size == 0) {
             return 0;
@@ -71,14 +81,18 @@ public final class LongestIncreasingSubsequence {
                 lis++;
             }
         }
+		log.debug("<<< Exiting findLISLen(a={})", a);
         return lis;
     }
 
     // O(logn)
 
     private static int binarySearchBetween(int[] t, int end, int key) {
+		log.debug(">>> Entering binarySearchBetween(t={},end={},key={})", t, end, key);
         int left = 0;
         int right = end;
+		log.debug("binarySearchBetween(t={},end={},key={}): right → {}", t, end, key, right);
+		log.debug("binarySearchBetween(t={},end={},key={}): left → {}", t, end, key, left);
         if (key < t[0]) {
             return 0;
         }
@@ -87,12 +101,14 @@ public final class LongestIncreasingSubsequence {
         }
         while (left < right - 1) {
             final int middle = (left + right) >>> 1;
+			log.debug("binarySearchBetween(t={},end={},key={}): middle → {}", t, end, key, middle);
             if (t[middle] < key) {
                 left = middle;
             } else {
                 right = middle;
             }
         }
+		log.debug("<<< Exiting binarySearchBetween(t={},end={},key={})", t, end, key);
         return right;
     }
 }

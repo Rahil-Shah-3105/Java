@@ -1,4 +1,6 @@
 package com.thealgorithms.greedyalgorithms;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The StockProfitCalculator class provides a method to calculate the maximum profit
@@ -8,7 +10,9 @@ package com.thealgorithms.greedyalgorithms;
  * @author Hardvan
  */
 public final class StockProfitCalculator {
+	private static final Logger log = LoggerFactory.getLogger(StockProfitCalculator.class);
     private StockProfitCalculator() {
+	log.debug(">>> Entering StockProfitCalculator()");
     }
 
     /**
@@ -19,16 +23,20 @@ public final class StockProfitCalculator {
      * transaction, or 0 if no profit can be made
      */
     public static int maxProfit(int[] prices) {
+		log.debug(">>> Entering maxProfit(prices={})", prices);
         if (prices == null || prices.length == 0) {
             return 0;
         }
 
         int minPrice = prices[0];
+		log.debug("maxProfit(prices={}): minPrice → {}", prices, minPrice);
         int maxProfit = 0;
+		log.debug("maxProfit(prices={}): maxProfit → {}", prices, maxProfit);
         for (int price : prices) {
             minPrice = Math.min(price, minPrice);
             maxProfit = Math.max(price - minPrice, maxProfit);
         }
+		log.debug("<<< Exiting maxProfit(prices={})", prices);
         return maxProfit;
     }
 }

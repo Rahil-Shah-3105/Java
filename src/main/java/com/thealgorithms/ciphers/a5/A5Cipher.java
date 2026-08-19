@@ -1,6 +1,8 @@
 package com.thealgorithms.ciphers.a5;
 
 import java.util.BitSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The A5Cipher class implements the A5/1 stream cipher, which is a widely used
@@ -15,6 +17,7 @@ import java.util.BitSet;
  * </p>
  */
 public class A5Cipher {
+private static final Logger log = LoggerFactory.getLogger(A5Cipher.class);
 
     private final A5KeyStreamGenerator keyStreamGenerator;
     private static final int KEY_STREAM_LENGTH = 228; // Length of the key stream in bits (28.5 bytes)
@@ -26,8 +29,11 @@ public class A5Cipher {
      * @param frameCounter a BitSet representing the frame counter that helps in key stream generation.
      */
     public A5Cipher(BitSet sessionKey, BitSet frameCounter) {
+		log.debug(">>> Entering A5Cipher(sessionKey=<redacted>,frameCounter={})", frameCounter);
         keyStreamGenerator = new A5KeyStreamGenerator();
+		log.debug("A5Cipher(sessionKey=<redacted>,frameCounter={}): keyStreamGenerator → {}", frameCounter, keyStreamGenerator);
         keyStreamGenerator.initialize(sessionKey, frameCounter);
+		log.debug("<<< Exiting A5Cipher(sessionKey=<redacted>,frameCounter={})", frameCounter);
     }
 
     /**
@@ -40,13 +46,17 @@ public class A5Cipher {
      * @return a BitSet containing the encrypted ciphertext bits.
      */
     public BitSet encrypt(BitSet plainTextBits) {
+		log.debug(">>> Entering encrypt(plainTextBits={})", plainTextBits);
         // create a copy
         var result = new BitSet(KEY_STREAM_LENGTH);
+		log.debug("encrypt(plainTextBits={}): result → {}", plainTextBits, result);
         result.xor(plainTextBits);
 
         var key = keyStreamGenerator.getNextKeyStream();
+		log.warn("encrypt(plainTextBits={}): key → {}", plainTextBits, key);
         result.xor(key);
 
+		log.debug("<<< Exiting encrypt(plainTextBits={})", plainTextBits);
         return result;
     }
 
@@ -58,6 +68,8 @@ public class A5Cipher {
      * encryptions.
      */
     public void resetCounter() {
+		log.debug(">>> Entering resetCounter()");
         keyStreamGenerator.reInitialize();
+		log.debug("<<< Exiting resetCounter()");
     }
 }

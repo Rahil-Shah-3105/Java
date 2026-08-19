@@ -1,10 +1,13 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Moves all '#' characters to the end of the given string while preserving
  * the order of the other characters.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(MoveHashToEnd.class);
  * Input  : "h#e#l#llo"
  * Output : "helllo###"
  *
@@ -23,6 +26,7 @@ public final class MoveHashToEnd {
      * Private constructor to prevent instantiation of utility class.
      */
     private MoveHashToEnd() {
+	log.debug(">>> Entering MoveHashToEnd()");
     }
 
     /**
@@ -32,6 +36,7 @@ public final class MoveHashToEnd {
      * @return a new string with all '#' characters moved to the end
      */
     public static String moveHashToEnd(String str) {
+		log.debug(">>> Entering moveHashToEnd(str={})", str);
         if (str == null || str.isEmpty()) {
             return str;
         }
@@ -51,6 +56,7 @@ public final class MoveHashToEnd {
             arr[insertPos++] = '#';
         }
 
+		log.debug("<<< Exiting moveHashToEnd(str={})", str);
         return new String(arr);
     }
 }

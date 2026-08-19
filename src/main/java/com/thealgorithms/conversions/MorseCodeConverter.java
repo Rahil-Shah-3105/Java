@@ -2,6 +2,8 @@ package com.thealgorithms.conversions;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Converts text to Morse code and vice-versa.
@@ -16,7 +18,9 @@ import java.util.Map;
  * @author Hardvan
  */
 public final class MorseCodeConverter {
+	private static final Logger log = LoggerFactory.getLogger(MorseCodeConverter.class);
     private MorseCodeConverter() {
+	log.debug(">>> Entering MorseCodeConverter()");
     }
 
     private static final Map<Character, String> MORSE_MAP = new HashMap<>();
@@ -62,8 +66,10 @@ public final class MorseCodeConverter {
      * @return The Morse code representation of the text.
      */
     public static String textToMorse(String text) {
+		log.debug(">>> Entering textToMorse(text={})", text);
         StringBuilder morse = new StringBuilder();
         String[] words = text.toUpperCase().split(" ");
+		log.debug("textToMorse(text={}): morse → {}", text, morse);
         for (int i = 0; i < words.length; i++) {
             for (char c : words[i].toCharArray()) {
                 morse.append(MORSE_MAP.getOrDefault(c, "")).append(" ");
@@ -72,6 +78,7 @@ public final class MorseCodeConverter {
                 morse.append("| ");
             }
         }
+		log.debug("<<< Exiting textToMorse(text={})", text);
         return morse.toString().trim();
     }
 
@@ -83,8 +90,10 @@ public final class MorseCodeConverter {
      * @return The text representation of the Morse code.
      */
     public static String morseToText(String morse) {
+		log.debug(">>> Entering morseToText(morse={})", morse);
         StringBuilder text = new StringBuilder();
         String[] words = morse.split(" \\| ");
+		log.debug("morseToText(morse={}): text → {}", morse, text);
         for (int i = 0; i < words.length; i++) {
             for (String code : words[i].split(" ")) {
                 text.append(REVERSE_MAP.getOrDefault(code, '?'));
@@ -93,6 +102,7 @@ public final class MorseCodeConverter {
                 text.append(" ");
             }
         }
+		log.debug("<<< Exiting morseToText(morse={})", morse);
         return text.toString();
     }
 }

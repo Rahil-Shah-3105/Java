@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.bags;
 
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A generic collection that allows adding and iterating over elements but does not support
@@ -13,6 +15,7 @@ import java.util.NoSuchElementException;
  * @param <E> the type of elements in this bag
  */
 public class Bag<E> implements Iterable<E> {
+private static final Logger log = LoggerFactory.getLogger(Bag.class);
 
     private Node<E> firstElement; // Reference to the first element in the bag
     private int size; // Count of elements in the bag
@@ -28,8 +31,10 @@ public class Bag<E> implements Iterable<E> {
      * <p>This initializes the bag with zero elements.
      */
     public Bag() {
+		log.debug(">>> Entering Bag()");
         firstElement = null;
         size = 0;
+		log.debug("<<< Exiting Bag()");
     }
 
     /**
@@ -38,6 +43,8 @@ public class Bag<E> implements Iterable<E> {
      * @return {@code true} if the bag contains no elements; {@code false} otherwise
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return size == 0;
     }
 
@@ -47,6 +54,8 @@ public class Bag<E> implements Iterable<E> {
      * @return the number of elements currently in the bag
      */
     public int size() {
+		log.debug(">>> Entering size()");
+		log.debug("<<< Exiting size()");
         return size;
     }
 
@@ -59,11 +68,17 @@ public class Bag<E> implements Iterable<E> {
      * @param element the element to add; must not be {@code null}
      */
     public void add(E element) {
+		log.debug(">>> Entering add(element={})", element);
+		log.debug("add(element={}): firstElement → {}", element, firstElement);
         Node<E> newNode = new Node<>();
+		log.debug("add(element={}): newNode → {}", element, newNode);
+		log.debug("add(element={}): newNode.nextElement → {}", element, newNode.nextElement);
         newNode.content = element;
+		log.debug("add(element={}): newNode.content → {}", element, newNode.content);
         newNode.nextElement = firstElement;
         firstElement = newNode;
         size++;
+		log.debug("<<< Exiting add(element={})", element);
     }
 
     /**
@@ -75,11 +90,13 @@ public class Bag<E> implements Iterable<E> {
      * @return {@code true} if the bag contains the specified element; {@code false} otherwise
      */
     public boolean contains(E element) {
+		log.debug(">>> Entering contains(element={})", element);
         for (E value : this) {
             if (value.equals(element)) {
                 return true;
             }
         }
+		log.debug("<<< Exiting contains(element={})", element);
         return false;
     }
 
@@ -92,6 +109,8 @@ public class Bag<E> implements Iterable<E> {
      */
     @Override
     public Iterator<E> iterator() {
+		log.debug(">>> Entering iterator()");
+		log.debug("<<< Exiting iterator()");
         return new ListIterator<>(firstElement);
     }
 
@@ -106,7 +125,9 @@ public class Bag<E> implements Iterable<E> {
          * @param firstElement the first element of the bag to iterate over
          */
         ListIterator(Node<E> firstElement) {
+			log.debug(">>> Entering ListIterator(firstElement={})", firstElement);
             this.currentElement = firstElement;
+			log.debug("<<< Exiting ListIterator(firstElement={})", firstElement);
         }
 
         /**
@@ -116,6 +137,8 @@ public class Bag<E> implements Iterable<E> {
          */
         @Override
         public boolean hasNext() {
+			log.debug(">>> Entering hasNext()");
+			log.debug("<<< Exiting hasNext()");
             return currentElement != null;
         }
 
@@ -127,11 +150,15 @@ public class Bag<E> implements Iterable<E> {
          */
         @Override
         public E next() {
+			log.debug(">>> Entering next()");
             if (!hasNext()) {
+				log.warn("Throwing NoSuchElementException from next()");
                 throw new NoSuchElementException("No more elements in the bag.");
             }
             E element = currentElement.content;
             currentElement = currentElement.nextElement;
+			log.debug("next(): currentElement → {}", currentElement);
+			log.debug("<<< Exiting next()");
             return element;
         }
     }

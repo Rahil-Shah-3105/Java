@@ -1,10 +1,14 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class that provides a method to convert a string to a 32-bit signed integer (similar to C/C++'s atoi function).
  */
 public final class MyAtoi {
+	private static final Logger log = LoggerFactory.getLogger(MyAtoi.class);
     private MyAtoi() {
+	log.debug(">>> Entering MyAtoi()");
     }
 
     /**
@@ -23,18 +27,22 @@ public final class MyAtoi {
      * @return the converted integer, or 0 if the string cannot be converted to a valid integer
      */
     public static int myAtoi(String s) {
+		log.debug(">>> Entering myAtoi(s={})", s);
         if (s == null || s.isEmpty()) {
             return 0;
         }
 
         s = s.trim();
+		log.debug("myAtoi(s={}): s → {}", s, s);
         int length = s.length();
+		log.debug("myAtoi(s={}): length → {}", s, length);
         if (length == 0) {
             return 0;
         }
 
         int index = 0;
         boolean negative = false;
+		log.debug("myAtoi(s={}): negative → {}", s, negative);
 
         // Check for the sign
         if (s.charAt(index) == '-' || s.charAt(index) == '+') {
@@ -43,8 +51,10 @@ public final class MyAtoi {
         }
 
         int number = 0;
+		log.debug("myAtoi(s={}): number → {}", s, number);
         while (index < length) {
             char ch = s.charAt(index);
+			log.debug("myAtoi(s={}): ch → {}", s, ch);
 
             // Accept only ASCII digits
             if (ch < '0' || ch > '9') {
@@ -52,6 +62,7 @@ public final class MyAtoi {
             }
 
             int digit = ch - '0';
+			log.debug("myAtoi(s={}): digit → {}", s, digit);
 
             // Check for overflow
             if (number > (Integer.MAX_VALUE - digit) / 10) {
@@ -62,6 +73,7 @@ public final class MyAtoi {
             index++;
         }
 
+		log.debug("<<< Exiting myAtoi(s={})", s);
         return negative ? -number : number;
     }
 }

@@ -1,10 +1,16 @@
 package com.thealgorithms.searches;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 class KMPSearch {
+private static final Logger log = LoggerFactory.getLogger(KMPSearch.class);
 
     int kmpSearch(String pat, String txt) {
+		log.debug(">>> Entering kmpSearch(pat={},txt={})", pat, txt);
         int m = pat.length();
         int n = txt.length();
+		log.debug("kmpSearch(pat={},txt={}): n → {}", pat, txt, n);
+		log.debug("kmpSearch(pat={},txt={}): m → {}", pat, txt, m);
 
         // create lps[] that will hold the longest
         // prefix suffix values for pattern
@@ -38,14 +44,19 @@ class KMPSearch {
                     i = i + 1;
                 }
             }
+			log.debug(">>> Entering computeLPSArray(pat={},m={},lps={})", pat, m, lps);
+			log.debug("<<< Exiting computeLPSArray(pat={},m={},lps={})", pat, m, lps);
         }
         System.out.println("No pattern found");
+		log.debug("<<< Exiting kmpSearch(pat={},txt={})", pat, txt);
         return -1;
     }
 
     void computeLPSArray(String pat, int m, int[] lps) {
+		log.debug(">>> Entering computeLPSArray(pat={},m={},lps={})", pat, m, lps);
         // length of the previous longest prefix suffix
         int len = 0;
+		log.debug("computeLPSArray(pat={},m={},lps={}): len → {}", pat, m, lps, len);
         int i = 1;
         lps[0] = 0; // lps[0] is always 0
 
@@ -69,6 +80,7 @@ class KMPSearch {
                 }
             }
         }
+		log.debug("<<< Exiting computeLPSArray(pat={},m={},lps={})", pat, m, lps);
     }
 }
 // This code has been contributed by Amit Khandelwal.

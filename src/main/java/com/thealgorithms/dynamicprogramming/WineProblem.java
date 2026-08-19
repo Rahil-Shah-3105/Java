@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The WineProblem class provides a solution to the wine selling problem.
@@ -8,6 +10,7 @@ package com.thealgorithms.dynamicprogramming;
  *
  * The price of the ith wine is pi, and the selling price increases by a factor of the year in which
  * it is sold. This class implements three approaches to solve the problem:
+private static final Logger log = LoggerFactory.getLogger(WineProblem.class);
  *
  * 1. **Recursion**: A straightforward recursive method that computes the maximum profit.
  *    - Time Complexity: O(2^N)
@@ -25,6 +28,7 @@ package com.thealgorithms.dynamicprogramming;
  */
 public final class WineProblem {
     private WineProblem() {
+	log.debug(">>> Entering WineProblem()");
     }
 
     /**
@@ -36,15 +40,19 @@ public final class WineProblem {
      * @return Maximum profit obtainable by selling the wines.
      */
     public static int wpRecursion(int[] arr, int si, int ei) {
+		log.debug(">>> Entering wpRecursion(arr={},si={},ei={})", arr, si, ei);
         int n = arr.length;
         int year = (n - (ei - si + 1)) + 1;
+		log.debug("wpRecursion(arr={},si={},ei={}): year → {}", arr, si, ei, year);
         if (si == ei) {
             return arr[si] * year;
         }
 
         int start = wpRecursion(arr, si + 1, ei) + arr[si] * year;
         int end = wpRecursion(arr, si, ei - 1) + arr[ei] * year;
+		log.debug("wpRecursion(arr={},si={},ei={}): end → {}", arr, si, ei, end);
 
+		log.debug("<<< Exiting wpRecursion(arr={},si={},ei={})", arr, si, ei);
         return Math.max(start, end);
     }
 
@@ -58,8 +66,10 @@ public final class WineProblem {
      * @return Maximum profit obtainable by selling the wines.
      */
     public static int wptd(int[] arr, int si, int ei, int[][] strg) {
+		log.debug(">>> Entering wptd(arr={},si={},ei={},strg={})", arr, si, ei, strg);
         int n = arr.length;
         int year = (n - (ei - si + 1)) + 1;
+		log.debug("wptd(arr={},si={},ei={},strg={}): year → {}", arr, si, ei, strg, year);
         if (si == ei) {
             return arr[si] * year;
         }
@@ -69,10 +79,13 @@ public final class WineProblem {
         }
         int start = wptd(arr, si + 1, ei, strg) + arr[si] * year;
         int end = wptd(arr, si, ei - 1, strg) + arr[ei] * year;
+		log.debug("wptd(arr={},si={},ei={},strg={}): end → {}", arr, si, ei, strg, end);
 
         int ans = Math.max(start, end);
+		log.debug("wptd(arr={},si={},ei={},strg={}): ans → {}", arr, si, ei, strg, ans);
         strg[si][ei] = ans;
 
+		log.debug("<<< Exiting wptd(arr={},si={},ei={},strg={})", arr, si, ei, strg);
         return ans;
     }
 
@@ -84,7 +97,9 @@ public final class WineProblem {
      * @return Maximum profit obtainable by selling the wines.
      */
     public static int wpbu(int[] arr) {
+		log.debug(">>> Entering wpbu(arr={})", arr);
         if (arr == null || arr.length == 0) {
+			log.warn("Throwing IllegalArgumentException from wpbu(arr={})", arr);
             throw new IllegalArgumentException("Input array cannot be null or empty.");
         }
         int n = arr.length;
@@ -94,6 +109,7 @@ public final class WineProblem {
             for (int si = 0; si <= n - slide - 1; si++) {
                 int ei = si + slide;
                 int year = (n - (ei - si + 1)) + 1;
+				log.debug("wpbu(arr={}): year → {}", arr, year);
                 if (si == ei) {
                     strg[si][ei] = arr[si] * year;
                 } else {
@@ -104,6 +120,7 @@ public final class WineProblem {
                 }
             }
         }
+		log.debug("<<< Exiting wpbu(arr={})", arr);
         return strg[0][n - 1];
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Dual Pivot Quick Sort Algorithm
@@ -7,6 +9,7 @@ package com.thealgorithms.sorts;
  * @see SortAlgorithm
  */
 public class DualPivotQuickSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(DualPivotQuickSort.class);
 
     /**
      * Sorts an array using the Dual Pivot QuickSort algorithm.
@@ -17,11 +20,13 @@ public class DualPivotQuickSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(final T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         if (array.length <= 1) {
             return array;
         }
 
         dualPivotQuicksort(array, 0, array.length - 1);
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
@@ -34,6 +39,7 @@ public class DualPivotQuickSort implements SortAlgorithm {
      * @param <T>   The type of elements in the array, which must be comparable
      */
     private static <T extends Comparable<T>> void dualPivotQuicksort(final T[] array, final int left, final int right) {
+		log.debug(">>> Entering dualPivotQuicksort(array={},left={},right={})", array, left, right);
         if (left < right) {
             final int[] pivots = partition(array, left, right);
 
@@ -41,6 +47,7 @@ public class DualPivotQuickSort implements SortAlgorithm {
             dualPivotQuicksort(array, pivots[0] + 1, pivots[1] - 1);
             dualPivotQuicksort(array, pivots[1] + 1, right);
         }
+		log.debug("<<< Exiting dualPivotQuicksort(array={},left={},right={})", array, left, right);
     }
 
     /**
@@ -53,6 +60,7 @@ public class DualPivotQuickSort implements SortAlgorithm {
      * @return An array containing the indices of the two pivots
      */
     private static <T extends Comparable<T>> int[] partition(final T[] array, int left, final int right) {
+		log.debug(">>> Entering partition(array={},left={},right={})", array, left, right);
         if (SortUtils.greater(array[left], array[right])) {
             SortUtils.swap(array, left, right);
         }
@@ -91,6 +99,7 @@ public class DualPivotQuickSort implements SortAlgorithm {
         SortUtils.swap(array, right, high);
 
         // Return the indices of the pivots
+		log.debug("<<< Exiting partition(array={},left={},right={})", array, left, right);
         return new int[] {low, high};
     }
 }

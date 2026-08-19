@@ -2,6 +2,8 @@ package com.thealgorithms.slidingwindow;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Maximum Sliding Window Algorithm
@@ -15,6 +17,7 @@ import java.util.Deque;
  */
 
 public class MaximumSlidingWindow {
+private static final Logger log = LoggerFactory.getLogger(MaximumSlidingWindow.class);
 
     /**
      * Finds the maximum values in each sliding window of size k.
@@ -24,12 +27,14 @@ public class MaximumSlidingWindow {
      * @return An array of integers representing the maximums in each window
      */
     public int[] maxSlidingWindow(int[] nums, int windowSize) {
+		log.debug(">>> Entering maxSlidingWindow(nums={},windowSize={})", nums, windowSize);
         if (nums == null || nums.length == 0 || windowSize <= 0 || windowSize > nums.length) {
             return new int[0]; // Handle edge cases
         }
 
         int[] result = new int[nums.length - windowSize + 1];
         Deque<Integer> deque = new ArrayDeque<>();
+		log.debug("maxSlidingWindow(nums={},windowSize={}): deque → {}", nums, windowSize, deque);
 
         for (int currentIndex = 0; currentIndex < nums.length; currentIndex++) {
 
@@ -51,6 +56,7 @@ public class MaximumSlidingWindow {
                 result[currentIndex - windowSize + 1] = nums[deque.peekFirst()];
             }
         }
+		log.debug("<<< Exiting maxSlidingWindow(nums={},windowSize={})", nums, windowSize);
         return result;
     }
 }

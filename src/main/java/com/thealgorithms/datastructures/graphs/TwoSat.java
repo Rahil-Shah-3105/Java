@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.graphs;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements a solution to the 2-SAT (2-Satisfiability) problem
@@ -65,6 +67,7 @@ import java.util.Stack;
  * @see Kosaraju
  */
 class TwoSat {
+private static final Logger log = LoggerFactory.getLogger(TwoSat.class);
 
     /** Number of variables in the boolean expression. */
     private final int numberOfVariables;
@@ -92,19 +95,25 @@ class TwoSat {
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     TwoSat(int numberOfVariables) {
+		log.debug(">>> Entering TwoSat(numberOfVariables={})", numberOfVariables);
         if (numberOfVariables < 0) {
+			log.warn("Throwing IllegalArgumentException from TwoSat(numberOfVariables={})", numberOfVariables);
             throw new IllegalArgumentException("Number of variables cannot be negative.");
         }
         this.numberOfVariables = numberOfVariables;
         int n = 2 * numberOfVariables + 1;
+		log.debug("TwoSat(numberOfVariables={}): this.numberOfVariables → {}", numberOfVariables, this.numberOfVariables);
 
         graph = (ArrayList<Integer>[]) new ArrayList[n];
         graphTranspose = (ArrayList<Integer>[]) new ArrayList[n];
         for (int i = 0; i < n; i++) {
+			log.debug("TwoSat(numberOfVariables={}): graph → {}", numberOfVariables, graph);
+			log.debug("TwoSat(numberOfVariables={}): graphTranspose → {}", numberOfVariables, graphTranspose);
             graph[i] = new ArrayList<>();
             graphTranspose[i] = new ArrayList<>();
         }
         variableAssignments = new boolean[numberOfVariables + 1];
+		log.debug("<<< Exiting TwoSat(numberOfVariables={})", numberOfVariables);
     }
 
     /**
@@ -125,7 +134,9 @@ class TwoSat {
      * @throws IllegalArgumentException if {@code a} or {@code b} are out of range
      */
     void addClause(int a, boolean isNegateA, int b, boolean isNegateB) {
+		log.debug(">>> Entering addClause(a={},isNegateA={},b={},isNegateB={})", a, isNegateA, b, isNegateB);
         if (a <= 0 || a > numberOfVariables) {
+			log.warn("Throwing IllegalArgumentException from addClause(a={},isNegateA={},b={},isNegateB={})", a, isNegateA, b, isNegateB);
             throw new IllegalArgumentException("Variable number must be between 1 and " + numberOfVariables);
         }
         if (b <= 0 || b > numberOfVariables) {
@@ -133,9 +144,13 @@ class TwoSat {
         }
 
         a = isNegateA ? negate(a) : a;
+		log.debug("addClause(a={},isNegateA={},b={},isNegateB={}): a → {}", a, isNegateA, b, isNegateB, a);
         b = isNegateB ? negate(b) : b;
+		log.debug("addClause(a={},isNegateA={},b={},isNegateB={}): b → {}", a, isNegateA, b, isNegateB, b);
         int notA = negate(a);
+		log.debug("addClause(a={},isNegateA={},b={},isNegateB={}): notA → {}", a, isNegateA, b, isNegateB, notA);
         int notB = negate(b);
+		log.debug("addClause(a={},isNegateA={},b={},isNegateB={}): notB → {}", a, isNegateA, b, isNegateB, notB);
 
         // Add implications: (¬a → b) and (¬b → a)
         graph[notA].add(b);
@@ -144,6 +159,7 @@ class TwoSat {
         // Build transpose graph
         graphTranspose[b].add(notA);
         graphTranspose[a].add(notB);
+		log.debug("<<< Exiting addClause(a={},isNegateA={},b={},isNegateB={})", a, isNegateA, b, isNegateB);
     }
 
     /**
@@ -151,12 +167,15 @@ class TwoSat {
      * and determines whether a satisfying assignment exists.
      */
     void solve() {
+		log.debug(">>> Entering solve()");
         isSolved = true;
         int n = 2 * numberOfVariables + 1;
+		log.debug("solve(): isSolved → {}", isSolved);
 
         boolean[] visited = new boolean[n];
         int[] component = new int[n];
         Stack<Integer> topologicalOrder = new Stack<>();
+		log.debug("solve(): topologicalOrder → {}", topologicalOrder);
 
         // Step 1: Perform DFS to get topological order
         for (int i = 1; i < n; i++) {
@@ -171,6 +190,7 @@ class TwoSat {
         // Step 2: Find SCCs on transposed graph
         while (!topologicalOrder.isEmpty()) {
             int node = topologicalOrder.pop();
+			log.debug("solve(): node → {}", node);
             if (!visited[node]) {
                 dfsForScc(node, visited, component, sccId);
                 sccId++;
@@ -180,13 +200,18 @@ class TwoSat {
         // Step 3: Check for contradictions and assign values
         for (int i = 1; i <= numberOfVariables; i++) {
             int notI = negate(i);
+			log.debug("solve(): notI → {}", notI);
             if (component[i] == component[notI]) {
                 hasSolution = false;
+				log.debug("solve(): hasSolution → {}", hasSolution);
                 return;
             }
             // If SCC(i) > SCC(¬i), then variable i is true.
             variableAssignments[i] = component[i] > component[notI];
         }
+		log.debug(">>> Entering negate(a={})", a);
+		log.debug("<<< Exiting solve()");
+		log.debug("<<< Exiting negate(a={})", a);
     }
 
     /**
@@ -196,9 +221,12 @@ class TwoSat {
      * @throws Error if called before {@link #solve()}
      */
     boolean isSolutionExists() {
+		log.debug(">>> Entering isSolutionExists()");
         if (!isSolved) {
+			log.warn("Throwing Error from isSolutionExists()");
             throw new Error("Please call solve() before checking for a solution.");
         }
+		log.debug("<<< Exiting isSolutionExists()");
         return hasSolution;
     }
 
@@ -210,10 +238,13 @@ class TwoSat {
      * @throws Error if called before {@link #solve()} or if no solution exists
      */
     boolean[] getSolutions() {
+		log.debug(">>> Entering getSolutions()");
         if (!isSolved) {
+			log.warn("Throwing Error from getSolutions()");
             throw new Error("Please call solve() before fetching the solution.");
         }
         if (!hasSolution) {
+		log.debug("<<< Exiting getSolutions()");
             throw new Error("No satisfying assignment exists for the given expression.");
         }
         return variableAssignments.clone();
@@ -221,6 +252,7 @@ class TwoSat {
 
     /** Performs DFS to compute topological order. */
     private void dfsForTopologicalOrder(int u, boolean[] visited, Stack<Integer> topologicalOrder) {
+		log.debug(">>> Entering dfsForTopologicalOrder(u={},visited={},topologicalOrder={})", u, visited, topologicalOrder);
         visited[u] = true;
         for (int v : graph[u]) {
             if (!visited[v]) {
@@ -228,10 +260,12 @@ class TwoSat {
             }
         }
         topologicalOrder.push(u);
+		log.debug("<<< Exiting dfsForTopologicalOrder(u={},visited={},topologicalOrder={})", u, visited, topologicalOrder);
     }
 
     /** Performs DFS on the transposed graph to identify SCCs. */
     private void dfsForScc(int u, boolean[] visited, int[] component, int sccId) {
+		log.debug(">>> Entering dfsForScc(u={},visited={},component={},sccId={})", u, visited, component, sccId);
         visited[u] = true;
         component[u] = sccId;
         for (int v : graphTranspose[u]) {
@@ -239,6 +273,7 @@ class TwoSat {
                 dfsForScc(v, visited, component, sccId);
             }
         }
+		log.debug("<<< Exiting dfsForScc(u={},visited={},component={},sccId={})", u, visited, component, sccId);
     }
 
     /**

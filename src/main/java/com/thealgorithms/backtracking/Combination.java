@@ -5,12 +5,16 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.TreeSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Finds all combinations of a given array using backtracking algorithm * @author Alan Piao (<a href="https://github.com/cpiao3">git-Alan Piao</a>)
  */
 public final class Combination {
+	private static final Logger log = LoggerFactory.getLogger(Combination.class);
     private Combination() {
+	log.debug(">>> Entering Combination()");
     }
 
     /**
@@ -21,7 +25,9 @@ public final class Combination {
      * @return a list of all combinations of length n. If n == 0, return null.
      */
     public static <T> List<TreeSet<T>> combination(T[] arr, int n) {
+		log.debug(">>> Entering combination(arr={},n={})", arr, n);
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from combination(arr={},n={})", arr, n);
             throw new IllegalArgumentException("The combination length cannot be negative.");
         }
 
@@ -33,6 +39,7 @@ public final class Combination {
 
         List<TreeSet<T>> result = new LinkedList<>();
         backtracking(array, n, 0, new TreeSet<T>(), result);
+		log.debug("<<< Exiting combination(arr={},n={})", arr, n);
         return result;
     }
 
@@ -46,6 +53,7 @@ public final class Combination {
      * @param <T> the type of elements in the array.
      */
     private static <T> void backtracking(T[] arr, int n, int index, TreeSet<T> currSet, List<TreeSet<T>> result) {
+		log.debug(">>> Entering backtracking(arr={},n={},index={},currSet={},result={})", arr, n, index, currSet, result);
         if (index + n - currSet.size() > arr.length) {
             return;
         }
@@ -62,5 +70,6 @@ public final class Combination {
             backtracking(arr, n, i + 1, currSet, result);
             currSet.remove(arr[i]);
         }
+		log.debug("<<< Exiting backtracking(arr={},n={},index={},currSet={},result={})", arr, n, index, currSet, result);
     }
 }

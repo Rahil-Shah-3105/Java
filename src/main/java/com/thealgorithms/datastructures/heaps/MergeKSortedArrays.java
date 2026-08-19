@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.heaps;
 
 import java.util.Comparator;
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to merge multiple sorted arrays into a single sorted array.
@@ -15,7 +17,9 @@ import java.util.PriorityQueue;
  * @author Hardvan
  */
 public final class MergeKSortedArrays {
+	private static final Logger log = LoggerFactory.getLogger(MergeKSortedArrays.class);
     private MergeKSortedArrays() {
+	log.debug(">>> Entering MergeKSortedArrays()");
     }
 
     /**
@@ -34,6 +38,7 @@ public final class MergeKSortedArrays {
      * @return a single sorted array containing all elements from the input arrays
      */
     public static int[] mergeKArrays(int[][] arrays) {
+		log.debug(">>> Entering mergeKArrays(arrays={})", arrays);
         PriorityQueue<int[]> minHeap = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
 
         int totalLength = 0;
@@ -55,6 +60,7 @@ public final class MergeKSortedArrays {
             }
         }
 
+		log.debug("<<< Exiting mergeKArrays(arrays={})", arrays);
         return result;
     }
 }

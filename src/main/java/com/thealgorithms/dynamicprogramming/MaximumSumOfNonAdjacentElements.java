@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class to find the maximum sum of non-adjacent elements in an array. This
@@ -7,8 +9,10 @@ package com.thealgorithms.dynamicprogramming;
  * https://takeuforward.org/data-structure/maximum-sum-of-non-adjacent-elements-dp-5/
  */
 final class MaximumSumOfNonAdjacentElements {
+private static final Logger log = LoggerFactory.getLogger(MaximumSumOfNonAdjacentElements.class);
 
     private MaximumSumOfNonAdjacentElements() {
+	log.debug(">>> Entering MaximumSumOfNonAdjacentElements()");
     }
 
     /**
@@ -19,6 +23,7 @@ final class MaximumSumOfNonAdjacentElements {
      * @return The maximum sum of non-adjacent elements.
      */
     public static int getMaxSumApproach1(int[] arr) {
+		log.debug(">>> Entering getMaxSumApproach1(arr={})", arr);
         if (arr.length == 0) {
             return 0; // Check for empty array
         }
@@ -46,6 +51,7 @@ final class MaximumSumOfNonAdjacentElements {
             dp[ind] = Math.max(take, notTake);
         }
 
+		log.debug("<<< Exiting getMaxSumApproach1(arr={})", arr);
         return dp[n - 1];
     }
 
@@ -58,6 +64,7 @@ final class MaximumSumOfNonAdjacentElements {
      * @return The maximum sum of non-adjacent elements.
      */
     public static int getMaxSumApproach2(int[] arr) {
+		log.debug(">>> Entering getMaxSumApproach2(arr={})", arr);
         if (arr.length == 0) {
             return 0; // Check for empty array
         }
@@ -69,7 +76,9 @@ final class MaximumSumOfNonAdjacentElements {
         // prev2 = max sum up to the element before last (n-2)
 
         int prev1 = arr[0]; // Base case: Maximum sum for the first element.
+		log.debug("getMaxSumApproach2(arr={}): prev1 → {}", arr, prev1);
         int prev2 = 0;
+		log.debug("getMaxSumApproach2(arr={}): prev2 → {}", arr, prev2);
 
         for (int ind = 1; ind < n; ind++) {
             // Case 1: Do not take the current element, keep the last max sum.
@@ -84,12 +93,14 @@ final class MaximumSumOfNonAdjacentElements {
 
             // Calculate the current maximum sum and update previous values.
             int current = Math.max(take, notTake);
+			log.debug("getMaxSumApproach2(arr={}): current → {}", arr, current);
 
             // Shift prev1 and prev2 for the next iteration.
             prev2 = prev1;
             prev1 = current;
         }
 
+		log.debug("<<< Exiting getMaxSumApproach2(arr={})", arr);
         return prev1;
     }
 }

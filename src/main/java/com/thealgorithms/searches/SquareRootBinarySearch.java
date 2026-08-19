@@ -1,4 +1,6 @@
 package com.thealgorithms.searches;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given an integer x, find the square root of x. If x is not a perfect square,
@@ -13,7 +15,9 @@ package com.thealgorithms.searches;
  * @author sahil
  */
 public final class SquareRootBinarySearch {
+	private static final Logger log = LoggerFactory.getLogger(SquareRootBinarySearch.class);
     private SquareRootBinarySearch() {
+	log.debug(">>> Entering SquareRootBinarySearch()");
     }
 
     /**
@@ -25,14 +29,19 @@ public final class SquareRootBinarySearch {
      * @return answer
      */
     static long squareRoot(long num) {
+		log.debug(">>> Entering squareRoot(num={})", num);
         if (num == 0 || num == 1) {
             return num;
         }
         long l = 1;
+		log.debug("squareRoot(num={}): l → {}", num, l);
         long r = num;
+		log.debug("squareRoot(num={}): r → {}", num, r);
         long ans = 0;
+		log.debug("squareRoot(num={}): ans → {}", num, ans);
         while (l <= r) {
             long mid = l + (r - l) / 2;
+			log.debug("squareRoot(num={}): mid → {}", num, mid);
             if (mid == num / mid) {
                 return mid;
             } else if (mid < num / mid) {
@@ -42,6 +51,7 @@ public final class SquareRootBinarySearch {
                 r = mid - 1;
             }
         }
+		log.debug("<<< Exiting squareRoot(num={})", num);
         return ans;
     }
 }

@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.stacks;
 
 import java.util.ArrayList;
 import java.util.EmptyStackException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A stack implementation backed by an {@link ArrayList}, offering dynamic resizing
@@ -13,6 +15,7 @@ import java.util.EmptyStackException;
  * @param <T> the type of elements stored in this stack
  */
 public class StackArrayList<T> implements Stack<T> {
+private static final Logger log = LoggerFactory.getLogger(StackArrayList.class);
 
     private final ArrayList<T> stack;
 
@@ -20,7 +23,9 @@ public class StackArrayList<T> implements Stack<T> {
      * Constructs an empty stack.
      */
     public StackArrayList() {
+		log.debug(">>> Entering StackArrayList()");
         stack = new ArrayList<>();
+		log.debug("<<< Exiting StackArrayList()");
     }
 
     /**
@@ -30,7 +35,9 @@ public class StackArrayList<T> implements Stack<T> {
      */
     @Override
     public void push(T value) {
+		log.debug(">>> Entering push(value={})", value);
         stack.add(value);
+		log.debug("<<< Exiting push(value={})", value);
     }
 
     /**
@@ -41,7 +48,10 @@ public class StackArrayList<T> implements Stack<T> {
      */
     @Override
     public T pop() {
+		log.debug(">>> Entering pop()");
         if (isEmpty()) {
+			log.warn("Throwing EmptyStackException from pop()");
+		log.debug("<<< Exiting pop()");
             throw new EmptyStackException();
         }
         return stack.removeLast();
@@ -55,7 +65,10 @@ public class StackArrayList<T> implements Stack<T> {
      */
     @Override
     public T peek() {
+		log.debug(">>> Entering peek()");
         if (isEmpty()) {
+			log.warn("Throwing EmptyStackException from peek()");
+		log.debug("<<< Exiting peek()");
             throw new EmptyStackException();
         }
         return stack.getLast();
@@ -68,6 +81,8 @@ public class StackArrayList<T> implements Stack<T> {
      */
     @Override
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return stack.isEmpty();
     }
 
@@ -76,7 +91,9 @@ public class StackArrayList<T> implements Stack<T> {
      */
     @Override
     public void makeEmpty() {
+		log.debug(">>> Entering makeEmpty()");
         stack.clear();
+		log.debug("<<< Exiting makeEmpty()");
     }
 
     /**
@@ -86,6 +103,8 @@ public class StackArrayList<T> implements Stack<T> {
      */
     @Override
     public int size() {
+		log.debug(">>> Entering size()");
+		log.debug("<<< Exiting size()");
         return stack.size();
     }
 }

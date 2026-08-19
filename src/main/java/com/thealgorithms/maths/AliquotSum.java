@@ -1,6 +1,8 @@
 package com.thealgorithms.maths;
 
 import java.util.stream.IntStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * In number theory, the aliquot sum s(n) of a positive integer n is the sum of
@@ -10,7 +12,9 @@ import java.util.stream.IntStream;
  * 3 + 5). Wikipedia: https://en.wikipedia.org/wiki/Aliquot_sum
  */
 public final class AliquotSum {
+	private static final Logger log = LoggerFactory.getLogger(AliquotSum.class);
     private AliquotSum() {
+	log.debug(">>> Entering AliquotSum()");
     }
 
     /**
@@ -20,10 +24,13 @@ public final class AliquotSum {
      * @return aliquot sum of given {@code number}
      */
     public static int getAliquotValue(int number) {
+		log.debug(">>> Entering getAliquotValue(number={})", number);
         var sumWrapper = new Object() { int value = 0; };
 
+		log.debug("getAliquotValue(number={}): sumWrapper → {}", number, sumWrapper);
         IntStream.iterate(1, i -> ++i).limit(number / 2).filter(i -> number % i == 0).forEach(i -> sumWrapper.value += i);
 
+		log.debug("<<< Exiting getAliquotValue(number={})", number);
         return sumWrapper.value;
     }
 
@@ -34,11 +41,13 @@ public final class AliquotSum {
      * @return aliquot sum of given {@code number}
      */
     public static int getAliquotSum(int n) {
+		log.debug(">>> Entering getAliquotSum(n={})", n);
         if (n <= 0) {
             return -1;
         }
         int sum = 1;
         double root = Math.sqrt(n);
+		log.warn("getAliquotSum(n={}): root → {}", n, root);
         /*
          * We can get the factors after the root by dividing number by its factors
          * before the root.
@@ -58,6 +67,7 @@ public final class AliquotSum {
         if (root == (int) root) {
             sum -= (int) root;
         }
+		log.debug("<<< Exiting getAliquotSum(n={})", n);
         return sum;
     }
 }

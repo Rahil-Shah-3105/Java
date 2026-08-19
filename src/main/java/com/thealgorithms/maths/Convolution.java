@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for linear convolution of two discrete signals
@@ -7,7 +9,9 @@ package com.thealgorithms.maths;
  * @version 1.0
  */
 public final class Convolution {
+	private static final Logger log = LoggerFactory.getLogger(Convolution.class);
     private Convolution() {
+	log.debug(">>> Entering Convolution()");
     }
 
     /**
@@ -20,6 +24,7 @@ public final class Convolution {
      * @return The convolved signal
      */
     public static double[] convolution(double[] a, double[] b) {
+		log.debug(">>> Entering convolution(a={},b={})", a, b);
         double[] convolved = new double[a.length + b.length - 1];
 
         /*
@@ -31,7 +36,9 @@ public final class Convolution {
         for (int i = 0; i < convolved.length; i++) {
             double sum = 0;
             int kStart = Math.max(0, i - b.length + 1);
+			log.debug("convolution(a={},b={}): kStart → {}", a, b, kStart);
             int kEnd = Math.min(i, a.length - 1);
+			log.debug("convolution(a={},b={}): kEnd → {}", a, b, kEnd);
 
             for (int k = kStart; k <= kEnd; k++) {
                 sum += a[k] * b[i - k];
@@ -40,6 +47,7 @@ public final class Convolution {
             convolved[i] = sum;
         }
 
+		log.debug("<<< Exiting convolution(a={},b={})", a, b);
         return convolved;
     }
 }

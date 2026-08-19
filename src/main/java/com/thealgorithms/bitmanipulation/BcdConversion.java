@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides methods to convert between BCD (Binary-Coded Decimal) and decimal numbers.
@@ -18,7 +20,9 @@ package com.thealgorithms.bitmanipulation;
  * </pre>
  */
 public final class BcdConversion {
+	private static final Logger log = LoggerFactory.getLogger(BcdConversion.class);
     private BcdConversion() {
+	log.debug(">>> Entering BcdConversion()");
     }
 
     /**
@@ -35,6 +39,7 @@ public final class BcdConversion {
      * @throws IllegalArgumentException if the BCD number contains invalid digits.
      */
     public static int bcdToDecimal(int bcd) {
+		log.debug(">>> Entering bcdToDecimal(bcd={})", bcd);
         int decimal = 0;
         int multiplier = 1;
 
@@ -42,12 +47,14 @@ public final class BcdConversion {
         while (bcd > 0) {
             int digit = bcd & 0xF;
             if (digit > 9) {
+				log.warn("Throwing IllegalArgumentException from bcdToDecimal(bcd={})", bcd);
                 throw new IllegalArgumentException("Invalid BCD digit: " + digit);
             }
             decimal += digit * multiplier;
             multiplier *= 10;
             bcd >>= 4;
         }
+		log.debug("<<< Exiting bcdToDecimal(bcd={})", bcd);
         return decimal;
     }
 
@@ -65,7 +72,9 @@ public final class BcdConversion {
      * @throws IllegalArgumentException if the decimal number is greater than 9999.
      */
     public static int decimalToBcd(int decimal) {
+		log.debug(">>> Entering decimalToBcd(decimal={})", decimal);
         if (decimal < 0 || decimal > 9999) {
+			log.warn("Throwing IllegalArgumentException from decimalToBcd(decimal={})", decimal);
             throw new IllegalArgumentException("Value out of bounds for BCD representation: " + decimal);
         }
 
@@ -77,6 +86,7 @@ public final class BcdConversion {
             decimal /= 10;
             shift++;
         }
+		log.debug("<<< Exiting decimalToBcd(decimal={})", decimal);
         return bcd;
     }
 }

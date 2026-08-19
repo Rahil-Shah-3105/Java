@@ -3,6 +3,8 @@ package com.thealgorithms.scheduling.diskscheduling;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Circular Look Scheduling (C-LOOK) is a disk scheduling algorithm similar to
@@ -16,22 +18,31 @@ import java.util.List;
  * maintaining fair wait times for requests.
  */
 public class CircularLookScheduling {
+	private static final Logger log = LoggerFactory.getLogger(CircularLookScheduling.class);
     private int currentPosition;
     private boolean movingUp;
     private final int maxCylinder;
 
     public CircularLookScheduling(int startPosition, boolean movingUp, int maxCylinder) {
+		log.debug(">>> Entering CircularLookScheduling(startPosition={},movingUp={},maxCylinder={})", startPosition, movingUp, maxCylinder);
+		log.debug("CircularLookScheduling(startPosition={},movingUp={},maxCylinder={}): movingUp → {}", startPosition, movingUp, maxCylinder, movingUp);
         this.currentPosition = startPosition;
         this.movingUp = movingUp;
+		log.debug("CircularLookScheduling(startPosition={},movingUp={},maxCylinder={}): this.currentPosition → {}", startPosition, movingUp, maxCylinder, this.currentPosition);
         this.maxCylinder = maxCylinder;
+		log.debug("<<< Exiting CircularLookScheduling(startPosition={},movingUp={},maxCylinder={})", startPosition, movingUp, maxCylinder);
     }
 
     public List<Integer> execute(List<Integer> requests) {
+		log.debug(">>> Entering execute(requests={})", requests);
         List<Integer> result = new ArrayList<>();
 
+		log.debug("execute(requests={}): result → {}", requests, result);
         // Filter and sort valid requests in both directions
         List<Integer> upRequests = new ArrayList<>();
+		log.debug("execute(requests={}): upRequests → {}", requests, upRequests);
         List<Integer> downRequests = new ArrayList<>();
+		log.debug("execute(requests={}): downRequests → {}", requests, downRequests);
 
         for (int request : requests) {
             if (request >= 0 && request < maxCylinder) {
@@ -66,15 +77,21 @@ public class CircularLookScheduling {
         if (!result.isEmpty()) {
             currentPosition = result.get(result.size() - 1);
         }
+		log.debug("execute(requests={}): currentPosition → {}", requests, currentPosition);
 
+		log.debug("<<< Exiting execute(requests={})", requests);
         return result;
     }
 
     public int getCurrentPosition() {
+		log.debug(">>> Entering getCurrentPosition()");
+		log.debug("<<< Exiting getCurrentPosition()");
         return currentPosition;
     }
 
     public boolean isMovingUp() {
+		log.debug(">>> Entering isMovingUp()");
+		log.debug("<<< Exiting isMovingUp()");
         return movingUp;
     }
 }

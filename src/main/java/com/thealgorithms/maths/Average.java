@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 
 import java.util.Arrays;
 import java.util.OptionalDouble;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for computing the average of numeric arrays.
@@ -13,9 +15,12 @@ import java.util.OptionalDouble;
  * <p>All methods guard against {@code null} or empty inputs.
  */
 public final class Average {
+private static final Logger log = LoggerFactory.getLogger(Average.class);
 
     // Prevent instantiation of this utility class
     private Average() {
+		log.debug(">>> Entering Average()");
+		log.debug("<<< Exiting Average()");
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated.");
     }
 
@@ -30,13 +35,16 @@ public final class Average {
      * @throws IllegalArgumentException if {@code numbers} is {@code null} or empty
      */
     public static double average(double[] numbers) {
+		log.debug(">>> Entering average(numbers={})", numbers);
         if (numbers == null || numbers.length == 0) {
+			log.warn("Throwing IllegalArgumentException from average(numbers={})", numbers);
             throw new IllegalArgumentException("Numbers array cannot be empty or null");
         }
         double sum = 0;
         for (double number : numbers) {
             sum += number;
         }
+		log.debug("<<< Exiting average(numbers={})", numbers);
         return sum / numbers.length;
     }
 
@@ -72,7 +80,9 @@ public final class Average {
      * @return an {@link OptionalDouble} with the mean, or empty if input is null/empty
      */
     public static OptionalDouble averageStream(double[] numbers) {
+		log.debug(">>> Entering averageStream(numbers={})", numbers);
         if (numbers == null || numbers.length == 0) {
+		log.debug("<<< Exiting averageStream(numbers={})", numbers);
             return OptionalDouble.empty();
         }
         return Arrays.stream(numbers).average();

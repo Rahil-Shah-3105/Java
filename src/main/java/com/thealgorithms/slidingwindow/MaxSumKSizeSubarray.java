@@ -1,4 +1,6 @@
 package com.thealgorithms.slidingwindow;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Sliding Window algorithm is used to find the maximum sum of a subarray
@@ -13,9 +15,11 @@ package com.thealgorithms.slidingwindow;
  * @author Your Name (https://github.com/Chiefpatwal)
  */
 public final class MaxSumKSizeSubarray {
+private static final Logger log = LoggerFactory.getLogger(MaxSumKSizeSubarray.class);
 
     // Prevent instantiation
     private MaxSumKSizeSubarray() {
+	log.debug(">>> Entering MaxSumKSizeSubarray()");
     }
 
     /**
@@ -26,6 +30,7 @@ public final class MaxSumKSizeSubarray {
      * @return the maximum sum of the subarray of size k
      */
     public static int maxSumKSizeSubarray(int[] arr, int k) {
+		log.debug(">>> Entering maxSumKSizeSubarray(arr={},k={})", arr, k);
         if (arr.length < k) {
             return -1; // Edge case: not enough elements
         }
@@ -39,12 +44,14 @@ public final class MaxSumKSizeSubarray {
         }
         maxSum = windowSum;
 
+		log.debug("maxSumKSizeSubarray(arr={},k={}): maxSum → {}", arr, k, maxSum);
         // Slide the window across the array
         for (int i = k; i < arr.length; i++) {
             windowSum += arr[i] - arr[i - k];
             maxSum = Math.max(maxSum, windowSum);
         }
 
+		log.debug("<<< Exiting maxSumKSizeSubarray(arr={},k={})", arr, k);
         return maxSum;
     }
 }

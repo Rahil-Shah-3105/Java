@@ -1,4 +1,6 @@
 package com.thealgorithms.compression;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Run-Length Encoding (RLE) algorithm.
@@ -10,6 +12,7 @@ package com.thealgorithms.compression;
  *
  * <p>This implementation provides methods for both compressing and decompressing
  * a string. For example:
+private static final Logger log = LoggerFactory.getLogger(RunLengthEncoding.class);
  * <ul>
  * <li>Compressing "AAAABBBCCDAA" results in "4A3B2C1D2A".</li>
  * <li>Decompressing "4A3B2C1D2A" results in "AAAABBBCCDAA".</li>
@@ -29,6 +32,7 @@ public final class RunLengthEncoding {
      * Private constructor to prevent instantiation of this utility class.
      */
     private RunLengthEncoding() {
+	log.debug(">>> Entering RunLengthEncoding()");
     }
 
     /**
@@ -38,12 +42,15 @@ public final class RunLengthEncoding {
      * @return The compressed string. Returns an empty string if the input is empty.
      */
     public static String compress(String text) {
+		log.debug(">>> Entering compress(text={})", text);
         if (text == null || text.isEmpty()) {
             return "";
         }
 
         StringBuilder compressed = new StringBuilder();
+		log.debug("compress(text={}): compressed → {}", text, compressed);
         int count = 1;
+		log.debug("compress(text={}): count → {}", text, count);
 
         for (int i = 0; i < text.length(); i++) {
             // Check if it's the last character or if the next character is different
@@ -55,6 +62,7 @@ public final class RunLengthEncoding {
                 count++;
             }
         }
+		log.debug("<<< Exiting compress(text={})", text);
         return compressed.toString();
     }
 
@@ -65,12 +73,15 @@ public final class RunLengthEncoding {
      * @return The original, uncompressed string.
      */
     public static String decompress(String compressedText) {
+		log.debug(">>> Entering decompress(compressedText={})", compressedText);
         if (compressedText == null || compressedText.isEmpty()) {
             return "";
         }
 
         StringBuilder decompressed = new StringBuilder();
+		log.debug("decompress(compressedText={}): decompressed → {}", compressedText, decompressed);
         int count = 0;
+		log.debug("decompress(compressedText={}): count → {}", compressedText, count);
 
         for (char ch : compressedText.toCharArray()) {
             if (Character.isDigit(ch)) {
@@ -82,6 +93,7 @@ public final class RunLengthEncoding {
                 count = 0; // Reset count for the next sequence
             }
         }
+		log.debug("<<< Exiting decompress(compressedText={})", compressedText);
         return decompressed.toString();
     }
 }
