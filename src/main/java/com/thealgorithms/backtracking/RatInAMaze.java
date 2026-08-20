@@ -2,6 +2,8 @@ package com.thealgorithms.backtracking;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Rat in a Maze Problem using Backtracking.
@@ -17,6 +19,7 @@ import java.util.List;
  * Space Complexity: O(n²) for the visited matrix and recursion stack.
  *
  * <p>Example:
+private static final Logger log = LoggerFactory.getLogger(RatInAMaze.class);
  * <pre>
  *   maze = { {1, 0, 0, 0},
  *            {1, 1, 0, 1},
@@ -31,6 +34,7 @@ import java.util.List;
 public final class RatInAMaze {
 
     private RatInAMaze() {
+	log.debug(">>> Entering RatInAMaze()");
     }
 
     /**
@@ -42,7 +46,9 @@ public final class RatInAMaze {
      * @throws IllegalArgumentException if the maze is null, empty, or not square
      */
     public static List<String> findPaths(final int[][] maze) {
+		log.debug(">>> Entering findPaths(maze={})", maze);
         if (maze == null || maze.length == 0) {
+			log.warn("Throwing IllegalArgumentException from findPaths(maze={})", maze);
             throw new IllegalArgumentException("Maze must not be null or empty.");
         }
         int n = maze.length;
@@ -52,11 +58,13 @@ public final class RatInAMaze {
             }
         }
         List<String> results = new ArrayList<>();
+		log.debug("findPaths(maze={}): results → {}", maze, results);
         if (maze[0][0] == 0 || maze[n - 1][n - 1] == 0) {
             return results;
         }
         boolean[][] visited = new boolean[n][n];
         solve(maze, 0, 0, n, "", visited, results);
+		log.debug("<<< Exiting findPaths(maze={})", maze);
         return results;
     }
 
@@ -72,6 +80,7 @@ public final class RatInAMaze {
      * @param results accumulates complete paths
      */
     private static void solve(final int[][] maze, final int row, final int col, final int n, final String path, final boolean[][] visited, final List<String> results) {
+		log.debug(">>> Entering solve(maze={},row={},col={},n={},path={},visited={},results={})", maze, row, col, n, path, visited, results);
         // Base case: reached destination
         if (row == n - 1 && col == n - 1) {
             results.add(path);
@@ -101,6 +110,7 @@ public final class RatInAMaze {
 
         // Backtrack: unmark current cell
         visited[row][col] = false;
+		log.debug("<<< Exiting solve(maze={},row={},col={},n={},path={},visited={},results={})", maze, row, col, n, path, visited, results);
     }
 
     /**
@@ -114,6 +124,8 @@ public final class RatInAMaze {
      * @return {@code true} if the cell is within bounds, open, and not yet visited
      */
     private static boolean isSafe(final int[][] maze, final int row, final int col, final int n, final boolean[][] visited) {
+		log.debug(">>> Entering isSafe(maze={},row={},col={},n={},visited={})", maze, row, col, n, visited);
+		log.debug("<<< Exiting isSafe(maze={},row={},col={},n={},visited={})", maze, row, col, n, visited);
         return row >= 0 && row < n && col >= 0 && col < n && maze[row][col] == 1 && !visited[row][col];
     }
 }

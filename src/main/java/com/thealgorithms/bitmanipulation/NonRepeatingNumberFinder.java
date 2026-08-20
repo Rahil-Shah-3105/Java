@@ -1,10 +1,13 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to find the non-repeating number in an array where every other number repeats.
  * This class contains a method to identify the single unique number using bit manipulation.
  *
  * The solution leverages the properties of the XOR operation, which states that:
+private static final Logger log = LoggerFactory.getLogger(NonRepeatingNumberFinder.class);
  * - x ^ x = 0 for any integer x (a number XORed with itself is zero)
  * - x ^ 0 = x for any integer x (a number XORed with zero is the number itself)
  *
@@ -17,6 +20,7 @@ package com.thealgorithms.bitmanipulation;
  */
 public final class NonRepeatingNumberFinder {
     private NonRepeatingNumberFinder() {
+	log.debug(">>> Entering NonRepeatingNumberFinder()");
     }
 
     /**
@@ -26,10 +30,13 @@ public final class NonRepeatingNumberFinder {
      * @return the integer that appears only once in the array or 0 if the array is empty
      */
     public static int findNonRepeatingNumber(int[] arr) {
+		log.debug(">>> Entering findNonRepeatingNumber(arr={})", arr);
         int result = 0;
         for (int num : arr) {
+			log.debug("findNonRepeatingNumber(arr={}): result → {}", arr, result);
             result ^= num;
         }
+		log.debug("<<< Exiting findNonRepeatingNumber(arr={})", arr);
         return result;
     }
 }

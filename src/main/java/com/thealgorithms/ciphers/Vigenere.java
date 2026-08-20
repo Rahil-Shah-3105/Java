@@ -1,4 +1,6 @@
 package com.thealgorithms.ciphers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Java implementation of the Vigenère Cipher.
@@ -27,6 +29,7 @@ package com.thealgorithms.ciphers;
  * @author beingmartinbmc
  */
 public class Vigenere {
+private static final Logger log = LoggerFactory.getLogger(Vigenere.class);
 
     /**
      * Encrypts a given message using the Vigenère Cipher with the specified key.
@@ -44,7 +47,9 @@ public class Vigenere {
      * @return The encrypted message.
      */
     public String encrypt(final String message, final String key) {
+		log.debug(">>> Entering encrypt(message={},key={})", message, key);
         if (key.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from encrypt(message={},key={})", message, key);
             throw new IllegalArgumentException("Key cannot be empty.");
         }
 
@@ -63,6 +68,7 @@ public class Vigenere {
                 result.append(c);
             }
         }
+		log.debug("<<< Exiting encrypt(message={},key={})", message, key);
         return result.toString();
     }
 
@@ -82,7 +88,9 @@ public class Vigenere {
      * @return The decrypted plaintext message.
      */
     public String decrypt(final String message, final String key) {
+		log.debug(">>> Entering decrypt(message={},key={})", message, key);
         if (key.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from decrypt(message={},key={})", message, key);
             throw new IllegalArgumentException("Key cannot be empty.");
         }
 
@@ -101,6 +109,7 @@ public class Vigenere {
                 result.append(c);
             }
         }
+		log.debug("<<< Exiting decrypt(message={},key={})", message, key);
         return result.toString();
     }
 }

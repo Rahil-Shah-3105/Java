@@ -3,11 +3,14 @@ package com.thealgorithms.backtracking;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The KnightsTour class solves the Knight's Tour problem using backtracking.
  *
  * Problem Statement:
+private static final Logger log = LoggerFactory.getLogger(KnightsTour.class);
  * Given an N*N board with a knight placed on the first block, the knight must
  * move according to chess rules and visit each square on the board exactly once.
  * The class outputs the sequence of moves for the knight.
@@ -18,6 +21,7 @@ import java.util.List;
  */
 public final class KnightsTour {
     private KnightsTour() {
+	log.debug(">>> Entering KnightsTour()");
     }
 
     // The size of the chess board (12x12 grid, with 2 extra rows/columns as a buffer around a 8x8 area)
@@ -47,15 +51,19 @@ public final class KnightsTour {
      * Sets the total number of cells the knight needs to visit.
      */
     public static void resetBoard() {
+		log.debug(">>> Entering resetBoard()");
         grid = new int[BASE][BASE];
         total = (BASE - 4) * (BASE - 4);
         for (int r = 0; r < BASE; r++) {
+			log.debug("resetBoard(): total → {}", total);
+			log.debug("resetBoard(): grid → {}", grid);
             for (int c = 0; c < BASE; c++) {
                 if (r < 2 || r > BASE - 3 || c < 2 || c > BASE - 3) {
                     grid[r][c] = -1; // Mark boundary cells
                 }
             }
         }
+		log.debug("<<< Exiting resetBoard()");
     }
 
     /**
@@ -67,6 +75,7 @@ public final class KnightsTour {
      * @return True if a solution is found, False otherwise
      */
     static boolean solve(int row, int column, int count) {
+		log.debug(">>> Entering solve(row={},column={},count={})", row, column, count);
         if (count > total) {
             return true;
         }
@@ -90,6 +99,7 @@ public final class KnightsTour {
             grid[nextRow][nextCol] = 0; // Backtrack
         }
 
+		log.debug("<<< Exiting solve(row={},column={},count={})", row, column, count);
         return false;
     }
 
@@ -102,6 +112,7 @@ public final class KnightsTour {
      *         {nextRow, nextCol, numberOfPossibleNextMoves}
      */
     static List<int[]> neighbors(int row, int column) {
+		log.debug(">>> Entering neighbors(row={},column={})", row, column);
         List<int[]> neighbour = new ArrayList<>();
 
         for (int[] m : MOVES) {
@@ -109,9 +120,11 @@ public final class KnightsTour {
             int y = m[1];
             if (row + y >= 0 && row + y < BASE && column + x >= 0 && column + x < BASE && grid[row + y][column + x] == 0) {
                 int num = countNeighbors(row + y, column + x);
+				log.debug("neighbors(row={},column={}): num → {}", row, column, num);
                 neighbour.add(new int[] {row + y, column + x, num});
             }
         }
+		log.debug("<<< Exiting neighbors(row={},column={})", row, column);
         return neighbour;
     }
 
@@ -123,6 +136,7 @@ public final class KnightsTour {
      * @return The number of valid neighboring moves
      */
     static int countNeighbors(int row, int column) {
+		log.debug(">>> Entering countNeighbors(row={},column={})", row, column);
         int num = 0;
         for (int[] m : MOVES) {
             int x = m[0];
@@ -131,6 +145,7 @@ public final class KnightsTour {
                 num++;
             }
         }
+		log.debug("<<< Exiting countNeighbors(row={},column={})", row, column);
         return num;
     }
 
@@ -143,6 +158,7 @@ public final class KnightsTour {
      * @return True if an orphan is detected, False otherwise
      */
     static boolean orphanDetected(int count, int row, int column) {
+		log.debug(">>> Entering orphanDetected(count={},row={},column={})", count, row, column);
         if (count < total - 1) {
             List<int[]> neighbor = neighbors(row, column);
             for (int[] nb : neighbor) {
@@ -151,6 +167,7 @@ public final class KnightsTour {
                 }
             }
         }
+		log.debug("<<< Exiting orphanDetected(count={},row={},column={})", count, row, column);
         return false;
     }
 }
