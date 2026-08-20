@@ -1,8 +1,11 @@
 package com.thealgorithms.ciphers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The AffineCipher class implements the Affine cipher, a type of monoalphabetic substitution cipher.
  * It encrypts and decrypts messages using a linear transformation defined by the formula:
+private static final Logger log = LoggerFactory.getLogger(AffineCipher.class);
  *
  *     E(x) = (a * x + b) mod m
  *     D(y) = a^-1 * (y - b) mod m
@@ -20,6 +23,7 @@ package com.thealgorithms.ciphers;
  */
 final class AffineCipher {
     private AffineCipher() {
+	log.debug(">>> Entering AffineCipher()");
     }
 
     // Key values of a and b
@@ -33,8 +37,10 @@ final class AffineCipher {
      * @return the encrypted ciphertext
      */
     static String encryptMessage(char[] msg) {
+		log.debug(">>> Entering encryptMessage(msg={})", msg);
         // Cipher Text initially empty
         StringBuilder cipher = new StringBuilder();
+		log.debug("encryptMessage(msg={}): cipher → {}", msg, cipher);
         for (int i = 0; i < msg.length; i++) {
             // Avoid space to be encrypted
             /* applying encryption formula ( a * x + b ) mod m
@@ -46,6 +52,7 @@ final class AffineCipher {
                 cipher.append(msg[i]);
             }
         }
+		log.debug("<<< Exiting encryptMessage(msg={})", msg);
         return cipher.toString();
     }
 
@@ -56,14 +63,18 @@ final class AffineCipher {
      * @return the decrypted plaintext message
      */
     static String decryptCipher(String cipher) {
+		log.debug(">>> Entering decryptCipher(cipher={})", cipher);
         StringBuilder msg = new StringBuilder();
         int aInv = 0;
+		log.debug("decryptCipher(cipher={}): aInv → {}", cipher, aInv);
+		log.debug("decryptCipher(cipher={}): msg → {}", cipher, msg);
         int flag;
 
         // Find a^-1 (the multiplicative inverse of a in the group of integers modulo m.)
         for (int i = 0; i < 26; i++) {
             flag = (a * i) % 26;
 
+			log.debug("decryptCipher(cipher={}): flag → {}", cipher, flag);
             // Check if (a * i) % 26 == 1,
             // then i will be the multiplicative inverse of a
             if (flag == 1) {
@@ -82,6 +93,7 @@ final class AffineCipher {
             }
         }
 
+		log.debug("<<< Exiting decryptCipher(cipher={})", cipher);
         return msg.toString();
     }
 }

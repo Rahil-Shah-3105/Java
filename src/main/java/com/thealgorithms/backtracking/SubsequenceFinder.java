@@ -2,12 +2,16 @@ package com.thealgorithms.backtracking;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class generates all subsequences for a given list of elements using backtracking
  */
 public final class SubsequenceFinder {
+	private static final Logger log = LoggerFactory.getLogger(SubsequenceFinder.class);
     private SubsequenceFinder() {
+	log.debug(">>> Entering SubsequenceFinder()");
     }
 
     /**
@@ -18,13 +22,16 @@ public final class SubsequenceFinder {
      * @return a list of all subsequences
      */
     public static <T> List<List<T>> generateAll(List<T> sequence) {
+		log.debug(">>> Entering generateAll(sequence={})", sequence);
         List<List<T>> allSubSequences = new ArrayList<>();
         if (sequence.isEmpty()) {
             allSubSequences.add(new ArrayList<>());
             return allSubSequences;
         }
         List<T> currentSubsequence = new ArrayList<>();
+		log.debug("generateAll(sequence={}): currentSubsequence → {}", sequence, currentSubsequence);
         backtrack(sequence, currentSubsequence, 0, allSubSequences);
+		log.debug("<<< Exiting generateAll(sequence={})", sequence);
         return allSubSequences;
     }
 
@@ -40,6 +47,7 @@ public final class SubsequenceFinder {
      * @param <T> the type of elements which we generate
      */
     private static <T> void backtrack(List<T> sequence, List<T> currentSubsequence, final int index, List<List<T>> allSubSequences) {
+		log.debug(">>> Entering backtrack(sequence={},currentSubsequence={},index={},allSubSequences={})", sequence, currentSubsequence, index, allSubSequences);
         assert index <= sequence.size();
         if (index == sequence.size()) {
             allSubSequences.add(new ArrayList<>(currentSubsequence));
@@ -50,5 +58,6 @@ public final class SubsequenceFinder {
         currentSubsequence.add(sequence.get(index));
         backtrack(sequence, currentSubsequence, index + 1, allSubSequences);
         currentSubsequence.removeLast();
+		log.debug("<<< Exiting backtrack(sequence={},currentSubsequence={},index={},allSubSequences={})", sequence, currentSubsequence, index, allSubSequences);
     }
 }

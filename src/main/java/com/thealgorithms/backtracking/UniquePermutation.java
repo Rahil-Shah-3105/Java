@@ -3,11 +3,14 @@ package com.thealgorithms.backtracking;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Generates all UNIQUE permutations of a string, even when duplicate characters exist.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(UniquePermutation.class);
  *   Input: "AAB"
  *   Output: ["AAB", "ABA", "BAA"]
  *
@@ -16,13 +19,18 @@ import java.util.List;
 public final class UniquePermutation {
 
     private UniquePermutation() {
+		log.debug(">>> Entering UniquePermutation()");
         // Prevent instantiation
+		log.warn("Throwing UnsupportedOperationException from UniquePermutation()");
+		log.debug("<<< Exiting UniquePermutation()");
         throw new UnsupportedOperationException("Utility class");
     }
 
     public static List<String> generateUniquePermutations(String input) {
+		log.debug(">>> Entering generateUniquePermutations(input={})", input);
         List<String> result = new ArrayList<>();
         if (input == null) {
+			log.debug("generateUniquePermutations(input={}): result → {}", input, result);
             return result;
         }
 
@@ -30,10 +38,12 @@ public final class UniquePermutation {
         Arrays.sort(chars); // important: sort to detect duplicates
 
         backtrack(chars, new boolean[chars.length], new StringBuilder(), result);
+		log.debug("<<< Exiting generateUniquePermutations(input={})", input);
         return result;
     }
 
     private static void backtrack(char[] chars, boolean[] used, StringBuilder current, List<String> result) {
+	log.debug(">>> Entering backtrack(chars={},used={},current={},result={})", chars, used, current, result);
 
         if (current.length() == chars.length) {
             result.add(current.toString());
@@ -58,5 +68,6 @@ public final class UniquePermutation {
                 current.deleteCharAt(current.length() - 1);
             }
         }
+		log.debug("<<< Exiting backtrack(chars={},used={},current={},result={})", chars, used, current, result);
     }
 }

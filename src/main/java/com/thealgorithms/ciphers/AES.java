@@ -2,13 +2,17 @@ package com.thealgorithms.ciphers;
 
 import java.math.BigInteger;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class is build to demonstrate the application of the AES-algorithm on a
  * single 128-Bit block of data.
  */
 public final class AES {
+	private static final Logger log = LoggerFactory.getLogger(AES.class);
     private AES() {
+	log.debug(">>> Entering AES()");
     }
 
     /**
@@ -2382,8 +2386,10 @@ public final class AES {
      * Subroutine of the Rijndael key expansion.
      */
     public static BigInteger scheduleCore(BigInteger t, int rconCounter) {
+		log.debug(">>> Entering scheduleCore(t={},rconCounter={})", t, rconCounter);
         StringBuilder rBytes = new StringBuilder(t.toString(16));
 
+		log.debug("scheduleCore(t={},rconCounter={}): rBytes → {}", t, rconCounter, rBytes);
         // Add zero padding
         while (rBytes.length() < 8) {
             rBytes.insert(0, "0");
@@ -2391,16 +2397,20 @@ public final class AES {
 
         // rotate the first 16 bits to the back
         String rotatingBytes = rBytes.substring(0, 2);
+		log.debug("scheduleCore(t={},rconCounter={}): rotatingBytes → {}", t, rconCounter, rotatingBytes);
         String fixedBytes = rBytes.substring(2);
+		log.debug("scheduleCore(t={},rconCounter={}): fixedBytes → {}", t, rconCounter, fixedBytes);
 
         rBytes = new StringBuilder(fixedBytes + rotatingBytes);
 
         // apply S-Box to all 8-Bit Substrings
         for (int i = 0; i < 4; i++) {
             StringBuilder currentByteBits = new StringBuilder(rBytes.substring(i * 2, (i + 1) * 2));
+			log.debug("scheduleCore(t={},rconCounter={}): currentByteBits → {}", t, rconCounter, currentByteBits);
 
             int currentByte = Integer.parseInt(currentByteBits.toString(), 16);
             currentByte = SBOX[currentByte];
+			log.debug("scheduleCore(t={},rconCounter={}): currentByte → {}", t, rconCounter, currentByte);
 
             // add the current RCON value to the first byte
             if (i == 0) {
@@ -2418,6 +2428,7 @@ public final class AES {
             rBytes = new StringBuilder(rBytes.substring(0, i * 2) + currentByteBits + rBytes.substring((i + 1) * 2));
         }
 
+		log.debug("<<< Exiting scheduleCore(t={},rconCounter={})", t, rconCounter);
         return new BigInteger(rBytes.toString(), 16);
     }
 
@@ -2428,6 +2439,7 @@ public final class AES {
      * @return array of 10 + 1 round keys
      */
     public static BigInteger[] keyExpansion(BigInteger initialKey) {
+		log.debug(">>> Entering keyExpansion(initialKey={})", initialKey);
         BigInteger[] roundKeys = {
             initialKey,
             BigInteger.ZERO,
@@ -2448,6 +2460,7 @@ public final class AES {
         for (int i = 1; i < 11; i++) {
             // get the previous 32 bits the key
             BigInteger t = roundKeys[i - 1].remainder(new BigInteger("100000000", 16));
+			log.debug("keyExpansion(initialKey={}): t → {}", initialKey, t);
 
             // split previous key into 8-bit segments
             BigInteger[] prevKey = {
@@ -2463,9 +2476,13 @@ public final class AES {
 
             // Calculate partial round key
             BigInteger t0 = t.xor(prevKey[3]);
+			log.debug("keyExpansion(initialKey={}): t0 → {}", initialKey, t0);
             BigInteger t1 = t0.xor(prevKey[2]);
+			log.debug("keyExpansion(initialKey={}): t1 → {}", initialKey, t1);
             BigInteger t2 = t1.xor(prevKey[1]);
+			log.debug("keyExpansion(initialKey={}): t2 → {}", initialKey, t2);
             BigInteger t3 = t2.xor(prevKey[0]);
+			log.debug("keyExpansion(initialKey={}): t3 → {}", initialKey, t3);
 
             // Join round key segments
             t2 = t2.multiply(new BigInteger("100000000", 16));
@@ -2473,6 +2490,7 @@ public final class AES {
             t0 = t0.multiply(new BigInteger("1000000000000000000000000", 16));
             roundKeys[i] = t0.add(t1).add(t2).add(t3);
         }
+		log.debug("<<< Exiting keyExpansion(initialKey={})", initialKey);
         return roundKeys;
     }
 
@@ -2483,8 +2501,10 @@ public final class AES {
      * @return array of 8-bit integers
      */
     public static int[] splitBlockIntoCells(BigInteger block) {
+		log.debug(">>> Entering splitBlockIntoCells(block={})", block);
         int[] cells = new int[16];
         StringBuilder blockBits = new StringBuilder(block.toString(2));
+		log.debug("splitBlockIntoCells(block={}): blockBits → {}", block, blockBits);
 
         // Append leading 0 for full "128-bit" string
         while (blockBits.length() < 128) {
@@ -2494,9 +2514,11 @@ public final class AES {
         // split 128 to 8 bit cells
         for (int i = 0; i < cells.length; i++) {
             String cellBits = blockBits.substring(8 * i, 8 * (i + 1));
+			log.debug("splitBlockIntoCells(block={}): cellBits → {}", block, cellBits);
             cells[i] = Integer.parseInt(cellBits, 2);
         }
 
+		log.debug("<<< Exiting splitBlockIntoCells(block={})", block);
         return cells;
     }
 
@@ -2508,9 +2530,12 @@ public final class AES {
      * @return block of merged cells
      */
     public static BigInteger mergeCellsIntoBlock(int[] cells) {
+		log.debug(">>> Entering mergeCellsIntoBlock(cells={})", cells);
         StringBuilder blockBits = new StringBuilder();
         for (int i = 0; i < 16; i++) {
+			log.debug("mergeCellsIntoBlock(cells={}): blockBits → {}", cells, blockBits);
             StringBuilder cellBits = new StringBuilder(Integer.toBinaryString(cells[i]));
+			log.debug("mergeCellsIntoBlock(cells={}): cellBits → {}", cells, cellBits);
 
             // Append leading 0 for full "8-bit" strings
             while (cellBits.length() < 8) {
@@ -2520,6 +2545,7 @@ public final class AES {
             blockBits.append(cellBits);
         }
 
+		log.debug("<<< Exiting mergeCellsIntoBlock(cells={})", cells);
         return new BigInteger(blockBits.toString(), 2);
     }
 
@@ -2527,6 +2553,8 @@ public final class AES {
      * @return ciphertext XOR key
      */
     public static BigInteger addRoundKey(BigInteger ciphertext, BigInteger key) {
+		log.debug(">>> Entering addRoundKey(ciphertext={},key={})", ciphertext, key);
+		log.debug("<<< Exiting addRoundKey(ciphertext={},key={})", ciphertext, key);
         return ciphertext.xor(key);
     }
 
@@ -2537,12 +2565,14 @@ public final class AES {
      * @return subtraction Output
      */
     public static BigInteger subBytes(BigInteger ciphertext) {
+		log.debug(">>> Entering subBytes(ciphertext={})", ciphertext);
         int[] cells = splitBlockIntoCells(ciphertext);
 
         for (int i = 0; i < 16; i++) {
             cells[i] = SBOX[cells[i]];
         }
 
+		log.debug("<<< Exiting subBytes(ciphertext={})", ciphertext);
         return mergeCellsIntoBlock(cells);
     }
 
@@ -2553,12 +2583,14 @@ public final class AES {
      * @return subtraction Output
      */
     public static BigInteger subBytesDec(BigInteger ciphertext) {
+		log.debug(">>> Entering subBytesDec(ciphertext={})", ciphertext);
         int[] cells = splitBlockIntoCells(ciphertext);
 
         for (int i = 0; i < 16; i++) {
             cells[i] = INVERSE_SBOX[cells[i]];
         }
 
+		log.debug("<<< Exiting subBytesDec(ciphertext={})", ciphertext);
         return mergeCellsIntoBlock(cells);
     }
 
@@ -2567,6 +2599,7 @@ public final class AES {
      * returns the result.
      */
     public static BigInteger shiftRows(BigInteger ciphertext) {
+		log.debug(">>> Entering shiftRows(ciphertext={})", ciphertext);
         int[] cells = splitBlockIntoCells(ciphertext);
         int[] output = new int[16];
 
@@ -2594,6 +2627,7 @@ public final class AES {
         output[11] = cells[7];
         output[15] = cells[11];
 
+		log.debug("<<< Exiting shiftRows(ciphertext={})", ciphertext);
         return mergeCellsIntoBlock(output);
     }
 
@@ -2602,6 +2636,7 @@ public final class AES {
      * the input and returns the result.
      */
     public static BigInteger shiftRowsDec(BigInteger ciphertext) {
+		log.debug(">>> Entering shiftRowsDec(ciphertext={})", ciphertext);
         int[] cells = splitBlockIntoCells(ciphertext);
         int[] output = new int[16];
 
@@ -2629,6 +2664,7 @@ public final class AES {
         output[11] = cells[15];
         output[15] = cells[3];
 
+		log.debug("<<< Exiting shiftRowsDec(ciphertext={})", ciphertext);
         return mergeCellsIntoBlock(output);
     }
 
@@ -2636,6 +2672,7 @@ public final class AES {
      * Applies the Rijndael MixColumns to the input and returns the result.
      */
     public static BigInteger mixColumns(BigInteger ciphertext) {
+		log.debug(">>> Entering mixColumns(ciphertext={})", ciphertext);
         int[] cells = splitBlockIntoCells(ciphertext);
         int[] outputCells = new int[16];
 
@@ -2652,6 +2689,7 @@ public final class AES {
             outputCells[i * 4 + 2] = row[0] ^ row[1] ^ MULT2[row[2]] ^ MULT3[row[3]];
             outputCells[i * 4 + 3] = MULT3[row[0]] ^ row[1] ^ row[2] ^ MULT2[row[3]];
         }
+		log.debug("<<< Exiting mixColumns(ciphertext={})", ciphertext);
         return mergeCellsIntoBlock(outputCells);
     }
 
@@ -2660,6 +2698,7 @@ public final class AES {
      * returns the result.
      */
     public static BigInteger mixColumnsDec(BigInteger ciphertext) {
+		log.debug(">>> Entering mixColumnsDec(ciphertext={})", ciphertext);
         int[] cells = splitBlockIntoCells(ciphertext);
         int[] outputCells = new int[16];
 
@@ -2676,6 +2715,7 @@ public final class AES {
             outputCells[i * 4 + 2] = MULT13[row[0]] ^ MULT9[row[1]] ^ MULT14[row[2]] ^ MULT11[row[3]];
             outputCells[i * 4 + 3] = MULT11[row[0]] ^ MULT13[row[1]] ^ MULT9[row[2]] ^ MULT14[row[3]];
         }
+		log.debug("<<< Exiting mixColumnsDec(ciphertext={})", ciphertext);
         return mergeCellsIntoBlock(outputCells);
     }
 
@@ -2687,10 +2727,12 @@ public final class AES {
      * @return EncryptedText
      */
     public static BigInteger encrypt(BigInteger plainText, BigInteger key) {
+		log.debug(">>> Entering encrypt(plainText={},key={})", plainText, key);
         BigInteger[] roundKeys = keyExpansion(key);
 
         // Initial round
         plainText = addRoundKey(plainText, roundKeys[0]);
+		log.debug("encrypt(plainText={},key={}): plainText → {}", plainText, key, plainText);
 
         // Main rounds
         for (int i = 1; i < 10; i++) {
@@ -2705,6 +2747,7 @@ public final class AES {
         plainText = shiftRows(plainText);
         plainText = addRoundKey(plainText, roundKeys[10]);
 
+		log.debug("<<< Exiting encrypt(plainText={},key={})", plainText, key);
         return plainText;
     }
 
@@ -2715,12 +2758,14 @@ public final class AES {
      * @return decryptedText
      */
     public static BigInteger decrypt(BigInteger cipherText, BigInteger key) {
+		log.debug(">>> Entering decrypt(cipherText={},key={})", cipherText, key);
         BigInteger[] roundKeys = keyExpansion(key);
 
         // Invert final round
         cipherText = addRoundKey(cipherText, roundKeys[10]);
         cipherText = shiftRowsDec(cipherText);
         cipherText = subBytesDec(cipherText);
+		log.debug("decrypt(cipherText={},key={}): cipherText → {}", cipherText, key, cipherText);
 
         // Invert main rounds
         for (int i = 9; i > 0; i--) {
@@ -2733,10 +2778,12 @@ public final class AES {
         // Invert initial round
         cipherText = addRoundKey(cipherText, roundKeys[0]);
 
+		log.debug("<<< Exiting decrypt(cipherText={},key={})", cipherText, key);
         return cipherText;
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         try (Scanner input = new Scanner(System.in)) {
             System.out.println("Enter (e) letter for encrypt or (d) letter for decrypt :");
             char choice = input.nextLine().charAt(0);
@@ -2777,5 +2824,6 @@ public final class AES {
                 default -> System.out.println("** End **");
             }
         }
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

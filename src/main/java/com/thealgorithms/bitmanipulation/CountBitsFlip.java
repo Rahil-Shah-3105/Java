@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation to count number of bits to be flipped to convert A to B
@@ -7,6 +9,7 @@ package com.thealgorithms.bitmanipulation;
  * flipped to convert A to B.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(CountBitsFlip.class);
  * A = 10 (01010 in binary)
  * B = 20 (10100 in binary)
  * XOR = 30 (11110 in binary) - positions where bits differ
@@ -20,6 +23,8 @@ package com.thealgorithms.bitmanipulation;
 public final class CountBitsFlip {
 
     private CountBitsFlip() {
+		log.debug(">>> Entering CountBitsFlip()");
+		log.debug("<<< Exiting CountBitsFlip()");
         throw new AssertionError("No instances.");
     }
 
@@ -36,10 +41,13 @@ public final class CountBitsFlip {
      * @return the number of bits to flip to convert A to B
      */
     public static long countBitsFlip(long a, long b) {
+		log.debug(">>> Entering countBitsFlip(a={},b={})", a, b);
         int count = 0;
 
+		log.debug("countBitsFlip(a={},b={}): count → {}", a, b, count);
         // XOR gives us positions where bits differ
         long xorResult = a ^ b;
+		log.debug("countBitsFlip(a={},b={}): xorResult → {}", a, b, xorResult);
 
         // Count set bits using Brian Kernighan's algorithm
         while (xorResult != 0) {
@@ -47,6 +55,7 @@ public final class CountBitsFlip {
             count++;
         }
 
+		log.debug("<<< Exiting countBitsFlip(a={},b={})", a, b);
         return count;
     }
 
@@ -58,6 +67,8 @@ public final class CountBitsFlip {
      * @return the number of bits to flip to convert a to b
      */
     public static long countBitsFlipAlternative(long a, long b) {
+		log.debug(">>> Entering countBitsFlipAlternative(a={},b={})", a, b);
+		log.debug("<<< Exiting countBitsFlipAlternative(a={},b={})", a, b);
         return Long.bitCount(a ^ b);
     }
 }

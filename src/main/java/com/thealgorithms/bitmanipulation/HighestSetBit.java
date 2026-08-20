@@ -1,6 +1,8 @@
 package com.thealgorithms.bitmanipulation;
 
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Find Highest Set Bit
@@ -11,6 +13,7 @@ import java.util.Optional;
  * representation of a number.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(HighestSetBit.class);
  * - For input 18 (binary 10010), the highest set bit is at position 4 (zero-based index).
  *
  * @author Bama Charan Chhandogi
@@ -20,6 +23,7 @@ import java.util.Optional;
 public final class HighestSetBit {
 
     private HighestSetBit() {
+	log.debug(">>> Entering HighestSetBit()");
     }
 
     /**
@@ -35,7 +39,9 @@ public final class HighestSetBit {
      * @throws IllegalArgumentException if the input number is negative.
      */
     public static Optional<Integer> findHighestSetBit(int num) {
+		log.debug(">>> Entering findHighestSetBit(num={})", num);
         if (num < 0) {
+			log.warn("Throwing IllegalArgumentException from findHighestSetBit(num={})", num);
             throw new IllegalArgumentException("Input cannot be negative");
         }
 
@@ -49,6 +55,7 @@ public final class HighestSetBit {
             position++;
         }
 
+		log.debug("<<< Exiting findHighestSetBit(num={})", num);
         return Optional.of(position - 1); // Subtract 1 to convert to zero-based index
     }
 }
