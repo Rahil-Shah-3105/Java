@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Multi-Level Feedback Queue (MLFQ) Scheduler class.
@@ -11,6 +13,7 @@ import java.util.Queue;
  * between queues depending on their CPU burst behavior.
  */
 public class MLFQScheduler {
+	private static final Logger log = LoggerFactory.getLogger(MLFQScheduler.class);
     private List<Queue<Process>> queues; // Multi-level feedback queues
     private int[] timeQuantum; // Time quantum for each queue level
     private int currentTime; // Current time in the system
@@ -23,12 +26,16 @@ public class MLFQScheduler {
      * @param timeQuantums Time quantum for each queue level
      */
     public MLFQScheduler(int levels, int[] timeQuantums) {
+		log.debug(">>> Entering MLFQScheduler(levels={},timeQuantums={})", levels, timeQuantums);
         queues = new ArrayList<>(levels);
         for (int i = 0; i < levels; i++) {
+			log.debug("MLFQScheduler(levels={},timeQuantums={}): queues → {}", levels, timeQuantums, queues);
             queues.add(new LinkedList<>());
         }
         timeQuantum = timeQuantums;
+		log.debug("MLFQScheduler(levels={},timeQuantums={}): timeQuantum → {}", levels, timeQuantums, timeQuantum);
         currentTime = 0;
+		log.debug("<<< Exiting MLFQScheduler(levels={},timeQuantums={})", levels, timeQuantums);
     }
 
     /**
@@ -37,7 +44,9 @@ public class MLFQScheduler {
      * @param p The process to be added to the scheduler
      */
     public void addProcess(Process p) {
+		log.debug(">>> Entering addProcess(p={})", p);
         queues.get(0).add(p);
+		log.debug("<<< Exiting addProcess(p={})", p);
     }
 
     /**
@@ -46,15 +55,19 @@ public class MLFQScheduler {
      * The process continues until all queues are empty.
      */
     public void run() {
+		log.debug(">>> Entering run()");
         while (!allQueuesEmpty()) {
             for (int i = 0; i < queues.size(); i++) {
                 Queue<Process> queue = queues.get(i);
+				log.debug("run(): queue → {}", queue);
                 if (!queue.isEmpty()) {
                     Process p = queue.poll();
+					log.debug("run(): p → {}", p);
                     int quantum = timeQuantum[i];
 
                     // Execute the process for the minimum of the time quantum or the remaining time
                     int timeSlice = Math.min(quantum, p.remainingTime);
+					log.debug("run(): timeSlice → {}", timeSlice);
                     p.execute(timeSlice);
                     currentTime += timeSlice; // Update the system's current time
 
@@ -71,6 +84,7 @@ public class MLFQScheduler {
                 }
             }
         }
+		log.debug("<<< Exiting run()");
     }
 
     /**
@@ -80,11 +94,13 @@ public class MLFQScheduler {
      * @return true if all queues are empty, otherwise false
      */
     private boolean allQueuesEmpty() {
+		log.debug(">>> Entering allQueuesEmpty()");
         for (Queue<Process> queue : queues) {
             if (!queue.isEmpty()) {
                 return false;
             }
         }
+		log.debug("<<< Exiting allQueuesEmpty()");
         return true;
     }
 
@@ -95,6 +111,8 @@ public class MLFQScheduler {
      * @return The current time in the system
      */
     public int getCurrentTime() {
+		log.debug(">>> Entering getCurrentTime()");
+		log.debug("<<< Exiting getCurrentTime()");
         return currentTime;
     }
 }

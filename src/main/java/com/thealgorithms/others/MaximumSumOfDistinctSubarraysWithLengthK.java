@@ -2,6 +2,8 @@ package com.thealgorithms.others;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Algorithm to find the maximum sum of a subarray of size K with all distinct
@@ -24,7 +26,9 @@ import java.util.Map;
  * @author Swarga-codes (https://github.com/Swarga-codes)
  */
 public final class MaximumSumOfDistinctSubarraysWithLengthK {
+	private static final Logger log = LoggerFactory.getLogger(MaximumSumOfDistinctSubarraysWithLengthK.class);
     private MaximumSumOfDistinctSubarraysWithLengthK() {
+	log.debug(">>> Entering MaximumSumOfDistinctSubarraysWithLengthK()");
     }
 
     /**
@@ -42,13 +46,16 @@ public final class MaximumSumOfDistinctSubarraysWithLengthK {
      * @throws IllegalArgumentException if k is negative
      */
     public static long maximumSubarraySum(int k, int... nums) {
+		log.debug(">>> Entering maximumSubarraySum(k={},nums={})", k, nums);
         if (k <= 0 || nums == null || nums.length < k) {
             return 0;
         }
 
         long maxSum = 0;
+		log.debug("maximumSubarraySum(k={},nums={}): maxSum → {}", k, nums, maxSum);
         long currentSum = 0;
         Map<Integer, Integer> frequencyMap = new HashMap<>();
+		log.debug("maximumSubarraySum(k={},nums={}): frequencyMap → {}", k, nums, frequencyMap);
 
         // Initialize the first window of size k
         for (int i = 0; i < k; i++) {
@@ -67,6 +74,7 @@ public final class MaximumSumOfDistinctSubarraysWithLengthK {
             int leftElement = nums[i - k];
             currentSum -= leftElement;
             int leftFrequency = frequencyMap.get(leftElement);
+			log.debug("maximumSubarraySum(k={},nums={}): leftFrequency → {}", k, nums, leftFrequency);
             if (leftFrequency == 1) {
                 frequencyMap.remove(leftElement);
             } else {
@@ -84,6 +92,7 @@ public final class MaximumSumOfDistinctSubarraysWithLengthK {
             }
         }
 
+		log.debug("<<< Exiting maximumSubarraySum(k={},nums={})", k, nums);
         return maxSum;
     }
 }

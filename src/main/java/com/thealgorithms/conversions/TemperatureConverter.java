@@ -1,9 +1,12 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert between different temperature units.
  *
  * <p>This class supports conversions between the following units:
+private static final Logger log = LoggerFactory.getLogger(TemperatureConverter.class);
  * <ul>
  *   <li>Celsius</li>
  *   <li>Fahrenheit</li>

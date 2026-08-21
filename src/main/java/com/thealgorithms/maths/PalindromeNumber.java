@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class to check if a given number is a palindrome.
@@ -12,7 +14,9 @@ package com.thealgorithms.maths;
  * @see com.thealgorithms.maths.PalindromePrime
  */
 public final class PalindromeNumber {
+	private static final Logger log = LoggerFactory.getLogger(PalindromeNumber.class);
     private PalindromeNumber() {
+	log.debug(">>> Entering PalindromeNumber()");
     }
     /**
      * Check if {@code n} is palindrome number or not
@@ -22,16 +26,20 @@ public final class PalindromeNumber {
      * {@code false}
      */
     public static boolean isPalindrome(int number) {
+		log.debug(">>> Entering isPalindrome(number={})", number);
         if (number < 0) {
+			log.warn("Throwing IllegalArgumentException from isPalindrome(number={})", number);
             throw new IllegalArgumentException("Input parameter must not be negative!");
         }
         int numberCopy = number;
         int reverseNumber = 0;
+		log.debug("isPalindrome(number={}): reverseNumber → {}", number, reverseNumber);
         while (numberCopy != 0) {
             int remainder = numberCopy % 10;
             reverseNumber = reverseNumber * 10 + remainder;
             numberCopy /= 10;
         }
+		log.debug("<<< Exiting isPalindrome(number={})", number);
         return number == reverseNumber;
     }
 }

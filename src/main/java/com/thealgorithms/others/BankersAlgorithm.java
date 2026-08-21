@@ -1,9 +1,12 @@
 package com.thealgorithms.others;
 
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This file contains an implementation of BANKER'S ALGORITHM Wikipedia:
+private static final Logger log = LoggerFactory.getLogger(BankersAlgorithm.class);
  * https://en.wikipedia.org/wiki/Banker%27s_algorithm
  *
  * The algorithm for finding out whether or not a system is in a safe state can

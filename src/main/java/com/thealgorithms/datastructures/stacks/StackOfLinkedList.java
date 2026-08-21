@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.stacks;
 
 import java.util.NoSuchElementException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A stack implementation using a singly linked list.
@@ -17,12 +19,16 @@ final class StackOfLinkedList {
 
 // A node class for the linked list
 class Node {
+	private static final Logger log = LoggerFactory.getLogger(StackOfLinkedList.class);
     public int data;
     public Node next;
 
     Node(int data) {
+		log.debug(">>> Entering Node(data={})", data);
         this.data = data;
+		log.debug("Node(data={}): this.data → {}", data, this.data);
         this.next = null;
+		log.debug("<<< Exiting Node(data={})", data);
     }
 }
 
@@ -73,6 +79,7 @@ class LinkedListStack {
      */
     public int pop() {
         if (size == 0) {
+			log.warn("Throwing NoSuchElementException from pop()");
             throw new NoSuchElementException("Empty stack. Nothing to pop");
         }
         Node destroy = head;
@@ -91,6 +98,7 @@ class LinkedListStack {
      */
     public int peek() {
         if (size == 0) {
+			log.warn("Throwing NoSuchElementException from peek()");
             throw new NoSuchElementException("Empty stack. Nothing to peek");
         }
         return head.data;

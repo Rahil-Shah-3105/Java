@@ -2,11 +2,14 @@ package com.thealgorithms.maths;
 
 import java.math.BigInteger;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code EulerPseudoprime} class implements the Euler primality test.
  *
  * It is based on Euler’s criterion:
+private static final Logger log = LoggerFactory.getLogger(EulerPseudoprime.class);
  * For an odd prime number {@code n} and any integer {@code a} coprime to {@code n}:
  *   a^((n-1)/2) ≡ (a/n) (mod n)
  * where (a/n) is the Jacobi symbol.
@@ -66,6 +69,7 @@ public final class EulerPseudoprime {
      */
     public static int jacobiSymbol(BigInteger a, BigInteger n) {
         if (n.signum() <= 0 || n.mod(BigInteger.TWO).equals(BigInteger.ZERO)) {
+			log.warn("Throwing IllegalArgumentException from jacobiSymbol(a={},n={})", a, n);
             throw new IllegalArgumentException("n must be positive and odd.");
         }
 

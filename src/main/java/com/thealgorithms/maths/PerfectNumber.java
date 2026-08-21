@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * In number theory, a perfect number is a positive integer that is equal to the
@@ -9,7 +11,9 @@ package com.thealgorithms.maths;
  * link:https://en.wikipedia.org/wiki/Perfect_number
  */
 public final class PerfectNumber {
+	private static final Logger log = LoggerFactory.getLogger(PerfectNumber.class);
     private PerfectNumber() {
+	log.debug(">>> Entering PerfectNumber()");
     }
 
     /**
@@ -19,6 +23,7 @@ public final class PerfectNumber {
      * @return {@code true} if {@code number} is perfect number, otherwise false
      */
     public static boolean isPerfectNumber(int number) {
+		log.debug(">>> Entering isPerfectNumber(number={})", number);
         if (number <= 0) {
             return false;
         }
@@ -29,6 +34,7 @@ public final class PerfectNumber {
                 sum += i;
             }
         }
+		log.debug("<<< Exiting isPerfectNumber(number={})", number);
         return sum == number;
     }
 
@@ -39,11 +45,13 @@ public final class PerfectNumber {
      * @return {@code true} if {@code number} is perfect number, otherwise false
      */
     public static boolean isPerfectNumber2(int n) {
+		log.debug(">>> Entering isPerfectNumber2(n={})", n);
         if (n <= 0) {
             return false;
         }
         int sum = 1;
         double root = Math.sqrt(n);
+		log.warn("isPerfectNumber2(n={}): root → {}", n, root);
 
         /*
          * We can get the factors after the root by dividing number by its factors
@@ -66,6 +74,7 @@ public final class PerfectNumber {
             sum -= (int) root;
         }
 
+		log.debug("<<< Exiting isPerfectNumber2(n={})", n);
         return sum == n;
     }
 }

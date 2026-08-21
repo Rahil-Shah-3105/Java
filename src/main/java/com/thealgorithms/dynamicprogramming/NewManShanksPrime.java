@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The NewManShanksPrime class provides a method to determine whether the nth
@@ -22,7 +24,9 @@ package com.thealgorithms.dynamicprogramming;
  * @author <a href="https://github.com/siddhant2002">Siddhant Swarup Mallick</a>
  */
 public final class NewManShanksPrime {
+	private static final Logger log = LoggerFactory.getLogger(NewManShanksPrime.class);
     private NewManShanksPrime() {
+	log.debug(">>> Entering NewManShanksPrime()");
     }
 
     /**
@@ -35,6 +39,7 @@ public final class NewManShanksPrime {
      *         expected answer; false otherwise.
      */
     public static boolean nthManShanksPrime(int n, int expectedAnswer) {
+		log.debug(">>> Entering nthManShanksPrime(n={},expectedAnswer={})", n, expectedAnswer);
         int[] a = new int[n + 1];
         a[0] = 1;
         a[1] = 1;
@@ -43,6 +48,7 @@ public final class NewManShanksPrime {
             a[i] = 2 * a[i - 1] + a[i - 2];
         }
 
+		log.debug("<<< Exiting nthManShanksPrime(n={},expectedAnswer={})", n, expectedAnswer);
         return a[n] == expectedAnswer;
     }
 }

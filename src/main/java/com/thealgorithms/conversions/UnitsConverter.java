@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Set;
 import org.apache.commons.lang3.tuple.Pair;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class that handles unit conversions using affine transformations.
@@ -19,6 +21,7 @@ import org.apache.commons.lang3.tuple.Pair;
  * transitive conversions (e.g., Celsius to Kelvin via Fahrenheit if both conversions exist).
  *
  * <p>Key features include:
+private static final Logger log = LoggerFactory.getLogger(UnitsConverter.class);
  * <ul>
  *   <li>Automatic handling of inverse conversions (e.g., Fahrenheit to Celsius).</li>
  *   <li>Compositional conversions, meaning if conversions between A -> B and B -> C exist,
@@ -49,16 +52,21 @@ public final class UnitsConverter {
     private final Set<String> units;
 
     private static void putIfNeeded(Map<Pair<String, String>, AffineConverter> conversions, final String inputUnit, final String outputUnit, final AffineConverter converter) {
+		log.debug(">>> Entering putIfNeeded(conversions={},inputUnit={},outputUnit={},converter={})", conversions, inputUnit, outputUnit, converter);
         if (!inputUnit.equals(outputUnit)) {
             final var key = Pair.of(inputUnit, outputUnit);
+			log.warn("putIfNeeded(conversions={},inputUnit={},outputUnit={},converter={}): key → {}", conversions, inputUnit, outputUnit, converter, key);
             conversions.putIfAbsent(key, converter);
         }
+		log.debug("<<< Exiting putIfNeeded(conversions={},inputUnit={},outputUnit={},converter={})", conversions, inputUnit, outputUnit, converter);
     }
 
     private static Map<Pair<String, String>, AffineConverter> addInversions(final Map<Pair<String, String>, AffineConverter> knownConversions) {
+		log.debug(">>> Entering addInversions(knownConversions={})", knownConversions);
         Map<Pair<String, String>, AffineConverter> res = new HashMap<Pair<String, String>, AffineConverter>();
         for (final var curConversion : knownConversions.entrySet()) {
             final var inputUnit = curConversion.getKey().getKey();
+			log.debug("addInversions(knownConversions={}): inputUnit → {}", knownConversions, inputUnit);
             final var outputUnit = curConversion.getKey().getValue();
             putIfNeeded(res, inputUnit, outputUnit, curConversion.getValue());
             putIfNeeded(res, outputUnit, inputUnit, curConversion.getValue().invert());
@@ -130,6 +138,7 @@ public final class UnitsConverter {
      */
     public double convert(final String inputUnit, final String outputUnit, final double value) {
         if (inputUnit.equals(outputUnit)) {
+			log.warn("Throwing IllegalArgumentException from convert(inputUnit={},outputUnit={},value={})", inputUnit, outputUnit, value);
             throw new IllegalArgumentException("inputUnit must be different from outputUnit.");
         }
         final var conversionKey = Pair.of(inputUnit, outputUnit);

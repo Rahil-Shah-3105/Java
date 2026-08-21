@@ -3,6 +3,8 @@ package com.thealgorithms.scheduling.diskscheduling;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  *https://en.wikipedia.org/wiki/Shortest_seek_first
@@ -19,39 +21,55 @@ import java.util.List;
  * is crucial, as it ensures that the most accessible requests are prioritized for servicing.
  */
 public class SSFScheduling {
+	private static final Logger log = LoggerFactory.getLogger(SSFScheduling.class);
     private int currentPosition;
 
     public SSFScheduling(int currentPosition) {
+		log.debug(">>> Entering SSFScheduling(currentPosition={})", currentPosition);
         this.currentPosition = currentPosition;
+		log.debug("<<< Exiting SSFScheduling(currentPosition={})", currentPosition);
     }
 
     public List<Integer> execute(Collection<Integer> requests) {
+		log.debug(">>> Entering execute(requests={})", requests);
         List<Integer> result = new ArrayList<>(requests);
         List<Integer> orderedRequests = new ArrayList<>();
+		log.debug("execute(requests={}): orderedRequests → {}", requests, orderedRequests);
+		log.debug("execute(requests={}): result → {}", requests, result);
 
         while (!result.isEmpty()) {
             int closest = findClosest(result);
+			log.debug("execute(requests={}): closest → {}", requests, closest);
             orderedRequests.add(closest);
             result.remove(Integer.valueOf(closest));
             currentPosition = closest;
+			log.debug("execute(requests={}): currentPosition → {}", requests, currentPosition);
         }
+		log.debug("<<< Exiting execute(requests={})", requests);
         return orderedRequests;
     }
 
     private int findClosest(List<Integer> requests) {
+		log.debug(">>> Entering findClosest(requests={})", requests);
         int minDistance = Integer.MAX_VALUE;
         int closest = -1;
+		log.debug("findClosest(requests={}): closest → {}", requests, closest);
+		log.debug("findClosest(requests={}): minDistance → {}", requests, minDistance);
         for (int request : requests) {
             int distance = Math.abs(currentPosition - request);
+			log.debug("findClosest(requests={}): distance → {}", requests, distance);
             if (distance < minDistance) {
                 minDistance = distance;
                 closest = request;
             }
         }
+		log.debug("<<< Exiting findClosest(requests={})", requests);
         return closest;
     }
 
     public int getCurrentPosition() {
+		log.debug(">>> Entering getCurrentPosition()");
+		log.debug("<<< Exiting getCurrentPosition()");
         return currentPosition;
     }
 }

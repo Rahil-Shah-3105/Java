@@ -2,6 +2,8 @@ package com.thealgorithms.dynamicprogramming;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The MatrixChainMultiplication class provides functionality to compute the
@@ -10,7 +12,9 @@ import java.util.Arrays;
  * number of scalar multiplications required.
  */
 public final class MatrixChainMultiplication {
+	private static final Logger log = LoggerFactory.getLogger(MatrixChainMultiplication.class);
     private MatrixChainMultiplication() {
+	log.debug(">>> Entering MatrixChainMultiplication()");
     }
 
     // Matrices to store minimum multiplication costs and split points
@@ -27,8 +31,10 @@ public final class MatrixChainMultiplication {
      *         optimal splits.
      */
     public static Result calculateMatrixChainOrder(ArrayList<Matrix> matrices) {
+		log.debug(">>> Entering calculateMatrixChainOrder(matrices={})", matrices);
         int size = matrices.size();
         m = new int[size + 1][size + 1];
+		log.debug("calculateMatrixChainOrder(matrices={}): size → {}", matrices, size);
         s = new int[size + 1][size + 1];
         p = new int[size + 1];
 
@@ -42,6 +48,7 @@ public final class MatrixChainMultiplication {
         }
 
         matrixChainOrder(size);
+		log.debug("<<< Exiting calculateMatrixChainOrder(matrices={})", matrices);
         return new Result(m, s);
     }
 
@@ -52,6 +59,7 @@ public final class MatrixChainMultiplication {
      * @param size the number of matrices in the multiplication sequence.
      */
     private static void matrixChainOrder(int size) {
+		log.debug(">>> Entering matrixChainOrder(size={})", size);
         for (int i = 1; i < size + 1; i++) {
             m[i][i] = 0;
         }
@@ -70,6 +78,7 @@ public final class MatrixChainMultiplication {
                 }
             }
         }
+		log.debug("<<< Exiting matrixChainOrder(size={})", size);
     }
 
     /**
@@ -88,8 +97,11 @@ public final class MatrixChainMultiplication {
          * @param s the matrix of optimal split points.
          */
         public Result(int[][] m, int[][] s) {
+			log.debug(">>> Entering Result(m={},s={})", m, s);
             this.m = m;
+			log.debug("Result(m={},s={}): this.m → {}", m, s, this.m);
             this.s = s;
+			log.debug("<<< Exiting Result(m={},s={})", m, s);
         }
 
         /**
@@ -98,6 +110,8 @@ public final class MatrixChainMultiplication {
          * @return the matrix of minimum multiplication costs.
          */
         public int[][] getM() {
+			log.debug(">>> Entering getM()");
+			log.debug("<<< Exiting getM()");
             return m;
         }
 
@@ -107,6 +121,8 @@ public final class MatrixChainMultiplication {
          * @return the matrix of optimal split points.
          */
         public int[][] getS() {
+			log.debug(">>> Entering getS()");
+			log.debug("<<< Exiting getS()");
             return s;
         }
     }
@@ -128,9 +144,13 @@ public final class MatrixChainMultiplication {
          * @param row   the number of rows in the matrix.
          */
         public Matrix(int count, int col, int row) {
+			log.debug(">>> Entering Matrix(count={},col={},row={})", count, col, row);
+			log.debug("Matrix(count={},col={},row={}): col → {}", count, col, row, col);
             this.count = count;
             this.col = col;
+			log.debug("Matrix(count={},col={},row={}): this.count → {}", count, col, row, this.count);
             this.row = row;
+			log.debug("<<< Exiting Matrix(count={},col={},row={})", count, col, row);
         }
 
         /**
@@ -139,6 +159,8 @@ public final class MatrixChainMultiplication {
          * @return the identifier of the matrix.
          */
         public int count() {
+			log.debug(">>> Entering count()");
+			log.debug("<<< Exiting count()");
             return count;
         }
 
@@ -148,6 +170,8 @@ public final class MatrixChainMultiplication {
          * @return the number of columns in the matrix.
          */
         public int col() {
+			log.debug(">>> Entering col()");
+			log.debug("<<< Exiting col()");
             return col;
         }
 
@@ -157,6 +181,8 @@ public final class MatrixChainMultiplication {
          * @return the number of rows in the matrix.
          */
         public int row() {
+			log.debug(">>> Entering row()");
+			log.debug("<<< Exiting row()");
             return row;
         }
     }

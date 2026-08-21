@@ -1,4 +1,6 @@
 package com.thealgorithms.searches;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Program to perform Saddleback Search Given a sorted 2D array(elements are
@@ -15,7 +17,9 @@ package com.thealgorithms.searches;
  * @author Nishita Aggarwal
  */
 public final class SaddlebackSearch {
+	private static final Logger log = LoggerFactory.getLogger(SaddlebackSearch.class);
     private SaddlebackSearch() {
+	log.debug(">>> Entering SaddlebackSearch()");
     }
 
     /**
@@ -30,7 +34,9 @@ public final class SaddlebackSearch {
      * -1 -1.
      */
     static int[] find(int[][] arr, int row, int col, int key) {
+		log.debug(">>> Entering find(arr={},row={},col={},key={})", arr, row, col, key);
         if (arr.length == 0) {
+			log.warn("Throwing IllegalArgumentException from find(arr={},row={},col={},key={})", arr, row, col, key);
             throw new IllegalArgumentException("Array is empty");
         }
 
@@ -45,6 +51,7 @@ public final class SaddlebackSearch {
             return ans;
         } // if the current element is greater than the given element then we move up
         else if (arr[row][col] > key) {
+		log.debug("<<< Exiting find(arr={},row={},col={},key={})", arr, row, col, key);
             return find(arr, row - 1, col, key);
         }
         // else we move right

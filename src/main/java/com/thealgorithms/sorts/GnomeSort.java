@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of gnome sort
@@ -7,9 +9,11 @@ package com.thealgorithms.sorts;
  * @since 2018-04-10
  */
 public class GnomeSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(GnomeSort.class);
 
     @Override
     public <T extends Comparable<T>> T[] sort(final T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         int i = 1;
         int j = 2;
         while (i < array.length) {
@@ -23,6 +27,7 @@ public class GnomeSort implements SortAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 }

@@ -1,11 +1,14 @@
 package com.thealgorithms.matrix;
 
 import static com.thealgorithms.matrix.utils.MatrixUtil.validateInputMatrix;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to compute the rank of a matrix.
  * In linear algebra, the rank of a matrix is the maximum number of linearly independent rows or columns in the matrix.
  * For example, consider the following 3x3 matrix:
+private static final Logger log = LoggerFactory.getLogger(MatrixRank.class);
  * 1 2 3
  * 2 4 6
  * 3 6 9
@@ -18,6 +21,7 @@ import static com.thealgorithms.matrix.utils.MatrixUtil.validateInputMatrix;
 public final class MatrixRank {
 
     private MatrixRank() {
+	log.debug(">>> Entering MatrixRank()");
     }
 
     private static final double EPSILON = 1e-10;

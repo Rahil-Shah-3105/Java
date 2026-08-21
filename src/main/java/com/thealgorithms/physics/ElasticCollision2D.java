@@ -1,4 +1,6 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 2D Elastic collision between two circular bodies
@@ -7,8 +9,11 @@ package com.thealgorithms.physics;
  * @author [Yash Rajput](https://github.com/the-yash-rajput)
  */
 public final class ElasticCollision2D {
+private static final Logger log = LoggerFactory.getLogger(ElasticCollision2D.class);
 
     private ElasticCollision2D() {
+		log.debug(">>> Entering ElasticCollision2D()");
+		log.debug("<<< Exiting ElasticCollision2D()");
         throw new AssertionError("No instances. Utility class");
     }
 
@@ -21,12 +26,16 @@ public final class ElasticCollision2D {
         public double radius;
 
         public Body(double x, double y, double vx, double vy, double mass, double radius) {
+			log.debug(">>> Entering Body(x={},y={},vx={},vy={},mass={},radius={})", x, y, vx, vy, mass, radius);
             this.x = x;
+			log.debug("Body(x={},y={},vx={},vy={},mass={},radius={}): this.x → {}", x, y, vx, vy, mass, radius, this.x);
             this.y = y;
             this.vx = vx;
             this.vy = vy;
+			log.debug("Body(x={},y={},vx={},vy={},mass={},radius={}): this.y → {}", x, y, vx, vy, mass, radius, this.y);
             this.mass = mass;
             this.radius = radius;
+			log.debug("<<< Exiting Body(x={},y={},vx={},vy={},mass={},radius={})", x, y, vx, vy, mass, radius);
         }
     }
 
@@ -37,9 +46,11 @@ public final class ElasticCollision2D {
      * @param b second body
      */
     public static void resolveCollision(Body a, Body b) {
+		log.debug(">>> Entering resolveCollision(a={},b={})", a, b);
         double dx = b.x - a.x;
         double dy = b.y - a.y;
         double dist = Math.hypot(dx, dy);
+		log.debug("resolveCollision(a={},b={}): dist → {}", a, b, dist);
 
         if (dist < a.radius + b.radius) {
             return; // overlapping
@@ -50,6 +61,7 @@ public final class ElasticCollision2D {
 
         // relative velocity along normal
         double rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+		log.debug("resolveCollision(a={},b={}): rv → {}", a, b, rv);
 
         if (rv > 0) {
             return; // moving apart
@@ -69,5 +81,6 @@ public final class ElasticCollision2D {
         a.vy -= impulseY / m1;
         b.vx += impulseX / m2;
         b.vy += impulseY / m2;
+		log.debug("<<< Exiting resolveCollision(a={},b={})", a, b);
     }
 }

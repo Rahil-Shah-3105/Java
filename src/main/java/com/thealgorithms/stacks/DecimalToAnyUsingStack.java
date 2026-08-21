@@ -1,6 +1,8 @@
 package com.thealgorithms.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for converting a non-negative decimal (base-10) integer
@@ -12,8 +14,10 @@ import java.util.Stack;
  * <p>This class cannot be instantiated.</p>
  */
 public final class DecimalToAnyUsingStack {
+private static final Logger log = LoggerFactory.getLogger(DecimalToAnyUsingStack.class);
 
     private DecimalToAnyUsingStack() {
+	log.debug(">>> Entering DecimalToAnyUsingStack()");
     }
 
     private static final char[] DIGITS = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
@@ -27,7 +31,9 @@ public final class DecimalToAnyUsingStack {
      * @throws IllegalArgumentException if number is negative or radix is not between 2 and 16 inclusive
      */
     public static String convert(int number, int radix) {
+		log.debug(">>> Entering convert(number={},radix={})", number, radix);
         if (number < 0) {
+			log.warn("Throwing IllegalArgumentException from convert(number={},radix={})", number, radix);
             throw new IllegalArgumentException("Number must be non-negative.");
         }
         if (radix < 2 || radix > 16) {
@@ -39,16 +45,19 @@ public final class DecimalToAnyUsingStack {
         }
 
         Stack<Character> digitStack = new Stack<>();
+		log.debug("convert(number={},radix={}): digitStack → {}", number, radix, digitStack);
         while (number > 0) {
             digitStack.push(DIGITS[number % radix]);
             number /= radix;
         }
 
         StringBuilder result = new StringBuilder(digitStack.size());
+		log.debug("convert(number={},radix={}): result → {}", number, radix, result);
         while (!digitStack.isEmpty()) {
             result.append(digitStack.pop());
         }
 
+		log.debug("<<< Exiting convert(number={},radix={})", number, radix);
         return result.toString();
     }
 }

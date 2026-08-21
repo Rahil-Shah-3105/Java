@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Topological Sorting algorithm linearly orders a DAG or Directed Acyclic Graph into
@@ -24,7 +26,9 @@ import java.util.LinkedList;
  * Based on Introduction to Algorithms 3rd Edition
  */
 public final class TopologicalSort {
+	private static final Logger log = LoggerFactory.getLogger(TopologicalSort.class);
     private TopologicalSort() {
+	log.debug(">>> Entering TopologicalSort()");
     }
 
     /*
@@ -57,7 +61,9 @@ public final class TopologicalSort {
         public final ArrayList<String> next = new ArrayList<>();
 
         Vertex(String label) {
+			log.debug(">>> Entering Vertex(label={})", label);
             this.label = label;
+			log.debug("<<< Exiting Vertex(label={})", label);
         }
     }
 
@@ -75,10 +81,12 @@ public final class TopologicalSort {
          * Function to add an edge to the graph
          * */
         public void addEdge(String label, String... next) {
+			log.debug(">>> Entering addEdge(label={},next={})", label, next);
             adj.put(label, new Vertex(label));
             if (!next[0].isEmpty()) {
                 Collections.addAll(adj.get(label).next, next);
             }
+			log.debug("<<< Exiting addEdge(label={},next={})", label, next);
         }
     }
 
@@ -97,12 +105,15 @@ public final class TopologicalSort {
      * Performed in Θ(V + E) time
      * */
     public static LinkedList<String> sort(Graph graph) {
+		log.debug(">>> Entering sort(graph={})", graph);
         LinkedList<String> list = new LinkedList<>();
         graph.adj.forEach((name, vertex) -> {
+			log.debug("sort(graph={}): list → {}", graph, list);
             if (vertex.color == Color.WHITE) {
                 list.addFirst(sort(graph, vertex, list));
             }
         });
+		log.debug("<<< Exiting sort(graph={})", graph);
         return list;
     }
 

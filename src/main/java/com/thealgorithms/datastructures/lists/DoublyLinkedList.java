@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements a DoublyLinkedList. This is done using the classes
@@ -91,6 +93,7 @@ public final class DoublyLinkedList {
  * @author Unknown
  */
 class Link {
+private static final Logger log = LoggerFactory.getLogger(DoublyLinkedList.class);
 
     /**
      * Value of node
@@ -111,14 +114,18 @@ class Link {
      * @param value Value of node
      */
     Link(int value) {
+		log.debug(">>> Entering Link(value={})", value);
         this.value = value;
+		log.debug("<<< Exiting Link(value={})", value);
     }
 
     /**
      * Displays the node
      */
     public void displayLink() {
+		log.debug(">>> Entering displayLink()");
         System.out.print(value + " ");
+		log.debug("<<< Exiting displayLink()");
     }
 
     /**
@@ -127,8 +134,11 @@ class Link {
      * @param args Command line arguments
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         DoublyLinkedList myList = new DoublyLinkedList();
         LinkOperations linkOperations = new LinkOperations();
+		log.debug("main(args={}): linkOperations → {}", args, linkOperations);
+		log.debug("main(args={}): myList → {}", args, myList);
         linkOperations.insertHead(13, myList);
         linkOperations.insertHead(7, myList);
         linkOperations.insertHead(10, myList);
@@ -163,6 +173,7 @@ class Link {
         linkOperations.insertHead(20, myList);
         myList.display();
         myList.displayBackwards();
+		log.debug("<<< Exiting main(args={})", args);
     }
 }
 
@@ -229,6 +240,7 @@ class LinkOperations {
      */
     public void insertElementByIndex(int x, int index, DoublyLinkedList doublyLinkedList) {
         if (index > size) {
+			log.warn("Throwing IndexOutOfBoundsException from insertElementByIndex(x={},index={},doublyLinkedList={})", x, index, doublyLinkedList);
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
         if (index == 0) {
@@ -302,6 +314,7 @@ class LinkOperations {
             if (current != tail) {
                 current = current.next;
             } else { // If we reach the tail and the element is still not found
+				log.warn("Throwing RuntimeException from delete(x={})", x);
                 throw new RuntimeException("The element to be deleted does not exist!");
             }
         }

@@ -6,6 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of Karger's Minimum Cut algorithm.
@@ -20,6 +22,7 @@ import java.util.Set;
  * true minimum cut increases.
  *
  * <p>Key steps of the algorithm:
+private static final Logger log = LoggerFactory.getLogger(KargerMinCut.class);
  * <ol>
  *   <li>Randomly select an edge and contract it, merging the two nodes into one.</li>
  *   <li>Repeat the contraction process until only two nodes remain.</li>

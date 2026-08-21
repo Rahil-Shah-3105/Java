@@ -1,4 +1,6 @@
 package com.thealgorithms.others;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Provides a method to perform a right rotation on an array.
@@ -8,7 +10,9 @@ package com.thealgorithms.others;
  * https://en.wikipedia.org/wiki/Right_rotation *
  */
 public final class ArrayRightRotation {
+	private static final Logger log = LoggerFactory.getLogger(ArrayRightRotation.class);
     private ArrayRightRotation() {
+	log.debug(">>> Entering ArrayRightRotation()");
     }
 
     /**
@@ -19,7 +23,9 @@ public final class ArrayRightRotation {
      * @return a new array containing the elements of the input array rotated to the left
      */
     public static int[] rotateRight(int[] arr, int k) {
+		log.debug(">>> Entering rotateRight(arr={},k={})", arr, k);
         if (arr == null || arr.length == 0 || k < 0) {
+			log.warn("Throwing IllegalArgumentException from rotateRight(arr={},k={})", arr, k);
             throw new IllegalArgumentException("Invalid input");
         }
 
@@ -30,6 +36,7 @@ public final class ArrayRightRotation {
         reverseArray(arr, 0, k - 1);
         reverseArray(arr, k, n - 1);
 
+		log.debug("<<< Exiting rotateRight(arr={},k={})", arr, k);
         return arr;
     }
 
@@ -40,6 +47,7 @@ public final class ArrayRightRotation {
      * @param end ending position
      */
     private static void reverseArray(int[] arr, int start, int end) {
+		log.debug(">>> Entering reverseArray(arr={},start={},end={})", arr, start, end);
         while (start < end) {
             int temp = arr[start];
             arr[start] = arr[end];
@@ -47,5 +55,6 @@ public final class ArrayRightRotation {
             start++;
             end--;
         }
+		log.debug("<<< Exiting reverseArray(arr={},start={},end={})", arr, start, end);
     }
 }

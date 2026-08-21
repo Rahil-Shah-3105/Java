@@ -1,4 +1,6 @@
 package com.thealgorithms.divideandconquer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a solution to the Tiling Problem using divide-and-conquer.
@@ -9,6 +11,7 @@ package com.thealgorithms.divideandconquer;
  * L-shaped tile in the appropriate quadrant, and fills the remaining areas.
  *
  * <p>Applications:
+private static final Logger log = LoggerFactory.getLogger(TilingProblem.class);
  * - Used in graphics and image processing.
  * - Helpful in solving puzzles and tiling problems in competitive programming.
  *

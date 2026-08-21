@@ -1,7 +1,10 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  *To learn about the method, visit the link below :
+private static final Logger log = LoggerFactory.getLogger(SquareRootWithNewtonRaphsonMethod.class);
  * https://en.wikipedia.org/wiki/Newton%27s_method
  *
  * To obtain the square root, no built-in functions should be used

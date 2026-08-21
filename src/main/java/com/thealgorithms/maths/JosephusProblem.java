@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * There are n friends that are playing a game. The friends are sitting in a circle and are
@@ -7,6 +9,7 @@ package com.thealgorithms.maths;
  * you to the 1st friend.
 
    The rules of the game are as follows:
+private static final Logger log = LoggerFactory.getLogger(JosephusProblem.class);
 
         1.Start at the 1st friend.
         2.Count the next k friends in the clockwise direction including the friend you started at.

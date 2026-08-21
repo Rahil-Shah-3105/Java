@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.graphs;
 
 import java.util.LinkedList;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements the Ford-Fulkerson algorithm to compute the maximum flow
@@ -12,9 +14,11 @@ import java.util.Queue;
  * no more augmenting paths can be found.</p>
  */
 public final class FordFulkerson {
+	private static final Logger log = LoggerFactory.getLogger(FordFulkerson.class);
     private static final int INF = Integer.MAX_VALUE;
 
     private FordFulkerson() {
+	log.debug(">>> Entering FordFulkerson()");
     }
 
     /**
@@ -28,12 +32,14 @@ public final class FordFulkerson {
      * @return the total maximum flow from the source to the sink
      */
     public static int networkFlow(int vertexCount, int[][] capacity, int[][] flow, int source, int sink) {
+		log.debug(">>> Entering networkFlow(vertexCount={},capacity={},flow={},source={},sink={})", vertexCount, capacity, flow, source, sink);
         int totalFlow = 0;
 
         while (true) {
             int[] parent = new int[vertexCount];
             boolean[] visited = new boolean[vertexCount];
             Queue<Integer> queue = new LinkedList<>();
+			log.debug("networkFlow(vertexCount={},capacity={},flow={},source={},sink={}): queue → {}", vertexCount, capacity, flow, source, sink, queue);
 
             queue.add(source);
             visited[source] = true;
@@ -41,6 +47,7 @@ public final class FordFulkerson {
 
             while (!queue.isEmpty() && !visited[sink]) {
                 int current = queue.poll();
+				log.debug("networkFlow(vertexCount={},capacity={},flow={},source={},sink={}): current → {}", vertexCount, capacity, flow, source, sink, current);
 
                 for (int next = 0; next < vertexCount; next++) {
                     if (!visited[next] && capacity[current][next] - flow[current][next] > 0) {
@@ -56,6 +63,7 @@ public final class FordFulkerson {
             }
 
             int pathFlow = INF;
+			log.debug("networkFlow(vertexCount={},capacity={},flow={},source={},sink={}): pathFlow → {}", vertexCount, capacity, flow, source, sink, pathFlow);
             for (int v = sink; v != source; v = parent[v]) {
                 int u = parent[v];
                 pathFlow = Math.min(pathFlow, capacity[u][v] - flow[u][v]);
@@ -70,6 +78,7 @@ public final class FordFulkerson {
             totalFlow += pathFlow;
         }
 
+		log.debug("<<< Exiting networkFlow(vertexCount={},capacity={},flow={},source={},sink={})", vertexCount, capacity, flow, source, sink);
         return totalFlow;
     }
 }

@@ -1,5 +1,7 @@
 package com.thealgorithms.dynamicprogramming;
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * @author Md Asif Joardar
  *
@@ -8,6 +10,7 @@ import java.util.Arrays;
  * the sum of elements in each subset is the same.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(PartitionProblem.class);
  * Consider nums = {1, 2, 3}
  * We can split the array "nums" into two partitions, where each having a sum of 3.
  * nums1 = {1, 2}
@@ -17,6 +20,7 @@ import java.util.Arrays;
  */
 public final class PartitionProblem {
     private PartitionProblem() {
+	log.debug(">>> Entering PartitionProblem()");
     }
 
     /**

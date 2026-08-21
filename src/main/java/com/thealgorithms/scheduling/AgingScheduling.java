@@ -2,6 +2,8 @@ package com.thealgorithms.scheduling;
 
 import java.util.LinkedList;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * AgingScheduling is an algorithm designed to prevent starvation
@@ -14,6 +16,7 @@ import java.util.Queue;
  * @author Hardvan
  */
 public final class AgingScheduling {
+private static final Logger log = LoggerFactory.getLogger(AgingScheduling.class);
 
     static class Task {
         String name;
@@ -21,16 +24,22 @@ public final class AgingScheduling {
         int priority;
 
         Task(String name, int priority) {
+			log.debug(">>> Entering Task(name={},priority={})", name, priority);
+			log.debug("Task(name={},priority={}): priority → {}", name, priority, priority);
             this.name = name;
             this.priority = priority;
+			log.debug("Task(name={},priority={}): this.name → {}", name, priority, this.name);
             this.waitTime = 0;
+			log.debug("<<< Exiting Task(name={},priority={})", name, priority);
         }
     }
 
     private final Queue<Task> taskQueue;
 
     public AgingScheduling() {
+		log.debug(">>> Entering AgingScheduling()");
         taskQueue = new LinkedList<>();
+		log.debug("<<< Exiting AgingScheduling()");
     }
 
     /**
@@ -40,7 +49,9 @@ public final class AgingScheduling {
      * @param priority priority of the task
      */
     public void addTask(String name, int priority) {
+		log.debug(">>> Entering addTask(name={},priority={})", name, priority);
         taskQueue.offer(new Task(name, priority));
+		log.debug("<<< Exiting addTask(name={},priority={})", name, priority);
     }
 
     /**
@@ -50,13 +61,16 @@ public final class AgingScheduling {
      * @return name of the next task to be executed
      */
     public String scheduleNext() {
+		log.debug(">>> Entering scheduleNext()");
         if (taskQueue.isEmpty()) {
             return null;
         }
         Task nextTask = taskQueue.poll();
+		log.debug("scheduleNext(): nextTask → {}", nextTask);
         nextTask.waitTime++;
         nextTask.priority += nextTask.waitTime;
         taskQueue.offer(nextTask);
+		log.debug("<<< Exiting scheduleNext()");
         return nextTask.name;
     }
 }

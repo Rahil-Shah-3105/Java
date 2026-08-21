@@ -3,6 +3,8 @@ package com.thealgorithms.io;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Mimics the actions of the Original buffered reader
@@ -12,6 +14,7 @@ import java.io.InputStream;
  * Author: Kumaraswamy B.G (Xoma Dev)
  */
 public class BufferedReader {
+private static final Logger log = LoggerFactory.getLogger(BufferedReader.class);
 
     private static final int DEFAULT_BUFFER_SIZE = 5;
 
@@ -36,6 +39,7 @@ public class BufferedReader {
 
     public BufferedReader(byte[] input) throws IOException {
         this(new ByteArrayInputStream(input));
+		log.debug(">>> Entering BufferedReader(input={})", input);
     }
 
     public BufferedReader(InputStream input) throws IOException {
@@ -56,6 +60,7 @@ public class BufferedReader {
      * Reads a single byte from the stream
      */
     public int read() throws IOException {
+		log.debug(">>> Entering read()");
         if (needsRefill()) {
             if (foundEof) {
                 return -1;
@@ -64,6 +69,7 @@ public class BufferedReader {
             // been completely read and needs to be refilled
             refill();
         }
+		log.debug("<<< Exiting read()");
         return buffer[posRead++] & 0xff; // read and un-sign it
     }
 
@@ -72,10 +78,13 @@ public class BufferedReader {
      */
 
     public int available() throws IOException {
+		log.debug(">>> Entering available()");
         int available = input.available();
         if (needsRefill()) {
+			log.debug("available(): available → {}", available);
             // since the block is already empty,
             // we have no responsibility yet
+		log.debug("<<< Exiting available()");
             return available;
         }
         return bufferPos - posRead + available;
@@ -86,6 +95,7 @@ public class BufferedReader {
      */
 
     public int peek() throws IOException {
+		log.debug(">>> Entering peek()");
         return peek(1);
     }
 
@@ -114,16 +124,19 @@ public class BufferedReader {
      */
 
     private void pushRefreshData() throws IOException {
+		log.debug(">>> Entering pushRefreshData()");
         for (int i = posRead, j = 0; i < bufferSize; i++, j++) {
             buffer[j] = buffer[i];
         }
 
         bufferPos -= posRead;
         posRead = 0;
+		log.debug("pushRefreshData(): posRead → {}", posRead);
 
         // fill out the spaces that we've
         // emptied
         justRefill();
+		log.debug("<<< Exiting pushRefreshData()");
     }
 
     /**
@@ -134,6 +147,7 @@ public class BufferedReader {
      * @return a completed block
      */
     public byte[] readBlock() throws IOException {
+		log.debug(">>> Entering readBlock()");
         pushRefreshData();
 
         byte[] cloned = new byte[bufferSize];
@@ -147,51 +161,69 @@ public class BufferedReader {
         // we assume that already a chunk
         // has been read
         refill();
+		log.debug("<<< Exiting readBlock()");
         return cloned;
     }
 
     private boolean needsRefill() {
+		log.debug(">>> Entering needsRefill()");
+		log.debug("<<< Exiting needsRefill()");
         return bufferPos == 0 || posRead == bufferSize;
     }
 
     private void refill() throws IOException {
+		log.debug(">>> Entering refill()");
         posRead = 0;
+		log.debug("refill(): posRead → {}", posRead);
         bufferPos = 0;
+		log.debug("refill(): bufferPos → {}", bufferPos);
         justRefill();
+		log.debug("<<< Exiting refill()");
     }
 
     private void justRefill() throws IOException {
+		log.debug(">>> Entering justRefill()");
         assertStreamOpen();
 
         // try to fill in the maximum we can until
         // we reach EOF
         while (bufferPos < bufferSize) {
             int read = input.read();
+			log.debug("justRefill(): read → {}", read);
             if (read == -1) {
                 // reached end-of-file, no more data left
                 // to be read
                 foundEof = true;
+				log.debug("justRefill(): foundEof → {}", foundEof);
                 // rewrite the BUFFER_SIZE, to know that we've reached
                 // EOF when requested refill
                 bufferSize = bufferPos;
+				log.debug("justRefill(): bufferSize → {}", bufferSize);
             }
             buffer[bufferPos++] = (byte) read;
         }
+		log.debug("<<< Exiting justRefill()");
     }
 
     private void assertStreamOpen() {
+		log.debug(">>> Entering assertStreamOpen()");
         if (input == null) {
+			log.warn("Throwing IllegalStateException from assertStreamOpen()");
+		log.debug("<<< Exiting assertStreamOpen()");
             throw new IllegalStateException("Input Stream already closed!");
         }
     }
 
     public void close() throws IOException {
+		log.debug(">>> Entering close()");
         if (input != null) {
             try {
                 input.close();
             } finally {
                 input = null;
+				log.debug("close(): input → {}", input);
             }
         }
+		log.debug("<<< Exiting close()");
     }
 }

@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for converting from "any" base to "any" other base, when "any" means
@@ -15,7 +17,9 @@ import java.util.Scanner;
  * @version 2017.10.10
  */
 public final class AnyBaseToAnyBase {
+	private static final Logger log = LoggerFactory.getLogger(AnyBaseToAnyBase.class);
     private AnyBaseToAnyBase() {
+	log.debug(">>> Entering AnyBaseToAnyBase()");
     }
 
     /**
@@ -26,16 +30,20 @@ public final class AnyBaseToAnyBase {
     static final int MAXIMUM_BASE = 36;
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         Scanner in = new Scanner(System.in);
         String n;
+		log.debug("main(args={}): in → {}", args, in);
         int b1;
         int b2;
         while (true) {
             try {
                 System.out.print("Enter number: ");
                 n = in.next();
+				log.debug("main(args={}): n → {}", args, n);
                 System.out.print("Enter beginning base (between " + MINIMUM_BASE + " and " + MAXIMUM_BASE + "): ");
                 b1 = in.nextInt();
+				log.debug("main(args={}): b1 → {}", args, b1);
                 if (b1 > MAXIMUM_BASE || b1 < MINIMUM_BASE) {
                     System.out.println("Invalid base!");
                     continue;
@@ -46,6 +54,7 @@ public final class AnyBaseToAnyBase {
                 }
                 System.out.print("Enter end base (between " + MINIMUM_BASE + " and " + MAXIMUM_BASE + "): ");
                 b2 = in.nextInt();
+				log.debug("main(args={}): b2 → {}", args, b2);
                 if (b2 > MAXIMUM_BASE || b2 < MINIMUM_BASE) {
                     System.out.println("Invalid base!");
                     continue;
@@ -58,12 +67,14 @@ public final class AnyBaseToAnyBase {
         }
         System.out.println(base2base(n, b1, b2));
         in.close();
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     /**
      * Checks if a number (as a String) is valid for a given base.
      */
     public static boolean validForBase(String n, int base) {
+		log.debug(">>> Entering validForBase(n={},base={})", n, base);
         char[] validDigits = {
             '0',
             '1',
@@ -107,6 +118,7 @@ public final class AnyBaseToAnyBase {
 
         // Convert character array into set for convenience of contains() method
         HashSet<Character> digitsList = new HashSet<>();
+		log.debug("validForBase(n={},base={}): digitsList → {}", n, base, digitsList);
         for (int i = 0; i < digitsForBase.length; i++) {
             digitsList.add(digitsForBase[i]);
         }
@@ -118,6 +130,7 @@ public final class AnyBaseToAnyBase {
             }
         }
 
+		log.debug("<<< Exiting validForBase(n={},base={})", n, base);
         return true;
     }
 
@@ -131,18 +144,22 @@ public final class AnyBaseToAnyBase {
      * @return n in base b2.
      */
     public static String base2base(String n, int b1, int b2) {
+		log.debug(">>> Entering base2base(n={},b1={},b2={})", n, b1, b2);
         // Declare variables: decimal value of n,
         // character of base b1, character of base b2,
         // and the string that will be returned.
         int decimalValue = 0;
+		log.debug("base2base(n={},b1={},b2={}): decimalValue → {}", n, b1, b2, decimalValue);
         int charB2;
         char charB1;
         StringBuilder output = new StringBuilder();
+		log.debug("base2base(n={},b1={},b2={}): output → {}", n, b1, b2, output);
         // Go through every character of n
         for (int i = 0; i < n.length(); i++) {
             // store the character in charB1
             charB1 = n.charAt(i);
             // if it is a non-number, convert it to a decimal value >9 and store it in charB2
+			log.debug("base2base(n={},b1={},b2={}): charB1 → {}", n, b1, b2, charB1);
             if (charB1 >= 'A' && charB1 <= 'Z') {
                 charB2 = 10 + (charB1 - 'A');
             } // Else, store the integer value in charB2
@@ -177,6 +194,7 @@ public final class AnyBaseToAnyBase {
             // Divide by the new base again
             decimalValue /= b2;
         }
+		log.debug("<<< Exiting base2base(n={},b1={},b2={})", n, b1, b2);
         return output.toString();
     }
 }

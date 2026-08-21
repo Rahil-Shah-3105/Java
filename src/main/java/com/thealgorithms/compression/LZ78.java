@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Lempel-Ziv 78 (LZ78) compression algorithm.
@@ -24,6 +26,7 @@ import java.util.Map;
  * </p>
  * <p>
  * References:
+private static final Logger log = LoggerFactory.getLogger(LZ78.class);
  * <ul>
  * <li><a href="https://en.wikipedia.org/wiki/LZ77_and_LZ78#LZ78">Wikipedia: LZ78</a></li>
  * </ul>

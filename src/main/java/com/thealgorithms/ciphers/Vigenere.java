@@ -1,4 +1,6 @@
 package com.thealgorithms.ciphers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Java implementation of the Vigenère Cipher.
@@ -27,6 +29,7 @@ package com.thealgorithms.ciphers;
  * @author beingmartinbmc
  */
 public class Vigenere {
+private static final Logger log = LoggerFactory.getLogger(Vigenere.class);
 
     /**
      * Encrypts a given message using the Vigenère Cipher with the specified key.
@@ -44,14 +47,18 @@ public class Vigenere {
      * @return The encrypted message.
      */
     public String encrypt(final String message, final String key) {
+		log.debug(">>> Entering encrypt(message={},key={})", message, key);
         if (key.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from encrypt(message={},key={})", message, key);
             throw new IllegalArgumentException("Key cannot be empty.");
         }
 
         StringBuilder result = new StringBuilder();
+		log.debug("encrypt(message={},key={}): result → {}", message, key, result);
         int j = 0;
         for (int i = 0; i < message.length(); i++) {
             char c = message.charAt(i);
+			log.debug("encrypt(message={},key={}): c → {}", message, key, c);
             if (Character.isLetter(c)) {
                 if (Character.isUpperCase(c)) {
                     result.append((char) ((c + key.toUpperCase().charAt(j) - 2 * 'A') % 26 + 'A'));
@@ -63,6 +70,7 @@ public class Vigenere {
                 result.append(c);
             }
         }
+		log.debug("<<< Exiting encrypt(message={},key={})", message, key);
         return result.toString();
     }
 
@@ -82,14 +90,18 @@ public class Vigenere {
      * @return The decrypted plaintext message.
      */
     public String decrypt(final String message, final String key) {
+		log.debug(">>> Entering decrypt(message={},key={})", message, key);
         if (key.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from decrypt(message={},key={})", message, key);
             throw new IllegalArgumentException("Key cannot be empty.");
         }
 
         StringBuilder result = new StringBuilder();
+		log.debug("decrypt(message={},key={}): result → {}", message, key, result);
         int j = 0;
         for (int i = 0; i < message.length(); i++) {
             char c = message.charAt(i);
+			log.debug("decrypt(message={},key={}): c → {}", message, key, c);
             if (Character.isLetter(c)) {
                 if (Character.isUpperCase(c)) {
                     result.append((char) ('Z' - (25 - (c - key.toUpperCase().charAt(j))) % 26));
@@ -101,6 +113,7 @@ public class Vigenere {
                 result.append(c);
             }
         }
+		log.debug("<<< Exiting decrypt(message={},key={})", message, key);
         return result.toString();
     }
 }

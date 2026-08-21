@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * DFS that visits a successor only when all its predecessors are already visited,
@@ -17,6 +19,7 @@ import java.util.Set;
  *     predecessors have already been visited
  * </p>
  * <p>Related reading:
+private static final Logger log = LoggerFactory.getLogger(PredecessorConstrainedDfs.class);
  * <ul>
  *   <li><a href="https://en.wikipedia.org/wiki/Topological_sorting">Topological sorting</a></li>
  *   <li><a href="https://en.wikipedia.org/wiki/Depth-first_search">Depth-first search</a></li>
@@ -79,6 +82,7 @@ public final class PredecessorConstrainedDfs {
      */
     public static <T> List<TraversalEvent<T>> dfsRecursiveOrder(Map<T, List<T>> successors, T start) {
         if (successors == null) {
+			log.warn("Throwing IllegalArgumentException from dfsRecursiveOrder(successors={},start={})", successors, start);
             throw new IllegalArgumentException("successors must not be null");
         }
         // derive predecessors once

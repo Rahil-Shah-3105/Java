@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Sieve of Atkin, an optimized algorithm to generate
@@ -12,9 +14,12 @@ import java.util.List;
  * than the Sieve of Eratosthenes for large limits.
  */
 public final class SieveOfAtkin {
+private static final Logger log = LoggerFactory.getLogger(SieveOfAtkin.class);
 
     private SieveOfAtkin() {
+		log.debug(">>> Entering SieveOfAtkin()");
         // Utility class; prevent instantiation
+		log.debug("<<< Exiting SieveOfAtkin()");
     }
 
     /**
@@ -25,17 +30,20 @@ public final class SieveOfAtkin {
      * @return a list of prime numbers up to the limit; empty if the limit is less than 2
      */
     public static List<Integer> generatePrimes(int limit) {
+		log.debug(">>> Entering generatePrimes(limit={})", limit);
         if (limit < 1) {
             return List.of();
         }
 
         boolean[] sieve = new boolean[limit + 1];
         int sqrtLimit = (int) Math.sqrt(limit);
+		log.debug("generatePrimes(limit={}): sqrtLimit → {}", limit, sqrtLimit);
 
         markQuadraticResidues(limit, sqrtLimit, sieve);
         eliminateMultiplesOfSquares(limit, sqrtLimit, sieve);
 
         List<Integer> primes = new ArrayList<>();
+		log.debug("generatePrimes(limit={}): primes → {}", limit, primes);
         if (limit >= 2) {
             primes.add(2);
         }
@@ -49,6 +57,7 @@ public final class SieveOfAtkin {
             }
         }
 
+		log.debug("<<< Exiting generatePrimes(limit={})", limit);
         return primes;
     }
 
@@ -64,6 +73,7 @@ public final class SieveOfAtkin {
      * @param sieve boolean array representing potential primes
      */
     private static void markQuadraticResidues(int limit, int sqrtLimit, boolean[] sieve) {
+		log.debug(">>> Entering markQuadraticResidues(limit={},sqrtLimit={},sieve={})", limit, sqrtLimit, sieve);
         for (int x = 1; x <= sqrtLimit; x++) {
             for (int y = 1; y <= sqrtLimit; y++) {
                 applyQuadraticForm(4 * x * x + y * y, limit, sieve, 1, 5);
@@ -71,6 +81,7 @@ public final class SieveOfAtkin {
                 applyQuadraticForm(3 * x * x - y * y, limit, sieve, 11, x > y);
             }
         }
+		log.debug("<<< Exiting markQuadraticResidues(limit={},sqrtLimit={},sieve={})", limit, sqrtLimit, sieve);
     }
 
     /**
@@ -82,9 +93,11 @@ public final class SieveOfAtkin {
      * @param modulo the modulo condition number to check
      */
     private static void applyQuadraticForm(int n, int limit, boolean[] sieve, int modulo) {
+		log.debug(">>> Entering applyQuadraticForm(n={},limit={},sieve={},modulo={})", n, limit, sieve, modulo);
         if (n <= limit && n % 12 == modulo) {
             sieve[n] ^= true;
         }
+		log.debug("<<< Exiting applyQuadraticForm(n={},limit={},sieve={},modulo={})", n, limit, sieve, modulo);
     }
 
     /**
@@ -130,6 +143,7 @@ public final class SieveOfAtkin {
      * @param sieve boolean array representing potential primes
      */
     private static void eliminateMultiplesOfSquares(int limit, int sqrtLimit, boolean[] sieve) {
+		log.debug(">>> Entering eliminateMultiplesOfSquares(limit={},sqrtLimit={},sieve={})", limit, sqrtLimit, sieve);
         for (int i = 5; i <= sqrtLimit; i++) {
             if (!sieve[i]) {
                 continue;
@@ -139,5 +153,6 @@ public final class SieveOfAtkin {
                 sieve[j] = false;
             }
         }
+		log.debug("<<< Exiting eliminateMultiplesOfSquares(limit={},sqrtLimit={},sieve={})", limit, sqrtLimit, sieve);
     }
 }

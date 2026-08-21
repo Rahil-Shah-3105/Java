@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Returns the middle node of a singly linked list using the two-pointer technique.
@@ -18,8 +20,10 @@ package com.thealgorithms.datastructures.lists;
  * </ul>
  */
 public final class MiddleOfLinkedList {
+private static final Logger log = LoggerFactory.getLogger(MiddleOfLinkedList.class);
 
     private MiddleOfLinkedList() {
+	log.debug(">>> Entering MiddleOfLinkedList()");
     }
 
     /**
@@ -29,18 +33,22 @@ public final class MiddleOfLinkedList {
      * @return the middle node (second middle for even-sized lists), or {@code null} if {@code head} is {@code null}
      */
     public static SinglyLinkedListNode middleNode(final SinglyLinkedListNode head) {
+		log.debug(">>> Entering middleNode(head={})", head);
         if (head == null) {
             return null;
         }
 
         SinglyLinkedListNode slow = head;
+		log.debug("middleNode(head={}): slow → {}", head, slow);
         SinglyLinkedListNode fast = head;
+		log.debug("middleNode(head={}): fast → {}", head, fast);
 
         while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
 
+		log.debug("<<< Exiting middleNode(head={})", head);
         return slow;
     }
 }

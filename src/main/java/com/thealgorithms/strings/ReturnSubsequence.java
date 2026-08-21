@@ -1,10 +1,14 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for generating all subsequences of a given string.
  */
 public final class ReturnSubsequence {
+	private static final Logger log = LoggerFactory.getLogger(ReturnSubsequence.class);
     private ReturnSubsequence() {
+	log.debug(">>> Entering ReturnSubsequence()");
     }
 
     /**
@@ -14,6 +18,7 @@ public final class ReturnSubsequence {
      * @return An array of subsequences.
      */
     public static String[] getSubsequences(String input) {
+		log.debug(">>> Entering getSubsequences(input={})", input);
         if (input.isEmpty()) {
             return new String[] {""}; // Return array with an empty string if input is empty
         }
@@ -32,6 +37,7 @@ public final class ReturnSubsequence {
             result[i + smallerSubsequences.length] = input.charAt(0) + smallerSubsequences[i];
         }
 
+		log.debug("<<< Exiting getSubsequences(input={})", input);
         return result;
     }
 }

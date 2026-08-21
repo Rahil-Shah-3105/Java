@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.graphs;
 
 import java.util.LinkedList;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Multi-source Breadth-First Search (BFS) implementation for the Rotting Oranges problem.
@@ -26,6 +28,7 @@ import java.util.Queue;
  * <br>Space Complexity: O(m × n)
  */
 public class RottingOranges {
+private static final Logger log = LoggerFactory.getLogger(RottingOranges.class);
 
     private static final int[] DEL_ROW = {-1, 0, 1, 0};
     private static final int[] DEL_COL = {0, 1, 0, -1};
@@ -36,9 +39,13 @@ public class RottingOranges {
         private final int minute;
 
         Cell(int row, int col, int minute) {
+			log.debug(">>> Entering Cell(row={},col={},minute={})", row, col, minute);
+			log.debug("Cell(row={},col={},minute={}): col → {}", row, col, minute, col);
             this.row = row;
             this.col = col;
+			log.debug("Cell(row={},col={},minute={}): this.row → {}", row, col, minute, this.row);
             this.minute = minute;
+			log.debug("<<< Exiting Cell(row={},col={},minute={})", row, col, minute);
         }
     }
 
@@ -50,6 +57,7 @@ public class RottingOranges {
      *         or -1 if impossible
      */
     public int run(int[][] grid) {
+	log.debug(">>> Entering run(grid={})", grid);
 
         if (grid == null || grid.length == 0 || grid[0].length == 0) {
             return 0;
@@ -66,6 +74,7 @@ public class RottingOranges {
         }
 
         Queue<Cell> queue = new LinkedList<>();
+		log.debug("run(grid={}): queue → {}", grid, queue);
         int freshOranges = 0;
 
         // Find all rotten oranges and count fresh oranges
@@ -86,11 +95,13 @@ public class RottingOranges {
 
         int rottedFresh = 0;
         int minutes = 0;
+		log.debug("run(grid={}): minutes → {}", grid, minutes);
 
         // Multi-source BFS
         while (!queue.isEmpty()) {
 
             Cell current = queue.poll();
+			log.debug("run(grid={}): current → {}", grid, current);
 
             minutes = Math.max(minutes, current.minute);
 
@@ -109,6 +120,7 @@ public class RottingOranges {
             }
         }
 
+		log.debug("<<< Exiting run(grid={})", grid);
         return rottedFresh == freshOranges ? minutes : -1;
     }
 }

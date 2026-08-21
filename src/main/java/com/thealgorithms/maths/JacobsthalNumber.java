@@ -1,8 +1,11 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 // author: Vraj Prajapati @Rosander0
 
 /**
  * The Jacobsthal Sequence is a sequence of integers defined by the recurrence relation:
+private static final Logger log = LoggerFactory.getLogger(JacobsthalNumber.class);
  * J(n) = J(n-1) + 2*J(n-2) with initial values J(0) = 0, J(1) = 1.
  * Example: 0, 1, 1, 3, 5, 11, 21, 43, 85, 171, 341...
  *
@@ -23,6 +26,7 @@ public final class JacobsthalNumber {
      */
     public static long jacobsthal(final int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from jacobsthal(n={})", n);
             throw new IllegalArgumentException("Input must be non-negative!");
         }
         if (n == 0) {

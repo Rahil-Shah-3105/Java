@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for bit manipulation operations.
@@ -10,8 +12,10 @@ package com.thealgorithms.bitmanipulation;
  * Author: Bama Charan Chhandogi (https://github.com/BamaCharanChhandogi)
  */
 public final class IndexOfRightMostSetBit {
+private static final Logger log = LoggerFactory.getLogger(IndexOfRightMostSetBit.class);
 
     private IndexOfRightMostSetBit() {
+	log.debug(">>> Entering IndexOfRightMostSetBit()");
     }
 
     /**
@@ -23,6 +27,7 @@ public final class IndexOfRightMostSetBit {
      *         (i.e., the input integer is 0)
      */
     public static int indexOfRightMostSetBit(int n) {
+		log.debug(">>> Entering indexOfRightMostSetBit(n={})", n);
         if (n == 0) {
             return -1; // No set bits
         }
@@ -31,6 +36,7 @@ public final class IndexOfRightMostSetBit {
         if (n < 0) {
             n = -n;
             n = n & (~n + 1); // Isolate the rightmost set bit
+			log.debug("indexOfRightMostSetBit(n={}): n → {}", n, n);
         }
 
         int index = 0;
@@ -39,6 +45,7 @@ public final class IndexOfRightMostSetBit {
             index++;
         }
 
+		log.debug("<<< Exiting indexOfRightMostSetBit(n={})", n);
         return index;
     }
 }

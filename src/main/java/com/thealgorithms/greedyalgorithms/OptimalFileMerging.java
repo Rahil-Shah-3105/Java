@@ -1,12 +1,15 @@
 package com.thealgorithms.greedyalgorithms;
 
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class to solve the Optimal File Merging Problem.
  * The goal is to minimize the cost of merging files, where the cost of merging two files is the sum of their sizes.
  * The cost of merging all files is the sum of the costs of merging each pair of files.
  * Example:
+private static final Logger log = LoggerFactory.getLogger(OptimalFileMerging.class);
  * files = [4, 3, 2, 6]
  * The minimum cost to merge all files is 29.
  * Steps:

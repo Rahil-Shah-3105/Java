@@ -2,6 +2,8 @@ package com.thealgorithms.stacks;
 
 import java.util.Arrays;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given an integer array. The task is to find the maximum of the minimum of
@@ -28,7 +30,9 @@ import java.util.Stack;
  * @author sahil
  */
 public final class MaximumMinimumWindow {
+	private static final Logger log = LoggerFactory.getLogger(MaximumMinimumWindow.class);
     private MaximumMinimumWindow() {
+	log.debug(">>> Entering MaximumMinimumWindow()");
     }
 
     /**
@@ -40,8 +44,10 @@ public final class MaximumMinimumWindow {
      * @return result array
      */
     public static int[] calculateMaxOfMin(int[] arr, int n) {
+		log.debug(">>> Entering calculateMaxOfMin(arr={},n={})", arr, n);
         Stack<Integer> s = new Stack<>();
         int[] left = new int[n + 1];
+		log.debug("calculateMaxOfMin(arr={},n={}): s → {}", arr, n, s);
         int[] right = new int[n + 1];
         for (int i = 0; i < n; i++) {
             left[i] = -1;
@@ -95,13 +101,16 @@ public final class MaximumMinimumWindow {
         for (int i = 1; i <= n; i++) {
             System.out.print(ans[i] + " ");
         }
+		log.debug("<<< Exiting calculateMaxOfMin(arr={},n={})", arr, n);
         return ans;
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         int[] arr = new int[] {10, 20, 30, 50, 10, 70, 30};
         int[] target = new int[] {70, 30, 20, 10, 10, 10, 10};
         int[] res = calculateMaxOfMin(arr, arr.length);
         assert Arrays.equals(target, res);
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

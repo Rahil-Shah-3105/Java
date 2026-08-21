@@ -1,6 +1,8 @@
 package com.thealgorithms.dynamicprogramming;
 
 import java.util.stream.IntStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Provides functions to calculate the Levenshtein distance between two strings.
@@ -9,7 +11,9 @@ import java.util.stream.IntStream;
  * edits (insertions, deletions, or substitutions) required to change one string into the other.
  */
 public final class LevenshteinDistance {
+	private static final Logger log = LoggerFactory.getLogger(LevenshteinDistance.class);
     private LevenshteinDistance() {
+	log.debug(">>> Entering LevenshteinDistance()");
     }
 
     /**
@@ -31,13 +35,16 @@ public final class LevenshteinDistance {
      * It may consume more memory for larger input strings compared to the optimized version.
      */
     public static int naiveLevenshteinDistance(final String string1, final String string2) {
+		log.debug(">>> Entering naiveLevenshteinDistance(string1={},string2={})", string1, string2);
         int[][] distanceMatrix = IntStream.rangeClosed(0, string1.length()).mapToObj(i -> IntStream.rangeClosed(0, string2.length()).map(j -> (i == 0) ? j : (j == 0) ? i : 0).toArray()).toArray(int[][] ::new);
 
         IntStream.range(1, string1.length() + 1).forEach(i -> IntStream.range(1, string2.length() + 1).forEach(j -> {
             final int cost = (string1.charAt(i - 1) == string2.charAt(j - 1)) ? 0 : 1;
+			log.debug("naiveLevenshteinDistance(string1={},string2={}): cost → {}", string1, string2, cost);
             distanceMatrix[i][j] = Math.min(distanceMatrix[i - 1][j - 1] + cost, Math.min(distanceMatrix[i][j - 1] + 1, distanceMatrix[i - 1][j] + 1));
         }));
 
+		log.debug("<<< Exiting naiveLevenshteinDistance(string1={},string2={})", string1, string2);
         return distanceMatrix[string1.length()][string2.length()];
     }
 
@@ -60,6 +67,7 @@ public final class LevenshteinDistance {
      * Additionally, it minimizes space usage by leveraging the shortest string horizontally and the longest string vertically in the computation matrix.
      */
     public static int optimizedLevenshteinDistance(final String string1, final String string2) {
+		log.debug(">>> Entering optimizedLevenshteinDistance(string1={},string2={})", string1, string2);
         if (string1.isEmpty()) {
             return string2.length();
         }
@@ -68,17 +76,20 @@ public final class LevenshteinDistance {
 
         for (int j = 1; j <= string2.length(); j++) {
             int prevSubstitutionCost = previousDistance[0];
+			log.debug("optimizedLevenshteinDistance(string1={},string2={}): prevSubstitutionCost → {}", string1, string2, prevSubstitutionCost);
             previousDistance[0] = j;
 
             for (int i = 1; i <= string1.length(); i++) {
                 final int deletionCost = previousDistance[i] + 1;
                 final int insertionCost = previousDistance[i - 1] + 1;
                 final int substitutionCost = (string1.charAt(i - 1) == string2.charAt(j - 1)) ? prevSubstitutionCost : prevSubstitutionCost + 1;
+				log.debug("optimizedLevenshteinDistance(string1={},string2={}): substitutionCost → {}", string1, string2, substitutionCost);
                 prevSubstitutionCost = previousDistance[i];
                 previousDistance[i] = Math.min(deletionCost, Math.min(insertionCost, substitutionCost));
             }
         }
 
+		log.debug("<<< Exiting optimizedLevenshteinDistance(string1={},string2={})", string1, string2);
         return previousDistance[string1.length()];
     }
 }

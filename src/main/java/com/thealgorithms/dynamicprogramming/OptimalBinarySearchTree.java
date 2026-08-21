@@ -2,6 +2,8 @@ package com.thealgorithms.dynamicprogramming;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Computes the minimum search cost of an optimal binary search tree.
@@ -13,6 +15,7 @@ import java.util.Comparator;
  * and 10 as its left child. The total cost is 50 * 1 + 34 * 2 = 118.
  *
  * <p>Reference:
+private static final Logger log = LoggerFactory.getLogger(OptimalBinarySearchTree.class);
  * https://en.wikipedia.org/wiki/Optimal_binary_search_tree
  */
 public final class OptimalBinarySearchTree {

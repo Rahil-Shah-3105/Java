@@ -1,10 +1,13 @@
 package com.thealgorithms.stacks;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * Trapping Rainwater Problem
  * Given an array of non-negative integers representing the height of bars,
  * compute how much water it can trap after raining.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(TrappingRainwater.class);
  * Input: [4,2,0,3,2,5]
  * Output: 9
  *

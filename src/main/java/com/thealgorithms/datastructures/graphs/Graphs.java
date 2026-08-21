@@ -1,13 +1,18 @@
 package com.thealgorithms.datastructures.graphs;
 
 import java.util.ArrayList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 class AdjacencyListGraph<E extends Comparable<E>> {
+private static final Logger log = LoggerFactory.getLogger(Graphs.class);
 
     ArrayList<Vertex> vertices;
 
     AdjacencyListGraph() {
+		log.debug(">>> Entering AdjacencyListGraph()");
         vertices = new ArrayList<>();
+		log.debug("<<< Exiting AdjacencyListGraph()");
     }
 
     private class Vertex {
@@ -16,20 +21,26 @@ class AdjacencyListGraph<E extends Comparable<E>> {
         ArrayList<Vertex> adjacentVertices;
 
         Vertex(E data) {
+			log.debug(">>> Entering Vertex(data={})", data);
             adjacentVertices = new ArrayList<>();
+			log.debug("Vertex(data={}): adjacentVertices → {}", data, adjacentVertices);
             this.data = data;
+			log.debug("<<< Exiting Vertex(data={})", data);
         }
 
         public boolean addAdjacentVertex(Vertex to) {
+			log.debug(">>> Entering addAdjacentVertex(to={})", to);
             for (Vertex v : adjacentVertices) {
                 if (v.data.compareTo(to.data) == 0) {
                     return false; // the edge already exists
                 }
             }
+			log.debug("<<< Exiting addAdjacentVertex(to={})", to);
             return adjacentVertices.add(to); // this will return true;
         }
 
         public boolean removeAdjacentVertex(E to) {
+			log.debug(">>> Entering removeAdjacentVertex(to={})", to);
             // use indexes here so it is possible to
             // remove easily without implementing
             // equals method that ArrayList.remove(Object o) uses
@@ -39,6 +50,7 @@ class AdjacencyListGraph<E extends Comparable<E>> {
                     return true;
                 }
             }
+			log.debug("<<< Exiting removeAdjacentVertex(to={})", to);
             return false;
         }
     }
@@ -53,14 +65,17 @@ class AdjacencyListGraph<E extends Comparable<E>> {
      * exists and is removed
      */
     public boolean removeEdge(E from, E to) {
+		log.debug(">>> Entering removeEdge(from={},to={})", from, to);
         Vertex fromV = null;
         for (Vertex v : vertices) {
+			log.debug("removeEdge(from={},to={}): fromV → {}", from, to, fromV);
             if (from.compareTo(v.data) == 0) {
                 fromV = v;
                 break;
             }
         }
         if (fromV == null) {
+		log.debug("<<< Exiting removeEdge(from={},to={})", from, to);
             return false;
         }
         return fromV.removeAdjacentVertex(to);
@@ -75,8 +90,11 @@ class AdjacencyListGraph<E extends Comparable<E>> {
      * already did
      */
     public boolean addEdge(E from, E to) {
+		log.debug(">>> Entering addEdge(from={},to={})", from, to);
         Vertex fromV = null;
         Vertex toV = null;
+		log.debug("addEdge(from={},to={}): toV → {}", from, to, toV);
+		log.debug("addEdge(from={},to={}): fromV → {}", from, to, fromV);
         for (Vertex v : vertices) {
             if (from.compareTo(v.data) == 0) { // see if from vertex already exists
                 fromV = v;
@@ -95,6 +113,7 @@ class AdjacencyListGraph<E extends Comparable<E>> {
             toV = new Vertex(to);
             vertices.add(toV);
         }
+		log.debug("<<< Exiting addEdge(from={},to={})", from, to);
         return fromV.addAdjacentVertex(toV);
     }
 
@@ -105,8 +124,10 @@ class AdjacencyListGraph<E extends Comparable<E>> {
      */
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
         StringBuilder sb = new StringBuilder();
         for (Vertex v : vertices) {
+			log.debug("toString(): sb → {}", sb);
             sb.append("Vertex: ");
             sb.append(v.data);
             sb.append("\n");
@@ -117,6 +138,7 @@ class AdjacencyListGraph<E extends Comparable<E>> {
             }
             sb.append("\n");
         }
+		log.debug("<<< Exiting toString()");
         return sb.toString();
     }
 }

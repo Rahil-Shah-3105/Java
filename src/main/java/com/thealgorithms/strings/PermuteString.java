@@ -2,11 +2,14 @@ package com.thealgorithms.strings;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides methods for generating all permutations of a given string using a backtracking algorithm.
  * <p>
  * The algorithm works as follows:
+private static final Logger log = LoggerFactory.getLogger(PermuteString.class);
  * <ol>
  *     <li>Fix a character in the current position and swap it with each of the remaining characters.
  *         For example, for the string "ABC":

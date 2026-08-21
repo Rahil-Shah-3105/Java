@@ -1,12 +1,15 @@
 package com.thealgorithms.recursion;
 
 import java.math.BigInteger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for calculating numbers in Sylvester's sequence.
  *
  * <p>Sylvester's sequence is a sequence of integers where each term is calculated
  * using the formula:
+private static final Logger log = LoggerFactory.getLogger(SylvesterSequence.class);
  * <pre>
  * a(n) = a(n-1) * (a(n-1) - 1) + 1
  * </pre>
@@ -37,6 +40,7 @@ public final class SylvesterSequence {
      */
     public static BigInteger sylvester(int n) {
         if (n <= 0) {
+			log.warn("Throwing IllegalArgumentException from sylvester(n={})", n);
             throw new IllegalArgumentException("sylvester() does not accept negative numbers or zero.");
         }
         if (n == 1) {

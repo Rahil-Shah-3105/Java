@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  *
@@ -7,6 +9,7 @@ package com.thealgorithms.dynamicprogramming;
 
  * Problem Statement: To determine if the pattern matches the text.
  * The pattern can include two special wildcard characters:
+private static final Logger log = LoggerFactory.getLogger(WildcardMatching.class);
  *       ' ? ': Matches any single character.
  *       ' * ': Matches zero or more of any character sequence.
  *

@@ -1,4 +1,6 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  *
@@ -9,8 +11,10 @@ package com.thealgorithms.physics;
  * @author [Priyanshu Kumar Singh](https://github.com/Priyanshu1303d)
  */
 public final class ProjectileMotion {
+private static final Logger log = LoggerFactory.getLogger(ProjectileMotion.class);
 
     private ProjectileMotion() {
+	log.debug(">>> Entering ProjectileMotion()");
     }
 
     /** Standard Earth gravity constant*/
@@ -25,23 +29,32 @@ public final class ProjectileMotion {
         private final double maxHeight;
 
         public Result(double timeOfFlight, double horizontalRange, double maxHeight) {
+			log.debug(">>> Entering Result(timeOfFlight={},horizontalRange={},maxHeight={})", timeOfFlight, horizontalRange, maxHeight);
+			log.debug("Result(timeOfFlight={},horizontalRange={},maxHeight={}): horizontalRange → {}", timeOfFlight, horizontalRange, maxHeight, horizontalRange);
             this.timeOfFlight = timeOfFlight;
             this.horizontalRange = horizontalRange;
+			log.debug("Result(timeOfFlight={},horizontalRange={},maxHeight={}): this.timeOfFlight → {}", timeOfFlight, horizontalRange, maxHeight, this.timeOfFlight);
             this.maxHeight = maxHeight;
+			log.debug("<<< Exiting Result(timeOfFlight={},horizontalRange={},maxHeight={})", timeOfFlight, horizontalRange, maxHeight);
         }
 
         /** @return The total time the projectile is in the air (seconds). */
         public double getTimeOfFlight() {
+			log.debug(">>> Entering getTimeOfFlight()");
             return timeOfFlight;
         }
 
         /** @return The total horizontal distance traveled (meters). */
         public double getHorizontalRange() {
+			log.debug(">>> Entering getHorizontalRange()");
+			log.debug("<<< Exiting getHorizontalRange()");
             return horizontalRange;
         }
 
         /** @return The maximum vertical height from the ground (meters). */
         public double getMaxHeight() {
+			log.debug(">>> Entering getMaxHeight()");
+			log.debug("<<< Exiting getMaxHeight()");
             return maxHeight;
         }
     }
@@ -55,6 +68,8 @@ public final class ProjectileMotion {
      * @return A {@link Result} object with the trajectory data.
      */
     public static Result calculateTrajectory(double initialVelocity, double launchAngleDegrees, double initialHeight) {
+		log.debug(">>> Entering calculateTrajectory(initialVelocity={},launchAngleDegrees={},initialHeight={})", initialVelocity, launchAngleDegrees, initialHeight);
+		log.debug("<<< Exiting calculateTrajectory(initialVelocity={},launchAngleDegrees={},initialHeight={})", initialVelocity, launchAngleDegrees, initialHeight);
         return calculateTrajectory(initialVelocity, launchAngleDegrees, initialHeight, GRAVITY);
     }
 

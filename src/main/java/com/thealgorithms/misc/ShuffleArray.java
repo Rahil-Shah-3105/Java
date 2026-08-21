@@ -1,6 +1,8 @@
 package com.thealgorithms.misc;
 
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Fisher-Yates (Knuth) Shuffle algorithm randomly permutes an array's
@@ -17,8 +19,10 @@ import java.util.Random;
  * @author Rashi Dashore (https://github.com/rashi07dashore)
  */
 public final class ShuffleArray {
+private static final Logger log = LoggerFactory.getLogger(ShuffleArray.class);
 
     private ShuffleArray() {
+	log.debug(">>> Entering ShuffleArray()");
     }
 
     /**
@@ -28,15 +32,19 @@ public final class ShuffleArray {
      * @throws IllegalArgumentException if the input array is {@code null}
      */
     public static void shuffle(int[] arr) {
+		log.debug(">>> Entering shuffle(arr={})", arr);
         if (arr == null) {
+			log.warn("Throwing IllegalArgumentException from shuffle(arr={})", arr);
             throw new IllegalArgumentException("Input array must not be null");
         }
 
         Random random = new Random();
+		log.debug("shuffle(arr={}): random → {}", arr, random);
         for (int i = arr.length - 1; i > 0; i--) {
             int j = random.nextInt(i + 1);
             swap(arr, i, j);
         }
+		log.debug("<<< Exiting shuffle(arr={})", arr);
     }
 
     /**
@@ -47,10 +55,12 @@ public final class ShuffleArray {
      * @param j   index of second element
      */
     private static void swap(int[] arr, int i, int j) {
+		log.debug(">>> Entering swap(arr={},i={},j={})", arr, i, j);
         if (i != j) {
             int temp = arr[i];
             arr[i] = arr[j];
             arr[j] = temp;
         }
+		log.debug("<<< Exiting swap(arr={},i={},j={})", arr, i, j);
     }
 }

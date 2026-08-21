@@ -1,7 +1,10 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to perform affine transformations of the form:
+private static final Logger log = LoggerFactory.getLogger(AffineConverter.class);
  * y = slope * x + intercept.
  *
  * This class supports inversion and composition of affine transformations.
@@ -20,6 +23,7 @@ public final class AffineConverter {
      */
     public AffineConverter(final double inSlope, final double inIntercept) {
         if (Double.isNaN(inSlope) || Double.isNaN(inIntercept)) {
+			log.warn("Throwing IllegalArgumentException from AffineConverter(inSlope={},inIntercept={})", inSlope, inIntercept);
             throw new IllegalArgumentException("Slope and intercept must be valid numbers.");
         }
         slope = inSlope;

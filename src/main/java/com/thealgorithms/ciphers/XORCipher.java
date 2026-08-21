@@ -3,6 +3,8 @@ package com.thealgorithms.ciphers;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A simple implementation of the XOR cipher that allows both encryption and decryption
@@ -11,6 +13,7 @@ import java.util.HexFormat;
  * if necessary).
  *
  * Usage:
+private static final Logger log = LoggerFactory.getLogger(XORCipher.class);
  * - Encryption: Converts plaintext into a hexadecimal-encoded ciphertext.
  * - Decryption: Converts the hexadecimal ciphertext back into plaintext.
  *
@@ -64,6 +67,7 @@ public final class XORCipher {
      */
     public static String encrypt(final String plainText, final String key) {
         if (key.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from encrypt(plainText={},key={})", plainText, key);
             throw new IllegalArgumentException("Key must not be empty");
         }
 
@@ -84,6 +88,7 @@ public final class XORCipher {
      */
     public static String decrypt(final String cipherText, final String key) {
         if (key.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from decrypt(cipherText={},key={})", cipherText, key);
             throw new IllegalArgumentException("Key must not be empty");
         }
 

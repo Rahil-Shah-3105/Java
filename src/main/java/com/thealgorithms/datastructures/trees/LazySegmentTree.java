@@ -1,6 +1,9 @@
 package com.thealgorithms.datastructures.trees;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class LazySegmentTree {
+private static final Logger log = LoggerFactory.getLogger(LazySegmentTree.class);
 
     /**
      * Lazy Segment Tree
@@ -18,12 +21,16 @@ public class LazySegmentTree {
         Node right; // left and right children
 
         Node(int start, int end, int value) {
+			log.debug(">>> Entering Node(start={},end={},value={})", start, end, value);
             this.start = start;
+			log.debug("Node(start={},end={},value={}): this.start → {}", start, end, value, this.start);
             this.end = end;
             this.value = value;
             this.lazy = 0;
+			log.debug("Node(start={},end={},value={}): this.end → {}", start, end, value, this.end);
             this.left = null;
             this.right = null;
+			log.debug("<<< Exiting Node(start={},end={},value={})", start, end, value);
         }
 
         /**
@@ -32,14 +39,17 @@ public class LazySegmentTree {
          * @param diff The value to add to every index of this node range.
          */
         public void applyUpdate(int diff) {
+			log.debug(">>> Entering applyUpdate(diff={})", diff);
             this.lazy += diff;
             this.value += (this.end - this.start) * diff;
+			log.debug("<<< Exiting applyUpdate(diff={})", diff);
         }
 
         /**
          * Shift the lazy value of this node to its children.
          */
         public void shift() {
+			log.debug(">>> Entering shift()");
             if (lazy == 0) {
                 return;
             }
@@ -52,8 +62,10 @@ public class LazySegmentTree {
             }
             if (this.right != null) {
                 this.right.applyUpdate(this.lazy);
+				log.debug("shift(): this.lazy → {}", this.lazy);
             }
             this.lazy = 0;
+			log.debug("<<< Exiting shift()");
         }
 
         /**
@@ -64,6 +76,7 @@ public class LazySegmentTree {
          * @return The new Node.
          */
         static Node merge(Node left, Node right) {
+			log.debug(">>> Entering merge(left={},right={})", left, right);
             if (left == null) {
                 return right;
             }
@@ -71,20 +84,30 @@ public class LazySegmentTree {
                 return left;
             }
             Node result = new Node(left.start, right.end, left.value + right.value);
+			log.debug("merge(left={},right={}): result → {}", left, right, result);
+			log.debug("merge(left={},right={}): result.right → {}", left, right, result.right);
             result.left = left;
+			log.debug("merge(left={},right={}): result.left → {}", left, right, result.left);
             result.right = right;
+			log.debug("<<< Exiting merge(left={},right={})", left, right);
             return result;
         }
 
         public int getValue() {
+			log.debug(">>> Entering getValue()");
+			log.debug("<<< Exiting getValue()");
             return value;
         }
 
         public Node getLeft() {
+			log.debug(">>> Entering getLeft()");
+			log.debug("<<< Exiting getLeft()");
             return left;
         }
 
         public Node getRight() {
+			log.debug(">>> Entering getRight()");
+			log.debug("<<< Exiting getRight()");
             return right;
         }
     }
@@ -97,7 +120,9 @@ public class LazySegmentTree {
      * @param array The array to create the LazySegmentTree from.
      */
     public LazySegmentTree(int[] array) {
+		log.debug(">>> Entering LazySegmentTree(array={})", array);
         this.root = buildTree(array, 0, array.length);
+		log.debug("<<< Exiting LazySegmentTree(array={})", array);
     }
 
     /**
@@ -109,12 +134,18 @@ public class LazySegmentTree {
      * @return The root of the new LazySegmentTree.
      */
     private Node buildTree(int[] array, int start, int end) {
+		log.debug(">>> Entering buildTree(array={},start={},end={})", array, start, end);
         if (end - start < 2) {
             return new Node(start, end, array[start]);
         }
+		log.info("buildTree(array,start,end)={},{},{}: update query executing", array, start, end);
         int mid = (start + end) >> 1;
+		log.debug("buildTree(array={},start={},end={}): mid → {}", array, start, end, mid);
         Node left = buildTree(array, start, mid);
+		log.debug("buildTree(array={},start={},end={}): left → {}", array, start, end, left);
         Node right = buildTree(array, mid, end);
+		log.debug("buildTree(array={},start={},end={}): right → {}", array, start, end, right);
+		log.debug("<<< Exiting buildTree(array={},start={},end={})", array, start, end);
         return Node.merge(left, right);
     }
 
@@ -127,6 +158,7 @@ public class LazySegmentTree {
      * @param curr The current node.
      */
     private void updateRange(int left, int right, int diff, Node curr) {
+		log.debug(">>> Entering updateRange(left={},right={},diff={},curr={})", left, right, diff, curr);
         if (left <= curr.start && curr.end <= right) {
             curr.applyUpdate(diff);
             return;
@@ -135,10 +167,15 @@ public class LazySegmentTree {
             return;
         }
         curr.shift();
+		log.debug("updateRange(left={},right={},diff={},curr={}): curr.value → {}", left, right, diff, curr, curr.value);
+		long start = System.currentTimeMillis();
         updateRange(left, right, diff, curr.left);
         updateRange(left, right, diff, curr.right);
         Node merge = Node.merge(curr.left, curr.right);
+		log.debug("updateRange(left={},right={},diff={},curr={}): merge → {}", left, right, diff, curr, merge);
+		log.info("updateRange(left,right,diff,curr)={},{},{},{}: update query executed in {} ms", left, right, diff, curr, (System.currentTimeMillis() - start));
         curr.value = merge.value;
+		log.debug("<<< Exiting updateRange(left={},right={},diff={},curr={})", left, right, diff, curr);
     }
 
     /**
@@ -149,6 +186,7 @@ public class LazySegmentTree {
      * @return The Node representing the sum of the given range.
      */
     private Node getRange(int left, int right, Node curr) {
+		log.debug(">>> Entering getRange(left={},right={},curr={})", left, right, curr);
         if (left <= curr.start && curr.end <= right) {
             return curr;
         }
@@ -156,6 +194,7 @@ public class LazySegmentTree {
             return null;
         }
         curr.shift();
+		log.debug("<<< Exiting getRange(left={},right={},curr={})", left, right, curr);
         return Node.merge(getRange(left, right, curr.left), getRange(left, right, curr.right));
     }
 
@@ -169,6 +208,8 @@ public class LazySegmentTree {
     }
 
     public Node getRoot() {
+		log.debug(">>> Entering getRoot()");
+		log.debug("<<< Exiting getRoot()");
         return root;
     }
 }

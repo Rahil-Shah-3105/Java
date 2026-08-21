@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.lists;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author <a href="https://github.com/skmodi649">Suraj Kumar</a>
@@ -28,6 +30,7 @@ import java.util.Random;
  * node generated Step 7 : STOP
  */
 public class RandomNode {
+private static final Logger log = LoggerFactory.getLogger(RandomNode.class);
 
     private final List<Integer> list;
     private int size;
@@ -39,13 +42,17 @@ public class RandomNode {
         ListNode next;
 
         ListNode(int val) {
+			log.debug(">>> Entering ListNode(val={})", val);
             this.val = val;
+			log.debug("<<< Exiting ListNode(val={})", val);
         }
     }
 
     public RandomNode(ListNode head) {
+		log.debug(">>> Entering RandomNode(head={})", head);
         list = new ArrayList<>();
         ListNode temp = head;
+		log.debug("RandomNode(head={}): list → {}", head, list);
 
         // Now using while loop to traverse through the linked list and
         // go on adding values and increasing the size value by 1
@@ -54,10 +61,13 @@ public class RandomNode {
             temp = temp.next;
             size++;
         }
+		log.debug("<<< Exiting RandomNode(head={})", head);
     }
 
     public int getRandom() {
+		log.debug(">>> Entering getRandom()");
         int index = RAND.nextInt(size);
+		log.debug("<<< Exiting getRandom()");
         return list.get(index);
     }
 
@@ -76,14 +86,19 @@ public class RandomNode {
      */
     // Driver program to test above functions
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         ListNode head = new ListNode(15);
         head.next = new ListNode(25);
+		log.debug("main(args={}): head → {}", args, head);
         head.next.next = new ListNode(4);
         head.next.next.next = new ListNode(1);
         head.next.next.next.next = new ListNode(78);
         head.next.next.next.next.next = new ListNode(63);
         RandomNode list = new RandomNode(head);
+		log.debug("main(args={}): list → {}", args, list);
         int randomNum = list.getRandom();
+		log.debug("main(args={}): randomNum → {}", args, randomNum);
         System.out.println("Random Node : " + randomNum);
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

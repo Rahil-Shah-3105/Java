@@ -1,4 +1,6 @@
 package com.thealgorithms.prefixsum;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implements an algorithm to efficiently compute the sum of elements
@@ -12,6 +14,7 @@ package com.thealgorithms.prefixsum;
  * <p>
  * Let prefixSum[i] be the sum of elements from index 0 to i-1.
  * The sum of elements from left to right is:
+private static final Logger log = LoggerFactory.getLogger(RangeSumQuery.class);
  *
  * <pre>
  * prefixSum[right + 1] - prefixSum[left]
@@ -40,6 +43,7 @@ public final class RangeSumQuery {
      */
     public static int[] buildPrefixSum(int[] nums) {
         if (nums == null) {
+			log.warn("Throwing IllegalArgumentException from buildPrefixSum(nums={})", nums);
             throw new IllegalArgumentException("Input array cannot be null");
         }
 
@@ -63,6 +67,7 @@ public final class RangeSumQuery {
      */
     public static int sumRange(int[] prefixSum, int left, int right) {
         if (prefixSum == null) {
+			log.warn("Throwing IllegalArgumentException from sumRange(prefixSum={},left={},right={})", prefixSum, left, right);
             throw new IllegalArgumentException("Prefix sum array cannot be null");
         }
         if (left < 0 || right >= prefixSum.length - 1 || left > right) {

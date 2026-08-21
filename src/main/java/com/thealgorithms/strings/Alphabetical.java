@@ -1,6 +1,8 @@
 package com.thealgorithms.strings;
 
 import java.util.Locale;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for checking whether a string's characters are in non-decreasing
@@ -12,6 +14,7 @@ import java.util.Locale;
  * Non-letter characters are not allowed and will cause the check to fail.
  * <p>
  * Reference:
+private static final Logger log = LoggerFactory.getLogger(Alphabetical.class);
  * <a href="https://en.wikipedia.org/wiki/Alphabetical_order">Wikipedia: Alphabetical order</a>
  */
 public final class Alphabetical {

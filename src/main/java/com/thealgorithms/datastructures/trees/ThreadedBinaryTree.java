@@ -8,6 +8,8 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Threaded binary tree implementation that supports insertion and
@@ -18,6 +20,7 @@ import java.util.List;
  * indicate whether left/right pointers are real children or threads.
  *
  * @see <a href="https://en.wikipedia.org/wiki/Threaded_binary_tree">Wikipedia:
+private static final Logger log = LoggerFactory.getLogger(ThreadedBinaryTree.class);
  * Threaded binary tree</a>
  */
 public final class ThreadedBinaryTree {

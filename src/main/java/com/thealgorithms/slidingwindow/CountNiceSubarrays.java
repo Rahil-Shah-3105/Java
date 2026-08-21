@@ -1,4 +1,6 @@
 package com.thealgorithms.slidingwindow;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Counts the number of "nice subarrays".
@@ -7,6 +9,7 @@ package com.thealgorithms.slidingwindow;
  * This implementation uses the sliding window technique.
  *
  * Reference:
+private static final Logger log = LoggerFactory.getLogger(CountNiceSubarrays.class);
  * https://leetcode.com/problems/count-number-of-nice-subarrays/
  *
  * Time Complexity: O(n)

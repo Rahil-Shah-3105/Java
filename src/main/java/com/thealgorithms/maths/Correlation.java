@@ -1,11 +1,15 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for correlation of two discrete variables
  */
 
 public final class Correlation {
+	private static final Logger log = LoggerFactory.getLogger(Correlation.class);
     private Correlation() {
+	log.debug(">>> Entering Correlation()");
     }
 
     public static final double DELTA = 1e-9;
@@ -22,6 +26,7 @@ public final class Correlation {
      * @return The result of the correlation of variables x,y.
      */
     public static double correlation(double[] x, double[] y, int n) {
+		log.debug(">>> Entering correlation(x={},y={},n={})", x, y, n);
         double exy = 0; // E(XY)
         double ex = 0; // E(X)
         double exx = 0; // E(X^2)
@@ -43,8 +48,11 @@ public final class Correlation {
         double varx = Math.sqrt(exx - ex * ex); // Var(X) = sqrt(E(X^2)-E(X)^2)
         double vary = Math.sqrt(eyy - ey * ey); // Var(Y) = sqrt(E(Y^2)-E(Y)^2)
         if (varx * vary < DELTA) { // Var(X) = 0 means X = const, the same about Y
+		log.debug("correlation(x={},y={},n={}): varx → {}", x, y, n, varx);
+		log.debug("correlation(x={},y={},n={}): vary → {}", x, y, n, vary);
             return 0;
         } else {
+			log.debug("<<< Exiting correlation(x={},y={},n={})", x, y, n);
             return cov / Math.sqrt(varx * vary);
         }
     }

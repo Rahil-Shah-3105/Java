@@ -3,6 +3,8 @@ package com.thealgorithms.graph;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Push–Relabel (Relabel-to-Front variant simplified to array scanning) for maximum flow.
@@ -18,8 +20,10 @@ import java.util.Queue;
  * @see <a href="https://en.wikipedia.org/wiki/Push%E2%80%93relabel_maximum_flow_algorithm">Wikipedia: Push–Relabel maximum flow algorithm</a>
  */
 public final class PushRelabel {
+private static final Logger log = LoggerFactory.getLogger(PushRelabel.class);
 
     private PushRelabel() {
+	log.debug(">>> Entering PushRelabel()");
     }
 
     /**
@@ -32,6 +36,7 @@ public final class PushRelabel {
      * @throws IllegalArgumentException if inputs are invalid
      */
     public static int maxFlow(int[][] capacity, int source, int sink) {
+		log.debug(">>> Entering maxFlow(capacity={},source={},sink={})", capacity, source, sink);
         validate(capacity, source, sink);
         final int n = capacity.length;
         if (source == sink) {
@@ -61,6 +66,7 @@ public final class PushRelabel {
 
         // Active queue contains vertices (except source/sink) with positive excess
         Queue<Integer> active = new ArrayDeque<>();
+		log.debug("maxFlow(capacity={},source={},sink={}): active → {}", capacity, source, sink, active);
         for (int v = 0; v < n; v++) {
             if (v != source && v != sink && excess[v] > 0) {
                 active.add(v);
@@ -68,9 +74,11 @@ public final class PushRelabel {
         }
 
         State state = new State(residual, height, excess, nextNeighbor, source, sink, active);
+		log.debug("maxFlow(capacity={},source={},sink={}): state → {}", capacity, source, sink, state);
 
         while (!active.isEmpty()) {
             int u = active.poll();
+			log.debug("maxFlow(capacity={},source={},sink={}): u → {}", capacity, source, sink, u);
             discharge(u, state);
             if (excess[u] > 0) {
                 // still active after discharge; push to back
@@ -79,10 +87,12 @@ public final class PushRelabel {
         }
 
         // Total flow equals excess at sink
+		log.debug("<<< Exiting maxFlow(capacity={},source={},sink={})", capacity, source, sink);
         return excess[sink];
     }
 
     private static void discharge(int u, State s) {
+		log.debug(">>> Entering discharge(u={},s={})", u, s);
         final int n = s.residual.length;
         while (s.excess[u] > 0) {
             if (s.nextNeighbor[u] >= n) {
@@ -93,6 +103,7 @@ public final class PushRelabel {
             int v = s.nextNeighbor[u];
             if (s.residual[u][v] > 0 && s.height[u] == s.height[v] + 1) {
                 int delta = Math.min(s.excess[u], s.residual[u][v]);
+				log.debug("discharge(u={},s={}): delta → {}", u, s, delta);
                 s.residual[u][v] -= delta;
                 s.residual[v][u] += delta;
                 s.excess[u] -= delta;
@@ -105,6 +116,7 @@ public final class PushRelabel {
                 s.nextNeighbor[u]++;
             }
         }
+		log.debug("<<< Exiting discharge(u={},s={})", u, s);
     }
 
     private static final class State {
@@ -117,19 +129,26 @@ public final class PushRelabel {
         final Queue<Integer> active;
 
         State(int[][] residual, int[] height, int[] excess, int[] nextNeighbor, int source, int sink, Queue<Integer> active) {
+			log.debug(">>> Entering State(residual={},height={},excess={},nextNeighbor={},source={},sink={},active={})", residual, height, excess, nextNeighbor, source, sink, active);
             this.residual = residual;
+			log.debug("State(residual={},height={},excess={},nextNeighbor={},source={},sink={},active={}): this.residual → {}", residual, height, excess, nextNeighbor, source, sink, active, this.residual);
             this.height = height;
             this.excess = excess;
             this.nextNeighbor = nextNeighbor;
+			log.debug("State(residual={},height={},excess={},nextNeighbor={},source={},sink={},active={}): this.height → {}", residual, height, excess, nextNeighbor, source, sink, active, this.height);
             this.source = source;
             this.sink = sink;
+			log.debug("State(residual={},height={},excess={},nextNeighbor={},source={},sink={},active={}): this.excess → {}", residual, height, excess, nextNeighbor, source, sink, active, this.excess);
             this.active = active;
+			log.debug("<<< Exiting State(residual={},height={},excess={},nextNeighbor={},source={},sink={},active={})", residual, height, excess, nextNeighbor, source, sink, active);
         }
     }
 
     private static void relabel(int u, int[][] residual, int[] height) {
+		log.debug(">>> Entering relabel(u={},residual={},height={})", u, residual, height);
         final int n = residual.length;
         int minHeight = Integer.MAX_VALUE;
+		log.debug("relabel(u={},residual={},height={}): minHeight → {}", u, residual, height, minHeight);
         for (int v = 0; v < n; v++) {
             if (residual[u][v] > 0) {
                 minHeight = Math.min(minHeight, height[v]);
@@ -138,10 +157,13 @@ public final class PushRelabel {
         if (minHeight < Integer.MAX_VALUE) {
             height[u] = minHeight + 1;
         }
+		log.debug("<<< Exiting relabel(u={},residual={},height={})", u, residual, height);
     }
 
     private static void validate(int[][] capacity, int source, int sink) {
+		log.debug(">>> Entering validate(capacity={},source={},sink={})", capacity, source, sink);
         if (capacity == null || capacity.length == 0) {
+			log.warn("Throwing IllegalArgumentException from validate(capacity={},source={},sink={})", capacity, source, sink);
             throw new IllegalArgumentException("Capacity matrix must not be null or empty");
         }
         int n = capacity.length;
@@ -156,6 +178,7 @@ public final class PushRelabel {
             }
         }
         if (source < 0 || sink < 0 || source >= n || sink >= n) {
+		log.debug("<<< Exiting validate(capacity={},source={},sink={})", capacity, source, sink);
             throw new IllegalArgumentException("Source and sink must be valid vertex indices");
         }
     }

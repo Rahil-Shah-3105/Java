@@ -1,9 +1,12 @@
 package com.thealgorithms.matrix;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * LU Decomposition algorithm
  * --------------------------
  * Decomposes a square matrix a into a product of two matrices:
+private static final Logger log = LoggerFactory.getLogger(LUDecomposition.class);
  * a = l * u
  * where:
  * - l is a lower triangular matrix with 1s on its diagonal

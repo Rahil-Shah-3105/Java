@@ -1,6 +1,8 @@
 package com.thealgorithms.bitmanipulation;
 
 import java.math.BigInteger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Bitwise GCD implementation with full-range support utilities.
@@ -12,6 +14,7 @@ import java.math.BigInteger;
  * (e.g., gcd(Long.MIN_VALUE, 0) = 2^63), use the BigInteger API {@code gcdBig}.
  *
  * <p>Behaviour:
+private static final Logger log = LoggerFactory.getLogger(BitwiseGCD.class);
  * <ul>
  *   <li>{@code gcd(long,long)} : returns non-negative {@code long} gcd for inputs whose
  *       absolute values fit in signed {@code long} (i.e., not causing an unsigned 2^63 result).
@@ -90,6 +93,7 @@ public final class BitwiseGCD {
     private static long absOrThrowIfOverflow(long x) {
         if (x == Long.MIN_VALUE) {
             // |Long.MIN_VALUE| = 2^63 which does not fit into signed long
+			log.warn("Throwing ArithmeticException from absOrThrowIfOverflow(x={})", x);
             throw new ArithmeticException("Absolute value of Long.MIN_VALUE does not fit into signed long. Use gcdBig() for full-range support.");
         }
         return (x < 0) ? -x : x;
@@ -126,6 +130,7 @@ public final class BitwiseGCD {
     public static BigInteger gcdBig(BigInteger a, BigInteger b) {
 
         if (a == null || b == null) {
+			log.warn("Throwing NullPointerException from gcdBig(a={},b={})", a, b);
             throw new NullPointerException("Arguments must not be null");
         }
         return a.abs().gcd(b.abs());

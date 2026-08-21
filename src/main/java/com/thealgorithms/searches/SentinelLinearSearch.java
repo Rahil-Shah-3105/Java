@@ -1,6 +1,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Sentinel Linear Search is a variation of linear search that eliminates the
@@ -34,6 +36,7 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
  * @see SearchAlgorithm
  */
 public class SentinelLinearSearch implements SearchAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(SentinelLinearSearch.class);
     /**
      * Performs sentinel linear search on the given array.
      *
@@ -45,7 +48,9 @@ public class SentinelLinearSearch implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] array, T key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
         if (array == null) {
+			log.warn("Throwing IllegalArgumentException from find(array={},key={})", array, key);
             throw new IllegalArgumentException("Array cannot be null");
         }
 
@@ -76,6 +81,7 @@ public class SentinelLinearSearch implements SearchAlgorithm {
         // Check if we found the key before the sentinel position
         // or if the original last element was the key we were looking for
         if (i < array.length - 1 || (lastElement != null && lastElement.compareTo(key) == 0)) {
+		log.debug("<<< Exiting find(array={},key={})", array, key);
             return i;
         }
 
@@ -90,11 +96,13 @@ public class SentinelLinearSearch implements SearchAlgorithm {
      * @return the index of the first null element, or -1 if not found
      */
     private <T extends Comparable<T>> int findNull(T[] array) {
+		log.debug(">>> Entering findNull(array={})", array);
         for (int i = 0; i < array.length; i++) {
             if (array[i] == null) {
                 return i;
             }
         }
+		log.debug("<<< Exiting findNull(array={})", array);
         return -1;
     }
 }

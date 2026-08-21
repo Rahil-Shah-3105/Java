@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Calculates Fibonacci numbers using a functional programming paradigm with Java Streams.
@@ -11,6 +13,7 @@ import java.util.stream.Stream;
  * This specific implementation uses {@link java.util.stream.Stream#iterate} and reductions to generate terms.
  * <p>
  * For alternative approaches to compute or verify Fibonacci numbers, see:
+private static final Logger log = LoggerFactory.getLogger(FibonacciJavaStreams.class);
  * <ul>
  * <li>{@link com.thealgorithms.maths.FibonacciLoop} - Standard Iterative (Loop) approach</li>
  * <li>{@link com.thealgorithms.recursion.FibonacciSeries} - Naive Recursive approach</li>
@@ -25,10 +28,12 @@ import java.util.stream.Stream;
 
 public final class FibonacciJavaStreams {
     private FibonacciJavaStreams() {
+	log.debug(">>> Entering FibonacciJavaStreams()");
     }
 
     public static Optional<BigDecimal> calculate(final BigDecimal index) {
         if (index == null || index.compareTo(BigDecimal.ZERO) < 0) {
+			log.warn("Throwing IllegalArgumentException from calculate(index={})", index);
             throw new IllegalArgumentException("Input index cannot be null or negative!");
         }
 

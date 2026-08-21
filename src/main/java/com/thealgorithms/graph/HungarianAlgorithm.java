@@ -1,6 +1,8 @@
 package com.thealgorithms.graph;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Hungarian algorithm (a.k.a. Kuhn–Munkres) for the Assignment Problem.
@@ -18,8 +20,10 @@ import java.util.Arrays;
  * @see <a href="https://en.wikipedia.org/wiki/Hungarian_algorithm">Wikipedia: Hungarian algorithm</a>
  */
 public final class HungarianAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(HungarianAlgorithm.class);
 
     private HungarianAlgorithm() {
+	log.debug(">>> Entering HungarianAlgorithm()");
     }
 
     /** Result holder for the Hungarian algorithm. */
@@ -28,8 +32,11 @@ public final class HungarianAlgorithm {
         public final int minCost;
 
         public Result(int[] assignment, int minCost) {
+			log.debug(">>> Entering Result(assignment={},minCost={})", assignment, minCost);
             this.assignment = assignment;
+			log.debug("Result(assignment={},minCost={}): this.assignment → {}", assignment, minCost, this.assignment);
             this.minCost = minCost;
+			log.debug("<<< Exiting Result(assignment={},minCost={})", assignment, minCost);
         }
     }
 
@@ -41,10 +48,12 @@ public final class HungarianAlgorithm {
      * @throws IllegalArgumentException for null/empty or negative costs
      */
     public static Result solve(int[][] cost) {
+		log.debug(">>> Entering solve(cost={})", cost);
         validate(cost);
         int rows = cost.length;
         int cols = cost[0].length;
         int n = Math.max(rows, cols);
+		log.debug("solve(cost={}): n → {}", cost, n);
 
         // Build square matrix with padding 0 for missing cells
         int[][] a = new int[n][n];
@@ -67,6 +76,7 @@ public final class HungarianAlgorithm {
         for (int i = 1; i <= n; i++) {
             p[0] = i;
             int j0 = 0;
+			log.debug("solve(cost={}): j0 → {}", cost, j0);
             int[] minv = new int[n + 1];
             boolean[] used = new boolean[n + 1];
             Arrays.fill(minv, Integer.MAX_VALUE);
@@ -75,6 +85,7 @@ public final class HungarianAlgorithm {
                 used[j0] = true;
                 int i0 = p[j0];
                 int delta = Integer.MAX_VALUE;
+				log.debug("solve(cost={}): delta → {}", cost, delta);
                 int j1 = 0;
                 for (int j = 1; j <= n; j++) {
                     if (!used[j]) {
@@ -118,6 +129,7 @@ public final class HungarianAlgorithm {
         int[] assignment = new int[rows];
         Arrays.fill(assignment, -1);
         int total = 0;
+		log.debug("solve(cost={}): total → {}", cost, total);
         for (int i = 0; i < rows; i++) {
             int j = matchColForRow[i];
             if (j >= 0 && j < cols) {
@@ -125,11 +137,14 @@ public final class HungarianAlgorithm {
                 total += cost[i][j];
             }
         }
+		log.debug("<<< Exiting solve(cost={})", cost);
         return new Result(assignment, total);
     }
 
     private static void validate(int[][] cost) {
+		log.debug(">>> Entering validate(cost={})", cost);
         if (cost == null || cost.length == 0) {
+			log.warn("Throwing IllegalArgumentException from validate(cost={})", cost);
             throw new IllegalArgumentException("Cost matrix must not be null or empty");
         }
         int c = cost[0].length;
@@ -146,5 +161,6 @@ public final class HungarianAlgorithm {
                 }
             }
         }
+		log.debug("<<< Exiting validate(cost={})", cost);
     }
 }

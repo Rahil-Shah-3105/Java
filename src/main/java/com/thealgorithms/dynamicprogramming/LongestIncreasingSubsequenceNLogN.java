@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Longest Increasing Subsequence (LIS) problem using
@@ -7,7 +9,9 @@ package com.thealgorithms.dynamicprogramming;
  * @author Vusal Huseynov (https://github.com/huseynovvusal)
  */
 public final class LongestIncreasingSubsequenceNLogN {
+	private static final Logger log = LoggerFactory.getLogger(LongestIncreasingSubsequenceNLogN.class);
     private LongestIncreasingSubsequenceNLogN() {
+	log.debug(">>> Entering LongestIncreasingSubsequenceNLogN()");
     }
 
     /**
@@ -21,11 +25,15 @@ public final class LongestIncreasingSubsequenceNLogN {
      * @return The index of the lower bound.
      */
     private static int lowerBound(int[] arr, int target, int size) {
+		log.debug(">>> Entering lowerBound(arr={},target={},size={})", arr, target, size);
         int l = 0;
         int r = size;
+		log.debug("lowerBound(arr={},target={},size={}): r → {}", arr, target, size, r);
+		log.debug("lowerBound(arr={},target={},size={}): l → {}", arr, target, size, l);
 
         while (l < r) {
             int mid = l + (r - l) / 2;
+			log.debug("lowerBound(arr={},target={},size={}): mid → {}", arr, target, size, mid);
 
             if (target > arr[mid]) {
                 // Move right if target is greater than mid element
@@ -37,6 +45,7 @@ public final class LongestIncreasingSubsequenceNLogN {
         }
 
         // Return the index where the target can be inserted
+		log.debug("<<< Exiting lowerBound(arr={},target={},size={})", arr, target, size);
         return l;
     }
 
@@ -47,6 +56,7 @@ public final class LongestIncreasingSubsequenceNLogN {
      * @return The length of the LIS.
      */
     public static int lengthOfLIS(int[] arr) {
+		log.debug(">>> Entering lengthOfLIS(arr={})", arr);
         if (arr == null || arr.length == 0) {
             return 0; // Return 0 for empty or null arrays
         }
@@ -70,6 +80,7 @@ public final class LongestIncreasingSubsequenceNLogN {
         }
 
         // Return the length of the LIS
+		log.debug("<<< Exiting lengthOfLIS(arr={})", arr);
         return size;
     }
 }

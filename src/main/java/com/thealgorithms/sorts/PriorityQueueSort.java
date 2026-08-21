@@ -1,6 +1,8 @@
 package com.thealgorithms.sorts;
 
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Sorts an array using Java's PriorityQueue (Min-Heap).
@@ -8,6 +10,7 @@ import java.util.PriorityQueue;
  * <p>Example: Input: [7, 2, 9, 4, 1] Output: [1, 2, 4, 7, 9]
  *
  * <p>Time Complexity:
+private static final Logger log = LoggerFactory.getLogger(PriorityQueueSort.class);
  * - Inserting n elements into the PriorityQueue → O(n log n)
  * - Polling n elements → O(n log n)
  * - Total: O(n log n)

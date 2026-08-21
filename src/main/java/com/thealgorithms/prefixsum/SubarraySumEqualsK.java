@@ -2,6 +2,8 @@ package com.thealgorithms.prefixsum;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implements an algorithm to count the number of continuous subarrays
@@ -15,6 +17,7 @@ import java.util.Map;
  * <p>
  * Let prefixSum[i] be the sum of elements from index 0 to i.
  * A subarray (j + 1) to i has sum k if:
+private static final Logger log = LoggerFactory.getLogger(SubarraySumEqualsK.class);
  *
  * <pre>
  * prefixSum[i] - prefixSum[j] = k
@@ -49,6 +52,7 @@ public final class SubarraySumEqualsK {
      */
     public static int countSubarrays(int[] nums, int k) {
         if (nums == null) {
+			log.warn("Throwing IllegalArgumentException from countSubarrays(nums={},k={})", nums, k);
             throw new IllegalArgumentException("Input array cannot be null");
         }
 

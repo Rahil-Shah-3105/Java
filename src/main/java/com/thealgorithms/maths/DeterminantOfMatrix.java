@@ -1,11 +1,15 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * @author Ojasva Jain
  * Determinant of a Matrix Wikipedia link: https://en.wikipedia.org/wiki/Determinant
  */
 public final class DeterminantOfMatrix {
+	private static final Logger log = LoggerFactory.getLogger(DeterminantOfMatrix.class);
     private DeterminantOfMatrix() {
+	log.debug(">>> Entering DeterminantOfMatrix()");
     }
 
     /**
@@ -16,10 +20,15 @@ public final class DeterminantOfMatrix {
      * @return the determinant of the matrix
      */
     static int determinant(int[][] a, int n) {
+		log.debug(">>> Entering determinant(a={},n={})", a, n);
         int det = 0;
         int sign = 1;
+		log.debug("determinant(a={},n={}): sign → {}", a, n, sign);
         int p = 0;
+		log.debug("determinant(a={},n={}): p → {}", a, n, p);
         int q = 0;
+		log.debug("determinant(a={},n={}): q → {}", a, n, q);
+		log.debug("determinant(a={},n={}): det → {}", a, n, det);
         if (n == 1) {
             det = a[0][0];
         } else {
@@ -42,6 +51,7 @@ public final class DeterminantOfMatrix {
                 sign = -sign;
             }
         }
+		log.debug("<<< Exiting determinant(a={},n={})", a, n);
         return det;
     }
 }

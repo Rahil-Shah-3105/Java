@@ -3,6 +3,8 @@ package com.thealgorithms.geometry;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code WusLine} class implements Xiaolin Wu's line drawing algorithm,
@@ -14,6 +16,7 @@ import java.util.List;
  * rendering systems to blend accordingly.
  *
  * The algorithm works by:
+private static final Logger log = LoggerFactory.getLogger(WusLine.class);
  * - Computing a line's intersection with pixel boundaries
  * - Assigning intensity values based on distance from pixel centers
  * - Drawing pairs of pixels perpendicular to the line's direction
@@ -25,6 +28,7 @@ import java.util.List;
 public final class WusLine {
 
     private WusLine() {
+		log.debug(">>> Entering WusLine()");
         // Utility class; prevent instantiation.
     }
 

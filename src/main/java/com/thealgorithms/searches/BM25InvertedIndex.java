@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Inverted Index implementation with BM25 Scoring for movie search.
@@ -14,6 +16,7 @@ import java.util.Objects;
  */
 
 class Movie {
+	private static final Logger log = LoggerFactory.getLogger(BM25InvertedIndex.class);
     int docId; // Unique identifier for the movie
     String name; // Movie name
     double imdbRating; // IMDb rating of the movie
@@ -29,11 +32,16 @@ class Movie {
      * @param content Content or description of the movie.
      */
     Movie(int docId, String name, double imdbRating, int releaseYear, String content) {
+		log.debug(">>> Entering Movie(docId={},name={},imdbRating={},releaseYear={},content={})", docId, name, imdbRating, releaseYear, content);
+		log.debug("Movie(docId={},name={},imdbRating={},releaseYear={},content={}): imdbRating → {}", docId, name, imdbRating, releaseYear, content, imdbRating);
         this.docId = docId;
         this.name = name;
+		log.debug("Movie(docId={},name={},imdbRating={},releaseYear={},content={}): this.docId → {}", docId, name, imdbRating, releaseYear, content, this.docId);
         this.imdbRating = imdbRating;
         this.releaseYear = releaseYear;
+		log.debug("Movie(docId={},name={},imdbRating={},releaseYear={},content={}): this.name → {}", docId, name, imdbRating, releaseYear, content, this.name);
         this.content = content;
+		log.debug("<<< Exiting Movie(docId={},name={},imdbRating={},releaseYear={},content={})", docId, name, imdbRating, releaseYear, content);
     }
 
     /**
@@ -42,11 +50,14 @@ class Movie {
      * @return Array of words from the movie name and content.
      */
     public String[] getWords() {
+		log.debug(">>> Entering getWords()");
+		log.debug("<<< Exiting getWords()");
         return (name + " " + content).toLowerCase().split("\\W+");
     }
 
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
         return "Movie{"
             + "docId=" + docId + ", name='" + name + '\'' + ", imdbRating=" + imdbRating + ", releaseYear=" + releaseYear + '}';
     }

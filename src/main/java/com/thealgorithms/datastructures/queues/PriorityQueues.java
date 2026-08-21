@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.queues;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements a PriorityQueue.
@@ -12,6 +14,7 @@ package com.thealgorithms.datastructures.queues;
  * Additional contributions made by: PuneetTri(https://github.com/PuneetTri)
  */
 class PriorityQueue {
+private static final Logger log = LoggerFactory.getLogger(PriorityQueues.class);
 
     /**
      * The max size of the queue
@@ -31,6 +34,7 @@ class PriorityQueue {
      */
 
     PriorityQueue() {
+		log.debug(">>> Entering PriorityQueue()");
         /* If capacity is not defined, default size of 11 would be used
          *  capacity=max+1 because we can't access 0th element of PQ, and to
          *  accommodate (max)th elements we need capacity to be max+1.
@@ -40,8 +44,11 @@ class PriorityQueue {
          */
         int size = 11; // Default value of 11
         maxSize = size + 1;
+		log.debug("PriorityQueue(): maxSize → {}", maxSize);
         queueArray = new int[maxSize];
+		log.debug("PriorityQueue(): queueArray → {}", queueArray);
         nItems = 0;
+		log.debug("PriorityQueue(): nItems → {}", nItems);
     }
 
     /**
@@ -64,6 +71,7 @@ class PriorityQueue {
      * @param pos Position of newly added element at bottom
      */
     private void swim(int pos) {
+		log.debug(">>> Entering swim(pos={})", pos);
         // Check if parent is smaller than child node
         while (pos > 1 && (queueArray[pos / 2] < queueArray[pos])) {
             // In such case swap value of child with parent
@@ -73,6 +81,7 @@ class PriorityQueue {
             pos = pos / 2; // Jump to position of parent node
         }
         // Promotion of child node will go on until it becomes smaller than the parent
+		log.debug("<<< Exiting swim(pos={})", pos);
     }
 
     /**
@@ -83,6 +92,7 @@ class PriorityQueue {
      * @param pos Position of element at top
      */
     private void sink(int pos) {
+		log.debug(">>> Entering sink(pos={})", pos);
         // Check if node's position is that of parent node
         while (2 * pos <= nItems) {
             int current = 2 * pos; // Jump to the positon of child node
@@ -101,6 +111,7 @@ class PriorityQueue {
             queueArray[current] = temp;
             pos = current; // Exchange parent position to child position in the array
         }
+		log.debug("<<< Exiting sink(pos={})", pos);
     }
 
     /**
@@ -109,13 +120,16 @@ class PriorityQueue {
      * @param value Value to be inserted
      */
     public void insert(int value) {
+		log.debug(">>> Entering insert(value={})", value);
         // Print overflow message if the capacity is full
         if (isFull()) {
+			log.warn("Throwing RuntimeException from insert(value={})", value);
             throw new RuntimeException("Queue is full");
         } else {
             queueArray[++nItems] = value;
             swim(nItems); // Swim up the element to its correct position
         }
+		log.debug("<<< Exiting insert(value={})", value);
     }
 
     /**
@@ -124,7 +138,9 @@ class PriorityQueue {
      * @return The element removed
      */
     public int remove() {
+		log.debug(">>> Entering remove()");
         if (isEmpty()) {
+			log.warn("Throwing RuntimeException from remove()");
             throw new RuntimeException("Queue is Empty");
         } else {
             int max = queueArray[1]; // By definition of our max-heap, value at queueArray[1] pos is
@@ -137,6 +153,7 @@ class PriorityQueue {
             queueArray[nItems--] = 0; // Nullify the last element from the priority queue
             sink(1); // Sink the element in order
 
+			log.debug("<<< Exiting remove()");
             return max;
         }
     }
@@ -147,6 +164,8 @@ class PriorityQueue {
      * @return element at the front of the queue
      */
     public int peek() {
+		log.debug(">>> Entering peek()");
+		log.debug("<<< Exiting peek()");
         return queueArray[1];
     }
 
@@ -156,6 +175,8 @@ class PriorityQueue {
      * @return true if the queue is empty
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return (nItems == 0);
     }
 
@@ -165,6 +186,8 @@ class PriorityQueue {
      * @return true if the queue is full
      */
     public boolean isFull() {
+		log.debug(">>> Entering isFull()");
+		log.debug("<<< Exiting isFull()");
         return (nItems == maxSize - 1);
     }
 
@@ -174,6 +197,8 @@ class PriorityQueue {
      * @return number of elements in the queue
      */
     public int getSize() {
+		log.debug(">>> Entering getSize()");
+		log.debug("<<< Exiting getSize()");
         return nItems;
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Tabulation (Bottom-Up) Solution for 0-1 Knapsack Problem.
@@ -16,6 +18,7 @@ package com.thealgorithms.dynamicprogramming;
  * Space Complexity: O(n * W) for the DP table.
  *
  * For more information, see:
+private static final Logger log = LoggerFactory.getLogger(KnapsackZeroOneTabulation.class);
  * https://en.wikipedia.org/wiki/Knapsack_problem#Dynamic_programming
  */
 public final class KnapsackZeroOneTabulation {
@@ -35,6 +38,7 @@ public final class KnapsackZeroOneTabulation {
      */
     public static int compute(final int[] values, final int[] weights, final int capacity, final int itemCount) {
         if (values == null || weights == null) {
+			log.warn("Throwing IllegalArgumentException from compute(values={},weights={},capacity={},itemCount={})", values, weights, capacity, itemCount);
             throw new IllegalArgumentException("Values and weights arrays must not be null.");
         }
         if (values.length != weights.length) {

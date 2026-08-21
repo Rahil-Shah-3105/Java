@@ -2,6 +2,8 @@ package com.thealgorithms.compression;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Lempel-Ziv 77 (LZ77) compression algorithm.
@@ -21,6 +23,7 @@ import java.util.List;
  * </p>
  * <p>
  * References:
+private static final Logger log = LoggerFactory.getLogger(LZ77.class);
  * <ul>
  * <li><a href="https://en.wikipedia.org/wiki/LZ77_and_LZ78#LZ77">Wikipedia: LZ77</a></li>
  * </ul>
@@ -56,6 +59,7 @@ public final class LZ77 {
             return new ArrayList<>();
         }
         if (windowSize <= 0 || lookaheadBufferSize <= 0) {
+			log.warn("Throwing IllegalArgumentException from compress(text={},windowSize={},lookaheadBufferSize={})", text, windowSize, lookaheadBufferSize);
             throw new IllegalArgumentException("Window size and lookahead buffer size must be positive.");
         }
 

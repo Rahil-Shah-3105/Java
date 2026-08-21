@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.graphs;
 
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 class BellmanFord /*
                    * Implementation of Bellman ford to detect negative cycles. Graph accepts
@@ -10,6 +12,7 @@ class BellmanFord /*
                    * number between 0 and total number of vertices-1,both inclusive
                    */
 {
+private static final Logger log = LoggerFactory.getLogger(BellmanFord.class);
 
     int vertex;
     int edge;
@@ -17,9 +20,12 @@ class BellmanFord /*
     private int index = 0;
 
     BellmanFord(int v, int e) {
+		log.debug(">>> Entering BellmanFord(v={},e={})", v, e);
         vertex = v;
         edge = e;
+		log.debug("BellmanFord(v={},e={}): edge → {}", v, e, edge);
         edges = new Edge[e];
+		log.debug("<<< Exiting BellmanFord(v={},e={})", v, e);
     }
 
     class Edge {
@@ -34,9 +40,11 @@ class BellmanFord /*
          * @param c Weight
          */
         Edge(int a, int b, int c) {
+			log.debug(">>> Entering Edge(a={},b={},c={})", a, b, c);
             u = a;
             v = b;
             w = c;
+			log.debug("<<< Exiting Edge(a={},b={},c={})", a, b, c);
         }
     }
 
@@ -45,19 +53,25 @@ class BellmanFord /*
      * @param i   Current vertex under consideration
      */
     void printPath(int[] p, int i) {
+		log.debug(">>> Entering printPath(p={},i={})", p, i);
         if (p[i] == -1) { // Found the path back to parent
             return;
         }
         printPath(p, p[i]);
         System.out.print(i + " ");
+		log.debug("<<< Exiting printPath(p={},i={})", p, i);
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         BellmanFord obj = new BellmanFord(0, 0); // Dummy object to call nonstatic variables
+		log.debug("main(args={}): obj → {}", args, obj);
         obj.go();
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     public void go() {
+		log.debug(">>> Entering go()");
         // shows distance to all vertices
         // Interactive run for understanding the
         // class first time. Assumes source vertex is 0 and
@@ -119,6 +133,7 @@ class BellmanFord /*
                 }
             }
         }
+		log.debug("<<< Exiting go()");
     }
 
     /**
@@ -140,6 +155,7 @@ class BellmanFord /*
         // and all vertices
         int[] p = new int[v]; // Parent array for holding the paths
         for (i = 0; i < v; i++) {
+			log.debug(">>> Entering show(source={},end={},arr={})", source, end, arr);
             dist[i] = Integer.MAX_VALUE; // Initializing distance values
         }
         dist[source] = 0;
@@ -167,6 +183,8 @@ class BellmanFord /*
             printPath(p, end);
             System.out.println();
         }
+		log.debug(">>> Entering getEdgeArray()");
+		log.debug("<<< Exiting getEdgeArray()");
     }
 
     /**
@@ -175,7 +193,9 @@ class BellmanFord /*
      * @param z Weight
      */
     public void addEdge(int x, int y, int z) { // Adds unidirectional edge
+		log.debug(">>> Entering addEdge(x={},y={},z={})", x, y, z);
         edges[index++] = new Edge(x, y, z);
+		log.debug("<<< Exiting addEdge(x={},y={},z={})", x, y, z);
     }
 
     public Edge[] getEdgeArray() {

@@ -9,6 +9,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.imageio.ImageIO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Koch snowflake is a fractal curve and one of the earliest fractals to
@@ -26,15 +28,20 @@ import javax.imageio.ImageIO;
  * #84-the-koch-curve-and-the-arraylist-technique ).
  */
 public final class KochSnowflake {
+	private static final Logger log = LoggerFactory.getLogger(KochSnowflake.class);
     private KochSnowflake() {
+	log.debug(">>> Entering KochSnowflake()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         // Test Iterate-method
         ArrayList<Vector2> vectors = new ArrayList<Vector2>();
+		log.debug("main(args={}): vectors → {}", args, vectors);
         vectors.add(new Vector2(0, 0));
         vectors.add(new Vector2(1, 0));
         ArrayList<Vector2> result = iterate(vectors, 1);
+		log.debug("main(args={}): result → {}", args, result);
 
         assert result.get(0).x == 0;
         assert result.get(0).y == 0;
@@ -56,6 +63,7 @@ public final class KochSnowflake {
         double offsetX = imageWidth / 10.;
         double offsetY = imageWidth / 3.7;
         BufferedImage image = getKochSnowflake(imageWidth, 5);
+		log.debug("main(args={}): image → {}", args, image);
 
         // The background should be white
         assert image.getRGB(0, 0) == new Color(255, 255, 255).getRGB();
@@ -69,6 +77,7 @@ public final class KochSnowflake {
         } catch (IOException e) {
             e.printStackTrace();
         }
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     /**
@@ -82,11 +91,14 @@ public final class KochSnowflake {
      * @return The transformed vectors after the iteration-steps.
      */
     public static ArrayList<Vector2> iterate(ArrayList<Vector2> initialVectors, int steps) {
+		log.debug(">>> Entering iterate(initialVectors={},steps={})", initialVectors, steps);
         ArrayList<Vector2> vectors = initialVectors;
         for (int i = 0; i < steps; i++) {
             vectors = iterationStep(vectors);
+			log.debug("iterate(initialVectors={},steps={}): vectors → {}", initialVectors, steps, vectors);
         }
 
+		log.debug("<<< Exiting iterate(initialVectors={},steps={})", initialVectors, steps);
         return vectors;
     }
 
@@ -98,21 +110,29 @@ public final class KochSnowflake {
      * @return The image of the rendered Koch snowflake.
      */
     public static BufferedImage getKochSnowflake(int imageWidth, int steps) {
+		log.debug(">>> Entering getKochSnowflake(imageWidth={},steps={})", imageWidth, steps);
         if (imageWidth <= 0) {
+			log.warn("Throwing IllegalArgumentException from getKochSnowflake(imageWidth={},steps={})", imageWidth, steps);
             throw new IllegalArgumentException("imageWidth should be greater than zero");
         }
 
         double offsetX = imageWidth / 10.;
         double offsetY = imageWidth / 3.7;
         Vector2 vector1 = new Vector2(offsetX, offsetY);
+		log.debug("getKochSnowflake(imageWidth={},steps={}): vector1 → {}", imageWidth, steps, vector1);
         Vector2 vector2 = new Vector2(imageWidth / 2.0, Math.sin(Math.PI / 3.0) * imageWidth * 0.8 + offsetY);
+		log.debug("getKochSnowflake(imageWidth={},steps={}): vector2 → {}", imageWidth, steps, vector2);
         Vector2 vector3 = new Vector2(imageWidth - offsetX, offsetY);
+		log.debug("getKochSnowflake(imageWidth={},steps={}): vector3 → {}", imageWidth, steps, vector3);
         ArrayList<Vector2> initialVectors = new ArrayList<Vector2>();
+		log.debug("getKochSnowflake(imageWidth={},steps={}): initialVectors → {}", imageWidth, steps, initialVectors);
         initialVectors.add(vector1);
         initialVectors.add(vector2);
         initialVectors.add(vector3);
         initialVectors.add(vector1);
         ArrayList<Vector2> vectors = iterate(initialVectors, steps);
+		log.debug("getKochSnowflake(imageWidth={},steps={}): vectors → {}", imageWidth, steps, vectors);
+		log.debug("<<< Exiting getKochSnowflake(imageWidth={},steps={})", imageWidth, steps);
         return getImage(vectors, imageWidth, imageWidth);
     }
 
@@ -127,18 +147,24 @@ public final class KochSnowflake {
      * @return The transformed vectors after the iteration-step.
      */
     private static ArrayList<Vector2> iterationStep(List<Vector2> vectors) {
+		log.debug(">>> Entering iterationStep(vectors={})", vectors);
         ArrayList<Vector2> newVectors = new ArrayList<Vector2>();
         for (int i = 0; i < vectors.size() - 1; i++) {
+			log.debug("iterationStep(vectors={}): newVectors → {}", vectors, newVectors);
             Vector2 startVector = vectors.get(i);
+			log.debug("iterationStep(vectors={}): startVector → {}", vectors, startVector);
             Vector2 endVector = vectors.get(i + 1);
+			log.debug("iterationStep(vectors={}): endVector → {}", vectors, endVector);
             newVectors.add(startVector);
             Vector2 differenceVector = endVector.subtract(startVector).multiply(1. / 3);
+			log.debug("iterationStep(vectors={}): differenceVector → {}", vectors, differenceVector);
             newVectors.add(startVector.add(differenceVector));
             newVectors.add(startVector.add(differenceVector).add(differenceVector.rotate(60)));
             newVectors.add(startVector.add(differenceVector.multiply(2)));
         }
 
         newVectors.add(vectors.get(vectors.size() - 1));
+		log.debug("<<< Exiting iterationStep(vectors={})", vectors);
         return newVectors;
     }
 
@@ -151,26 +177,35 @@ public final class KochSnowflake {
      * @return The image of the rendered edges.
      */
     private static BufferedImage getImage(ArrayList<Vector2> vectors, int imageWidth, int imageHeight) {
+		log.debug(">>> Entering getImage(vectors={},imageWidth={},imageHeight={})", vectors, imageWidth, imageHeight);
         BufferedImage image = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_RGB);
         Graphics2D g2d = image.createGraphics();
 
+		log.debug("getImage(vectors={},imageWidth={},imageHeight={}): image → {}", vectors, imageWidth, imageHeight, image);
         // Set the background white
         g2d.setBackground(Color.WHITE);
+		log.debug("getImage(vectors={},imageWidth={},imageHeight={}): g2d → {}", vectors, imageWidth, imageHeight, g2d);
         g2d.fillRect(0, 0, imageWidth, imageHeight);
 
         // Draw the edges
         g2d.setColor(Color.BLACK);
         BasicStroke bs = new BasicStroke(1);
+		log.debug("getImage(vectors={},imageWidth={},imageHeight={}): bs → {}", vectors, imageWidth, imageHeight, bs);
         g2d.setStroke(bs);
         for (int i = 0; i < vectors.size() - 1; i++) {
             int x1 = (int) vectors.get(i).x;
+			log.debug("getImage(vectors={},imageWidth={},imageHeight={}): x1 → {}", vectors, imageWidth, imageHeight, x1);
             int y1 = (int) vectors.get(i).y;
+			log.debug("getImage(vectors={},imageWidth={},imageHeight={}): y1 → {}", vectors, imageWidth, imageHeight, y1);
             int x2 = (int) vectors.get(i + 1).x;
+			log.debug("getImage(vectors={},imageWidth={},imageHeight={}): x2 → {}", vectors, imageWidth, imageHeight, x2);
             int y2 = (int) vectors.get(i + 1).y;
+			log.debug("getImage(vectors={},imageWidth={},imageHeight={}): y2 → {}", vectors, imageWidth, imageHeight, y2);
 
             g2d.drawLine(x1, y1, x2, y2);
         }
 
+		log.debug("<<< Exiting getImage(vectors={},imageWidth={},imageHeight={})", vectors, imageWidth, imageHeight);
         return image;
     }
 
@@ -183,12 +218,17 @@ public final class KochSnowflake {
         double y;
 
         Vector2(double x, double y) {
+			log.debug(">>> Entering Vector2(x={},y={})", x, y);
             this.x = x;
+			log.debug("Vector2(x={},y={}): this.x → {}", x, y, this.x);
             this.y = y;
+			log.debug("<<< Exiting Vector2(x={},y={})", x, y);
         }
 
         @Override
         public String toString() {
+			log.debug(">>> Entering toString()");
+			log.debug("<<< Exiting toString()");
             return String.format("[%f, %f]", this.x, this.y);
         }
 
@@ -199,8 +239,10 @@ public final class KochSnowflake {
          * @return The sum-vector.
          */
         public Vector2 add(Vector2 vector) {
+			log.debug(">>> Entering add(vector={})", vector);
             double x = this.x + vector.x;
             double y = this.y + vector.y;
+			log.debug("<<< Exiting add(vector={})", vector);
             return new Vector2(x, y);
         }
 
@@ -211,8 +253,10 @@ public final class KochSnowflake {
          * @return The difference-vector.
          */
         public Vector2 subtract(Vector2 vector) {
+			log.debug(">>> Entering subtract(vector={})", vector);
             double x = this.x - vector.x;
             double y = this.y - vector.y;
+			log.debug("<<< Exiting subtract(vector={})", vector);
             return new Vector2(x, y);
         }
 
@@ -223,8 +267,10 @@ public final class KochSnowflake {
          * @return The scaled vector.
          */
         public Vector2 multiply(double scalar) {
+			log.debug(">>> Entering multiply(scalar={})", scalar);
             double x = this.x * scalar;
             double y = this.y * scalar;
+			log.debug("<<< Exiting multiply(scalar={})", scalar);
             return new Vector2(x, y);
         }
 
@@ -235,11 +281,15 @@ public final class KochSnowflake {
          * @return The rotated vector.
          */
         public Vector2 rotate(double angleInDegrees) {
+			log.debug(">>> Entering rotate(angleInDegrees={})", angleInDegrees);
             double radians = angleInDegrees * Math.PI / 180;
             double ca = Math.cos(radians);
+			log.debug("rotate(angleInDegrees={}): ca → {}", angleInDegrees, ca);
             double sa = Math.sin(radians);
+			log.debug("rotate(angleInDegrees={}): sa → {}", angleInDegrees, sa);
             double x = ca * this.x - sa * this.y;
             double y = sa * this.x + ca * this.y;
+			log.debug("<<< Exiting rotate(angleInDegrees={})", angleInDegrees);
             return new Vector2(x, y);
         }
     }

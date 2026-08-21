@@ -1,4 +1,6 @@
 package com.thealgorithms.graph;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Stoer-Wagner algorithm to find the global minimum cut of an undirected, weighted graph.
@@ -9,6 +11,7 @@ package com.thealgorithms.graph;
  * Time Complexity: O(V^3) where V is the number of vertices.
  */
 public class StoerWagner {
+private static final Logger log = LoggerFactory.getLogger(StoerWagner.class);
 
     /**
      * Finds the minimum cut in the given undirected, weighted graph.
@@ -17,6 +20,7 @@ public class StoerWagner {
      * @return The weight of the minimum cut.
      */
     public int findMinCut(int[][] graph) {
+		log.debug(">>> Entering findMinCut(graph={})", graph);
         int n = graph.length;
         if (n < 2) {
             return 0;
@@ -28,17 +32,22 @@ public class StoerWagner {
         }
 
         int minCut = Integer.MAX_VALUE;
+		log.debug("findMinCut(graph={}): minCut → {}", graph, minCut);
         boolean[] merged = new boolean[n];
 
         for (int phase = 0; phase < n - 1; phase++) {
             boolean[] inSetA = new boolean[n];
             int[] weights = new int[n];
             int prev = -1;
+			log.debug("findMinCut(graph={}): prev → {}", graph, prev);
             int last = -1;
+			log.debug("findMinCut(graph={}): last → {}", graph, last);
 
             for (int i = 0; i < n - phase; i++) {
                 int maxWeight = -1;
+				log.debug("findMinCut(graph={}): maxWeight → {}", graph, maxWeight);
                 int currentVertex = -1;
+				log.debug("findMinCut(graph={}): currentVertex → {}", graph, currentVertex);
 
                 for (int j = 0; j < n; j++) {
                     if (!merged[j] && !inSetA[j] && weights[j] > maxWeight) {
@@ -73,6 +82,7 @@ public class StoerWagner {
             merged[last] = true;
         }
 
+		log.debug("<<< Exiting findMinCut(graph={})", graph);
         return minCut;
     }
 }

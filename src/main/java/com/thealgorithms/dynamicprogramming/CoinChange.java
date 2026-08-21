@@ -1,10 +1,14 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author Varun Upadhyay (https://github.com/varunu28)
  */
 public final class CoinChange {
+	private static final Logger log = LoggerFactory.getLogger(CoinChange.class);
     private CoinChange() {
+	log.debug(">>> Entering CoinChange()");
     }
 
     /**
@@ -16,6 +20,7 @@ public final class CoinChange {
      * number of combinations of change
      */
     public static int change(int[] coins, int amount) {
+		log.debug(">>> Entering change(coins={},amount={})", coins, amount);
         int[] combinations = new int[amount + 1];
         combinations[0] = 1;
 
@@ -25,6 +30,7 @@ public final class CoinChange {
             }
         }
 
+		log.debug("<<< Exiting change(coins={},amount={})", coins, amount);
         return combinations[amount];
     }
 
@@ -36,6 +42,7 @@ public final class CoinChange {
      * coins. Finds the minimum number of coins that make a given value.
      */
     public static int minimumCoins(int[] coins, int amount) {
+		log.debug(">>> Entering minimumCoins(coins={},amount={})", coins, amount);
         // minimumCoins[i] will store the minimum coins needed for amount i
         int[] minimumCoins = new int[amount + 1];
 
@@ -55,6 +62,7 @@ public final class CoinChange {
             }
         }
 
+		log.debug("<<< Exiting minimumCoins(coins={},amount={})", coins, amount);
         return minimumCoins[amount];
     }
 }

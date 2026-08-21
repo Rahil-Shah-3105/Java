@@ -2,9 +2,12 @@ package com.thealgorithms.others;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Line Sweep algorithm is used to solve range problems efficiently. It works by:
+private static final Logger log = LoggerFactory.getLogger(LineSweep.class);
  * 1. Sorting a list of ranges by their start values in non-decreasing order.
  * 2. Sweeping through the number line (x-axis) while updating a count for each point based on the ranges.
  *

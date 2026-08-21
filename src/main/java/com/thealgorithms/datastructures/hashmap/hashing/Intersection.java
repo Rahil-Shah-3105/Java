@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code Intersection} class provides a method to compute the intersection of two integer arrays.
@@ -20,6 +22,7 @@ import java.util.Map;
  *
  * <p>
  * Example usage:
+private static final Logger log = LoggerFactory.getLogger(Intersection.class);
  * <pre>{@code
  * int[] array1 = {1, 2, 2, 1};
  * int[] array2 = {2, 2};

@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.caches;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code LFUCache} class implements a Least Frequently Used (LFU) cache.
@@ -24,6 +26,7 @@ import java.util.Map;
  * @author Akshay Dubey (https://github.com/itsAkshayDubey)
  */
 public class LFUCache<K, V> {
+private static final Logger log = LoggerFactory.getLogger(LFUCache.class);
 
     /**
      * The {@code Node} class represents an element in the LFU cache.
@@ -45,9 +48,13 @@ public class LFUCache<K, V> {
          * @param frequency The frequency of usage of this node.
          */
         Node(K key, V value, int frequency) {
+			log.debug(">>> Entering Node(key={},value={},frequency={})", key, value, frequency);
+			log.debug("Node(key={},value={},frequency={}): value → {}", key, value, frequency, value);
             this.key = key;
             this.value = value;
+			log.debug("Node(key={},value={},frequency={}): this.key → {}", key, value, frequency, this.key);
             this.frequency = frequency;
+			log.debug("<<< Exiting Node(key={},value={},frequency={})", key, value, frequency);
         }
     }
 
@@ -62,6 +69,7 @@ public class LFUCache<K, V> {
      */
     public LFUCache() {
         this(DEFAULT_CAPACITY);
+		log.debug(">>> Entering LFUCache()");
     }
 
     /**
@@ -87,13 +95,16 @@ public class LFUCache<K, V> {
      * @return The value associated with the key, or {@code null} if the key is not present in the cache.
      */
     public V get(K key) {
+		log.debug(">>> Entering get(key={})", key);
         Node node = cache.get(key);
         if (node == null) {
+			log.debug("get(key={}): node → {}", key, node);
             return null;
         }
         removeNode(node);
         node.frequency += 1;
         addNodeWithUpdatedFrequency(node);
+		log.debug("<<< Exiting get(key={})", key);
         return node.value;
     }
 
@@ -106,9 +117,12 @@ public class LFUCache<K, V> {
      * @param value The value to be inserted or updated.
      */
     public void put(K key, V value) {
+		log.debug(">>> Entering put(key={},value={})", key, value);
         if (cache.containsKey(key)) {
             Node node = cache.get(key);
+			log.debug("put(key={},value={}): node → {}", key, value, node);
             node.value = value;
+			log.debug("put(key={},value={}): node.value → {}", key, value, node.value);
             node.frequency += 1;
             removeNode(node);
             addNodeWithUpdatedFrequency(node);
@@ -121,6 +135,7 @@ public class LFUCache<K, V> {
             addNodeWithUpdatedFrequency(node);
             cache.put(key, node);
         }
+		log.debug("<<< Exiting put(key={},value={})", key, value);
     }
 
     /**
@@ -130,18 +145,24 @@ public class LFUCache<K, V> {
      * @param node The node to be inserted into the list.
      */
     private void addNodeWithUpdatedFrequency(Node node) {
+		log.debug(">>> Entering addNodeWithUpdatedFrequency(node={})", node);
         if (tail != null && head != null) {
             Node temp = this.head;
             while (true) {
                 if (temp.frequency > node.frequency) {
                     if (temp == head) {
                         node.next = temp;
+						log.debug("addNodeWithUpdatedFrequency(node={}): node.next → {}", node, node.next);
                         temp.previous = node;
+						log.debug("addNodeWithUpdatedFrequency(node={}): temp.previous → {}", node, temp.previous);
                         this.head = node;
+						log.debug("addNodeWithUpdatedFrequency(node={}): head → {}", node, head);
+						log.debug("addNodeWithUpdatedFrequency(node={}): this.head → {}", node, this.head);
                         break;
                     } else {
                         node.next = temp;
                         node.previous = temp.previous;
+						log.debug("addNodeWithUpdatedFrequency(node={}): node.previous → {}", node, node.previous);
                         temp.previous.next = node;
                         temp.previous = node;
                         break;
@@ -150,9 +171,11 @@ public class LFUCache<K, V> {
                     temp = temp.next;
                     if (temp == null) {
                         tail.next = node;
+						log.debug("addNodeWithUpdatedFrequency(node={}): tail.next → {}", node, tail.next);
                         node.previous = tail;
                         node.next = null;
                         tail = node;
+						log.debug("addNodeWithUpdatedFrequency(node={}): tail → {}", node, tail);
                         break;
                     }
                 }
@@ -161,6 +184,7 @@ public class LFUCache<K, V> {
             tail = node;
             head = tail;
         }
+		log.debug("<<< Exiting addNodeWithUpdatedFrequency(node={})", node);
     }
 
     /**
@@ -170,16 +194,19 @@ public class LFUCache<K, V> {
      * @param node The node to be removed from the list.
      */
     private void removeNode(Node node) {
+		log.debug(">>> Entering removeNode(node={})", node);
         if (node.previous != null) {
             node.previous.next = node.next;
         } else {
             this.head = node.next;
         }
+		log.debug("removeNode(node={}): this.head → {}", node, this.head);
 
         if (node.next != null) {
             node.next.previous = node.previous;
         } else {
             this.tail = node.previous;
         }
+		log.debug("<<< Exiting removeNode(node={})", node);
     }
 }

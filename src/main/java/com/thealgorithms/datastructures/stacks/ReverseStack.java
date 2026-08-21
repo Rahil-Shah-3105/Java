@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Provides methods to reverse a stack using recursion.
@@ -10,6 +12,7 @@ import java.util.Stack;
  * of the stack to achieve the reverse order.
  *
  * <p>Example usage:
+private static final Logger log = LoggerFactory.getLogger(ReverseStack.class);
  * <pre>
  *     Stack<Integer> stack = new Stack<>();
  *     stack.push(1);
@@ -25,6 +28,7 @@ import java.util.Stack;
  */
 public final class ReverseStack {
     private ReverseStack() {
+	log.warn("Throwing IllegalArgumentException from reverseStack(stack={})", stack);
     }
 
     /**
@@ -39,6 +43,7 @@ public final class ReverseStack {
      */
     public static void reverseStack(Stack<Integer> stack) {
         if (stack == null) {
+			log.warn("Throwing IllegalArgumentException from reverseStack(stack={})", stack);
             throw new IllegalArgumentException("Stack cannot be null");
         }
         if (stack.isEmpty()) {

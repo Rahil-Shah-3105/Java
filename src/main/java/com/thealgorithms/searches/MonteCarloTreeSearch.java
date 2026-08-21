@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Monte Carlo Tree Search (MCTS) is a heuristic search algorithm used in
@@ -13,6 +15,7 @@ import java.util.Random;
  * https://www.baeldung.com/java-monte-carlo-tree-search
  */
 public class MonteCarloTreeSearch {
+private static final Logger log = LoggerFactory.getLogger(MonteCarloTreeSearch.class);
 
     public class Node {
 
@@ -24,6 +27,7 @@ public class MonteCarloTreeSearch {
         int visitCount;
 
         public Node() {
+		log.debug(">>> Entering Node()");
         }
 
         public Node(Node parent, boolean isPlayersTurn) {
@@ -47,6 +51,7 @@ public class MonteCarloTreeSearch {
      * @return The most promising child of the root node.
      */
     public Node monteCarloTreeSearch(Node rootNode) {
+		log.debug(">>> Entering monteCarloTreeSearch(rootNode={})", rootNode);
         Node winnerNode;
         double timeLimit;
 
@@ -55,6 +60,7 @@ public class MonteCarloTreeSearch {
 
         timeLimit = System.currentTimeMillis() + TIME_LIMIT;
 
+		log.debug("monteCarloTreeSearch(rootNode={}): timeLimit → {}", rootNode, timeLimit);
         // Explore the tree until the time limit is reached.
         while (System.currentTimeMillis() < timeLimit) {
             Node promisingNode;
@@ -62,6 +68,7 @@ public class MonteCarloTreeSearch {
             // Get a promising node using UCT.
             promisingNode = getPromisingNode(rootNode);
 
+			log.debug("monteCarloTreeSearch(rootNode={}): promisingNode → {}", rootNode, promisingNode);
             // Expand the promising node.
             if (promisingNode.childNodes.size() == 0) {
                 addChildNodes(promisingNode, 10);
@@ -72,15 +79,19 @@ public class MonteCarloTreeSearch {
 
         winnerNode = getWinnerNode(rootNode);
         printScores(rootNode);
+		log.debug("monteCarloTreeSearch(rootNode={}): winnerNode → {}", rootNode, winnerNode);
         System.out.format("%nThe optimal node is: %02d%n", rootNode.childNodes.indexOf(winnerNode) + 1);
 
+		log.debug("<<< Exiting monteCarloTreeSearch(rootNode={})", rootNode);
         return winnerNode;
     }
 
     public void addChildNodes(Node node, int childCount) {
+		log.debug(">>> Entering addChildNodes(node={},childCount={})", node, childCount);
         for (int i = 0; i < childCount; i++) {
             node.childNodes.add(new Node(node, !node.isPlayersTurn));
         }
+		log.debug("<<< Exiting addChildNodes(node={},childCount={})", node, childCount);
     }
 
     /**
@@ -92,17 +103,22 @@ public class MonteCarloTreeSearch {
      * @return The most promising node according to UCT.
      */
     public Node getPromisingNode(Node rootNode) {
+		log.debug(">>> Entering getPromisingNode(rootNode={})", rootNode);
         Node promisingNode = rootNode;
 
+		log.debug("getPromisingNode(rootNode={}): promisingNode → {}", rootNode, promisingNode);
         // Iterate until a node that hasn't been expanded is found.
         while (promisingNode.childNodes.size() != 0) {
             double uctIndex = Double.MIN_VALUE;
+			log.debug("getPromisingNode(rootNode={}): uctIndex → {}", rootNode, uctIndex);
             int nodeIndex = 0;
+			log.debug("getPromisingNode(rootNode={}): nodeIndex → {}", rootNode, nodeIndex);
 
             // Iterate through child nodes and pick the most promising one
             // using UCT (Upper Confidence bounds applied to Trees).
             for (int i = 0; i < promisingNode.childNodes.size(); i++) {
                 Node childNode = promisingNode.childNodes.get(i);
+				log.debug("getPromisingNode(rootNode={}): childNode → {}", rootNode, childNode);
                 double uctTemp;
 
                 // If child node has never been visited
@@ -114,6 +130,7 @@ public class MonteCarloTreeSearch {
 
                 uctTemp = ((double) childNode.score / childNode.visitCount) + 1.41 * Math.sqrt(Math.log(promisingNode.visitCount) / (double) childNode.visitCount);
 
+				log.debug("getPromisingNode(rootNode={}): uctTemp → {}", rootNode, uctTemp);
                 if (uctTemp > uctIndex) {
                     uctIndex = uctTemp;
                     nodeIndex = i;
@@ -123,6 +140,7 @@ public class MonteCarloTreeSearch {
             promisingNode = promisingNode.childNodes.get(nodeIndex);
         }
 
+		log.debug("<<< Exiting getPromisingNode(rootNode={})", rootNode);
         return promisingNode;
     }
 
@@ -133,8 +151,11 @@ public class MonteCarloTreeSearch {
      * @param promisingNode Node that will be simulated.
      */
     public void simulateRandomPlay(Node promisingNode) {
+		log.debug(">>> Entering simulateRandomPlay(promisingNode={})", promisingNode);
         Random rand = new Random();
         Node tempNode = promisingNode;
+		log.debug("simulateRandomPlay(promisingNode={}): tempNode → {}", promisingNode, tempNode);
+		log.debug("simulateRandomPlay(promisingNode={}): rand → {}", promisingNode, rand);
         boolean isPlayerWinner;
 
         // The following line randomly determines whether the simulated play is a win or loss.
@@ -145,6 +166,7 @@ public class MonteCarloTreeSearch {
         promisingNode.playerWon = (rand.nextInt(6) == 0);
 
         isPlayerWinner = promisingNode.playerWon;
+		log.debug("simulateRandomPlay(promisingNode={}): isPlayerWinner → {}", promisingNode, isPlayerWinner);
 
         // Back propagation of the random play.
         while (tempNode != null) {
@@ -157,17 +179,22 @@ public class MonteCarloTreeSearch {
 
             tempNode = tempNode.parent;
         }
+		log.debug("<<< Exiting simulateRandomPlay(promisingNode={})", promisingNode);
     }
 
     public Node getWinnerNode(Node rootNode) {
+		log.debug(">>> Entering getWinnerNode(rootNode={})", rootNode);
+		log.debug("<<< Exiting getWinnerNode(rootNode={})", rootNode);
         return Collections.max(rootNode.childNodes, Comparator.comparing(c -> c.score));
     }
 
     public void printScores(Node rootNode) {
+		log.debug(">>> Entering printScores(rootNode={})", rootNode);
         System.out.println("N.\tScore\t\tVisits");
 
         for (int i = 0; i < rootNode.childNodes.size(); i++) {
             System.out.printf("%02d\t%d\t\t%d%n", i + 1, rootNode.childNodes.get(i).score, rootNode.childNodes.get(i).visitCount);
         }
+		log.debug("<<< Exiting printScores(rootNode={})", rootNode);
     }
 }

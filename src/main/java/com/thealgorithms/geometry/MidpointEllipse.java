@@ -3,6 +3,8 @@ package com.thealgorithms.geometry;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The MidpointEllipse class implements the Midpoint Ellipse Drawing Algorithm.
@@ -10,9 +12,12 @@ import java.util.List;
  * and using decision parameters to determine the next point to plot.
  */
 public final class MidpointEllipse {
+private static final Logger log = LoggerFactory.getLogger(MidpointEllipse.class);
 
     private MidpointEllipse() {
+		log.debug(">>> Entering MidpointEllipse()");
         // Private constructor to prevent instantiation
+		log.debug("<<< Exiting MidpointEllipse()");
     }
 
     /**
@@ -25,6 +30,7 @@ public final class MidpointEllipse {
      * @return a list of points (represented as int arrays) that form the ellipse
      */
     public static List<int[]> drawEllipse(int centerX, int centerY, int a, int b) {
+		log.debug(">>> Entering drawEllipse(centerX={},centerY={},a={},b={})", centerX, centerY, a, b);
         List<int[]> points = new ArrayList<>();
 
         // Handle degenerate cases with early returns
@@ -52,6 +58,7 @@ public final class MidpointEllipse {
         // Normal case: Non-degenerate ellipse
         computeEllipsePoints(points, centerX, centerY, a, b);
 
+		log.debug("<<< Exiting drawEllipse(centerX={},centerY={},a={},b={})", centerX, centerY, a, b);
         return points; // Return all calculated points of the ellipse
     }
 
@@ -65,11 +72,13 @@ public final class MidpointEllipse {
      * @param b        the length of the semi-minor axis (vertical radius)
      */
     private static void computeEllipsePoints(Collection<int[]> points, int centerX, int centerY, int a, int b) {
+		log.debug(">>> Entering computeEllipsePoints(points={},centerX={},centerY={},a={},b={})", points, centerX, centerY, a, b);
         int x = 0; // Initial x-coordinate
         int y = b; // Initial y-coordinate
 
         // Region 1: Initial decision parameter
         double d1 = (b * b) - (a * a * b) + (0.25 * a * a); // Decision variable for region 1
+		log.debug("computeEllipsePoints(points={},centerX={},centerY={},a={},b={}): d1 → {}", points, centerX, centerY, a, b, d1);
         double dx = 2.0 * b * b * x; // Change in x
         double dy = 2.0 * a * a * y; // Change in y
 
@@ -93,6 +102,7 @@ public final class MidpointEllipse {
 
         // Region 2: Initial decision parameter for the second region
         double d2 = b * b * (x + 0.5) * (x + 0.5) + a * a * (y - 1) * (y - 1) - a * a * b * b;
+		log.debug("computeEllipsePoints(points={},centerX={},centerY={},a={},b={}): d2 → {}", points, centerX, centerY, a, b, d2);
 
         // Region 2: When the slope is greater than or equal to 1
         while (y >= 0) {
@@ -111,6 +121,7 @@ public final class MidpointEllipse {
                 d2 += dx - dy + (a * a); // Update decision parameter
             }
         }
+		log.debug("<<< Exiting computeEllipsePoints(points={},centerX={},centerY={},a={},b={})", points, centerX, centerY, a, b);
     }
 
     /**
@@ -123,9 +134,11 @@ public final class MidpointEllipse {
      * @param y        the y-coordinate relative to the center
      */
     private static void addEllipsePoints(Collection<int[]> points, int centerX, int centerY, int x, int y) {
+		log.debug(">>> Entering addEllipsePoints(points={},centerX={},centerY={},x={},y={})", points, centerX, centerY, x, y);
         points.add(new int[] {centerX + x, centerY + y});
         points.add(new int[] {centerX - x, centerY + y});
         points.add(new int[] {centerX + x, centerY - y});
         points.add(new int[] {centerX - x, centerY - y});
+		log.debug("<<< Exiting addEllipsePoints(points={},centerX={},centerY={},x={},y={})", points, centerX, centerY, x, y);
     }
 }

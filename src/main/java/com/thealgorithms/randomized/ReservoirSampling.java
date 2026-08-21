@@ -3,11 +3,14 @@ package com.thealgorithms.randomized;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Reservoir Sampling Algorithm
  *
  * Use Case:
+private static final Logger log = LoggerFactory.getLogger(ReservoirSampling.class);
  * - Efficient for selecting k random items from a stream of unknown size
  * - Used in streaming systems, big data, and memory-limited environments
  *
@@ -33,6 +36,7 @@ public final class ReservoirSampling {
      */
     public static List<Integer> sample(int[] stream, int sampleSize) {
         if (sampleSize > stream.length) {
+			log.warn("Throwing IllegalArgumentException from sample(stream={},sampleSize={})", stream, sampleSize);
             throw new IllegalArgumentException("Sample size cannot exceed stream size.");
         }
 

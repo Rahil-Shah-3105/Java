@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * A dynamic programming solution for the "Climbing Stairs" problem.
@@ -7,6 +9,7 @@ package com.thealgorithms.dynamicprogramming;
  *
  * For example, if there are 5 steps, the possible ways to climb the
  * staircase are:
+private static final Logger log = LoggerFactory.getLogger(ClimbingStairs.class);
  * 1. 1-1-1-1-1
  * 2. 1-1-1-2
  * 3. 1-2-1-1

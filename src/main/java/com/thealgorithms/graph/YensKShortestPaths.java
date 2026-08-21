@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.PriorityQueue;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Yen's algorithm for finding K loopless shortest paths in a directed graph with non-negative edge weights.
@@ -15,6 +17,7 @@ import java.util.Set;
  * All existing edge weights must be non-negative. Zero-weight edges are allowed.</p>
  *
  * <p>References:
+private static final Logger log = LoggerFactory.getLogger(YensKShortestPaths.class);
  * - Wikipedia: Yen's algorithm (https://en.wikipedia.org/wiki/Yen%27s_algorithm)
  * - Dijkstra's algorithm for the base shortest path computation.</p>
  */
@@ -111,6 +114,7 @@ public final class YensKShortestPaths {
 
     private static void validate(int[][] weights, int src, int dst, int k) {
         if (weights == null || weights.length == 0) {
+			log.warn("Throwing IllegalArgumentException from validate(weights={},src={},dst={},k={})", weights, src, dst, k);
             throw new IllegalArgumentException("Weights matrix must not be null or empty");
         }
         int n = weights.length;

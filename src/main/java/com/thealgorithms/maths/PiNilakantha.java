@@ -1,18 +1,24 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class PiNilakantha {
+	private static final Logger log = LoggerFactory.getLogger(PiNilakantha.class);
     private PiNilakantha() {
+	log.debug(">>> Entering PiNilakantha()");
     }
 
     // Calculates Pi using Nilakantha's infinite series
     // Method 2 in the following link explains the algorithm
     // https://en.scratch-wiki.info/wiki/Calculating_Pi
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         assert calculatePi(0) == 3.0;
         assert calculatePi(10) > 3.0;
         assert calculatePi(100) < 4.0;
 
         System.out.println(calculatePi(500));
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     /**
@@ -23,11 +29,14 @@ public final class PiNilakantha {
      * @return the pi value of the calculation with a precision of x iteration
      */
     public static double calculatePi(int iterations) {
+		log.debug(">>> Entering calculatePi(iterations={})", iterations);
         if (iterations < 0 || iterations > 500) {
+			log.warn("Throwing IllegalArgumentException from calculatePi(iterations={})", iterations);
             throw new IllegalArgumentException("Please input Integer Number between 0 and 500");
         }
 
         double pi = 3;
+		log.debug("calculatePi(iterations={}): pi → {}", iterations, pi);
         int divCounter = 2;
 
         for (int i = 0; i < iterations; i++) {
@@ -39,6 +48,7 @@ public final class PiNilakantha {
 
             divCounter += 2;
         }
+		log.debug("<<< Exiting calculatePi(iterations={})", iterations);
         return pi;
     }
 }

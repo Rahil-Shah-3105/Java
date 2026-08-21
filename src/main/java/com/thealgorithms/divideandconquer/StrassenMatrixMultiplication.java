@@ -1,4 +1,6 @@
 package com.thealgorithms.divideandconquer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Java Program to Implement Strassen Algorithm for Matrix Multiplication
 
@@ -16,9 +18,11 @@ package com.thealgorithms.divideandconquer;
  */
 
 public class StrassenMatrixMultiplication {
+private static final Logger log = LoggerFactory.getLogger(StrassenMatrixMultiplication.class);
 
     // Function to multiply matrices
     public int[][] multiply(int[][] a, int[][] b) {
+		log.debug(">>> Entering multiply(a={},b={})", a, b);
         int n = a.length;
 
         int[][] mat = new int[n][n];
@@ -89,11 +93,13 @@ public class StrassenMatrixMultiplication {
             join(c22, mat, n / 2, n / 2);
         }
 
+		log.debug("<<< Exiting multiply(a={},b={})", a, b);
         return mat;
     }
 
     // Function to subtract two matrices
     public int[][] sub(int[][] a, int[][] b) {
+		log.debug(">>> Entering sub(a={},b={})", a, b);
         int n = a.length;
 
         int[][] c = new int[n][n];
@@ -104,11 +110,13 @@ public class StrassenMatrixMultiplication {
             }
         }
 
+		log.debug("<<< Exiting sub(a={},b={})", a, b);
         return c;
     }
 
     // Function to add two matrices
     public int[][] add(int[][] a, int[][] b) {
+		log.debug(">>> Entering add(a={},b={})", a, b);
         int n = a.length;
 
         int[][] c = new int[n][n];
@@ -119,24 +127,29 @@ public class StrassenMatrixMultiplication {
             }
         }
 
+		log.debug("<<< Exiting add(a={},b={})", a, b);
         return c;
     }
 
     // Function to split parent matrix into child matrices
     public void split(int[][] p, int[][] c, int iB, int jB) {
+		log.debug(">>> Entering split(p={},c={},iB={},jB={})", p, c, iB, jB);
         for (int i1 = 0, i2 = iB; i1 < c.length; i1++, i2++) {
             for (int j1 = 0, j2 = jB; j1 < c.length; j1++, j2++) {
                 c[i1][j1] = p[i2][j2];
             }
         }
+		log.debug("<<< Exiting split(p={},c={},iB={},jB={})", p, c, iB, jB);
     }
 
     // Function to join child matrices into (to) parent matrix
     public void join(int[][] c, int[][] p, int iB, int jB) {
+		log.debug(">>> Entering join(c={},p={},iB={},jB={})", c, p, iB, jB);
         for (int i1 = 0, i2 = iB; i1 < c.length; i1++, i2++) {
             for (int j1 = 0, j2 = jB; j1 < c.length; j1++, j2++) {
                 p[i2][j2] = c[i1][j1];
             }
         }
+		log.debug("<<< Exiting join(c={},p={},iB={},jB={})", c, p, iB, jB);
     }
 }

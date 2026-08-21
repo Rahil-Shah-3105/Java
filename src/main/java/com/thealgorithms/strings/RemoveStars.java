@@ -1,10 +1,13 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Removes characters affected by '*' in a string.
  * Each '*' deletes the closest non-star character to its left.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(RemoveStars.class);
  * Input: leet**cod*e
  * Output: lecoe
  */

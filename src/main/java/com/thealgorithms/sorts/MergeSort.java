@@ -1,6 +1,8 @@
 package com.thealgorithms.sorts;
 
 import static com.thealgorithms.sorts.SortUtils.less;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Generic merge sort algorithm.
@@ -9,6 +11,7 @@ import static com.thealgorithms.sorts.SortUtils.less;
  */
 @SuppressWarnings("rawtypes")
 class MergeSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(MergeSort.class);
 
     private Comparable[] tempArray;
 
@@ -26,8 +29,11 @@ class MergeSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(T[] unsorted) {
+		log.debug(">>> Entering sort(unsorted={})", unsorted);
         tempArray = new Comparable[unsorted.length];
         doSort(unsorted, 0, unsorted.length - 1);
+		log.debug("sort(unsorted={}): tempArray → {}", unsorted, tempArray);
+		log.debug("<<< Exiting sort(unsorted={})", unsorted);
         return unsorted;
     }
 
@@ -37,12 +43,15 @@ class MergeSort implements SortAlgorithm {
      * @param right the last index of the array.
      */
     private <T extends Comparable<T>> void doSort(T[] arr, int left, int right) {
+		log.debug(">>> Entering doSort(arr={},left={},right={})", arr, left, right);
         if (left < right) {
             int mid = (left + right) >>> 1;
+			log.debug("doSort(arr={},left={},right={}): mid → {}", arr, left, right, mid);
             doSort(arr, left, mid);
             doSort(arr, mid + 1, right);
             merge(arr, left, mid, right);
         }
+		log.debug("<<< Exiting doSort(arr={},left={},right={})", arr, left, right);
     }
 
     /**
@@ -56,6 +65,7 @@ class MergeSort implements SortAlgorithm {
      */
     @SuppressWarnings("unchecked")
     private <T extends Comparable<T>> void merge(T[] arr, int left, int mid, int right) {
+		log.debug(">>> Entering merge(arr={},left={},mid={},right={})", arr, left, mid, right);
         int i = left;
         int j = mid + 1;
         System.arraycopy(arr, left, tempArray, left, right + 1 - left);
@@ -71,5 +81,6 @@ class MergeSort implements SortAlgorithm {
                 arr[k] = (T) tempArray[i++];
             }
         }
+		log.debug("<<< Exiting merge(arr={},left={},mid={},right={})", arr, left, mid, right);
     }
 }

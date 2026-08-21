@@ -1,4 +1,6 @@
 package com.thealgorithms.backtracking;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Sudoku Solver using Backtracking Algorithm
@@ -7,13 +9,16 @@ package com.thealgorithms.backtracking;
  * @author Navadeep0007
  */
 public final class SudokuSolver {
+private static final Logger log = LoggerFactory.getLogger(SudokuSolver.class);
 
     private static final int GRID_SIZE = 9;
     private static final int SUBGRID_SIZE = 3;
     private static final int EMPTY_CELL = 0;
 
     private SudokuSolver() {
+		log.debug(">>> Entering SudokuSolver()");
         // Utility class, prevent instantiation
+		log.debug("<<< Exiting SudokuSolver()");
     }
 
     /**
@@ -23,6 +28,7 @@ public final class SudokuSolver {
      * @return true if puzzle is solved, false otherwise
      */
     public static boolean solveSudoku(int[][] board) {
+		log.debug(">>> Entering solveSudoku(board={})", board);
         if (board == null || board.length != GRID_SIZE) {
             return false;
         }
@@ -33,6 +39,7 @@ public final class SudokuSolver {
             }
         }
 
+		log.debug("<<< Exiting solveSudoku(board={})", board);
         return solve(board);
     }
 
@@ -43,6 +50,7 @@ public final class SudokuSolver {
      * @return true if solution is found, false otherwise
      */
     private static boolean solve(int[][] board) {
+		log.debug(">>> Entering solve(board={})", board);
         for (int row = 0; row < GRID_SIZE; row++) {
             for (int col = 0; col < GRID_SIZE; col++) {
                 if (board[row][col] == EMPTY_CELL) {
@@ -62,6 +70,7 @@ public final class SudokuSolver {
                 }
             }
         }
+		log.debug("<<< Exiting solve(board={})", board);
         return true;
     }
 
@@ -75,6 +84,8 @@ public final class SudokuSolver {
      * @return true if placement is valid, false otherwise
      */
     private static boolean isValidPlacement(int[][] board, int row, int col, int number) {
+		log.debug(">>> Entering isValidPlacement(board={},row={},col={},number={})", board, row, col, number);
+		log.debug("<<< Exiting isValidPlacement(board={},row={},col={},number={})", board, row, col, number);
         return !isNumberInRow(board, row, number) && !isNumberInColumn(board, col, number) && !isNumberInSubgrid(board, row, col, number);
     }
 
@@ -87,11 +98,13 @@ public final class SudokuSolver {
      * @return true if number exists in row, false otherwise
      */
     private static boolean isNumberInRow(int[][] board, int row, int number) {
+		log.debug(">>> Entering isNumberInRow(board={},row={},number={})", board, row, number);
         for (int col = 0; col < GRID_SIZE; col++) {
             if (board[row][col] == number) {
                 return true;
             }
         }
+		log.debug("<<< Exiting isNumberInRow(board={},row={},number={})", board, row, number);
         return false;
     }
 
@@ -104,11 +117,13 @@ public final class SudokuSolver {
      * @return true if number exists in column, false otherwise
      */
     private static boolean isNumberInColumn(int[][] board, int col, int number) {
+		log.debug(">>> Entering isNumberInColumn(board={},col={},number={})", board, col, number);
         for (int row = 0; row < GRID_SIZE; row++) {
             if (board[row][col] == number) {
                 return true;
             }
         }
+		log.debug("<<< Exiting isNumberInColumn(board={},col={},number={})", board, col, number);
         return false;
     }
 
@@ -122,6 +137,7 @@ public final class SudokuSolver {
      * @return true if number exists in subgrid, false otherwise
      */
     private static boolean isNumberInSubgrid(int[][] board, int row, int col, int number) {
+		log.debug(">>> Entering isNumberInSubgrid(board={},row={},col={},number={})", board, row, col, number);
         int subgridRowStart = row - row % SUBGRID_SIZE;
         int subgridColStart = col - col % SUBGRID_SIZE;
 
@@ -132,6 +148,7 @@ public final class SudokuSolver {
                 }
             }
         }
+		log.debug("<<< Exiting isNumberInSubgrid(board={},row={},col={},number={})", board, row, col, number);
         return false;
     }
 
@@ -141,6 +158,7 @@ public final class SudokuSolver {
      * @param board the Sudoku board
      */
     public static void printBoard(int[][] board) {
+		log.debug(">>> Entering printBoard(board={})", board);
         for (int row = 0; row < GRID_SIZE; row++) {
             if (row % SUBGRID_SIZE == 0 && row != 0) {
                 System.out.println("-----------");
@@ -153,5 +171,6 @@ public final class SudokuSolver {
             }
             System.out.println();
         }
+		log.debug("<<< Exiting printBoard(board={})", board);
     }
 }

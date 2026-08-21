@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Smooth Sort is an in-place, comparison-based sorting algorithm proposed by Edsger W. Dijkstra (1981).
@@ -22,6 +24,7 @@ package com.thealgorithms.sorts;
  * @see SortAlgorithm
  */
 public class SmoothSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(SmoothSort.class);
 
     /**
      * Leonardo numbers (L(0) = L(1) = 1, L(k+2) = L(k+1) + L(k) + 1) up to the largest value that
@@ -39,6 +42,7 @@ public class SmoothSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(final T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         if (array.length < 2) {
             return array;
         }
@@ -49,6 +53,7 @@ public class SmoothSort implements SortAlgorithm {
         // shifted right by pshift. pshift is the order of the rightmost (current) Leonardo tree.
         long p = 1L;
         int pshift = 1;
+		log.debug("sort(array={}): pshift → {}", array, pshift);
 
         int head = 0;
         while (head < last) {
@@ -88,6 +93,7 @@ public class SmoothSort implements SortAlgorithm {
                 // Rightmost tree is a singleton (order 0 or 1). Move to the previous tree root.
                 final long mask = p & ~1L;
                 final int shift = Long.numberOfTrailingZeros(mask);
+				log.debug("sort(array={}): shift → {}", array, shift);
                 p >>>= shift;
                 pshift += shift;
             } else {
@@ -103,10 +109,12 @@ public class SmoothSort implements SortAlgorithm {
             head--;
         }
 
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
     private static <T extends Comparable<T>> void sift(final T[] array, int order, int root) {
+		log.debug(">>> Entering sift(array={},order={},root={})", array, order, root);
         final T value = array[root];
 
         while (order > 1) {
@@ -120,6 +128,7 @@ public class SmoothSort implements SortAlgorithm {
             if (!SortUtils.less(array[left], array[right])) {
                 array[root] = array[left];
                 root = left;
+				log.warn("sift(array={},order={},root={}): root → {}", array, order, root, root);
                 order -= 1;
             } else {
                 array[root] = array[right];
@@ -129,9 +138,11 @@ public class SmoothSort implements SortAlgorithm {
         }
 
         array[root] = value;
+		log.debug("<<< Exiting sift(array={},order={},root={})", array, order, root);
     }
 
     private static <T extends Comparable<T>> void trinkle(final T[] array, long p, int order, int root, boolean trusty) {
+		log.debug(">>> Entering trinkle(array={},p={},order={},root={},trusty={})", array, p, order, root, trusty);
         final T value = array[root];
 
         while (p != 1L) {
@@ -155,6 +166,7 @@ public class SmoothSort implements SortAlgorithm {
 
             final long mask = p & ~1L;
             final int shift = Long.numberOfTrailingZeros(mask);
+			log.debug("trinkle(array={},p={},order={},root={},trusty={}): shift → {}", array, p, order, root, trusty, shift);
             p >>>= shift;
             order += shift;
             trusty = false;
@@ -164,5 +176,6 @@ public class SmoothSort implements SortAlgorithm {
             array[root] = value;
             sift(array, order, root);
         }
+		log.debug("<<< Exiting trinkle(array={},p={},order={},root={},trusty={})", array, p, order, root, trusty);
     }
 }

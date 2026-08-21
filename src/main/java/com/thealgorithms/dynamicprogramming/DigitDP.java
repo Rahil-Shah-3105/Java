@@ -1,5 +1,7 @@
 package com.thealgorithms.dynamicprogramming;
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A generalized template for the Digit Dynamic Programming (Digit DP)
@@ -11,6 +13,7 @@ import java.util.Arrays;
  *
  * <p>
  * Example:
+private static final Logger log = LoggerFactory.getLogger(DigitDP.class);
  * countRangeWithDigitSum(1, 100, 5) returns 6 (numbers: 5, 14, 23, 32, 41, 50)
  */
 public final class DigitDP {

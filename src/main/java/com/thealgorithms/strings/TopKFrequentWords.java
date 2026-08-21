@@ -5,6 +5,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class to find the top-k most frequent words.
@@ -13,6 +15,7 @@ import java.util.Map;
  * words are ranked in lexicographical ascending order.
  *
  * <p>Reference:
+private static final Logger log = LoggerFactory.getLogger(TopKFrequentWords.class);
  * https://en.wikipedia.org/wiki/Top-k_problem
  *
  */
@@ -30,6 +33,7 @@ public final class TopKFrequentWords {
      */
     public static List<String> findTopKFrequentWords(String[] words, int k) {
         if (words == null) {
+			log.warn("Throwing IllegalArgumentException from findTopKFrequentWords(words={},k={})", words, k);
             throw new IllegalArgumentException("Input words array cannot be null.");
         }
         if (k < 0) {

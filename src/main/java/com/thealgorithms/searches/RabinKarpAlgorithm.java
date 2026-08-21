@@ -1,21 +1,31 @@
 package com.thealgorithms.searches;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Implementation of Rabin Karp Algorithm
 
 public final class RabinKarpAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(RabinKarpAlgorithm.class);
     private RabinKarpAlgorithm() {
+	log.debug(">>> Entering RabinKarpAlgorithm()");
     }
 
     private static final int ALPHABET_SIZE = 256;
 
     public static int search(String pattern, String text, int primeNumber) {
+	log.debug(">>> Entering search(pattern={},text={},primeNumber={})", pattern, text, primeNumber);
 
         int index = -1; // -1 here represents not found
         int patternLength = pattern.length();
+		log.debug("search(pattern={},text={},primeNumber={}): patternLength → {}", pattern, text, primeNumber, patternLength);
         int textLength = text.length();
+		log.debug("search(pattern={},text={},primeNumber={}): textLength → {}", pattern, text, primeNumber, textLength);
         int hashForPattern = 0;
+		log.debug("search(pattern={},text={},primeNumber={}): hashForPattern → {}", pattern, text, primeNumber, hashForPattern);
         int hashForText = 0;
+		log.debug("search(pattern={},text={},primeNumber={}): hashForText → {}", pattern, text, primeNumber, hashForText);
         int h = 1;
+		log.debug("search(pattern={},text={},primeNumber={}): h → {}", pattern, text, primeNumber, h);
 
         // The value of h would be "pow(d, patternLength-1)%primeNumber"
         for (int i = 0; i < patternLength - 1; i++) {
@@ -62,6 +72,7 @@ public final class RabinKarpAlgorithm {
                 }
             }
         }
+		log.debug("<<< Exiting search(pattern={},text={},primeNumber={})", pattern, text, primeNumber);
         return index; // return -1 if pattern does not found
     }
 }

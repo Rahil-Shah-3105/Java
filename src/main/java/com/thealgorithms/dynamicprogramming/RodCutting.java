@@ -1,11 +1,15 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Dynamic Programming solution for the Rod cutting problem.
  * Returns the best obtainable price for a rod of length n and price[] as prices of different pieces.
  */
 public final class RodCutting {
+	private static final Logger log = LoggerFactory.getLogger(RodCutting.class);
     private RodCutting() {
+	log.debug(">>> Entering RodCutting()");
     }
 
     /**
@@ -19,7 +23,9 @@ public final class RodCutting {
      * @return The maximum obtainable value.
      */
     public static int cutRod(int[] price, int n) {
+		log.debug(">>> Entering cutRod(price={},n={})", price, n);
         if (price == null || price.length == 0) {
+			log.warn("Throwing IllegalArgumentException from cutRod(price={},n={})", price, n);
             throw new IllegalArgumentException("Price array cannot be null or empty.");
         }
         if (n < 0) {
@@ -33,6 +39,7 @@ public final class RodCutting {
         // Calculate the maximum value for each rod length from 1 to n.
         for (int i = 1; i <= n; i++) {
             int maxVal = Integer.MIN_VALUE;
+			log.debug("cutRod(price={},n={}): maxVal → {}", price, n, maxVal);
             // Try all possible ways to cut the rod and find the maximum value.
             for (int j = 1; j <= i; j++) {
                 maxVal = Math.max(maxVal, price[j - 1] + val[i - j]);
@@ -42,6 +49,7 @@ public final class RodCutting {
         }
 
         // The final element of 'val' contains the maximum obtainable value for a rod of length 'n'.
+		log.debug("<<< Exiting cutRod(price={},n={})", price, n);
         return val[n];
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Two numbers are Friendly if they share the same abundancy index,
@@ -11,14 +13,19 @@ package com.thealgorithms.maths;
  * @author Vraj Prajapati @Rosander0
  */
 public final class FriendlyNumber {
+private static final Logger log = LoggerFactory.getLogger(FriendlyNumber.class);
 
     private FriendlyNumber() {
+		log.debug(">>> Entering FriendlyNumber()");
         // Utility class
+		log.debug("<<< Exiting FriendlyNumber()");
     }
 
     private static int sumOfDivisors(final int number) {
+		log.debug(">>> Entering sumOfDivisors(number={})", number);
         int sum = 0;
         final int root = (int) Math.sqrt(number);
+		log.warn("sumOfDivisors(number={}): root → {}", number, root);
         for (int i = 1; i <= root; i++) {
             if (number % i == 0) {
                 sum += i;
@@ -28,6 +35,7 @@ public final class FriendlyNumber {
                 }
             }
         }
+		log.debug("<<< Exiting sumOfDivisors(number={})", number);
         return sum;
     }
 
@@ -39,11 +47,15 @@ public final class FriendlyNumber {
      * @return true if a and b are friendly numbers, false otherwise
      */
     public static boolean areFriendly(final int a, final int b) {
+		log.debug(">>> Entering areFriendly(a={},b={})", a, b);
         if (a <= 0 || b <= 0) {
             return false;
         }
         final long sigmaA = sumOfDivisors(a);
+		log.debug("areFriendly(a={},b={}): sigmaA → {}", a, b, sigmaA);
         final long sigmaB = sumOfDivisors(b);
+		log.debug("areFriendly(a={},b={}): sigmaB → {}", a, b, sigmaB);
+		log.debug("<<< Exiting areFriendly(a={},b={})", a, b);
         return sigmaA * b == sigmaB * a;
     }
 }

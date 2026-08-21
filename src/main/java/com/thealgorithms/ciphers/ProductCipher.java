@@ -1,12 +1,17 @@
 package com.thealgorithms.ciphers;
 
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 final class ProductCipher {
+	private static final Logger log = LoggerFactory.getLogger(ProductCipher.class);
     private ProductCipher() {
+	log.debug(">>> Entering ProductCipher()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         try (Scanner sc = new Scanner(System.in)) {
             System.out.println("Enter the input to be encrypted: ");
             String substitutionInput = sc.nextLine();
@@ -69,5 +74,6 @@ final class ProductCipher {
             System.out.println("Plaintext: ");
             System.out.println(plaintext);
         }
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

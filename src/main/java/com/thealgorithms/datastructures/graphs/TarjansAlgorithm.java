@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.graphs;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Java program that implements Tarjan's Algorithm to find Strongly Connected Components (SCCs) in a directed graph.
@@ -56,6 +58,7 @@ import java.util.Stack;
  * </p>
  */
 public class TarjansAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(TarjansAlgorithm.class);
 
     // Timer for tracking low time and insertion time
     private int time;
@@ -71,6 +74,7 @@ public class TarjansAlgorithm {
      * @return a list of lists, where each inner list represents a strongly connected component
      */
     public List<List<Integer>> stronglyConnectedComponents(int v, List<List<Integer>> graph) {
+		log.debug(">>> Entering stronglyConnectedComponents(v={},graph={})", v, graph);
         // Initialize arrays for insertion time and low-link values
         int[] lowTime = new int[v];
         int[] insertionTime = new int[v];
@@ -84,6 +88,7 @@ public class TarjansAlgorithm {
 
         // Stack to hold nodes during DFS
         Stack<Integer> st = new Stack<>();
+		log.debug("stronglyConnectedComponents(v={},graph={}): st → {}", v, graph, st);
 
         for (int i = 0; i < v; i++) {
             if (insertionTime[i] == -1) {
@@ -91,6 +96,7 @@ public class TarjansAlgorithm {
             }
         }
 
+		log.debug("<<< Exiting stronglyConnectedComponents(v={},graph={})", v, graph);
         return sccList;
     }
 
@@ -105,6 +111,7 @@ public class TarjansAlgorithm {
      * @param graph the adjacency list representation of the graph
      */
     private void stronglyConnCompsUtil(int u, int[] lowTime, int[] insertionTime, boolean[] isInStack, Stack<Integer> st, List<List<Integer>> graph) {
+		log.debug(">>> Entering stronglyConnCompsUtil(u={},lowTime={},insertionTime={},isInStack={},st={},graph={})", u, lowTime, insertionTime, isInStack, st, graph);
         // Set insertion time and low-link value
         insertionTime[u] = time;
         lowTime[u] = time;
@@ -129,7 +136,9 @@ public class TarjansAlgorithm {
         // Check if the current vertex is the root of an SCC
         if (lowTime[u] == insertionTime[u]) {
             int w = -1;
+			log.debug("stronglyConnCompsUtil(u={},lowTime={},insertionTime={},isInStack={},st={},graph={}): w → {}", u, lowTime, insertionTime, isInStack, st, graph, w);
             List<Integer> scc = new ArrayList<>();
+			log.debug("stronglyConnCompsUtil(u={},lowTime={},insertionTime={},isInStack={},st={},graph={}): scc → {}", u, lowTime, insertionTime, isInStack, st, graph, scc);
 
             // Pop vertices from the stack until the root is found
             while (w != u) {
@@ -139,5 +148,6 @@ public class TarjansAlgorithm {
             }
             sccList.add(scc);
         }
+		log.debug("<<< Exiting stronglyConnCompsUtil(u={},lowTime={},insertionTime={},isInStack={},st={},graph={})", u, lowTime, insertionTime, isInStack, st, graph);
     }
 }

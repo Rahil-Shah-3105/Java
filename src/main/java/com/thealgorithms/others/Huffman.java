@@ -4,6 +4,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Node class representing a node in the Huffman tree.
@@ -11,6 +13,7 @@ import java.util.PriorityQueue;
  * right children.
  */
 class HuffmanNode {
+	private static final Logger log = LoggerFactory.getLogger(Huffman.class);
     int data;
     char c;
     HuffmanNode left;
@@ -23,10 +26,15 @@ class HuffmanNode {
      * @param data the frequency of the character
      */
     HuffmanNode(char c, int data) {
+		log.debug(">>> Entering HuffmanNode(c={},data={})", c, data);
         this.c = c;
+		log.debug("HuffmanNode(c={},data={}): this.c → {}", c, data, this.c);
         this.data = data;
         this.left = null;
         this.right = null;
+		log.debug("<<< Exiting HuffmanNode(c={},data={})", c, data);
+		log.debug("HuffmanNode(c={},data={}): this.left → {}", c, data, this.left);
+		log.debug("HuffmanNode(c={},data={}): right → {}", c, data, right);
     }
 
     /**
@@ -79,6 +87,7 @@ public final class Huffman {
      */
     public static HuffmanNode buildHuffmanTree(char[] charArray, int[] charFreq) {
         if (charArray == null || charFreq == null) {
+			log.warn("Throwing IllegalArgumentException from buildHuffmanTree(charArray={},charFreq={})", charArray, charFreq);
             throw new IllegalArgumentException("Character array and frequency array cannot be null");
         }
         if (charArray.length == 0 || charFreq.length == 0) {

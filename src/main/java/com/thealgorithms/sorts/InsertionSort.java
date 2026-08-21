@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Generic Insertion Sort algorithm.
@@ -19,6 +21,7 @@ package com.thealgorithms.sorts;
  * @see SortAlgorithm
  */
 class InsertionSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(InsertionSort.class);
 
     /**
      * Sorts the given array using the standard Insertion Sort algorithm.
@@ -70,6 +73,7 @@ class InsertionSort implements SortAlgorithm {
      * @return The sorted array
      */
     public <T extends Comparable<T>> T[] sentinelSort(T[] array) {
+		log.debug(">>> Entering sentinelSort()");
         if (array == null || array.length <= 1) {
             return array;
         }
@@ -98,6 +102,7 @@ class InsertionSort implements SortAlgorithm {
      * @return The index of the minimum element
      */
     private <T extends Comparable<T>> int findMinIndex(final T[] array) {
+		log.debug(">>> Entering findMinIndex()");
         int minIndex = 0;
         for (int i = 1; i < array.length; i++) {
             if (SortUtils.less(array[i], array[minIndex])) {

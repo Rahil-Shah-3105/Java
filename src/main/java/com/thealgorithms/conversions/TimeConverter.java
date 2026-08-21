@@ -2,11 +2,14 @@ package com.thealgorithms.conversions;
 
 import java.util.Locale;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert between different units of time.
  *
  * <p>This class supports conversions between the following units:
+private static final Logger log = LoggerFactory.getLogger(TimeConverter.class);
  * <ul>
  *   <li>seconds</li>
  *   <li>minutes</li>
@@ -72,6 +75,7 @@ public final class TimeConverter {
      */
     public static double convertTime(double timeValue, String unitFrom, String unitTo) {
         if (timeValue < 0) {
+			log.warn("Throwing IllegalArgumentException from convertTime(timeValue={},unitFrom={},unitTo={})", timeValue, unitFrom, unitTo);
             throw new IllegalArgumentException("timeValue must be a non-negative number.");
         }
 
@@ -86,6 +90,7 @@ public final class TimeConverter {
 
     private static TimeUnit resolveUnit(String unit) {
         if (unit == null) {
+			log.warn("Throwing IllegalArgumentException from resolveUnit(unit={})", unit);
             throw new IllegalArgumentException("Unit cannot be null.");
         }
         TimeUnit resolved = UNIT_LOOKUP.get(unit.toLowerCase(Locale.ROOT));

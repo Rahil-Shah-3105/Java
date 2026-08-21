@@ -6,11 +6,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * MapReduce is a programming model for processing and generating large data sets
  * using a parallel, distributed algorithm on a cluster.
  * It consists of two main phases:
+private static final Logger log = LoggerFactory.getLogger(MapReduce.class);
  * - Map: the input data is split into smaller chunks and processed in parallel.
  * - Reduce: the results from the Map phase are aggregated to produce the final output.
  *

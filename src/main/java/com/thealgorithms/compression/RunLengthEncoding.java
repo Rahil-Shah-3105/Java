@@ -1,4 +1,6 @@
 package com.thealgorithms.compression;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Run-Length Encoding (RLE) algorithm.
@@ -10,6 +12,7 @@ package com.thealgorithms.compression;
  *
  * <p>This implementation provides methods for both compressing and decompressing
  * a string. For example:
+private static final Logger log = LoggerFactory.getLogger(RunLengthEncoding.class);
  * <ul>
  * <li>Compressing "AAAABBBCCDAA" results in "4A3B2C1D2A".</li>
  * <li>Decompressing "4A3B2C1D2A" results in "AAAABBBCCDAA".</li>

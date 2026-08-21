@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * In mathematics, an arithmetic progression (AP) or arithmetic sequence is a
@@ -11,7 +13,9 @@ package com.thealgorithms.maths;
  * Wikipedia: https://en.wikipedia.org/wiki/Arithmetic_progression
  */
 public final class SumOfArithmeticSeries {
+	private static final Logger log = LoggerFactory.getLogger(SumOfArithmeticSeries.class);
     private SumOfArithmeticSeries() {
+	log.debug(">>> Entering SumOfArithmeticSeries()");
     }
 
     /**
@@ -23,7 +27,10 @@ public final class SumOfArithmeticSeries {
      * @return sum of given arithmetic series
      */
     public static double sumOfSeries(final double firstTerm, final double commonDiff, final int numOfTerms) {
+		log.debug(">>> Entering sumOfSeries(firstTerm={},commonDiff={},numOfTerms={})", firstTerm, commonDiff, numOfTerms);
         if (numOfTerms < 0) {
+			log.warn("Throwing IllegalArgumentException from sumOfSeries(firstTerm={},commonDiff={},numOfTerms={})", firstTerm, commonDiff, numOfTerms);
+		log.debug("<<< Exiting sumOfSeries(firstTerm={},commonDiff={},numOfTerms={})", firstTerm, commonDiff, numOfTerms);
             throw new IllegalArgumentException("numOfTerms nonnegative.");
         }
         return (numOfTerms / 2.0 * (2 * firstTerm + (numOfTerms - 1) * commonDiff));

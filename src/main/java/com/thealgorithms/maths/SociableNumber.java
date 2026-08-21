@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Sociable numbers are natural numbers that form a cyclic sequence where the
@@ -12,9 +14,12 @@ package com.thealgorithms.maths;
  * @see AmicableNumber
  */
 public final class SociableNumber {
+private static final Logger log = LoggerFactory.getLogger(SociableNumber.class);
 
     private SociableNumber() {
+		log.debug(">>> Entering SociableNumber()");
         // Utility class
+		log.debug("<<< Exiting SociableNumber()");
     }
 
     /**
@@ -25,11 +30,13 @@ public final class SociableNumber {
      * @return sum of proper divisors, or 0 if number is less than or equal to 1
      */
     static int sumOfProperDivisors(final int number) {
+		log.debug(">>> Entering sumOfProperDivisors(number={})", number);
         if (number <= 1) {
             return 0;
         }
         int sum = 1; // 1 is a proper divisor of every number > 1
         final int root = (int) Math.sqrt(number);
+		log.warn("sumOfProperDivisors(number={}): root → {}", number, root);
         for (int i = 2; i <= root; i++) {
             if (number % i == 0) {
                 final int other = number / i;
@@ -39,6 +46,7 @@ public final class SociableNumber {
                 }
             }
         }
+		log.debug("<<< Exiting sumOfProperDivisors(number={})", number);
         return sum;
     }
 
@@ -52,16 +60,19 @@ public final class SociableNumber {
      * @return true if the number is part of a sociable cycle of given length, false otherwise
      */
     public static boolean isSociable(final int number, final int cycleLength) {
+		log.debug(">>> Entering isSociable(number={},cycleLength={})", number, cycleLength);
         if (number <= 0 || cycleLength <= 1) {
             return false;
         }
         int current = number;
+		log.debug("isSociable(number={},cycleLength={}): current → {}", number, cycleLength, current);
         for (int i = 0; i < cycleLength; i++) {
             current = sumOfProperDivisors(current);
             if (current == number) {
                 return i == cycleLength - 1;
             }
         }
+		log.debug("<<< Exiting isSociable(number={},cycleLength={})", number, cycleLength);
         return false;
     }
 }

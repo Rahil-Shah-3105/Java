@@ -2,6 +2,8 @@ package com.thealgorithms.stacks;
 
 import java.util.NoSuchElementException;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class that implements a stack that gives the maximum element in O(1) time.
@@ -12,6 +14,7 @@ import java.util.Stack;
  * Problem: https://www.baeldung.com/cs/stack-constant-time
  */
 public class GreatestElementConstantTime {
+	private static final Logger log = LoggerFactory.getLogger(GreatestElementConstantTime.class);
     private Stack<Integer> mainStack; // initialize a mainStack
     private Stack<Integer> maxStack; // initialize a maxStack
 
@@ -19,8 +22,10 @@ public class GreatestElementConstantTime {
      * Constructs two empty stacks
      */
     public GreatestElementConstantTime() {
+		log.debug(">>> Entering GreatestElementConstantTime()");
         mainStack = new Stack<>();
         maxStack = new Stack<>();
+		log.debug("<<< Exiting GreatestElementConstantTime()");
     }
 
     /**
@@ -30,6 +35,7 @@ public class GreatestElementConstantTime {
      * @param data The element to be pushed onto the stack.
      */
     public void push(int data) {
+		log.debug(">>> Entering push(data={})", data);
         if (mainStack.isEmpty()) {
             mainStack.push(data);
             maxStack.push(data);
@@ -40,6 +46,7 @@ public class GreatestElementConstantTime {
         if (data > maxStack.peek()) {
             maxStack.push(data);
         }
+		log.debug("<<< Exiting push(data={})", data);
     }
 
     /**
@@ -50,14 +57,18 @@ public class GreatestElementConstantTime {
      * @throws NoSuchElementException if the stack is empty.
      */
     public void pop() {
+		log.debug(">>> Entering pop()");
         if (mainStack.isEmpty()) {
+			log.warn("Throwing NoSuchElementException from pop()");
             throw new NoSuchElementException("Stack is empty");
         }
 
         int ele = mainStack.pop();
+		log.debug("pop(): ele → {}", ele);
         if (ele == maxStack.peek()) {
             maxStack.pop();
         }
+		log.debug("<<< Exiting pop()");
     }
 
     /**
@@ -66,7 +77,9 @@ public class GreatestElementConstantTime {
      * @return The element at the top of the maxStack, or null if the stack is empty.
      */
     public Integer getMaximumElement() {
+		log.debug(">>> Entering getMaximumElement()");
         if (maxStack.isEmpty()) {
+		log.debug("<<< Exiting getMaximumElement()");
             return null;
         }
         return maxStack.peek();

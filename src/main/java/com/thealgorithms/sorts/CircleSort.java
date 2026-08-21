@@ -1,17 +1,22 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class CircleSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(CircleSort.class);
 
     /* This method implements the circle sort
      * @param array The array to be sorted
      */
     @Override
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         if (array.length == 0) {
             return array;
         }
         while (doSort(array, 0, array.length - 1)) {
         }
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
@@ -26,8 +31,10 @@ public class CircleSort implements SortAlgorithm {
      * @return true if any elements were swapped during the sort; false otherwise
      */
     private <T extends Comparable<T>> boolean doSort(final T[] array, final int left, final int right) {
+		log.debug(">>> Entering doSort(array={},left={},right={})", array, left, right);
         boolean swapped = false;
 
+		log.debug("doSort(array={},left={},right={}): swapped → {}", array, left, right, swapped);
         if (left == right) {
             return false;
         }
@@ -50,9 +57,13 @@ public class CircleSort implements SortAlgorithm {
         }
 
         final int mid = left + (right - left) / 2;
+		log.debug("doSort(array={},left={},right={}): mid → {}", array, left, right, mid);
         final boolean leftHalfSwapped = doSort(array, left, mid);
+		log.debug("doSort(array={},left={},right={}): leftHalfSwapped → {}", array, left, right, leftHalfSwapped);
         final boolean rightHalfSwapped = doSort(array, mid + 1, right);
+		log.debug("doSort(array={},left={},right={}): rightHalfSwapped → {}", array, left, right, rightHalfSwapped);
 
+		log.debug("<<< Exiting doSort(array={},left={},right={})", array, left, right);
         return swapped || leftHalfSwapped || rightHalfSwapped;
     }
 }

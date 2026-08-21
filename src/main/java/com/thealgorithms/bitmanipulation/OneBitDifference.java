@@ -1,10 +1,13 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to detect if two integers
  * differ by exactly one bit flip.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(OneBitDifference.class);
  * 1 (0001) and 2 (0010) differ by exactly one bit flip.
  * 7 (0111) and 3 (0011) differ by exactly one bit flip.
  *

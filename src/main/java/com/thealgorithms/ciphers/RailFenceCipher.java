@@ -1,4 +1,6 @@
 package com.thealgorithms.ciphers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The rail fence cipher (also called a zigzag cipher) is a classical type of transposition cipher.
@@ -8,9 +10,11 @@ package com.thealgorithms.ciphers;
  */
 
 public class RailFenceCipher {
+private static final Logger log = LoggerFactory.getLogger(RailFenceCipher.class);
 
     // Encrypts the input string using the rail fence cipher method with the given number of rails.
     public String encrypt(String str, int rails) {
+	log.debug(">>> Entering encrypt(str={},rails={})", str, rails);
 
         checkInput(str, rails);
 
@@ -21,6 +25,7 @@ public class RailFenceCipher {
 
         // Boolean flag to determine if the movement is downward or upward in the rail pattern.
         boolean down = true;
+		log.debug("encrypt(str={},rails={}): down → {}", str, rails, down);
         // Collect the characters of every rail separately. Using one buffer per rail (instead of a
         // rails x length matrix with a placeholder character) keeps every character of the input,
         // including characters that would otherwise be indistinguishable from the placeholder.
@@ -57,10 +62,12 @@ public class RailFenceCipher {
         for (StringBuilder railBuffer : railBuffers) {
             encryptedString.append(railBuffer);
         }
+		log.debug("<<< Exiting encrypt(str={},rails={})", str, rails);
         return encryptedString.toString();
     }
     // Decrypts the input string using the rail fence cipher method with the given number of rails.
     public String decrypt(String str, int rails) {
+	log.debug(">>> Entering decrypt(str={},rails={})", str, rails);
 
         checkInput(str, rails);
 
@@ -70,6 +77,7 @@ public class RailFenceCipher {
         }
         // Boolean flag to determine if the movement is downward or upward in the rail matrix.
         boolean down = true;
+		log.debug("decrypt(str={},rails={}): down → {}", str, rails, down);
 
         // Create a 2D array to represent the rails (rows) and the length of the string (columns).
         char[][] strRail = new char[rails][str.length()];
@@ -134,15 +142,19 @@ public class RailFenceCipher {
             }
         }
 
+		log.debug("<<< Exiting decrypt(str={},rails={})", str, rails);
         return decryptedString.toString();
     }
 
     // Rejects inputs the zigzag pattern is not defined for.
     private static void checkInput(String str, int rails) {
+		log.debug(">>> Entering checkInput(str={},rails={})", str, rails);
         if (str == null) {
+			log.warn("Throwing IllegalArgumentException from checkInput(str={},rails={})", str, rails);
             throw new IllegalArgumentException("Input string must not be null");
         }
         if (rails <= 0) {
+		log.debug("<<< Exiting checkInput(str={},rails={})", str, rails);
             throw new IllegalArgumentException("Number of rails must be positive, but was " + rails);
         }
     }

@@ -3,9 +3,12 @@ package com.thealgorithms.datastructures.trees; // Java program to print top vie
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Class for a tree node
 class TreeNode {
+private static final Logger log = LoggerFactory.getLogger(PrintTopViewofTree.class);
 
     // Members
 
@@ -15,9 +18,12 @@ class TreeNode {
 
     // Constructor
     TreeNode(int key) {
+		log.debug(">>> Entering TreeNode(key={})", key);
         this.key = key;
+		log.debug("TreeNode(key={}): this.key → {}", key, this.key);
         left = null;
         right = null;
+		log.debug("<<< Exiting TreeNode(key={})", key);
     }
 }
 

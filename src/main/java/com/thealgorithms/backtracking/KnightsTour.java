@@ -3,11 +3,14 @@ package com.thealgorithms.backtracking;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The KnightsTour class solves the Knight's Tour problem using backtracking.
  *
  * Problem Statement:
+private static final Logger log = LoggerFactory.getLogger(KnightsTour.class);
  * Given an N*N board with a knight placed on the first block, the knight must
  * move according to chess rules and visit each square on the board exactly once.
  * The class outputs the sequence of moves for the knight.

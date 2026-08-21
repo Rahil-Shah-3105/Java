@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Happy Number is defined as a number which eventually reaches 1 when replaced
@@ -6,6 +8,7 @@ package com.thealgorithms.maths;
  * If it falls into a cycle that does not include 1, then it is not a happy number.
 
  * Example:
+private static final Logger log = LoggerFactory.getLogger(HappyNumber.class);
  * 19 → 1² + 9² = 82
  * 82 → 8² + 2² = 68
  * 68 → 6² + 8² = 100

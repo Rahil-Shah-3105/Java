@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of Flash Sort algorithm that implements the SortAlgorithm interface.
@@ -22,9 +24,11 @@ package com.thealgorithms.sorts;
  * </ol>
  */
 public class FlashSort implements SortAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(FlashSort.class);
     private double classificationRatio = 0.45;
 
     public FlashSort() {
+	log.debug(">>> Entering FlashSort()");
     }
 
     public FlashSort(double classificationRatio) {
@@ -35,14 +39,20 @@ public class FlashSort implements SortAlgorithm {
     }
 
     public double getClassificationRatio() {
+		log.debug(">>> Entering getClassificationRatio()");
+		log.debug("<<< Exiting getClassificationRatio()");
         return classificationRatio;
     }
 
     public void setClassificationRatio(double classificationRatio) {
+		log.debug(">>> Entering setClassificationRatio(classificationRatio={})", classificationRatio);
+		log.debug("setClassificationRatio(classificationRatio={}): this.classificationRatio → {}", classificationRatio, this.classificationRatio);
         if (classificationRatio <= 0 || classificationRatio >= 1) {
+			log.warn("Throwing IllegalArgumentException from setClassificationRatio(classificationRatio={})", classificationRatio);
             throw new IllegalArgumentException("Classification ratio must be between 0 and 1 (exclusive).");
         }
         this.classificationRatio = classificationRatio;
+		log.debug("<<< Exiting setClassificationRatio(classificationRatio={})", classificationRatio);
     }
 
     /**
@@ -54,7 +64,9 @@ public class FlashSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         flashSort(array);
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
@@ -65,22 +77,27 @@ public class FlashSort implements SortAlgorithm {
      * @param <T> the type of elements to be sorted, must be comparable.
      */
     private <T extends Comparable<? super T>> void flashSort(T[] arr) {
+		log.debug(">>> Entering flashSort(arr={})", arr);
         if (arr.length == 0) {
             return;
         }
 
         final T min = findMin(arr);
+		log.debug("flashSort(arr={}): min → {}", arr, min);
         final int maxIndex = findMaxIndex(arr);
+		log.debug("flashSort(arr={}): maxIndex → {}", arr, maxIndex);
 
         if (arr[maxIndex].compareTo(min) == 0) {
             return; // All elements are the same
         }
 
         final int m = (int) (classificationRatio * arr.length);
+		log.debug("flashSort(arr={}): m → {}", arr, m);
 
         final int[] classificationArray = new int[m];
 
         final double c1 = (double) (m - 1) / arr[maxIndex].compareTo(min);
+		log.debug("flashSort(arr={}): c1 → {}", arr, c1);
 
         classify(arr, classificationArray, c1, min);
 
@@ -88,6 +105,7 @@ public class FlashSort implements SortAlgorithm {
 
         permute(arr, classificationArray, c1, min, arr.length, m);
 
+		log.debug("<<< Exiting flashSort(arr={})", arr);
         insertionSort(arr);
     }
 
@@ -99,12 +117,15 @@ public class FlashSort implements SortAlgorithm {
      * @return the minimum value in the array.
      */
     private <T extends Comparable<? super T>> T findMin(final T[] arr) {
+		log.debug(">>> Entering findMin(arr={})", arr);
         T min = arr[0];
         for (int i = 1; i < arr.length; i++) {
+			log.debug("findMin(arr={}): min → {}", arr, min);
             if (arr[i].compareTo(min) < 0) {
                 min = arr[i];
             }
         }
+		log.debug("<<< Exiting findMin(arr={})", arr);
         return min;
     }
 
@@ -116,12 +137,15 @@ public class FlashSort implements SortAlgorithm {
      * @return the index of the maximum value in the array.
      */
     private <T extends Comparable<? super T>> int findMaxIndex(final T[] arr) {
+		log.debug(">>> Entering findMaxIndex(arr={})", arr);
         int maxIndex = 0;
         for (int i = 1; i < arr.length; i++) {
+			log.debug("findMaxIndex(arr={}): maxIndex → {}", arr, maxIndex);
             if (arr[i].compareTo(arr[maxIndex]) > 0) {
                 maxIndex = i;
             }
         }
+		log.debug("<<< Exiting findMaxIndex(arr={})", arr);
         return maxIndex;
     }
 
@@ -135,10 +159,12 @@ public class FlashSort implements SortAlgorithm {
      * @param <T> the type of elements in the array, must be comparable.
      */
     private <T extends Comparable<? super T>> void classify(final T[] arr, final int[] classificationArray, final double c1, final T min) {
+		log.debug(">>> Entering classify(arr={},classificationArray={},c1={},min={})", arr, classificationArray, c1, min);
         for (int i = 0; i < arr.length; i++) {
             int k = (int) (c1 * arr[i].compareTo(min));
             classificationArray[k]++;
         }
+		log.debug("<<< Exiting classify(arr={},classificationArray={},c1={},min={})", arr, classificationArray, c1, min);
     }
 
     /**
@@ -147,9 +173,11 @@ public class FlashSort implements SortAlgorithm {
      * @param classificationArray the classification array holding the count of elements in each class.
      */
     private void transform(final int[] classificationArray) {
+		log.debug(">>> Entering transform(classificationArray={})", classificationArray);
         for (int i = 1; i < classificationArray.length; i++) {
             classificationArray[i] += classificationArray[i - 1];
         }
+		log.debug("<<< Exiting transform(classificationArray={})", classificationArray);
     }
 
     /**
@@ -164,6 +192,7 @@ public class FlashSort implements SortAlgorithm {
      * @param <T> the type of elements in the array, must be comparable.
      */
     private <T extends Comparable<? super T>> void permute(final T[] arr, final int[] classificationArray, final double c1, T min, int n, int m) {
+		log.debug(">>> Entering permute(arr={},classificationArray={},c1={},min={},n={},m={})", arr, classificationArray, c1, min, n, m);
         int move = 0;
         int j = 0;
         int k = m - 1;
@@ -175,6 +204,7 @@ public class FlashSort implements SortAlgorithm {
             }
             flash = arr[j];
             while (j != classificationArray[k]) {
+				log.debug("permute(arr={},classificationArray={},c1={},min={},n={},m={}): flash → {}", arr, classificationArray, c1, min, n, m, flash);
                 k = (int) (c1 * flash.compareTo(min));
                 T temp = arr[classificationArray[k] - 1];
                 arr[classificationArray[k] - 1] = flash;
@@ -183,6 +213,7 @@ public class FlashSort implements SortAlgorithm {
                 move++;
             }
         }
+		log.debug("<<< Exiting permute(arr={},classificationArray={},c1={},min={},n={},m={})", arr, classificationArray, c1, min, n, m);
     }
 
     /**
@@ -192,9 +223,11 @@ public class FlashSort implements SortAlgorithm {
      * @param <T> the type of elements to be sorted, must be comparable.
      */
     private <T extends Comparable<? super T>> void insertionSort(final T[] arr) {
+		log.debug(">>> Entering insertionSort(arr={})", arr);
         int n = arr.length;
         for (int i = 1; i < n; i++) {
             T key = arr[i];
+			log.warn("insertionSort(arr={}): key → {}", arr, key);
             int j = i - 1;
             while (j >= 0 && arr[j].compareTo(key) > 0) {
                 arr[j + 1] = arr[j];
@@ -202,5 +235,6 @@ public class FlashSort implements SortAlgorithm {
             }
             arr[j + 1] = key;
         }
+		log.debug("<<< Exiting insertionSort(arr={})", arr);
     }
 }

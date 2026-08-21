@@ -1,4 +1,6 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Simulates a simple pendulum using the Runge-Kutta 4th order method.
@@ -7,8 +9,11 @@ package com.thealgorithms.physics;
  * @author [Yash Rajput](https://github.com/the-yash-rajput)
  */
 public final class SimplePendulumRK4 {
+private static final Logger log = LoggerFactory.getLogger(SimplePendulumRK4.class);
 
     private SimplePendulumRK4() {
+		log.debug(">>> Entering SimplePendulumRK4()");
+		log.debug("<<< Exiting SimplePendulumRK4()");
         throw new AssertionError("No instances.");
     }
 
@@ -40,10 +45,13 @@ public final class SimplePendulumRK4 {
      * @return the derivatives [dtheta/dt, domega/dt]
      */
     private double[] derivatives(double[] state) {
+		log.debug(">>> Entering derivatives(state={})", state);
         double theta = state[0];
         double omega = state[1];
         double dtheta = omega;
         double domega = -(g / length) * Math.sin(theta);
+		log.debug("derivatives(state={}): domega → {}", state, domega);
+		log.debug("<<< Exiting derivatives(state={})", state);
         return new double[] {dtheta, domega};
     }
 
@@ -55,7 +63,9 @@ public final class SimplePendulumRK4 {
      * @return the new state after time dt
      */
     public double[] stepRK4(double[] state, double dt) {
+		log.debug(">>> Entering stepRK4(state={},dt={})", state, dt);
         if (state == null || state.length != 2) {
+			log.warn("Throwing IllegalArgumentException from stepRK4(state={},dt={})", state, dt);
             throw new IllegalArgumentException("State must be array of length 2");
         }
         if (dt <= 0) {
@@ -74,8 +84,11 @@ public final class SimplePendulumRK4 {
         double[] k4 = derivatives(s4);
 
         double thetaNext = state[0] + dt / 6.0 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+		log.debug("stepRK4(state={},dt={}): thetaNext → {}", state, dt, thetaNext);
         double omegaNext = state[1] + dt / 6.0 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+		log.debug("stepRK4(state={},dt={}): omegaNext → {}", state, dt, omegaNext);
 
+		log.debug("<<< Exiting stepRK4(state={},dt={})", state, dt);
         return new double[] {thetaNext, omegaNext};
     }
 
@@ -88,6 +101,7 @@ public final class SimplePendulumRK4 {
      * @return array of states at each step
      */
     public double[][] simulate(double[] initialState, double dt, int steps) {
+		log.debug(">>> Entering simulate(initialState={},dt={},steps={})", initialState, dt, steps);
         double[][] trajectory = new double[steps + 1][2];
         trajectory[0] = initialState.clone();
 
@@ -95,8 +109,10 @@ public final class SimplePendulumRK4 {
         for (int i = 1; i <= steps; i++) {
             currentState = stepRK4(currentState, dt);
             trajectory[i] = currentState.clone();
+			log.debug("simulate(initialState={},dt={},steps={}): currentState → {}", initialState, dt, steps, currentState);
         }
 
+		log.debug("<<< Exiting simulate(initialState={},dt={},steps={})", initialState, dt, steps);
         return trajectory;
     }
 
@@ -109,18 +125,25 @@ public final class SimplePendulumRK4 {
      * @return the total energy
      */
     public double calculateEnergy(double[] state) {
+		log.debug(">>> Entering calculateEnergy(state={})", state);
         double theta = state[0];
         double omega = state[1];
         double kineticEnergy = 0.5 * length * length * omega * omega;
         double potentialEnergy = g * length * (1 - Math.cos(theta));
+		log.debug("calculateEnergy(state={}): potentialEnergy → {}", state, potentialEnergy);
+		log.debug("<<< Exiting calculateEnergy(state={})", state);
         return kineticEnergy + potentialEnergy;
     }
 
     public double getLength() {
+		log.debug(">>> Entering getLength()");
+		log.debug("<<< Exiting getLength()");
         return length;
     }
 
     public double getGravity() {
+		log.debug(">>> Entering getGravity()");
+		log.debug("<<< Exiting getGravity()");
         return g;
     }
 }

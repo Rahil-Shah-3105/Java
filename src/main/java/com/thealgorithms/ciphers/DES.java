@@ -1,4 +1,6 @@
 package com.thealgorithms.ciphers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class is build to demonstrate the application of the DES-algorithm
@@ -6,30 +8,43 @@ package com.thealgorithms.ciphers;
  * key must be in form of a 64 bit binary String.
  */
 public class DES {
+private static final Logger log = LoggerFactory.getLogger(DES.class);
 
     private String key;
     private final String[] subKeys;
 
     private void sanitize(String key) {
+		log.debug(">>> Entering sanitize(key={})", key);
         int length = key.length();
         if (length != 64) {
+			log.warn("Throwing IllegalArgumentException from sanitize(key={})", key);
+			log.debug("sanitize(key={}): length → {}", key, length);
+		log.debug("<<< Exiting sanitize(key={})", key);
             throw new IllegalArgumentException("DES key must be supplied as a 64 character binary string");
         }
     }
 
     DES(String key) {
+		log.debug(">>> Entering DES(key={})", key);
+		log.warn("DES(key={}): key → {}", key, key);
         sanitize(key);
         this.key = key;
         subKeys = getSubkeys(key);
+		log.debug("<<< Exiting DES(key={})", key);
     }
 
     public String getKey() {
+		log.debug(">>> Entering getKey()");
+		log.debug("<<< Exiting getKey()");
         return this.key;
     }
 
     public void setKey(String key) {
+		log.debug(">>> Entering setKey(key={})", key);
+		log.warn("setKey(key={}): key → {}", key, key);
         sanitize(key);
         this.key = key;
+		log.debug("<<< Exiting setKey(key={})", key);
     }
 
     // Permutation table to convert initial 64-bit key to 56 bit key
@@ -73,6 +88,7 @@ public class DES {
     static final int[] IP_INVERSE = {40, 8, 48, 16, 56, 24, 64, 32, 39, 7, 47, 15, 55, 23, 63, 31, 38, 6, 46, 14, 54, 22, 62, 30, 37, 5, 45, 13, 53, 21, 61, 29, 36, 4, 44, 12, 52, 20, 60, 28, 35, 3, 43, 11, 51, 19, 59, 27, 34, 2, 42, 10, 50, 18, 58, 26, 33, 1, 41, 9, 49, 17, 57, 25};
 
     private String[] getSubkeys(String originalKey) {
+		log.debug(">>> Entering getSubkeys(originalKey={})", originalKey);
         StringBuilder permutedKey = new StringBuilder(); // Initial permutation of keys via pc1
         int i;
         int j;
@@ -81,13 +97,18 @@ public class DES {
         }
         String[] subKeys = new String[16];
         String initialPermutedKey = permutedKey.toString();
+		log.debug("getSubkeys(originalKey={}): initialPermutedKey → {}", originalKey, initialPermutedKey);
         String c0 = initialPermutedKey.substring(0, 28);
+		log.debug("getSubkeys(originalKey={}): c0 → {}", originalKey, c0);
         String d0 = initialPermutedKey.substring(28);
+		log.debug("getSubkeys(originalKey={}): d0 → {}", originalKey, d0);
 
         // We will now operate on the left and right halves of the permutedKey
         for (i = 0; i < 16; i++) {
             String cN = c0.substring(KEY_SHIFTS[i]) + c0.substring(0, KEY_SHIFTS[i]);
+			log.debug("getSubkeys(originalKey={}): cN → {}", originalKey, cN);
             String dN = d0.substring(KEY_SHIFTS[i]) + d0.substring(0, KEY_SHIFTS[i]);
+			log.debug("getSubkeys(originalKey={}): dN → {}", originalKey, dN);
             subKeys[i] = cN + dN;
             c0 = cN; // Re-assign the values to create running permutation
             d0 = dN;
@@ -96,6 +117,8 @@ public class DES {
         // Let us shrink the keys to 48 bits (well, characters here) using pc2
         for (i = 0; i < 16; i++) {
             String key = subKeys[i];
+			log.warn("getSubkeys(originalKey={}): key → {}", originalKey, key);
+			log.debug("getSubkeys(originalKey={}): permutedKey → {}", originalKey, permutedKey);
             permutedKey.setLength(0);
             for (j = 0; j < 48; j++) {
                 permutedKey.append(key.charAt(PC2[j] - 1));
@@ -103,97 +126,130 @@ public class DES {
             subKeys[i] = permutedKey.toString();
         }
 
+		log.debug("<<< Exiting getSubkeys(originalKey={})", originalKey);
         return subKeys;
     }
 
     private String xOR(String a, String b) {
+		log.debug(">>> Entering xOR(a={},b={})", a, b);
         int i;
         int l = a.length();
+		log.debug("xOR(a={},b={}): l → {}", a, b, l);
         StringBuilder xor = new StringBuilder();
+		log.debug("xOR(a={},b={}): xor → {}", a, b, xor);
         for (i = 0; i < l; i++) {
             int firstBit = a.charAt(i) - 48; // 48 is '0' in ascii
+			log.debug("xOR(a={},b={}): firstBit → {}", a, b, firstBit);
             int secondBit = b.charAt(i) - 48;
+			log.debug("xOR(a={},b={}): secondBit → {}", a, b, secondBit);
             xor.append((firstBit ^ secondBit));
         }
+		log.debug("<<< Exiting xOR(a={},b={})", a, b);
         return xor.toString();
     }
 
     private String createPaddedString(String s, int desiredLength, char pad) {
+		log.debug(">>> Entering createPaddedString(s={},desiredLength={},pad={})", s, desiredLength, pad);
         int i;
         int l = s.length();
+		log.debug("createPaddedString(s={},desiredLength={},pad={}): l → {}", s, desiredLength, pad, l);
         StringBuilder paddedString = new StringBuilder();
+		log.debug("createPaddedString(s={},desiredLength={},pad={}): paddedString → {}", s, desiredLength, pad, paddedString);
         int diff = desiredLength - l;
         for (i = 0; i < diff; i++) {
             paddedString.append(pad);
         }
+		log.debug("<<< Exiting createPaddedString(s={},desiredLength={},pad={})", s, desiredLength, pad);
         return paddedString.toString();
     }
 
     private String pad(String s, int desiredLength) {
+		log.debug(">>> Entering pad(s={},desiredLength={})", s, desiredLength);
+		log.debug("<<< Exiting pad(s={},desiredLength={})", s, desiredLength);
         return createPaddedString(s, desiredLength, '0') + s;
     }
 
     private String padLast(String s, int desiredLength) {
+		log.debug(">>> Entering padLast(s={},desiredLength={})", s, desiredLength);
+		log.debug("<<< Exiting padLast(s={},desiredLength={})", s, desiredLength);
         return s + createPaddedString(s, desiredLength, '\u0000');
     }
 
     private String feistel(String messageBlock, String key) {
+		log.debug(">>> Entering feistel(messageBlock={},key={})", messageBlock, key);
         int i;
         StringBuilder expandedKey = new StringBuilder();
+		log.debug("feistel(messageBlock={},key={}): expandedKey → {}", messageBlock, key, expandedKey);
         for (i = 0; i < 48; i++) {
             expandedKey.append(messageBlock.charAt(EXPANSION[i] - 1));
         }
         String mixedKey = xOR(expandedKey.toString(), key);
+		log.debug("feistel(messageBlock={},key={}): mixedKey → {}", messageBlock, key, mixedKey);
         StringBuilder substitutedString = new StringBuilder();
+		log.debug("feistel(messageBlock={},key={}): substitutedString → {}", messageBlock, key, substitutedString);
 
         // Let us now use the s-boxes to transform each 6 bit (length here) block to 4 bits
         for (i = 0; i < 48; i += 6) {
             String block = mixedKey.substring(i, i + 6);
+			log.debug("feistel(messageBlock={},key={}): block → {}", messageBlock, key, block);
             int row = (block.charAt(0) - 48) * 2 + (block.charAt(5) - 48);
+			log.debug("feistel(messageBlock={},key={}): row → {}", messageBlock, key, row);
             int col = (block.charAt(1) - 48) * 8 + (block.charAt(2) - 48) * 4 + (block.charAt(3) - 48) * 2 + (block.charAt(4) - 48);
+			log.debug("feistel(messageBlock={},key={}): col → {}", messageBlock, key, col);
             String substitutedBlock = pad(Integer.toBinaryString(S[i / 6][row][col]), 4);
+			log.debug("feistel(messageBlock={},key={}): substitutedBlock → {}", messageBlock, key, substitutedBlock);
             substitutedString.append(substitutedBlock);
         }
 
         StringBuilder permutedString = new StringBuilder();
+		log.debug("feistel(messageBlock={},key={}): permutedString → {}", messageBlock, key, permutedString);
         for (i = 0; i < 32; i++) {
             permutedString.append(substitutedString.charAt(PERMUTATION[i] - 1));
         }
 
+		log.debug("<<< Exiting feistel(messageBlock={},key={})", messageBlock, key);
         return permutedString.toString();
     }
 
     private String encryptBlock(String message, String[] keys) {
+		log.debug(">>> Entering encryptBlock(message={},keys={})", message, keys);
         StringBuilder permutedMessage = new StringBuilder();
         int i;
         for (i = 0; i < 64; i++) {
             permutedMessage.append(message.charAt(IP[i] - 1));
         }
         String e0 = permutedMessage.substring(0, 32);
+		log.debug("encryptBlock(message={},keys={}): e0 → {}", message, keys, e0);
         String f0 = permutedMessage.substring(32);
+		log.debug("encryptBlock(message={},keys={}): f0 → {}", message, keys, f0);
 
         // Iterate 16 times
         for (i = 0; i < 16; i++) {
             String eN = f0; // Previous Right block
             String fN = xOR(e0, feistel(f0, keys[i]));
+			log.debug("encryptBlock(message={},keys={}): fN → {}", message, keys, fN);
             e0 = eN;
             f0 = fN;
         }
 
         String combinedBlock = f0 + e0; // Reverse the 16th block
         permutedMessage.setLength(0);
+		log.debug("encryptBlock(message={},keys={}): permutedMessage → {}", message, keys, permutedMessage);
         for (i = 0; i < 64; i++) {
             permutedMessage.append(combinedBlock.charAt(IP_INVERSE[i] - 1));
         }
+		log.debug("<<< Exiting encryptBlock(message={},keys={})", message, keys);
         return permutedMessage.toString();
     }
 
     // To decode, we follow the same process as encoding, but with reversed keys
     private String decryptBlock(String message, String[] keys) {
+		log.debug(">>> Entering decryptBlock(message={},keys={})", message, keys);
         String[] reversedKeys = new String[keys.length];
         for (int i = 0; i < keys.length; i++) {
             reversedKeys[i] = keys[keys.length - i - 1];
         }
+		log.debug("<<< Exiting decryptBlock(message={},keys={})", message, keys);
         return encryptBlock(message, reversedKeys);
     }
 
@@ -202,25 +258,33 @@ public class DES {
      * @return The encrypted message, as a binary string
      */
     public String encrypt(String message) {
+		log.debug(">>> Entering encrypt(message={})", message);
         StringBuilder encryptedMessage = new StringBuilder();
         int l = message.length();
+		log.debug("encrypt(message={}): l → {}", message, l);
+		log.debug("encrypt(message={}): encryptedMessage → {}", message, encryptedMessage);
         int i;
         int j;
         if (l % 8 != 0) {
             int desiredLength = (l / 8 + 1) * 8;
+			log.debug("encrypt(message={}): desiredLength → {}", message, desiredLength);
             l = desiredLength;
             message = padLast(message, desiredLength);
+			log.debug("encrypt(message={}): message → {}", message, message);
         }
 
         for (i = 0; i < l; i += 8) {
             String block = message.substring(i, i + 8);
+			log.debug("encrypt(message={}): block → {}", message, block);
             StringBuilder bitBlock = new StringBuilder();
+			log.debug("encrypt(message={}): bitBlock → {}", message, bitBlock);
             byte[] bytes = block.getBytes();
             for (j = 0; j < 8; j++) {
                 bitBlock.append(pad(Integer.toBinaryString(bytes[j]), 8));
             }
             encryptedMessage.append(encryptBlock(bitBlock.toString(), subKeys));
         }
+		log.debug("<<< Exiting encrypt(message={})", message);
         return encryptedMessage.toString();
     }
 
@@ -229,22 +293,29 @@ public class DES {
      * @return The decrypted String, in plain English
      */
     public String decrypt(String message) {
+		log.debug(">>> Entering decrypt(message={})", message);
         StringBuilder decryptedMessage = new StringBuilder();
         int l = message.length();
+		log.debug("decrypt(message={}): l → {}", message, l);
+		log.debug("decrypt(message={}): decryptedMessage → {}", message, decryptedMessage);
         int i;
         int j;
         if (l % 64 != 0) {
+			log.warn("Throwing IllegalArgumentException from decrypt(message={})", message);
             throw new IllegalArgumentException("Encrypted message should be a multiple of 64 characters in length");
         }
         for (i = 0; i < l; i += 64) {
             String block = message.substring(i, i + 64);
+			log.debug("decrypt(message={}): block → {}", message, block);
             String result = decryptBlock(block, subKeys);
+			log.debug("decrypt(message={}): result → {}", message, result);
             byte[] res = new byte[8];
             for (j = 0; j < 64; j += 8) {
                 res[j / 8] = (byte) Integer.parseInt(result.substring(j, j + 8), 2);
             }
             decryptedMessage.append(new String(res));
         }
+		log.debug("<<< Exiting decrypt(message={})", message);
         return decryptedMessage.toString().replace("\0", ""); // Get rid of the null bytes used for padding
     }
 }

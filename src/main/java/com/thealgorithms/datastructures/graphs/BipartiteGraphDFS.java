@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.graphs;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to check if a given undirected graph is bipartite using Depth-First Search (DFS).
@@ -12,6 +14,7 @@ import java.util.Arrays;
  * that no two adjacent vertices have the same color, the graph is bipartite.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(BipartiteGraphDFS.class);
  * Input (Adjacency Matrix):
  * {{0, 1, 0, 1},
  *  {1, 0, 1, 0},

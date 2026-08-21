@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.trees;
 
 import com.thealgorithms.datastructures.trees.BinaryTree.Node;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given a sorted array. Create a balanced binary search tree from it.
@@ -10,9 +12,12 @@ import com.thealgorithms.datastructures.trees.BinaryTree.Node;
  * recursively to create right subtree
  */
 public final class BSTFromSortedArray {
+	private static final Logger log = LoggerFactory.getLogger(BSTFromSortedArray.class);
     private BSTFromSortedArray() {
+	log.debug(">>> Entering BSTFromSortedArray()");
     }
     public static Node createBST(int[] array) {
+		log.debug(">>> Entering createBST(array={})", array);
         if (array == null || array.length == 0) {
             return null;
         }

@@ -1,4 +1,6 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for calculating the Hamming distance between two strings of equal length.
@@ -9,7 +11,9 @@ package com.thealgorithms.strings;
  * @see <a href="https://en.wikipedia.org/wiki/Hamming_distance">Hamming distance - Wikipedia</a>
  */
 public final class HammingDistance {
+	private static final Logger log = LoggerFactory.getLogger(HammingDistance.class);
     private HammingDistance() {
+	log.debug(">>> Entering HammingDistance()");
     }
 
     /**
@@ -25,7 +29,9 @@ public final class HammingDistance {
      * @throws IllegalArgumentException if the lengths of {@code s1} and {@code s2} are not equal
      */
     public static int calculateHammingDistance(String s1, String s2) {
+		log.debug(">>> Entering calculateHammingDistance(s1={},s2={})", s1, s2);
         if (s1 == null || s2 == null) {
+			log.warn("Throwing IllegalArgumentException from calculateHammingDistance(s1={},s2={})", s1, s2);
             throw new IllegalArgumentException("Strings must not be null");
         }
 
@@ -40,6 +46,7 @@ public final class HammingDistance {
                 distance++;
             }
         }
+		log.debug("<<< Exiting calculateHammingDistance(s1={},s2={})", s1, s2);
         return distance;
     }
 }

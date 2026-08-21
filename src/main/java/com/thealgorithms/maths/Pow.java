@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for computing exponentiation (power) of integers.
@@ -8,7 +10,9 @@ package com.thealgorithms.maths;
  * </p>
  */
 public final class Pow {
+	private static final Logger log = LoggerFactory.getLogger(Pow.class);
     private Pow() {
+	log.debug(">>> Entering Pow()");
     }
 
     /**
@@ -24,13 +28,17 @@ public final class Pow {
      * @throws IllegalArgumentException if {@code b} is negative.
      */
     public static long pow(int a, int b) {
+		log.debug(">>> Entering pow(a={},b={})", a, b);
         if (b < 0) {
+			log.warn("Throwing IllegalArgumentException from pow(a={},b={})", a, b);
             throw new IllegalArgumentException("Exponent must be non-negative.");
         }
         long result = 1;
+		log.debug("pow(a={},b={}): result → {}", a, b, result);
         for (int i = 1; i <= b; i++) {
             result *= a;
         }
+		log.debug("<<< Exiting pow(a={},b={})", a, b);
         return result;
     }
 }

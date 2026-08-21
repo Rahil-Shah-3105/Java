@@ -1,4 +1,6 @@
 package com.thealgorithms.ciphers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Java implementation of Polybius Cipher
@@ -14,7 +16,9 @@ package com.thealgorithms.ciphers;
  * @since 08-07-2022+03:00
  */
 public final class Polybius {
+	private static final Logger log = LoggerFactory.getLogger(Polybius.class);
     private Polybius() {
+	log.debug(">>> Entering Polybius()");
     }
 
     private static final char[][] KEY = {
@@ -27,8 +31,10 @@ public final class Polybius {
     };
 
     private static String findLocationByCharacter(final char character) {
+		log.debug(">>> Entering findLocationByCharacter(character={})", character);
         final StringBuilder location = new StringBuilder();
         for (int i = 0; i < KEY.length; i++) {
+			log.debug("findLocationByCharacter(character={}): location → {}", character, location);
             for (int j = 0; j < KEY[i].length; j++) {
                 if (character == KEY[i][j]) {
                     location.append(i).append(j);
@@ -36,27 +42,37 @@ public final class Polybius {
                 }
             }
         }
+		log.debug("<<< Exiting findLocationByCharacter(character={})", character);
         return location.toString();
     }
 
     public static String encrypt(final String plaintext) {
+		log.debug(">>> Entering encrypt(plaintext={})", plaintext);
         final char[] chars = plaintext.toUpperCase().toCharArray();
         final StringBuilder ciphertext = new StringBuilder();
+		log.debug("encrypt(plaintext={}): ciphertext → {}", plaintext, ciphertext);
         for (char aChar : chars) {
             String location = findLocationByCharacter(aChar);
+			log.debug("encrypt(plaintext={}): location → {}", plaintext, location);
             ciphertext.append(location);
         }
+		log.debug("<<< Exiting encrypt(plaintext={})", plaintext);
         return ciphertext.toString();
     }
 
     public static String decrypt(final String ciphertext) {
+		log.debug(">>> Entering decrypt(ciphertext={})", ciphertext);
         final char[] chars = ciphertext.toCharArray();
         final StringBuilder plaintext = new StringBuilder();
+		log.debug("decrypt(ciphertext={}): plaintext → {}", ciphertext, plaintext);
         for (int i = 0; i < chars.length; i += 2) {
             int pozitionX = Character.getNumericValue(chars[i]);
+			log.debug("decrypt(ciphertext={}): pozitionX → {}", ciphertext, pozitionX);
             int pozitionY = Character.getNumericValue(chars[i + 1]);
+			log.debug("decrypt(ciphertext={}): pozitionY → {}", ciphertext, pozitionY);
             plaintext.append(KEY[pozitionX][pozitionY]);
         }
+		log.debug("<<< Exiting decrypt(ciphertext={})", ciphertext);
         return plaintext.toString();
     }
 }

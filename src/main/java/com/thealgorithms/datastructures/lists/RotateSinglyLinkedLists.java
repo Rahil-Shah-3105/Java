@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The RotateSinglyLinkedLists class provides a method to rotate a singly linked list
@@ -30,6 +32,7 @@ package com.thealgorithms.datastructures.lists;
  * Author: Bama Charan Chhandogi (https://github.com/BamaCharanChhandogi)
  */
 public class RotateSinglyLinkedLists {
+private static final Logger log = LoggerFactory.getLogger(RotateSinglyLinkedLists.class);
 
     /**
      * Rotates a singly linked list to the right by `k` positions.
@@ -39,11 +42,13 @@ public class RotateSinglyLinkedLists {
      * @return The head of the rotated linked list.
      */
     public SinglyLinkedListNode rotateRight(SinglyLinkedListNode head, int k) {
+		log.debug(">>> Entering rotateRight(head={},k={})", head, k);
         if (head == null || head.next == null || k == 0) {
             return head;
         }
 
         SinglyLinkedListNode curr = head;
+		log.debug("rotateRight(head={},k={}): curr → {}", head, k, curr);
         int len = 1;
         while (curr.next != null) {
             curr = curr.next;
@@ -51,6 +56,7 @@ public class RotateSinglyLinkedLists {
         }
 
         curr.next = head;
+		log.debug("rotateRight(head={},k={}): curr.next → {}", head, k, curr.next);
         k = k % len;
         k = len - k;
         while (k > 0) {
@@ -60,6 +66,7 @@ public class RotateSinglyLinkedLists {
 
         head = curr.next;
         curr.next = null;
+		log.debug("<<< Exiting rotateRight(head={},k={})", head, k);
         return head;
     }
 }

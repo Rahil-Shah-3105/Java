@@ -1,5 +1,7 @@
 package com.thealgorithms.others;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class implementing Boyer-Moore's Voting Algorithm to find the majority element
@@ -7,6 +9,7 @@ import java.util.Optional;
  * in the array, where n is the length of the array.
  *
  * For more information on the algorithm, refer to:
+private static final Logger log = LoggerFactory.getLogger(BoyerMoore.class);
  * https://en.wikipedia.org/wiki/Boyer%E2%80%93Moore_majority_vote_algorithm
  */
 public final class BoyerMoore {

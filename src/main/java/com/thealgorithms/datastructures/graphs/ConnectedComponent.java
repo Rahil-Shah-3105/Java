@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.graphs;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class that counts the number of different connected components in a graph
@@ -10,13 +12,16 @@ import java.util.Set;
  * @author Lukas Keul, Florian Mercks
  */
 class Graph<E extends Comparable<E>> {
+private static final Logger log = LoggerFactory.getLogger(ConnectedComponent.class);
 
     class Node {
 
         E name;
 
         Node(E name) {
+			log.debug(">>> Entering Node(name={})", name);
             this.name = name;
+			log.debug("<<< Exiting Node(name={})", name);
         }
     }
 
@@ -26,8 +31,11 @@ class Graph<E extends Comparable<E>> {
         Node endNode;
 
         Edge(Node startNode, Node endNode) {
+			log.debug(">>> Entering Edge(startNode={},endNode={})", startNode, endNode);
             this.startNode = startNode;
+			log.debug("Edge(startNode={},endNode={}): this.startNode → {}", startNode, endNode, this.startNode);
             this.endNode = endNode;
+			log.debug("<<< Exiting Edge(startNode={},endNode={})", startNode, endNode);
         }
     }
 
@@ -35,8 +43,10 @@ class Graph<E extends Comparable<E>> {
     ArrayList<Node> nodeList;
 
     Graph() {
+		log.debug(">>> Entering Graph()");
         edgeList = new ArrayList<Edge>();
         nodeList = new ArrayList<Node>();
+		log.debug("<<< Exiting Graph()");
     }
 
     /**
@@ -47,8 +57,10 @@ class Graph<E extends Comparable<E>> {
      * @param endNode the ending Node from the edge
      */
     public void addEdge(E startNode, E endNode) {
+		log.debug(">>> Entering addEdge(startNode={},endNode={})", startNode, endNode);
         Node start = null;
         Node end = null;
+		log.debug("addEdge(startNode={},endNode={}): end → {}", startNode, endNode, end);
         for (Node node : nodeList) {
             if (startNode.compareTo(node.name) == 0) {
                 start = node;
@@ -66,6 +78,7 @@ class Graph<E extends Comparable<E>> {
         }
 
         edgeList.add(new Edge(start, end));
+		log.debug("<<< Exiting addEdge(startNode={},endNode={})", startNode, endNode);
     }
 
     /**
@@ -77,8 +90,11 @@ class Graph<E extends Comparable<E>> {
      * @return returns the amount of unconnected graphs
      */
     public int countGraphs() {
+		log.debug(">>> Entering countGraphs()");
         int count = 0;
         Set<Node> markedNodes = new HashSet<Node>();
+		log.debug("countGraphs(): markedNodes → {}", markedNodes);
+		log.debug("countGraphs(): count → {}", count);
 
         for (Node n : nodeList) {
             if (markedNodes.add(n)) {
@@ -87,6 +103,7 @@ class Graph<E extends Comparable<E>> {
             }
         }
 
+		log.debug("<<< Exiting countGraphs()");
         return count;
     }
 
@@ -98,12 +115,14 @@ class Graph<E extends Comparable<E>> {
      * @return returns a set of visited nodes
      */
     public ArrayList<Node> depthFirstSearch(Node n, ArrayList<Node> visited) {
+		log.debug(">>> Entering depthFirstSearch(n={},visited={})", n, visited);
         visited.add(n);
         for (Edge e : edgeList) {
             if (e.startNode.equals(n) && !visited.contains(e.endNode)) {
                 depthFirstSearch(e.endNode, visited);
             }
         }
+		log.debug("<<< Exiting depthFirstSearch(n={},visited={})", n, visited);
         return visited;
     }
 }

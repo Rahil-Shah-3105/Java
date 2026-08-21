@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.buffers;
 
 import java.util.concurrent.atomic.AtomicInteger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code CircularBuffer} class implements a generic circular (or ring) buffer.
@@ -12,6 +14,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 @SuppressWarnings("unchecked")
 public class CircularBuffer<Item> {
+	private static final Logger log = LoggerFactory.getLogger(CircularBuffer.class);
     private final Item[] buffer;
     private final CircularPointer putPointer;
     private final CircularPointer getPointer;
@@ -24,13 +27,17 @@ public class CircularBuffer<Item> {
      * @throws IllegalArgumentException if the size is zero or negative.
      */
     public CircularBuffer(int size) {
+		log.debug(">>> Entering CircularBuffer(size={})", size);
         if (size <= 0) {
+			log.warn("Throwing IllegalArgumentException from CircularBuffer(size={})", size);
             throw new IllegalArgumentException("Buffer size must be positive");
         }
         // noinspection unchecked
         this.buffer = (Item[]) new Object[size];
         this.putPointer = new CircularPointer(0, size);
+		log.debug("CircularBuffer(size={}): putPointer → {}", size, putPointer);
         this.getPointer = new CircularPointer(0, size);
+		log.debug("<<< Exiting CircularBuffer(size={})", size);
     }
 
     /**
@@ -40,6 +47,8 @@ public class CircularBuffer<Item> {
      * @return {@code true} if the buffer is empty, {@code false} otherwise.
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return size.get() == 0;
     }
 
@@ -50,6 +59,8 @@ public class CircularBuffer<Item> {
      * @return {@code true} if the buffer is full, {@code false} otherwise.
      */
     public boolean isFull() {
+		log.debug(">>> Entering isFull()");
+		log.debug("<<< Exiting isFull()");
         return size.get() == buffer.length;
     }
 
@@ -60,12 +71,15 @@ public class CircularBuffer<Item> {
      * @return The item at the front of the buffer, or {@code null} if the buffer is empty.
      */
     public Item get() {
+		log.debug(">>> Entering get()");
         if (isEmpty()) {
             return null;
         }
 
         Item item = buffer[getPointer.getAndIncrement()];
+		log.debug("get(): item → {}", item);
         size.decrementAndGet();
+		log.debug("<<< Exiting get()");
         return item;
     }
 
@@ -78,11 +92,14 @@ public class CircularBuffer<Item> {
      * @return {@code true} if the item was successfully added, {@code false} if the buffer was full and the item overwrote existing data.
      */
     public boolean put(Item item) {
+		log.debug(">>> Entering put(item={})", item);
         if (item == null) {
+			log.warn("Throwing IllegalArgumentException from put(item={})", item);
             throw new IllegalArgumentException("Null items are not allowed");
         }
 
         boolean wasEmpty = isEmpty();
+		log.debug("put(item={}): wasEmpty → {}", item, wasEmpty);
         if (isFull()) {
             getPointer.getAndIncrement(); // Move get pointer to discard oldest item
         } else {
@@ -90,6 +107,7 @@ public class CircularBuffer<Item> {
         }
 
         buffer[putPointer.getAndIncrement()] = item;
+		log.debug("<<< Exiting put(item={})", item);
         return wasEmpty;
     }
 
@@ -114,8 +132,11 @@ public class CircularBuffer<Item> {
          * @param max The maximum size (capacity) of the circular buffer.
          */
         CircularPointer(int pointer, int max) {
+			log.debug(">>> Entering CircularPointer(pointer={},max={})", pointer, max);
             this.pointer = pointer;
+			log.debug("CircularPointer(pointer={},max={}): this.pointer → {}", pointer, max, this.pointer);
             this.max = max;
+			log.debug("<<< Exiting CircularPointer(pointer={},max={})", pointer, max);
         }
 
         /**
@@ -125,8 +146,11 @@ public class CircularBuffer<Item> {
          * @return The current pointer value before incrementing.
          */
         public int getAndIncrement() {
+			log.debug(">>> Entering getAndIncrement()");
+			log.debug("getAndIncrement(): pointer → {}", pointer);
             int tmp = pointer;
             pointer = (pointer + 1) % max;
+			log.debug("<<< Exiting getAndIncrement()");
             return tmp;
         }
     }

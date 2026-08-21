@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Lempel-Ziv-Welch (LZW) algorithm.
@@ -33,6 +35,7 @@ import java.util.Map;
  *
  * <p>
  * References:
+private static final Logger log = LoggerFactory.getLogger(LZW.class);
  * <ul>
  * <li><a href="https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Welch">Wikipedia:
  * Lempel–Ziv–Welch</a></li>
@@ -45,6 +48,7 @@ public final class LZW {
      * Private constructor to prevent instantiation of this utility class.
      */
     private LZW() {
+	log.debug(">>> Entering LZW()");
     }
 
     /**
@@ -121,6 +125,7 @@ public final class LZW {
                 // Special case for sequences like "ababab"
                 entry = w + w.charAt(0);
             } else {
+				log.warn("Throwing IllegalArgumentException from decompress(compressed={})", compressed);
                 throw new IllegalArgumentException("Bad compressed k: " + k);
             }
 

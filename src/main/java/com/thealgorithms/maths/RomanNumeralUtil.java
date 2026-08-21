@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Translates numbers into the Roman Numeral System.
@@ -9,7 +11,9 @@ package com.thealgorithms.maths;
  * @version 1.0
  */
 public final class RomanNumeralUtil {
+	private static final Logger log = LoggerFactory.getLogger(RomanNumeralUtil.class);
     private RomanNumeralUtil() {
+	log.debug(">>> Entering RomanNumeralUtil()");
     }
 
     private static final int MIN_VALUE = 1;
@@ -64,7 +68,10 @@ public final class RomanNumeralUtil {
     };
 
     public static String generate(int number) {
+		log.debug(">>> Entering generate(number={})", number);
         if (number < MIN_VALUE || number > MAX_VALUE) {
+			log.warn("Throwing IllegalArgumentException from generate(number={})", number);
+		log.debug("<<< Exiting generate(number={})", number);
             throw new IllegalArgumentException(String.format("The number must be in the range [%d, %d]", MIN_VALUE, MAX_VALUE));
         }
 

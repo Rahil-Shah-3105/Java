@@ -1,9 +1,12 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for calculating Leonardo Numbers.
  * <p>
  * Leonardo numbers are a sequence of numbers defined by the recurrence:
+private static final Logger log = LoggerFactory.getLogger(LeonardoNumber.class);
  * L(n) = L(n-1) + L(n-2) + 1, with L(0) = 1 and L(1) = 1
  * <p>
  * The sequence begins: 1, 1, 3, 5, 9, 15, 25, 41, 67, 109, 177, ...
@@ -36,6 +39,7 @@ public final class LeonardoNumber {
      */
     public static int leonardoNumber(int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from leonardoNumber(n={})", n);
             throw new IllegalArgumentException("Input must be non-negative. Received: " + n);
         }
         if (n == 0 || n == 1) {
@@ -59,6 +63,7 @@ public final class LeonardoNumber {
      */
     public static int leonardoNumberIterative(int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from leonardoNumberIterative(n={})", n);
             throw new IllegalArgumentException("Input must be non-negative. Received: " + n);
         }
         if (n == 0 || n == 1) {

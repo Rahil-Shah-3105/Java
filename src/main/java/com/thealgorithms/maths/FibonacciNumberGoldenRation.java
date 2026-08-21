@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides methods for calculating Fibonacci numbers using Binet's formula.
@@ -7,6 +9,7 @@ package com.thealgorithms.maths;
  * This specific implementation provides a closed-form solution with an expected {@code O(1)} time complexity.
  * <p>
  * For alternative approaches to compute or verify Fibonacci numbers, see:
+private static final Logger log = LoggerFactory.getLogger(FibonacciNumberGoldenRation.class);
  * <ul>
  * <li>{@link com.thealgorithms.maths.FibonacciLoop} - Standard Iterative (Loop) approach</li>
  * <li>{@link com.thealgorithms.recursion.FibonacciSeries} - Naive Recursive approach</li>
@@ -39,6 +42,7 @@ public final class FibonacciNumberGoldenRation {
      */
     public static long compute(int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from compute(n={})", n);
             throw new IllegalArgumentException("Input 'n' must be a non-negative integer.");
         }
 

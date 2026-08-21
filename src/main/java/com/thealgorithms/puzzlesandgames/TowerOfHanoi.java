@@ -1,12 +1,15 @@
 package com.thealgorithms.puzzlesandgames;
 
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Recursive solution to the Tower of Hanoi puzzle.
  *
  * <p>
  * The puzzle rules are:
+private static final Logger log = LoggerFactory.getLogger(TowerOfHanoi.class);
  * 1. Only one disc can be moved at a time.
  * 2. A disc can only be placed on top of a larger disc.
  * 3. All discs must start on one pole and end on another.
@@ -58,6 +61,7 @@ public final class TowerOfHanoi {
      */
     public static void shift(int n, String startPole, String intermediatePole, String endPole, List<String> result) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from shift(n={},startPole={},intermediatePole={},endPole={},result={})", n, startPole, intermediatePole, endPole, result);
             throw new IllegalArgumentException("Number of discs must be non-negative");
         }
         if (n == 0) {

@@ -8,6 +8,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class providing algorithms to compute the convex hull of a set of points
@@ -16,6 +18,7 @@ import java.util.TreeSet;
  * Convex hull: The smallest convex polygon that contains all the given points.
  *
  * Algorithms provided:
+private static final Logger log = LoggerFactory.getLogger(ConvexHull.class);
  * 1. Brute-Force Method
  * 2. Recursive (Divide-and-Conquer) Method
  *
@@ -23,26 +26,34 @@ import java.util.TreeSet;
  */
 public final class ConvexHull {
     private ConvexHull() {
+	log.debug(">>> Entering ConvexHull()");
     }
 
     private static boolean checkPointOrientation(Point i, Point j, Point k) {
+		log.debug(">>> Entering checkPointOrientation(i={},j={},k={})", i, j, k);
         int detK = Point.orientation(i, j, k);
         if (detK > 0) {
+			log.debug("checkPointOrientation(i={},j={},k={}): detK → {}", i, j, k, detK);
             return true; // pointsLeftOfIJ
         } else if (detK < 0) {
             return false; // pointsRightOfIJ
         } else {
+			log.debug("<<< Exiting checkPointOrientation(i={},j={},k={})", i, j, k);
             return k.compareTo(i) >= 0 && k.compareTo(j) <= 0;
         }
     }
 
     public static List<Point> convexHullBruteForce(List<Point> points) {
+		log.debug(">>> Entering convexHullBruteForce(points={})", points);
         Set<Point> convexSet = new TreeSet<>(Comparator.naturalOrder());
 
+		log.debug("convexHullBruteForce(points={}): convexSet → {}", points, convexSet);
         for (int i = 0; i < points.size() - 1; i++) {
             for (int j = i + 1; j < points.size(); j++) {
                 boolean allPointsOnOneSide = true;
+				log.debug("convexHullBruteForce(points={}): allPointsOnOneSide → {}", points, allPointsOnOneSide);
                 boolean leftSide = checkPointOrientation(points.get(i), points.get(j), points.get((i + 1) % points.size()));
+				log.debug("convexHullBruteForce(points={}): leftSide → {}", points, leftSide);
 
                 for (int k = 0; k < points.size(); k++) {
                     if (k != i && k != j && checkPointOrientation(points.get(i), points.get(j), points.get(k)) != leftSide) {
@@ -58,6 +69,7 @@ public final class ConvexHull {
             }
         }
 
+		log.debug("<<< Exiting convexHullBruteForce(points={})", points);
         return new ArrayList<>(convexSet);
     }
 
@@ -69,16 +81,21 @@ public final class ConvexHull {
      * @return the convex hull points in counter-clockwise order
      */
     public static List<Point> convexHullRecursive(List<Point> points) {
+		log.debug(">>> Entering convexHullRecursive(points={})", points);
         if (points.size() < 3) {
             List<Point> result = new ArrayList<>(points);
+			log.debug("convexHullRecursive(points={}): result → {}", points, result);
             Collections.sort(result);
             return result;
         }
 
         Collections.sort(points);
         Set<Point> convexSet = new HashSet<>();
+		log.debug("convexHullRecursive(points={}): convexSet → {}", points, convexSet);
         Point leftMostPoint = points.getFirst();
+		log.debug("convexHullRecursive(points={}): leftMostPoint → {}", points, leftMostPoint);
         Point rightMostPoint = points.getLast();
+		log.debug("convexHullRecursive(points={}): rightMostPoint → {}", points, rightMostPoint);
 
         convexSet.add(leftMostPoint);
         convexSet.add(rightMostPoint);

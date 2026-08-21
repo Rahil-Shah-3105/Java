@@ -3,13 +3,17 @@ package com.thealgorithms.greedyalgorithms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Problem Link: https://en.wikipedia.org/wiki/Activity_selection_problem
 
 public final class ActivitySelection {
+private static final Logger log = LoggerFactory.getLogger(ActivitySelection.class);
 
     // Private constructor to prevent instantiation of the utility class
     private ActivitySelection() {
+	log.debug(">>> Entering ActivitySelection()");
     }
 
     /**
@@ -25,6 +29,7 @@ public final class ActivitySelection {
      *         performed without overlap.
      */
     public static ArrayList<Integer> activitySelection(int[] startTimes, int[] endTimes) {
+		log.debug(">>> Entering activitySelection(startTimes={},endTimes={})", startTimes, endTimes);
         int n = startTimes.length;
 
         // Create a 2D array to store activity indices along with their start and end
@@ -46,10 +51,12 @@ public final class ActivitySelection {
         int lastEndTime; // Variable to store the end time of the last selected activity
         // List to store the indices of selected activities
         ArrayList<Integer> selectedActivities = new ArrayList<>();
+		log.debug("activitySelection(startTimes={},endTimes={}): selectedActivities → {}", startTimes, endTimes, selectedActivities);
 
         // Select the first activity (as it has the earliest end time after sorting)
         selectedActivities.add(activities[0][0]); // Add the first activity index to the result
         lastEndTime = activities[0][2]; // Keep track of the end time of the last selected activity
+		log.debug("activitySelection(startTimes={},endTimes={}): lastEndTime → {}", startTimes, endTimes, lastEndTime);
 
         // Iterate over the sorted activities to select the maximum number of compatible
         // activities.
@@ -63,6 +70,7 @@ public final class ActivitySelection {
         }
 
         // Return the list of selected activity indices.
+		log.debug("<<< Exiting activitySelection(startTimes={},endTimes={})", startTimes, endTimes);
         return selectedActivities;
     }
 }

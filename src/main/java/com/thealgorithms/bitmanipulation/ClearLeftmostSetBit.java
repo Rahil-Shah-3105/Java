@@ -1,10 +1,13 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * ClearLeftmostSetBit class contains a method to clear the leftmost set bit of a number.
  * The leftmost set bit is the leftmost bit that is set to 1 in the binary representation of a number.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(ClearLeftmostSetBit.class);
  * 26 (11010) -> 10 (01010)
  * 1 (1) -> 0 (0)
  * 7 (111) -> 3 (011)

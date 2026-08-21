@@ -2,6 +2,8 @@ package com.thealgorithms.others;
 
 import java.util.Arrays;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for performing insert and delete operations on arrays.
@@ -33,7 +35,9 @@ import java.util.Scanner;
  *      Data Structure</a>
  */
 public final class InsertDeleteInArray {
+	private static final Logger log = LoggerFactory.getLogger(InsertDeleteInArray.class);
     private InsertDeleteInArray() {
+	log.debug(">>> Entering InsertDeleteInArray()");
     }
 
     /**
@@ -53,7 +57,9 @@ public final class InsertDeleteInArray {
      * @throws IllegalArgumentException if array is null
      */
     public static int[] insertElement(int[] array, int element, int position) {
+		log.debug(">>> Entering insertElement(array={},element={},position={})", array, element, position);
         if (array == null) {
+			log.warn("Throwing IllegalArgumentException from insertElement(array={},element={},position={})", array, element, position);
             throw new IllegalArgumentException("Array cannot be null");
         }
         if (position < 0 || position > array.length) {
@@ -71,6 +77,7 @@ public final class InsertDeleteInArray {
         // Copy remaining elements after insertion position
         System.arraycopy(array, position, newArray, position + 1, array.length - position);
 
+		log.debug("<<< Exiting insertElement(array={},element={},position={})", array, element, position);
         return newArray;
     }
 
@@ -89,7 +96,9 @@ public final class InsertDeleteInArray {
      * @throws IllegalArgumentException if array is null or empty
      */
     public static int[] deleteElement(int[] array, int position) {
+		log.debug(">>> Entering deleteElement(array={},position={})", array, position);
         if (array == null) {
+			log.warn("Throwing IllegalArgumentException from deleteElement(array={},position={})", array, position);
             throw new IllegalArgumentException("Array cannot be null");
         }
         if (array.length == 0) {
@@ -107,6 +116,7 @@ public final class InsertDeleteInArray {
         // Copy elements after deletion position
         System.arraycopy(array, position + 1, newArray, position, array.length - position - 1);
 
+		log.debug("<<< Exiting deleteElement(array={},position={})", array, position);
         return newArray;
     }
 
@@ -125,6 +135,7 @@ public final class InsertDeleteInArray {
      * @param args command line arguments (not used)
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         try (Scanner scanner = new Scanner(System.in)) {
             // Input: array size and elements
             System.out.println("Enter the size of the array:");
@@ -169,5 +180,6 @@ public final class InsertDeleteInArray {
                 System.out.println("Error during deletion: " + e.getMessage());
             }
         }
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

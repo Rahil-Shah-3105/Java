@@ -2,12 +2,15 @@ package com.thealgorithms.dynamicprogramming;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the full Damerau–Levenshtein distance algorithm.
  *
  * This algorithm calculates the minimum number of operations required
  * to transform one string into another. Supported operations are:
+private static final Logger log = LoggerFactory.getLogger(DamerauLevenshteinDistance.class);
  * insertion, deletion, substitution, and transposition of adjacent characters.
  *
  * Unlike the restricted version (OSA), this implementation allows multiple
@@ -53,6 +56,7 @@ public final class DamerauLevenshteinDistance {
      */
     private static void validateInputs(String s1, String s2) {
         if (s1 == null || s2 == null) {
+			log.warn("Throwing IllegalArgumentException from validateInputs(s1={},s2={})", s1, s2);
             throw new IllegalArgumentException("Input strings must not be null.");
         }
     }

@@ -1,9 +1,12 @@
 package com.thealgorithms.maths.Prime;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * Java program for liouville lambda function
  * For any positive integer n, define λ(n) as the sum of the primitive nth roots of unity.
  * It has values in {−1, 1} depending on the factorization of n into prime factors:
+private static final Logger log = LoggerFactory.getLogger(LiouvilleLambdaFunction.class);
  *   λ(n) = +1 if n is a positive integer with an even number of prime factors.
  *   λ(n) = −1 if n is a positive integer with an odd number of prime factors.
  * Wikipedia: https://en.wikipedia.org/wiki/Liouville_function
@@ -14,6 +17,7 @@ package com.thealgorithms.maths.Prime;
 
 public final class LiouvilleLambdaFunction {
     private LiouvilleLambdaFunction() {
+	log.debug(">>> Entering LiouvilleLambdaFunction()");
     }
 
     /**
@@ -26,6 +30,7 @@ public final class LiouvilleLambdaFunction {
      */
     public static int liouvilleLambda(int number) {
         if (number <= 0) {
+			log.warn("Throwing IllegalArgumentException from liouvilleLambda(number={})", number);
             // throw exception when number is less than or is zero
             throw new IllegalArgumentException("Number must be greater than zero.");
         }

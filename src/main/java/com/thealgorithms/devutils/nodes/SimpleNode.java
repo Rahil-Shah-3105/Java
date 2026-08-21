@@ -1,4 +1,6 @@
 package com.thealgorithms.devutils.nodes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Simple Node implementation that holds a reference to the next Node.
@@ -8,6 +10,7 @@ package com.thealgorithms.devutils.nodes;
  * @author <a href="https://github.com/aitorfi">aitorfi</a>
  */
 public class SimpleNode<E> extends Node<E> {
+private static final Logger log = LoggerFactory.getLogger(SimpleNode.class);
 
     /**
      * Reference to the next Node.
@@ -19,6 +22,8 @@ public class SimpleNode<E> extends Node<E> {
      */
     public SimpleNode() {
         super();
+		log.debug("<<< Exiting SimpleNode()");
+		log.debug(">>> Entering SimpleNode()");
     }
 
     /**
@@ -29,6 +34,7 @@ public class SimpleNode<E> extends Node<E> {
      */
     public SimpleNode(E data) {
         super(data);
+		log.debug("<<< Exiting SimpleNode(data={})", data);
     }
 
     /**
@@ -46,14 +52,20 @@ public class SimpleNode<E> extends Node<E> {
      * @return True if there is a next node, otherwise false.
      */
     public boolean hasNext() {
+		log.debug(">>> Entering hasNext()");
+		log.debug("<<< Exiting hasNext()");
         return (nextNode != null);
     }
 
     public SimpleNode<E> getNextNode() {
+		log.debug(">>> Entering getNextNode()");
+		log.debug("<<< Exiting getNextNode()");
         return nextNode;
     }
 
     public void setNextNode(SimpleNode<E> nextNode) {
+		log.debug(">>> Entering setNextNode(nextNode={})", nextNode);
         this.nextNode = nextNode;
+		log.debug("<<< Exiting setNextNode(nextNode={})", nextNode);
     }
 }

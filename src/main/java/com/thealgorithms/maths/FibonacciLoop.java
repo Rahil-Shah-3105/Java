@@ -1,5 +1,7 @@
 package com.thealgorithms.maths;
 import java.math.BigInteger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * This class provides methods for calculating Fibonacci numbers using BigInteger for large values of 'n'.
  * <p>
@@ -7,6 +9,7 @@ import java.math.BigInteger;
  * and {@code O(1)} space complexity.
  * <p>
  * For alternative approaches to compute or verify Fibonacci numbers, see:
+private static final Logger log = LoggerFactory.getLogger(FibonacciLoop.class);
  * <ul>
  * <li>{@link com.thealgorithms.recursion.FibonacciSeries} - Naive Recursive approach</li>
  * <li>{@link com.thealgorithms.dynamicprogramming.Fibonacci} - Dynamic Programming approaches (Memoization, Bottom-Up, Optimized)</li>
@@ -31,6 +34,7 @@ public final class FibonacciLoop {
      */
     public static BigInteger compute(final int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from compute(n={})", n);
             throw new IllegalArgumentException("Input 'n' must be a non-negative integer.");
         }
 

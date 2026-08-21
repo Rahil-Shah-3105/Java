@@ -1,9 +1,12 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert integers into Roman numerals.
  *
  * <p>Roman numerals follow these rules:
+private static final Logger log = LoggerFactory.getLogger(IntegerToRoman.class);
  * <ul>
  *   <li>I = 1</li>
  *   <li>IV = 4</li>

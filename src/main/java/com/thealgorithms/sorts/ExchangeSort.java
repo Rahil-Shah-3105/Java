@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * ExchangeSort is an implementation of the Exchange Sort algorithm.
@@ -20,6 +22,7 @@ package com.thealgorithms.sorts;
  * @author 555vedant (Vedant Kasar)
  */
 class ExchangeSort implements SortAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(ExchangeSort.class);
     /**
      * Implementation of Exchange Sort Algorithm
      *
@@ -29,6 +32,7 @@ class ExchangeSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         for (int i = 0; i < array.length - 1; i++) {
             for (int j = i + 1; j < array.length; j++) {
                 if (SortUtils.greater(array[i], array[j])) {
@@ -36,6 +40,7 @@ class ExchangeSort implements SortAlgorithm {
                 }
             }
         }
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 }

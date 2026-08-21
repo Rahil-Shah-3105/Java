@@ -5,11 +5,14 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given a binary tree.
  * This code returns the zigzag level order traversal of its nodes' values.
  * Binary tree:
+private static final Logger log = LoggerFactory.getLogger(ZigzagTraversal.class);
  *                               7
  *                   /                         \
  *                6                           3

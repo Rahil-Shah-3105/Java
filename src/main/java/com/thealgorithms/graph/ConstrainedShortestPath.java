@@ -3,6 +3,8 @@ package com.thealgorithms.graph;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements a solution for the Constrained Shortest Path Problem (CSPP).
@@ -13,6 +15,7 @@ import java.util.List;
  * @author  <a href="https://github.com/DenizAltunkapan">Deniz Altunkapan</a>
  */
 public class ConstrainedShortestPath {
+private static final Logger log = LoggerFactory.getLogger(ConstrainedShortestPath.class);
 
     /**
      * Represents a graph using an adjacency list.
@@ -23,10 +26,13 @@ public class ConstrainedShortestPath {
         private List<List<Edge>> adjacencyList;
 
         public Graph(int numNodes) {
+			log.debug(">>> Entering Graph(numNodes={})", numNodes);
             adjacencyList = new ArrayList<>();
             for (int i = 0; i < numNodes; i++) {
+				log.debug("Graph(numNodes={}): adjacencyList → {}", numNodes, adjacencyList);
                 adjacencyList.add(new ArrayList<>());
             }
+			log.debug("<<< Exiting Graph(numNodes={})", numNodes);
         }
 
         /**
@@ -37,7 +43,9 @@ public class ConstrainedShortestPath {
          * @param resource the resource required to traverse the edge
          */
         public void addEdge(int from, int to, int cost, int resource) {
+			log.debug(">>> Entering addEdge(from={},to={},cost={},resource={})", from, to, cost, resource);
             adjacencyList.get(from).add(new Edge(from, to, cost, resource));
+			log.debug("<<< Exiting addEdge(from={},to={},cost={},resource={})", from, to, cost, resource);
         }
 
         /**
@@ -46,6 +54,8 @@ public class ConstrainedShortestPath {
          * @return the list of edges adjacent to the node
          */
         public List<Edge> getEdges(int node) {
+			log.debug(">>> Entering getEdges(node={})", node);
+			log.debug("<<< Exiting getEdges(node={})", node);
             return adjacencyList.get(node);
         }
 
@@ -54,6 +64,8 @@ public class ConstrainedShortestPath {
          * @return the number of nodes
          */
         public int getNumNodes() {
+			log.debug(">>> Entering getNumNodes()");
+			log.debug("<<< Exiting getNumNodes()");
             return adjacencyList.size();
         }
 
@@ -71,8 +83,11 @@ public class ConstrainedShortestPath {
      * @param maxResource the maximum allowable resource
      */
     public ConstrainedShortestPath(Graph graph, int maxResource) {
+		log.debug(">>> Entering ConstrainedShortestPath(graph={},maxResource={})", graph, maxResource);
         this.graph = graph;
+		log.debug("ConstrainedShortestPath(graph={},maxResource={}): this.graph → {}", graph, maxResource, this.graph);
         this.maxResource = maxResource;
+		log.debug("<<< Exiting ConstrainedShortestPath(graph={},maxResource={})", graph, maxResource);
     }
 
     /**
@@ -85,8 +100,10 @@ public class ConstrainedShortestPath {
      *         or -1 if no valid path exists
      */
     public int solve(int start, int target) {
+		log.debug(">>> Entering solve(start={},target={})", start, target);
         int numNodes = graph.getNumNodes();
         int[][] dp = new int[maxResource + 1][numNodes];
+		log.debug("solve(start={},target={}): numNodes → {}", start, target, numNodes);
 
         // Initialize dp table with maximum values
         for (int i = 0; i <= maxResource; i++) {
@@ -102,8 +119,11 @@ public class ConstrainedShortestPath {
                 }
                 for (Graph.Edge edge : graph.getEdges(u)) {
                     int v = edge.to();
+					log.debug("solve(start={},target={}): v → {}", start, target, v);
                     int cost = edge.cost();
+					log.debug("solve(start={},target={}): cost → {}", start, target, cost);
                     int resource = edge.resource();
+					log.debug("solve(start={},target={}): resource → {}", start, target, resource);
 
                     if (r + resource <= maxResource) {
                         dp[r + resource][v] = Math.min(dp[r + resource][v], dp[r][u] + cost);
@@ -118,6 +138,7 @@ public class ConstrainedShortestPath {
             minCost = Math.min(minCost, dp[r][target]);
         }
 
+		log.debug("<<< Exiting solve(start={},target={})", start, target);
         return minCost == Integer.MAX_VALUE ? -1 : minCost;
     }
 }

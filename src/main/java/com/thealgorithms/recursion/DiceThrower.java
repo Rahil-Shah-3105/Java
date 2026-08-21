@@ -2,6 +2,8 @@ package com.thealgorithms.recursion;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * DiceThrower - Generates all possible dice roll combinations that sum to a target
@@ -10,6 +12,7 @@ import java.util.List;
  * (faces 1-6) that sum to a given target value.
  *
  * Example: If target = 4, possible combinations include:
+private static final Logger log = LoggerFactory.getLogger(DiceThrower.class);
  * - "1111" (1+1+1+1 = 4)
  * - "13" (1+3 = 4)
  * - "22" (2+2 = 4)
@@ -32,6 +35,7 @@ public final class DiceThrower {
      */
     public static List<String> getDiceCombinations(int target) {
         if (target < 0) {
+			log.warn("Throwing IllegalArgumentException from getDiceCombinations(target={})", target);
             throw new IllegalArgumentException("Target must be non-negative");
         }
         return generateCombinations("", target);
@@ -44,6 +48,7 @@ public final class DiceThrower {
      */
     public static void printDiceCombinations(int target) {
         if (target < 0) {
+			log.warn("Throwing IllegalArgumentException from printDiceCombinations(target={})", target);
             throw new IllegalArgumentException("Target must be non-negative");
         }
         printCombinations("", target);

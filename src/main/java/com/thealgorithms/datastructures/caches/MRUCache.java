@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.caches;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Represents a Most Recently Used (MRU) Cache.
@@ -17,6 +19,7 @@ import java.util.Map;
  * @param <V> the type of values associated with the keys
  */
 public class MRUCache<K, V> {
+private static final Logger log = LoggerFactory.getLogger(MRUCache.class);
 
     private final Map<K, Entry<K, V>> data = new HashMap<>();
     private Entry<K, V> head;
@@ -28,7 +31,9 @@ public class MRUCache<K, V> {
      * Creates an MRUCache with the default capacity.
      */
     public MRUCache() {
+		log.debug(">>> Entering MRUCache()");
         setCapacity(DEFAULT_CAP);
+		log.debug("<<< Exiting MRUCache()");
     }
 
     /**
@@ -47,12 +52,15 @@ public class MRUCache<K, V> {
      * @param newCapacity the new capacity to set
      */
     private void setCapacity(int newCapacity) {
+		log.debug(">>> Entering setCapacity(newCapacity={})", newCapacity);
         checkCapacity(newCapacity);
         while (data.size() > newCapacity) {
             Entry<K, V> evicted = evict();
+			log.debug("setCapacity(newCapacity={}): evicted → {}", newCapacity, evicted);
             data.remove(evicted.getKey());
         }
         this.cap = newCapacity;
+		log.debug("<<< Exiting setCapacity(newCapacity={})", newCapacity);
     }
 
     /**
@@ -62,7 +70,10 @@ public class MRUCache<K, V> {
      * @throws IllegalArgumentException if the capacity is less than or equal to zero
      */
     private void checkCapacity(int capacity) {
+		log.debug(">>> Entering checkCapacity(capacity={})", capacity);
         if (capacity <= 0) {
+			log.warn("Throwing IllegalArgumentException from checkCapacity(capacity={})", capacity);
+		log.debug("<<< Exiting checkCapacity(capacity={})", capacity);
             throw new IllegalArgumentException("Capacity must be greater than 0!");
         }
     }
@@ -74,15 +85,20 @@ public class MRUCache<K, V> {
      * @throws RuntimeException if the cache is empty
      */
     private Entry<K, V> evict() {
+		log.debug(">>> Entering evict()");
         if (head == null) {
+			log.warn("Throwing RuntimeException from evict()");
             throw new RuntimeException("Cache cannot be empty!");
         }
         final Entry<K, V> evicted = this.tail;
         tail = evicted.getPreEntry();
         if (tail != null) {
+			log.debug("evict(): tail → {}", tail);
             tail.setNextEntry(null);
         }
         evicted.setNextEntry(null);
+		log.debug("evict(): evicted → {}", evicted);
+		log.debug("<<< Exiting evict()");
         return evicted;
     }
 
@@ -93,11 +109,14 @@ public class MRUCache<K, V> {
      * @return the value associated with the specified key, or null if the key does not exist
      */
     public V get(K key) {
+		log.debug(">>> Entering get(key={})", key);
         if (!data.containsKey(key)) {
             return null;
         }
         final Entry<K, V> entry = data.get(key);
+		log.debug("get(key={}): entry → {}", key, entry);
         moveEntryToLast(entry);
+		log.debug("<<< Exiting get(key={})", key);
         return entry.getValue();
     }
 
@@ -110,9 +129,11 @@ public class MRUCache<K, V> {
      * @param value the value to be associated with the specified key
      */
     public void put(K key, V value) {
+		log.debug(">>> Entering put(key={},value={})", key, value);
         if (data.containsKey(key)) {
             final Entry<K, V> existingEntry = data.get(key);
             existingEntry.setValue(value);
+			log.debug("put(key={},value={}): existingEntry → {}", key, value, existingEntry);
             moveEntryToLast(existingEntry);
             return;
         }
@@ -127,6 +148,7 @@ public class MRUCache<K, V> {
         newEntry.setValue(value);
         addNewEntry(newEntry);
         data.put(key, newEntry);
+		log.debug("<<< Exiting put(key={},value={})", key, value);
     }
 
     /**
@@ -135,6 +157,9 @@ public class MRUCache<K, V> {
      * @param newEntry the new entry to be added
      */
     private void addNewEntry(Entry<K, V> newEntry) {
+		log.debug(">>> Entering addNewEntry(newEntry={})", newEntry);
+		log.debug("addNewEntry(newEntry={}): tail → {}", newEntry, tail);
+		log.debug("addNewEntry(newEntry={}): head → {}", newEntry, head);
         if (data.isEmpty()) {
             head = newEntry;
             tail = newEntry;
@@ -142,8 +167,10 @@ public class MRUCache<K, V> {
         }
         tail.setNextEntry(newEntry);
         newEntry.setPreEntry(tail);
+		log.debug("addNewEntry(newEntry={}): newEntry → {}", newEntry, newEntry);
         newEntry.setNextEntry(null);
         tail = newEntry;
+		log.debug("<<< Exiting addNewEntry(newEntry={})", newEntry);
     }
 
     /**
@@ -152,6 +179,7 @@ public class MRUCache<K, V> {
      * @param entry the entry to be moved
      */
     private void moveEntryToLast(Entry<K, V> entry) {
+		log.debug(">>> Entering moveEntryToLast(entry={})", entry);
         if (tail == entry) {
             return;
         }
@@ -159,17 +187,23 @@ public class MRUCache<K, V> {
         final Entry<K, V> nextEntry = entry.getNextEntry();
         if (preEntry != null) {
             preEntry.setNextEntry(nextEntry);
+			log.debug("moveEntryToLast(entry={}): preEntry → {}", entry, preEntry);
         }
         if (nextEntry != null) {
             nextEntry.setPreEntry(preEntry);
+			log.debug("moveEntryToLast(entry={}): nextEntry → {}", entry, nextEntry);
         }
         if (head == entry) {
             head = nextEntry;
+			log.debug("moveEntryToLast(entry={}): head → {}", entry, head);
+			log.debug("moveEntryToLast(entry={}): tail → {}", entry, tail);
         }
         tail.setNextEntry(entry);
         entry.setPreEntry(tail);
+		log.debug("moveEntryToLast(entry={}): entry → {}", entry, entry);
         entry.setNextEntry(null);
         tail = entry;
+		log.debug("<<< Exiting moveEntryToLast(entry={})", entry);
     }
 
     /**
@@ -186,6 +220,7 @@ public class MRUCache<K, V> {
         private J value;
 
         Entry() {
+		log.debug(">>> Entering Entry()");
         }
 
         Entry(Entry<I, J> preEntry, Entry<I, J> nextEntry, I key, J value) {
@@ -196,35 +231,50 @@ public class MRUCache<K, V> {
         }
 
         public Entry<I, J> getPreEntry() {
+			log.debug(">>> Entering getPreEntry()");
             return preEntry;
         }
 
         public void setPreEntry(Entry<I, J> preEntry) {
+			log.debug(">>> Entering setPreEntry(preEntry={})", preEntry);
             this.preEntry = preEntry;
+			log.debug("<<< Exiting setPreEntry(preEntry={})", preEntry);
         }
 
         public Entry<I, J> getNextEntry() {
+			log.debug(">>> Entering getNextEntry()");
+			log.debug("<<< Exiting getNextEntry()");
             return nextEntry;
         }
 
         public void setNextEntry(Entry<I, J> nextEntry) {
+			log.debug(">>> Entering setNextEntry(nextEntry={})", nextEntry);
             this.nextEntry = nextEntry;
+			log.debug("<<< Exiting setNextEntry(nextEntry={})", nextEntry);
         }
 
         public I getKey() {
+			log.debug(">>> Entering getKey()");
+			log.debug("<<< Exiting getKey()");
             return key;
         }
 
         public void setKey(I key) {
+			log.debug(">>> Entering setKey(key={})", key);
             this.key = key;
+			log.debug("<<< Exiting setKey(key={})", key);
         }
 
         public J getValue() {
+			log.debug(">>> Entering getValue()");
+			log.debug("<<< Exiting getValue()");
             return value;
         }
 
         public void setValue(J value) {
+			log.debug(">>> Entering setValue(value={})", value);
             this.value = value;
+			log.debug("<<< Exiting setValue(value={})", value);
         }
     }
 }

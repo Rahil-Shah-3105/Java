@@ -1,6 +1,8 @@
 package com.thealgorithms.strings;
 
 import java.util.HashMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class is not thread safe<br>
@@ -42,6 +44,7 @@ import java.util.HashMap;
  * <p>
  * For more details on the algorithm and the more advanced Boyer-Moore I
  * recommend checking out the wikipedia page and professor Anany Levitin's book:
+private static final Logger log = LoggerFactory.getLogger(HorspoolSearch.class);
  * Introduction To The Design And Analysis Of Algorithms.
  */
 public final class HorspoolSearch {

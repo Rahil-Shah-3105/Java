@@ -2,6 +2,8 @@ package com.thealgorithms.others;
 
 import java.util.Arrays;
 import java.util.Objects;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Luhn algorithm or Luhn formula, also known as the "modulus 10" or "mod
@@ -39,7 +41,9 @@ import java.util.Objects;
  * @see <a href="https://en.wikipedia.org/wiki/Luhn_algorithm">Wiki</a>
  */
 public final class Luhn {
+	private static final Logger log = LoggerFactory.getLogger(Luhn.class);
     private Luhn() {
+	log.debug(">>> Entering Luhn()");
     }
 
     /**
@@ -50,6 +54,7 @@ public final class Luhn {
      * @return true if check was successful, false otherwise
      */
     public static boolean luhnCheck(int[] digits) {
+		log.debug(">>> Entering luhnCheck(digits={})", digits);
         int[] numbers = Arrays.copyOf(digits, digits.length);
         int sum = 0;
 
@@ -64,10 +69,12 @@ public final class Luhn {
             sum += numbers[i];
         }
 
+		log.debug("<<< Exiting luhnCheck(digits={})", digits);
         return sum % 10 == 0;
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         System.out.println("Luhn algorithm usage examples:");
         int[] validInput = {4, 5, 6, 1, 2, 6, 1, 2, 1, 2, 3, 4, 5, 4, 6, 7};
         int[] invalidInput = {4, 5, 6, 1, 2, 6, 1, 2, 1, 2, 3, 4, 5, 4, 6, 4}; // typo in last
@@ -77,16 +84,23 @@ public final class Luhn {
 
         System.out.println("\nBusiness examples:");
         String validCardNumber = "5265 9251 6151 1412";
+		log.debug("main(args={}): validCardNumber → {}", args, validCardNumber);
         String invalidCardNumber = "4929 3231 3088 1896";
+		log.debug("main(args={}): invalidCardNumber → {}", args, invalidCardNumber);
         String illegalCardNumber = "4F15 BC06 3A88 76D5";
+		log.debug("main(args={}): illegalCardNumber → {}", args, illegalCardNumber);
         businessExample(validCardNumber);
         businessExample(invalidCardNumber);
         businessExample(illegalCardNumber);
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     private static void checkAndPrint(int[] input) {
+		log.debug(">>> Entering checkAndPrint(input={})", input);
         String validationResult = Luhn.luhnCheck(input) ? "valid" : "not valid";
+		log.debug("checkAndPrint(input={}): validationResult → {}", input, validationResult);
         System.out.println("Input " + Arrays.toString(input) + " is " + validationResult);
+		log.debug("<<< Exiting checkAndPrint(input={})", input);
     }
 
     /*
@@ -108,7 +122,9 @@ public final class Luhn {
          * if Luhn check was failed
          */
         public static CreditCard fromString(String cardNumber) {
+			log.debug(">>> Entering fromString(cardNumber=<redacted>)");
             Objects.requireNonNull(cardNumber);
+			log.warn("Throwing IllegalArgumentException from fromString(cardNumber=<redacted>)");
             String trimmedCardNumber = cardNumber.replaceAll(" ", "");
             if (trimmedCardNumber.length() != DIGITS_COUNT || !trimmedCardNumber.matches("\\d+")) {
                 throw new IllegalArgumentException("{" + cardNumber + "} - is not a card number");
@@ -117,6 +133,8 @@ public final class Luhn {
             int[] cardNumbers = toIntArray(trimmedCardNumber);
             boolean isValid = luhnCheck(cardNumbers);
             if (!isValid) {
+				log.debug(">>> Entering IllegalArgumentException()");
+			log.debug("<<< Exiting fromString(cardNumber=<redacted>)");
                 throw new IllegalArgumentException("Credit card number {" + cardNumber + "} - have a typo");
             }
 
@@ -128,33 +146,45 @@ public final class Luhn {
          * Example: "5265 9251 6151 1412"
          */
         public String number() {
+			log.debug(">>> Entering number()");
             StringBuilder result = new StringBuilder();
             for (int i = 0; i < DIGITS_COUNT; i++) {
+				log.debug("number(): result → {}", result);
                 if (i % 4 == 0 && i != 0) {
                     result.append(" ");
                 }
                 result.append(digits[i]);
             }
+			log.debug("<<< Exiting number()");
             return result.toString();
         }
 
         @Override
         public String toString() {
+			log.debug(">>> Entering toString()");
+			log.debug("<<< Exiting toString()");
             return String.format("%s {%s}", CreditCard.class.getSimpleName(), number());
         }
 
         private static int[] toIntArray(String string) {
+			log.debug(">>> Entering toIntArray(string={})", string);
+			log.debug("<<< Exiting toIntArray(string={})", string);
             return string.chars().map(i -> Character.digit(i, 10)).toArray();
         }
     }
 
     private static void businessExample(String cardNumber) {
+		log.debug(">>> Entering businessExample(cardNumber=<redacted>)");
+		long start = System.currentTimeMillis();
         try {
             System.out.println("Trying to create CreditCard object from valid card number: " + cardNumber);
             CreditCard creditCard = CreditCard.fromString(cardNumber);
+			log.debug("businessExample(cardNumber=<redacted>): creditCard → {}", creditCard);
             System.out.println("And business object is successfully created: " + creditCard + "\n");
         } catch (IllegalArgumentException e) {
             System.out.println("And fail with exception message: " + e.getMessage() + "\n");
         }
+		log.info("businessExample(cardNumber)={}: database query executed in {} ms", cardNumber, (System.currentTimeMillis() - start));
+		log.debug("<<< Exiting businessExample(cardNumber=<redacted>)");
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.stacks;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implements a generic stack using an array.
@@ -12,6 +14,7 @@ package com.thealgorithms.datastructures.stacks;
  * @param <T> the type of elements in this stack
  */
 public class StackArray<T> implements Stack<T> {
+private static final Logger log = LoggerFactory.getLogger(StackArray.class);
 
     private static final int DEFAULT_CAPACITY = 10;
 
@@ -25,6 +28,7 @@ public class StackArray<T> implements Stack<T> {
     @SuppressWarnings("unchecked")
     public StackArray() {
         this(DEFAULT_CAPACITY);
+		log.debug(">>> Entering StackArray()");
     }
 
     /**
@@ -50,10 +54,12 @@ public class StackArray<T> implements Stack<T> {
      */
     @Override
     public void push(T value) {
+		log.debug(">>> Entering push(value={})", value);
         if (isFull()) {
             resize(maxSize * 2);
         }
         stackArray[++top] = value;
+		log.debug("<<< Exiting push(value={})", value);
     }
 
     /**
@@ -65,13 +71,16 @@ public class StackArray<T> implements Stack<T> {
      */
     @Override
     public T pop() {
+		log.debug(">>> Entering pop()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from pop()");
             throw new IllegalStateException("Stack is empty, cannot pop element");
         }
         T value = stackArray[top--];
         if (top + 1 < maxSize / 4 && maxSize > DEFAULT_CAPACITY) {
             resize(maxSize / 2);
         }
+		log.debug("<<< Exiting pop()");
         return value;
     }
 
@@ -83,7 +92,10 @@ public class StackArray<T> implements Stack<T> {
      */
     @Override
     public T peek() {
+		log.debug(">>> Entering peek()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from peek()");
+		log.debug("<<< Exiting peek()");
             throw new IllegalStateException("Stack is empty, cannot peek element");
         }
         return stackArray[top];
@@ -95,10 +107,14 @@ public class StackArray<T> implements Stack<T> {
      * @param newSize the new size of the stack array
      */
     private void resize(int newSize) {
+		log.debug(">>> Entering resize(newSize={})", newSize);
         @SuppressWarnings("unchecked") T[] newArray = (T[]) new Object[newSize];
         System.arraycopy(stackArray, 0, newArray, 0, top + 1);
+		log.debug("resize(newSize={}): maxSize → {}", newSize, maxSize);
         stackArray = newArray;
+		log.debug("resize(newSize={}): stackArray → {}", newSize, stackArray);
         maxSize = newSize;
+		log.debug("<<< Exiting resize(newSize={})", newSize);
     }
 
     /**
@@ -107,6 +123,8 @@ public class StackArray<T> implements Stack<T> {
      * @return true if the stack is full, false otherwise
      */
     public boolean isFull() {
+		log.debug(">>> Entering isFull()");
+		log.debug("<<< Exiting isFull()");
         return top + 1 == maxSize;
     }
 
@@ -117,6 +135,8 @@ public class StackArray<T> implements Stack<T> {
      */
     @Override
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return top == -1;
     }
 
@@ -126,7 +146,9 @@ public class StackArray<T> implements Stack<T> {
      */
     @Override
     public void makeEmpty() {
+		log.debug(">>> Entering makeEmpty()");
         top = -1;
+		log.debug("<<< Exiting makeEmpty()");
     }
 
     /**
@@ -136,6 +158,8 @@ public class StackArray<T> implements Stack<T> {
      */
     @Override
     public int size() {
+		log.debug(">>> Entering size()");
+		log.debug("<<< Exiting size()");
         return top + 1;
     }
 
@@ -146,8 +170,10 @@ public class StackArray<T> implements Stack<T> {
      */
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
         StringBuilder sb = new StringBuilder();
         sb.append("StackArray [");
+		log.debug("toString(): sb → {}", sb);
         for (int i = 0; i <= top; i++) {
             sb.append(stackArray[i]);
             if (i < top) {
@@ -155,6 +181,7 @@ public class StackArray<T> implements Stack<T> {
             }
         }
         sb.append("]");
+		log.debug("<<< Exiting toString()");
         return sb.toString();
     }
 }

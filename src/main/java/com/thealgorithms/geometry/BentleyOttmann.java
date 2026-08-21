@@ -13,6 +13,8 @@ import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Bentley–Ottmann algorithm for finding all intersection
@@ -25,8 +27,10 @@ import java.util.TreeSet;
  *      Bentley–Ottmann algorithm</a>
  */
 public final class BentleyOttmann {
+private static final Logger log = LoggerFactory.getLogger(BentleyOttmann.class);
 
     private BentleyOttmann() {
+	log.debug(">>> Entering BentleyOttmann()");
     }
 
     private static final double EPS = 1e-9;
@@ -41,9 +45,13 @@ public final class BentleyOttmann {
         final int id; // Unique identifier for each segment
 
         Segment(Point2D.Double p1, Point2D.Double p2) {
+			log.debug(">>> Entering Segment(p1={},p2={})", p1, p2);
+			log.debug("Segment(p1={},p2={}): p2 → {}", p1, p2, p2);
             this.p1 = p1;
             this.p2 = p2;
+			log.debug("Segment(p1={},p2={}): this.p1 → {}", p1, p2, this.p1);
             this.id = segmentCounter++;
+			log.debug("<<< Exiting Segment(p1={},p2={})", p1, p2);
         }
 
         private static int segmentCounter = 0;
@@ -52,24 +60,33 @@ public final class BentleyOttmann {
          * Computes the y-coordinate of this segment at a given x value.
          */
         double getY(double x) {
+			log.debug(">>> Entering getY(x={})", x);
             if (Math.abs(p2.x - p1.x) < EPS) {
                 // Vertical segment: return midpoint y
                 return (p1.y + p2.y) / 2.0;
             }
             double t = (x - p1.x) / (p2.x - p1.x);
+			log.debug("getY(x={}): t → {}", x, t);
+			log.debug("<<< Exiting getY(x={})", x);
             return p1.y + t * (p2.y - p1.y);
         }
 
         Point2D.Double leftPoint() {
+			log.debug(">>> Entering leftPoint()");
+			log.debug("<<< Exiting leftPoint()");
             return p1.x < p2.x ? p1 : p1.x > p2.x ? p2 : p1.y < p2.y ? p1 : p2;
         }
 
         Point2D.Double rightPoint() {
+			log.debug(">>> Entering rightPoint()");
+			log.debug("<<< Exiting rightPoint()");
             return p1.x > p2.x ? p1 : p1.x < p2.x ? p2 : p1.y > p2.y ? p1 : p2;
         }
 
         @Override
         public String toString() {
+			log.debug(">>> Entering toString()");
+			log.debug("<<< Exiting toString()");
             return String.format("S%d[(%.2f, %.2f), (%.2f, %.2f)]", id, p1.x, p1.y, p2.x, p2.y);
         }
     }
@@ -88,19 +105,27 @@ public final class BentleyOttmann {
         final Set<Segment> segments; // Segments involved in this event
 
         Event(Point2D.Double point, EventType type) {
+			log.debug(">>> Entering Event(point={},type={})", point, type);
+			log.debug("Event(point={},type={}): type → {}", point, type, type);
             this.point = point;
             this.type = type;
+			log.debug("Event(point={},type={}): this.point → {}", point, type, this.point);
             this.segments = new HashSet<>();
+			log.debug("<<< Exiting Event(point={},type={})", point, type);
         }
 
         void addSegment(Segment s) {
+			log.debug(">>> Entering addSegment(s={})", s);
             segments.add(s);
+			log.debug("<<< Exiting addSegment(s={})", s);
         }
 
         @Override
         public int compareTo(Event other) {
+			log.debug(">>> Entering compareTo(other={})", other);
             // Sort by x-coordinate, then by y-coordinate
             int cmp = Double.compare(this.point.x, other.point.x);
+			log.debug("compareTo(other={}): cmp → {}", other, cmp);
             if (cmp == 0) {
                 cmp = Double.compare(this.point.y, other.point.y);
             }
@@ -108,12 +133,15 @@ public final class BentleyOttmann {
                 // Process END events before START events at same point
                 cmp = this.type.compareTo(other.type);
             }
+			log.debug("<<< Exiting compareTo(other={})", other);
             return cmp;
         }
 
         @Override
         public boolean equals(Object o) {
+			log.debug(">>> Entering equals(o={})", o);
             if (!(o instanceof Event e)) {
+			log.debug("<<< Exiting equals(o={})", o);
                 return false;
             }
             return pointsEqual(this.point, e.point);
@@ -121,6 +149,8 @@ public final class BentleyOttmann {
 
         @Override
         public int hashCode() {
+			log.debug(">>> Entering hashCode()");
+			log.debug("<<< Exiting hashCode()");
             return Objects.hash(Math.round(point.x * 1e6), Math.round(point.y * 1e6));
         }
     }
@@ -132,16 +162,21 @@ public final class BentleyOttmann {
     private static final class StatusComparator implements Comparator<Segment> {
         @Override
         public int compare(Segment s1, Segment s2) {
+			log.debug(">>> Entering compare(s1={},s2={})", s1, s2);
             if (s1.id == s2.id) {
                 return 0;
             }
 
             double y1 = s1.getY(currentSweepX);
+			log.debug("compare(s1={},s2={}): y1 → {}", s1, s2, y1);
             double y2 = s2.getY(currentSweepX);
+			log.debug("compare(s1={},s2={}): y2 → {}", s1, s2, y2);
 
             int cmp = Double.compare(y1, y2);
+			log.debug("compare(s1={},s2={}): cmp → {}", s1, s2, cmp);
             if (Math.abs(y1 - y2) < EPS) {
                 // If y-coordinates are equal, use segment id for consistency
+			log.debug("<<< Exiting compare(s1={},s2={})", s1, s2);
                 return Integer.compare(s1.id, s2.id);
             }
             return cmp;
@@ -160,25 +195,36 @@ public final class BentleyOttmann {
      * @throws IllegalArgumentException if the list is null or contains null points
      */
     public static Set<Point2D.Double> findIntersections(List<Segment> segments) {
+		log.debug(">>> Entering findIntersections(segments={})", segments);
         if (segments == null) {
+			log.warn("Throwing IllegalArgumentException from findIntersections(segments={})", segments);
             throw new IllegalArgumentException("Segment list must not be null");
         }
 
         Segment.segmentCounter = 0; // Reset counter
+		log.debug("findIntersections(segments={}): Segment.segmentCounter → {}", segments, Segment.segmentCounter);
         Set<Point2D.Double> intersections = new HashSet<>();
+		log.debug("findIntersections(segments={}): intersections → {}", segments, intersections);
         PriorityQueue<Event> eventQueue = new PriorityQueue<>();
+		log.debug("findIntersections(segments={}): eventQueue → {}", segments, eventQueue);
         TreeSet<Segment> status = new TreeSet<>(new StatusComparator());
+		log.debug("findIntersections(segments={}): status → {}", segments, status);
         Map<Point2D.Double, Event> eventMap = new HashMap<>();
+		log.debug("findIntersections(segments={}): eventMap → {}", segments, eventMap);
 
         // Initialize event queue with segment start and end points
         for (Segment s : segments) {
             Point2D.Double left = s.leftPoint();
+			log.debug("findIntersections(segments={}): left → {}", segments, left);
             Point2D.Double right = s.rightPoint();
+			log.debug("findIntersections(segments={}): right → {}", segments, right);
 
             Event startEvent = getOrCreateEvent(eventMap, left, EventType.START);
+			log.debug("findIntersections(segments={}): startEvent → {}", segments, startEvent);
             startEvent.addSegment(s);
 
             Event endEvent = getOrCreateEvent(eventMap, right, EventType.END);
+			log.debug("findIntersections(segments={}): endEvent → {}", segments, endEvent);
             endEvent.addSegment(s);
         }
 
@@ -192,15 +238,19 @@ public final class BentleyOttmann {
         // Process events
         while (!eventQueue.isEmpty()) {
             Event event = eventQueue.poll();
+			log.debug("findIntersections(segments={}): event → {}", segments, event);
             currentSweepX = event.point.x;
+			log.debug("findIntersections(segments={}): currentSweepX → {}", segments, currentSweepX);
 
             handleEvent(event, status, eventQueue, eventMap, intersections);
         }
 
+		log.debug("<<< Exiting findIntersections(segments={})", segments);
         return intersections;
     }
 
     private static Event getOrCreateEvent(Map<Point2D.Double, Event> eventMap, Point2D.Double point, EventType type) {
+		log.debug(">>> Entering getOrCreateEvent(eventMap={},point={},type={})", eventMap, point, type);
         // Find existing event at this point
         for (Map.Entry<Point2D.Double, Event> entry : eventMap.entrySet()) {
             if (pointsEqual(entry.getKey(), point)) {
@@ -209,13 +259,17 @@ public final class BentleyOttmann {
         }
         // Create new event
         Event event = new Event(point, type);
+		log.debug("getOrCreateEvent(eventMap={},point={},type={}): event → {}", eventMap, point, type, event);
         eventMap.put(point, event);
+		log.debug("<<< Exiting getOrCreateEvent(eventMap={},point={},type={})", eventMap, point, type);
         return event;
     }
 
     private static void handleEvent(Event event, TreeSet<Segment> status, PriorityQueue<Event> eventQueue, Map<Point2D.Double, Event> eventMap, Set<Point2D.Double> intersections) {
+		log.debug(">>> Entering handleEvent(event={},status={},eventQueue={},eventMap={},intersections={})", event, status, eventQueue, eventMap, intersections);
         Point2D.Double p = event.point;
         Set<Segment> segmentsAtPoint = new HashSet<>(event.segments);
+		log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): segmentsAtPoint → {}", event, status, eventQueue, eventMap, intersections, segmentsAtPoint);
 
         // Check segments in status structure (much smaller than allSegments)
         for (Segment s : status) {
@@ -231,8 +285,11 @@ public final class BentleyOttmann {
 
         // Categorize segments
         Set<Segment> upperSegs = new HashSet<>(); // Segments starting at p
+		log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): upperSegs → {}", event, status, eventQueue, eventMap, intersections, upperSegs);
         Set<Segment> lowerSegs = new HashSet<>(); // Segments ending at p
+		log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): lowerSegs → {}", event, status, eventQueue, eventMap, intersections, lowerSegs);
         Set<Segment> containingSegs = new HashSet<>(); // Segments containing p in interior
+		log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): containingSegs → {}", event, status, eventQueue, eventMap, intersections, containingSegs);
 
         for (Segment s : segmentsAtPoint) {
             if (pointsEqual(s.leftPoint(), p)) {
@@ -250,6 +307,7 @@ public final class BentleyOttmann {
 
         // Update sweep line position slightly past the event
         currentSweepX = p.x + EPS;
+		log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): currentSweepX → {}", event, status, eventQueue, eventMap, intersections, currentSweepX);
 
         // Add starting segments and re-add containing segments
         status.addAll(upperSegs);
@@ -258,16 +316,21 @@ public final class BentleyOttmann {
         if (upperSegs.isEmpty() && containingSegs.isEmpty()) {
             // Find neighbors and check for new intersections
             Segment sl = getNeighbor(status, lowerSegs, true);
+			log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): sl → {}", event, status, eventQueue, eventMap, intersections, sl);
             Segment sr = getNeighbor(status, lowerSegs, false);
+			log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): sr → {}", event, status, eventQueue, eventMap, intersections, sr);
             if (sl != null && sr != null) {
                 findNewEvent(sl, sr, p, eventQueue, eventMap);
             }
         } else {
             Set<Segment> unionSegs = new HashSet<>(upperSegs);
+			log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): unionSegs → {}", event, status, eventQueue, eventMap, intersections, unionSegs);
             unionSegs.addAll(containingSegs);
 
             Segment leftmost = getLeftmost(unionSegs, status);
+			log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): leftmost → {}", event, status, eventQueue, eventMap, intersections, leftmost);
             Segment rightmost = getRightmost(unionSegs, status);
+			log.debug("handleEvent(event={},status={},eventQueue={},eventMap={},intersections={}): rightmost → {}", event, status, eventQueue, eventMap, intersections, rightmost);
 
             if (leftmost != null) {
                 Segment sl = status.lower(leftmost);
@@ -283,47 +346,61 @@ public final class BentleyOttmann {
                 }
             }
         }
+		log.debug("<<< Exiting handleEvent(event={},status={},eventQueue={},eventMap={},intersections={})", event, status, eventQueue, eventMap, intersections);
     }
 
     private static Segment getNeighbor(NavigableSet<Segment> status, Set<Segment> removed, boolean lower) {
+		log.debug(">>> Entering getNeighbor(status={},removed={},lower={})", status, removed, lower);
         if (removed.isEmpty()) {
             return null;
         }
         Segment ref = removed.iterator().next();
+		log.debug("getNeighbor(status={},removed={},lower={}): ref → {}", status, removed, lower, ref);
+		log.debug("<<< Exiting getNeighbor(status={},removed={},lower={})", status, removed, lower);
         return lower ? status.lower(ref) : status.higher(ref);
     }
 
     private static Segment getLeftmost(Set<Segment> segments, SortedSet<Segment> status) {
+		log.debug(">>> Entering getLeftmost(segments={},status={})", segments, status);
         Segment leftmost = null;
         for (Segment s : segments) {
+			log.debug("getLeftmost(segments={},status={}): leftmost → {}", segments, status, leftmost);
             if (leftmost == null || Objects.requireNonNull(status.comparator()).compare(s, leftmost) < 0) {
                 leftmost = s;
             }
         }
+		log.debug("<<< Exiting getLeftmost(segments={},status={})", segments, status);
         return leftmost;
     }
 
     private static Segment getRightmost(Set<Segment> segments, SortedSet<Segment> status) {
+		log.debug(">>> Entering getRightmost(segments={},status={})", segments, status);
         Segment rightmost = null;
         for (Segment s : segments) {
+			log.debug("getRightmost(segments={},status={}): rightmost → {}", segments, status, rightmost);
             if (status.comparator() != null && (rightmost == null || status.comparator().compare(s, rightmost) > 0)) {
                 rightmost = s;
             }
         }
+		log.debug("<<< Exiting getRightmost(segments={},status={})", segments, status);
         return rightmost;
     }
 
     private static void findNewEvent(Segment s1, Segment s2, Point2D.Double currentPoint, PriorityQueue<Event> eventQueue, Map<Point2D.Double, Event> eventMap) {
+		log.debug(">>> Entering findNewEvent(s1={},s2={},currentPoint={},eventQueue={},eventMap={})", s1, s2, currentPoint, eventQueue, eventMap);
         Point2D.Double intersection = getIntersection(s1, s2);
 
+		log.debug("findNewEvent(s1={},s2={},currentPoint={},eventQueue={},eventMap={}): intersection → {}", s1, s2, currentPoint, eventQueue, eventMap, intersection);
         if (intersection != null && intersection.x > currentPoint.x - EPS && !pointsEqual(intersection, currentPoint)) {
 
             // Check if event already exists
             boolean exists = false;
+			log.debug("findNewEvent(s1={},s2={},currentPoint={},eventQueue={},eventMap={}): exists → {}", s1, s2, currentPoint, eventQueue, eventMap, exists);
             for (Map.Entry<Point2D.Double, Event> entry : eventMap.entrySet()) {
                 if (pointsEqual(entry.getKey(), intersection)) {
                     exists = true;
                     Event existingEvent = entry.getValue();
+					log.debug("findNewEvent(s1={},s2={},currentPoint={},eventQueue={},eventMap={}): existingEvent → {}", s1, s2, currentPoint, eventQueue, eventMap, existingEvent);
                     existingEvent.addSegment(s1);
                     existingEvent.addSegment(s2);
                     break;
@@ -332,15 +409,18 @@ public final class BentleyOttmann {
 
             if (!exists) {
                 Event newEvent = new Event(intersection, EventType.INTERSECTION);
+				log.debug("findNewEvent(s1={},s2={},currentPoint={},eventQueue={},eventMap={}): newEvent → {}", s1, s2, currentPoint, eventQueue, eventMap, newEvent);
                 newEvent.addSegment(s1);
                 newEvent.addSegment(s2);
                 eventMap.put(intersection, newEvent);
                 eventQueue.add(newEvent);
             }
         }
+		log.debug("<<< Exiting findNewEvent(s1={},s2={},currentPoint={},eventQueue={},eventMap={})", s1, s2, currentPoint, eventQueue, eventMap);
     }
 
     private static Point2D.Double getIntersection(Segment s1, Segment s2) {
+		log.debug(">>> Entering getIntersection(s1={},s2={})", s1, s2);
         double x1 = s1.p1.x;
         double y1 = s1.p1.y;
         double x2 = s1.p2.x;
@@ -351,6 +431,7 @@ public final class BentleyOttmann {
         double y4 = s2.p2.y;
 
         double denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+		log.debug("getIntersection(s1={},s2={}): denom → {}", s1, s2, denom);
 
         if (Math.abs(denom) < EPS) {
             // Parallel or collinear
@@ -358,6 +439,7 @@ public final class BentleyOttmann {
                 // For collinear segments, check if they overlap
                 // Return any overlapping point
                 List<Point2D.Double> overlapPoints = new ArrayList<>();
+				log.debug("getIntersection(s1={},s2={}): overlapPoints → {}", s1, s2, overlapPoints);
 
                 if (onSegment(s1, s2.p1)) {
                     overlapPoints.add(s2.p1);
@@ -377,7 +459,9 @@ public final class BentleyOttmann {
                     // Find the point that's not an endpoint of both segments
                     for (Point2D.Double pt : overlapPoints) {
                         boolean isS1Endpoint = pointsEqual(pt, s1.p1) || pointsEqual(pt, s1.p2);
+						log.debug("getIntersection(s1={},s2={}): isS1Endpoint → {}", s1, s2, isS1Endpoint);
                         boolean isS2Endpoint = pointsEqual(pt, s2.p1) || pointsEqual(pt, s2.p2);
+						log.debug("getIntersection(s1={},s2={}): isS2Endpoint → {}", s1, s2, isS2Endpoint);
 
                         // If it's an endpoint of both, it's a touching point
                         if (isS1Endpoint && isS2Endpoint) {
@@ -392,11 +476,16 @@ public final class BentleyOttmann {
         }
 
         double t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom;
+		log.debug("getIntersection(s1={},s2={}): t → {}", s1, s2, t);
         double u = -((x1 - x2) * (y1 - y3) - (y1 - y2) * (x1 - x3)) / denom;
+		log.debug("getIntersection(s1={},s2={}): u → {}", s1, s2, u);
 
         if (t >= -EPS && t <= 1 + EPS && u >= -EPS && u <= 1 + EPS) {
             double px = x1 + t * (x2 - x1);
+			log.debug("getIntersection(s1={},s2={}): px → {}", s1, s2, px);
             double py = y1 + t * (y2 - y1);
+			log.debug("getIntersection(s1={},s2={}): py → {}", s1, s2, py);
+		log.debug("<<< Exiting getIntersection(s1={},s2={})", s1, s2);
             return new Point2D.Double(px, py);
         }
 
@@ -404,20 +493,30 @@ public final class BentleyOttmann {
     }
 
     private static boolean areCollinear(Segment s1, Segment s2) {
+		log.debug(">>> Entering areCollinear(s1={},s2={})", s1, s2);
         double cross1 = crossProduct(s1.p1, s1.p2, s2.p1);
+		log.debug("areCollinear(s1={},s2={}): cross1 → {}", s1, s2, cross1);
         double cross2 = crossProduct(s1.p1, s1.p2, s2.p2);
+		log.debug("areCollinear(s1={},s2={}): cross2 → {}", s1, s2, cross2);
+		log.debug("<<< Exiting areCollinear(s1={},s2={})", s1, s2);
         return Math.abs(cross1) < EPS && Math.abs(cross2) < EPS;
     }
 
     private static double crossProduct(Point2D.Double a, Point2D.Double b, Point2D.Double c) {
+		log.debug(">>> Entering crossProduct(a={},b={},c={})", a, b, c);
+		log.debug("<<< Exiting crossProduct(a={},b={},c={})", a, b, c);
         return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
     }
 
     private static boolean onSegment(Segment s, Point2D.Double p) {
+		log.debug(">>> Entering onSegment(s={},p={})", s, p);
+		log.debug("<<< Exiting onSegment(s={},p={})", s, p);
         return p.x >= Math.min(s.p1.x, s.p2.x) - EPS && p.x <= Math.max(s.p1.x, s.p2.x) + EPS && p.y >= Math.min(s.p1.y, s.p2.y) - EPS && p.y <= Math.max(s.p1.y, s.p2.y) + EPS && Math.abs(crossProduct(s.p1, s.p2, p)) < EPS;
     }
 
     private static boolean pointsEqual(Point2D.Double p1, Point2D.Double p2) {
+		log.debug(">>> Entering pointsEqual(p1={},p2={})", p1, p2);
+		log.debug("<<< Exiting pointsEqual(p1={},p2={})", p1, p2);
         return Math.abs(p1.x - p2.x) < EPS && Math.abs(p1.y - p2.y) < EPS;
     }
 }

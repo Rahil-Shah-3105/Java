@@ -2,6 +2,8 @@ package com.thealgorithms.scheduling;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class that implements a job scheduling algorithm to maximize profit
@@ -13,7 +15,9 @@ import java.util.Comparator;
  * and attempts to assign them to the latest possible time slots.
  */
 public final class JobSchedulingWithDeadline {
+	private static final Logger log = LoggerFactory.getLogger(JobSchedulingWithDeadline.class);
     private JobSchedulingWithDeadline() {
+	log.debug(">>> Entering JobSchedulingWithDeadline()");
     }
 
     /**
@@ -37,10 +41,13 @@ public final class JobSchedulingWithDeadline {
          * @param profit     Profit earned upon completing the job
          */
         Job(int jobId, int arrivalTime, int deadline, int profit) {
+			log.debug(">>> Entering Job(jobId={},arrivalTime={},deadline={},profit={})", jobId, arrivalTime, deadline, profit);
             this.jobId = jobId;
+			log.debug("Job(jobId={},arrivalTime={},deadline={},profit={}): this.jobId → {}", jobId, arrivalTime, deadline, profit, this.jobId);
             this.arrivalTime = arrivalTime;
             this.deadline = deadline;
             this.profit = profit;
+			log.debug("<<< Exiting Job(jobId={},arrivalTime={},deadline={},profit={})", jobId, arrivalTime, deadline, profit);
         }
     }
 
@@ -59,14 +66,17 @@ public final class JobSchedulingWithDeadline {
      *         total profit earned from those jobs.
      */
     public static int[] jobSequencingWithDeadlines(Job[] jobs) {
+		log.debug(">>> Entering jobSequencingWithDeadlines(jobs={})", jobs);
         Arrays.sort(jobs, Comparator.comparingInt(job -> - job.profit));
 
         int maxDeadline = Arrays.stream(jobs).mapToInt(job -> job.deadline).max().orElse(0);
+		log.debug("jobSequencingWithDeadlines(jobs={}): maxDeadline → {}", jobs, maxDeadline);
 
         int[] timeSlots = new int[maxDeadline];
         Arrays.fill(timeSlots, -1);
 
         int count = 0;
+		log.debug("jobSequencingWithDeadlines(jobs={}): count → {}", jobs, count);
         int maxProfit = 0;
 
         // Schedule the jobs
@@ -83,6 +93,7 @@ public final class JobSchedulingWithDeadline {
             }
         }
 
+		log.debug("<<< Exiting jobSequencingWithDeadlines(jobs={})", jobs);
         return new int[] {count, maxProfit};
     }
 }

@@ -1,10 +1,13 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class that provides a solution to the abbreviation problem.
  *
  * Problem: Given two strings, `a` and `b`, determine if string `a` can be
  * transformed into string `b` by performing the following operations:
+private static final Logger log = LoggerFactory.getLogger(Abbreviation.class);
  * 1. Capitalize zero or more of `a`'s lowercase letters (i.e., convert them to uppercase).
  * 2. Delete any of the remaining lowercase letters from `a`.
  *

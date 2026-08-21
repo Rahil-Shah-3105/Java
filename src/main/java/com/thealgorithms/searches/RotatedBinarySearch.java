@@ -1,12 +1,15 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Searches for a key in a sorted array that has been rotated at an unknown pivot.
  *
  * <p>
  * Example:
+private static final Logger log = LoggerFactory.getLogger(RotatedBinarySearch.class);
  * {@code [8, 9, 10, 1, 2, 3, 4, 5, 6, 7]}
  *
  * <p>

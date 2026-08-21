@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.lists;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A simple way of knowing if a singly linked list is palindrome is to push all
@@ -8,6 +10,7 @@ import java.util.Stack;
  * Stack.
  *
  * See more:
+private static final Logger log = LoggerFactory.getLogger(PalindromeSinglyLinkedList.class);
  * https://www.geeksforgeeks.org/function-to-check-if-a-singly-linked-list-is-palindrome/
  *
  * @see com.thealgorithms.strings.Palindrome

@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The CompositeLFSR class represents a composite implementation of
@@ -17,6 +19,7 @@ import java.util.TreeMap;
  * </p>
  */
 public abstract class CompositeLFSR implements BaseLFSR {
+private static final Logger log = LoggerFactory.getLogger(CompositeLFSR.class);
 
     protected final List<LFSR> registers = new ArrayList<>();
 
@@ -35,14 +38,18 @@ public abstract class CompositeLFSR implements BaseLFSR {
      */
     @Override
     public boolean clock() {
+		log.debug(">>> Entering clock()");
         boolean majorityBit = getMajorityBit();
         boolean result = false;
+		log.debug("clock(): result → {}", result);
+		log.debug("clock(): majorityBit → {}", majorityBit);
         for (var register : registers) {
             result ^= register.getLastBit();
             if (register.getClockBit() == majorityBit) {
                 register.clock();
             }
         }
+		log.debug("<<< Exiting clock()");
         return result;
     }
 
@@ -59,11 +66,14 @@ public abstract class CompositeLFSR implements BaseLFSR {
      * @return true if the majority clock bits are true; false otherwise.
      */
     private boolean getMajorityBit() {
+		log.debug(">>> Entering getMajorityBit()");
         Map<Boolean, Integer> bitCount = new TreeMap<>();
         bitCount.put(Boolean.FALSE, 0);
+		log.debug("getMajorityBit(): bitCount → {}", bitCount);
         bitCount.put(Boolean.TRUE, 0);
 
         registers.forEach(lfsr -> bitCount.put(lfsr.getClockBit(), bitCount.get(lfsr.getClockBit()) + 1));
+		log.debug("<<< Exiting getMajorityBit()");
         return bitCount.get(Boolean.FALSE) <= bitCount.get(Boolean.TRUE);
     }
 }

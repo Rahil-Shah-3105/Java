@@ -1,9 +1,12 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert between Cartesian and Polar coordinate systems.
  *
  * <p>This class provides methods to perform the following conversions:
+private static final Logger log = LoggerFactory.getLogger(CoordinateConverter.class);
  * <ul>
  *   <li>Cartesian to Polar coordinates</li>
  *   <li>Polar to Cartesian coordinates</li>
@@ -27,6 +30,7 @@ public final class CoordinateConverter {
      */
     public static double[] cartesianToPolar(double x, double y) {
         if (!Double.isFinite(x) || !Double.isFinite(y)) {
+			log.warn("Throwing IllegalArgumentException from cartesianToPolar(x={},y={})", x, y);
             throw new IllegalArgumentException("x and y must be finite numbers.");
         }
         double r = Math.sqrt(x * x + y * y);
@@ -44,6 +48,7 @@ public final class CoordinateConverter {
      */
     public static double[] polarToCartesian(double r, double thetaDegrees) {
         if (r < 0) {
+			log.warn("Throwing IllegalArgumentException from polarToCartesian(r={},thetaDegrees={})", r, thetaDegrees);
             throw new IllegalArgumentException("Radius (r) must be non-negative.");
         }
         if (!Double.isFinite(thetaDegrees)) {

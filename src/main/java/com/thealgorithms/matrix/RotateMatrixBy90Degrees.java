@@ -1,20 +1,28 @@
 package com.thealgorithms.matrix;
 
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * Given a matrix of size n x n We have to rotate this matrix by 90 Degree Here
  * is the algorithm for this problem .
  */
 final class RotateMatrixBy90Degrees {
+	private static final Logger log = LoggerFactory.getLogger(RotateMatrixBy90Degrees.class);
     private RotateMatrixBy90Degrees() {
+	log.debug(">>> Entering RotateMatrixBy90Degrees()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         Scanner sc = new Scanner(System.in);
         int t = sc.nextInt();
+		log.debug("main(args={}): t → {}", args, t);
+		log.debug("main(args={}): sc → {}", args, sc);
 
         while (t-- > 0) {
             int n = sc.nextInt();
+			log.debug("main(args={}): n → {}", args, n);
             int[][] arr = new int[n][n];
 
             for (int i = 0; i < n; i++) {
@@ -27,15 +35,18 @@ final class RotateMatrixBy90Degrees {
             printMatrix(arr);
         }
         sc.close();
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     static void printMatrix(int[][] arr) {
+		log.debug(">>> Entering printMatrix(arr={})", arr);
         for (int i = 0; i < arr.length; i++) {
             for (int j = 0; j < arr[0].length; j++) {
                 System.out.print(arr[i][j] + " ");
             }
             System.out.println("");
         }
+		log.debug("<<< Exiting printMatrix(arr={})", arr);
     }
 }
 

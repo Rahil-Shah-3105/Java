@@ -1,6 +1,9 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public record ADTFraction(int numerator, int denominator) {
+	private static final Logger log = LoggerFactory.getLogger(ADTFraction.class);
     /**
      * Initializes a newly created {@code ADTFraction} object so that it represents
      * a fraction with the {@code numerator} and {@code denominator} provided as arguments.
@@ -9,7 +12,10 @@ public record ADTFraction(int numerator, int denominator) {
      * @param denominator The fraction denominator
      */
     public ADTFraction {
+		log.debug(">>> Entering ADTFraction(numerator={},denominator={})", numerator, denominator);
         if (denominator == 0) {
+			log.warn("Throwing IllegalArgumentException from ADTFraction(numerator={},denominator={})", numerator, denominator);
+		log.debug("<<< Exiting ADTFraction(numerator={},denominator={})", numerator, denominator);
             throw new IllegalArgumentException("Denominator cannot be 0");
         }
     }
@@ -21,8 +27,10 @@ public record ADTFraction(int numerator, int denominator) {
      * @return A new {@code ADTFraction} containing the result of the operation
      */
     public ADTFraction plus(ADTFraction fraction) {
+		log.debug(">>> Entering plus(fraction={})", fraction);
         var numerator = this.denominator * fraction.numerator + this.numerator * fraction.denominator;
         var denominator = this.denominator * fraction.denominator;
+		log.debug("<<< Exiting plus(fraction={})", fraction);
         return new ADTFraction(numerator, denominator);
     }
 
@@ -33,6 +41,7 @@ public record ADTFraction(int numerator, int denominator) {
      * @return A new {@code ADTFraction} containing the result of the operation
      */
     public ADTFraction times(int number) {
+		log.debug(">>> Entering times(number={})", number);
         return times(new ADTFraction(number, 1));
     }
 
@@ -54,6 +63,8 @@ public record ADTFraction(int numerator, int denominator) {
      * @return A new {@code ADTFraction} with the {@code numerator} and {@code denominator} switched
      */
     public ADTFraction reciprocal() {
+		log.debug(">>> Entering reciprocal()");
+		log.debug("<<< Exiting reciprocal()");
         return new ADTFraction(this.denominator, this.numerator);
     }
 
@@ -64,6 +75,8 @@ public record ADTFraction(int numerator, int denominator) {
      *     denominator}
      */
     public float value() {
+		log.debug(">>> Entering value()");
+		log.debug("<<< Exiting value()");
         return (float) this.numerator / this.denominator;
     }
 
@@ -75,6 +88,8 @@ public record ADTFraction(int numerator, int denominator) {
      */
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
+		log.debug("<<< Exiting toString()");
         return String.format("%d/%d", this.numerator, this.denominator);
     }
 }

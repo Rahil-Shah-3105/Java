@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.lists;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The SortedLinkedList class represents a singly linked list that maintains its elements in sorted order.
@@ -25,6 +27,7 @@ import java.util.List;
  * </pre>
  */
 public class SortedLinkedList {
+	private static final Logger log = LoggerFactory.getLogger(SortedLinkedList.class);
     private Node head;
     private Node tail;
 
@@ -32,8 +35,11 @@ public class SortedLinkedList {
      * Initializes an empty sorted linked list.
      */
     public SortedLinkedList() {
+		log.debug(">>> Entering SortedLinkedList()");
         this.head = null;
+		log.debug("SortedLinkedList(): this.head → {}", this.head);
         this.tail = null;
+		log.debug("<<< Exiting SortedLinkedList()");
     }
 
     /**
@@ -42,9 +48,16 @@ public class SortedLinkedList {
      * @param value the integer to insert
      */
     public void insert(int value) {
+		log.debug(">>> Entering insert(value={})", value);
         Node newNode = new Node(value);
         if (head == null) {
+			log.debug("insert(value={}): newNode → {}", value, newNode);
+			log.debug("insert(value={}): tail → {}", value, tail);
+			log.debug("insert(value={}): this.tail → {}", value, this.tail);
+			log.debug("insert(value={}): newNode.next → {}", value, newNode.next);
             this.head = newNode;
+			log.debug("insert(value={}): head → {}", value, head);
+			log.debug("insert(value={}): this.head → {}", value, this.head);
             this.tail = newNode;
         } else if (value < head.value) {
             newNode.next = this.head;
@@ -59,10 +72,12 @@ public class SortedLinkedList {
             }
             newNode.next = temp.next;
             temp.next = newNode;
+			log.debug("insert(value={}): temp.next → {}", value, temp.next);
             if (newNode.next == null) {
                 this.tail = newNode;
             }
         }
+		log.debug("<<< Exiting insert(value={})", value);
     }
 
     /**
@@ -72,13 +87,18 @@ public class SortedLinkedList {
      * @return {@code true} if the element was found and deleted; {@code false} otherwise
      */
     public boolean delete(int value) {
+		log.debug(">>> Entering delete(value={})", value);
         if (this.head == null) {
             return false;
         } else if (this.head.value == value) {
             if (this.head.next == null) {
                 this.head = null;
+				log.debug("delete(value={}): head → {}", value, head);
+				log.debug("delete(value={}): this.head → {}", value, this.head);
                 this.tail = null;
             } else {
+				log.debug("delete(value={}): tail → {}", value, tail);
+				log.debug("delete(value={}): this.tail → {}", value, this.tail);
                 this.head = this.head.next;
             }
             return true;
@@ -90,10 +110,12 @@ public class SortedLinkedList {
                         this.tail = temp;
                     }
                     temp.next = temp.next.next;
+					log.debug("delete(value={}): temp.next → {}", value, temp.next);
                     return true;
                 }
                 temp = temp.next;
             }
+			log.debug("<<< Exiting delete(value={})", value);
             return false;
         }
     }
@@ -105,6 +127,7 @@ public class SortedLinkedList {
      * @return {@code true} if the value is present in the list; {@code false} otherwise
      */
     public boolean search(int value) {
+		log.debug(">>> Entering search(value={})", value);
         Node temp = this.head;
         while (temp != null) {
             if (temp.value == value) {
@@ -112,6 +135,7 @@ public class SortedLinkedList {
             }
             temp = temp.next;
         }
+		log.debug("<<< Exiting search(value={})", value);
         return false;
     }
 
@@ -121,6 +145,8 @@ public class SortedLinkedList {
      * @return {@code true} if the list is empty; {@code false} otherwise
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return head == null;
     }
 
@@ -131,8 +157,10 @@ public class SortedLinkedList {
      */
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
         if (this.head != null) {
             List<String> elements = new ArrayList<>();
+			log.debug("toString(): elements → {}", elements);
             Node temp = this.head;
             while (temp != null) {
                 elements.add(String.valueOf(temp.value));
@@ -140,6 +168,7 @@ public class SortedLinkedList {
             }
             return "[" + String.join(", ", elements) + "]";
         } else {
+			log.debug("<<< Exiting toString()");
             return "[]";
         }
     }
@@ -152,8 +181,11 @@ public class SortedLinkedList {
         public Node next;
 
         public Node(int value) {
+			log.debug(">>> Entering Node(value={})", value);
             this.value = value;
+			log.debug("Node(value={}): this.value → {}", value, this.value);
             this.next = null;
+			log.debug("<<< Exiting Node(value={})", value);
         }
     }
 }

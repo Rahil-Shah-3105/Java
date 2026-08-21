@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 
 import java.util.stream.StreamSupport;
 import org.apache.commons.collections4.IterableUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for computing various types of statistical means.
@@ -15,6 +17,7 @@ import org.apache.commons.collections4.IterableUtils;
  *
  * <p>
  * Supported means:
+private static final Logger log = LoggerFactory.getLogger(Means.class);
  * <ul>
  * <li><b>Arithmetic Mean</b>: The sum of all values divided by the count</li>
  * <li><b>Geometric Mean</b>: The nth root of the product of n values</li>
@@ -29,6 +32,7 @@ import org.apache.commons.collections4.IterableUtils;
 public final class Means {
 
     private Means() {
+	log.debug(">>> Entering Means()");
     }
 
     /**
@@ -47,8 +51,10 @@ public final class Means {
      *      Mean</a>
      */
     public static Double arithmetic(final Iterable<Double> numbers) {
+		log.debug(">>> Entering arithmetic(numbers={})", numbers);
         checkIfNotEmpty(numbers);
         double sum = StreamSupport.stream(numbers.spliterator(), false).reduce(0d, (x, y) -> x + y);
+		log.debug("arithmetic(numbers={}): sum → {}", numbers, sum);
         int size = IterableUtils.size(numbers);
         return sum / size;
     }
@@ -137,6 +143,7 @@ public final class Means {
      */
     private static void checkIfNotEmpty(final Iterable<Double> numbers) {
         if (!numbers.iterator().hasNext()) {
+			log.warn("Throwing IllegalArgumentException from checkIfNotEmpty(numbers={})", numbers);
             throw new IllegalArgumentException("Empty list given for Mean computation.");
         }
     }

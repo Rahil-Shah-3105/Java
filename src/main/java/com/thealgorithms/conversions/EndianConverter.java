@@ -1,9 +1,12 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for converting integers between big-endian and little-endian formats.
  * <p>
  * Endianness defines how byte sequences represent multi-byte data types:
+private static final Logger log = LoggerFactory.getLogger(EndianConverter.class);
  * <ul>
  *   <li><b>Big-endian</b>: The most significant byte (MSB) comes first.</li>
  *   <li><b>Little-endian</b>: The least significant byte (LSB) comes first.</li>

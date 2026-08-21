@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.lists;
 
 import java.util.Comparator;
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The MergeKSortedLinkedList class provides a method to merge multiple sorted linked lists
@@ -26,6 +28,7 @@ import java.util.PriorityQueue;
  * @author Arun Pandey (https://github.com/pandeyarun709)
  */
 public class MergeKSortedLinkedList {
+private static final Logger log = LoggerFactory.getLogger(MergeKSortedLinkedList.class);
 
     /**
      * Merges K sorted linked lists into a single sorted linked list.
@@ -39,12 +42,14 @@ public class MergeKSortedLinkedList {
      * @return Head of the merged sorted linked list.
      */
     Node mergeKList(Node[] a, int n) {
+		log.debug(">>> Entering mergeKList(a={},n={})", a, n);
         if (a == null || n == 0) {
             return null;
         }
 
         // Min Heap to store nodes based on their values for efficient retrieval of the smallest element.
         PriorityQueue<Node> minHeap = new PriorityQueue<>(Comparator.comparingInt(x -> x.data));
+		log.debug("mergeKList(a={},n={}): minHeap → {}", a, n, minHeap);
 
         // Initialize the min-heap with the head of each non-null linked list
         for (Node node : a) {
@@ -55,14 +60,17 @@ public class MergeKSortedLinkedList {
 
         // Start merging process
         Node head = minHeap.poll(); // Smallest head is the initial head of the merged list
+		log.debug("mergeKList(a={},n={}): head → {}", a, n, head);
         if (head != null && head.next != null) {
             minHeap.add(head.next);
         }
 
         Node curr = head;
+		log.debug("mergeKList(a={},n={}): curr → {}", a, n, curr);
         while (!minHeap.isEmpty()) {
             Node temp = minHeap.poll();
             curr.next = temp;
+			log.debug("mergeKList(a={},n={}): curr.next → {}", a, n, curr.next);
             curr = temp;
 
             // Add the next node in the current list to the heap if it exists
@@ -71,6 +79,7 @@ public class MergeKSortedLinkedList {
             }
         }
 
+		log.debug("<<< Exiting mergeKList(a={},n={})", a, n);
         return head;
     }
 
@@ -82,8 +91,11 @@ public class MergeKSortedLinkedList {
         Node next;
 
         Node(int data) {
+			log.debug(">>> Entering Node(data={})", data);
             this.data = data;
+			log.debug("Node(data={}): this.data → {}", data, this.data);
             this.next = null;
+			log.debug("<<< Exiting Node(data={})", data);
         }
 
         Node(int data, Node next) {

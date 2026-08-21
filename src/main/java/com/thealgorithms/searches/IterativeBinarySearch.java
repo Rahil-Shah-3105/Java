@@ -1,6 +1,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Binary search is one of the most popular algorithms.
@@ -9,6 +11,7 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
  * <p>Iterative binary search avoids recursion overhead and uses constant space.
  *
  * <p>Performance:
+private static final Logger log = LoggerFactory.getLogger(IterativeBinarySearch.class);
  * <ul>
  *   <li>Best-case: O(1)</li>
  *   <li>Average-case: O(log n)</li>

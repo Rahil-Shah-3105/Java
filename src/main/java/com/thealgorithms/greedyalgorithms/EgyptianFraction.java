@@ -2,10 +2,13 @@ package com.thealgorithms.greedyalgorithms;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class to represent a fraction as a sum of unique unit fractions.
  * Example:
+private static final Logger log = LoggerFactory.getLogger(EgyptianFraction.class);
  * 2/3 = 1/2 + 1/6
  * 3/10 = 1/4 + 1/20
  *
