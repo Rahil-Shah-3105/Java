@@ -2,6 +2,8 @@ package com.thealgorithms.slidingwindow;
 
 import java.util.Arrays;
 import java.util.LinkedList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Sliding Window technique together with 2-stack technique is used to find coprime segment of minimal size in an array.
@@ -11,6 +13,7 @@ import java.util.LinkedList;
  * What is special about this 2-stack technique is that it enables us to remove element a[i] and find gcd(a[i+1],...,a[i+l]) in amortized O(1) time.
  * For 'remove' worst-case would be O(n) operation, but this happens rarely.
  * Main observation is that each element gets processed a constant amount of times, hence complexity will be:
+private static final Logger log = LoggerFactory.getLogger(ShortestCoprimeSegment.class);
  * O(n log n), where log n comes from complexity of gcd.
  * <p>
  * More generally, the 2-stack technique enables us to 'remove' an element fast if it is known how to 'add' an element fast to the set.

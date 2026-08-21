@@ -5,6 +5,8 @@ import static java.util.Collections.singletonList;
 import java.util.ArrayList;
 import java.util.Map;
 import org.apache.commons.lang3.tuple.MutablePair;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @brief class computing the n-th ugly number (when they are sorted)
@@ -17,6 +19,7 @@ import org.apache.commons.lang3.tuple.MutablePair;
  *     - the base [2, 3, 5] ugly numbers are the same as base [5, 6, 2, 3, 5] ugly numbers
  */
 public class NthUglyNumber {
+	private static final Logger log = LoggerFactory.getLogger(NthUglyNumber.class);
     private ArrayList<Long> uglyNumbers = new ArrayList<>(singletonList(1L));
     private ArrayList<MutablePair<Integer, Integer>> positions = new ArrayList<>();
 
@@ -26,13 +29,16 @@ public class NthUglyNumber {
      * @exception IllegalArgumentException baseNumber is empty
      */
     NthUglyNumber(final int[] baseNumbers) {
+		log.debug(">>> Entering NthUglyNumber(baseNumbers={})", baseNumbers);
         if (baseNumbers.length == 0) {
+			log.warn("Throwing IllegalArgumentException from NthUglyNumber(baseNumbers={})", baseNumbers);
             throw new IllegalArgumentException("baseNumbers must be non-empty.");
         }
 
         for (final var baseNumber : baseNumbers) {
             this.positions.add(MutablePair.of(baseNumber, 0));
         }
+		log.debug("<<< Exiting NthUglyNumber(baseNumbers={})", baseNumbers);
     }
 
     /**
@@ -41,7 +47,9 @@ public class NthUglyNumber {
      * @return the n-th ugly number (starting from index 0)
      */
     public Long get(final int n) {
+		log.debug(">>> Entering get(n={})", n);
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from get(n={})", n);
             throw new IllegalArgumentException("n must be non-negative.");
         }
 
@@ -49,32 +57,43 @@ public class NthUglyNumber {
             addUglyNumber();
         }
 
+		log.debug("<<< Exiting get(n={})", n);
         return uglyNumbers.get(n);
     }
 
     private void addUglyNumber() {
+		log.debug(">>> Entering addUglyNumber()");
         uglyNumbers.add(computeMinimalCandidate());
         updatePositions();
+		log.debug("<<< Exiting addUglyNumber()");
     }
 
     private void updatePositions() {
+		log.debug(">>> Entering updatePositions()");
         final var lastUglyNumber = uglyNumbers.get(uglyNumbers.size() - 1);
         for (var entry : positions) {
+			log.debug("updatePositions(): lastUglyNumber → {}", lastUglyNumber);
             if (computeCandidate(entry) == lastUglyNumber) {
                 entry.setValue(entry.getValue() + 1);
             }
         }
+		log.debug("<<< Exiting updatePositions()");
     }
 
     private long computeCandidate(final Map.Entry<Integer, Integer> entry) {
+		log.debug(">>> Entering computeCandidate(entry={})", entry);
+		log.debug("<<< Exiting computeCandidate(entry={})", entry);
         return entry.getKey() * uglyNumbers.get(entry.getValue());
     }
 
     private long computeMinimalCandidate() {
+		log.debug(">>> Entering computeMinimalCandidate()");
         long res = Long.MAX_VALUE;
         for (final var entry : positions) {
             res = Math.min(res, computeCandidate(entry));
+			log.debug("computeMinimalCandidate(): res → {}", res);
         }
+		log.debug("<<< Exiting computeMinimalCandidate()");
         return res;
     }
 }

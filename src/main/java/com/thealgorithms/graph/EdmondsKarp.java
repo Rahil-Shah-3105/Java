@@ -3,6 +3,8 @@ package com.thealgorithms.graph;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Edmonds–Karp algorithm for computing the maximum flow of a directed graph.
@@ -18,8 +20,10 @@ import java.util.Queue;
  * @author <a href="https://en.wikipedia.org/wiki/Edmonds%E2%80%93Karp_algorithm">Wikipedia: EdmondsKarp algorithm</a>
  */
 public final class EdmondsKarp {
+private static final Logger log = LoggerFactory.getLogger(EdmondsKarp.class);
 
     private EdmondsKarp() {
+	log.debug(">>> Entering EdmondsKarp()");
     }
 
     /**
@@ -33,7 +37,9 @@ public final class EdmondsKarp {
      *         capacities, or if {@code source} / {@code sink} indices are invalid
      */
     public static int maxFlow(int[][] capacity, int source, int sink) {
+		log.debug(">>> Entering maxFlow(capacity={},source={},sink={})", capacity, source, sink);
         if (capacity == null || capacity.length == 0) {
+			log.warn("Throwing IllegalArgumentException from maxFlow(capacity={},source={},sink={})", capacity, source, sink);
             throw new IllegalArgumentException("Capacity matrix must not be null or empty");
         }
 
@@ -66,6 +72,7 @@ public final class EdmondsKarp {
 
         while (bfs(residual, source, sink, parent)) {
             int pathFlow = Integer.MAX_VALUE;
+			log.debug("maxFlow(capacity={},source={},sink={}): pathFlow → {}", capacity, source, sink, pathFlow);
             for (int v = sink; v != source; v = parent[v]) {
                 int u = parent[v];
                 pathFlow = Math.min(pathFlow, residual[u][v]);
@@ -80,18 +87,22 @@ public final class EdmondsKarp {
             maxFlow += pathFlow;
         }
 
+		log.debug("<<< Exiting maxFlow(capacity={},source={},sink={})", capacity, source, sink);
         return maxFlow;
     }
 
     private static boolean bfs(int[][] residual, int source, int sink, int[] parent) {
+		log.debug(">>> Entering bfs(residual={},source={},sink={},parent={})", residual, source, sink, parent);
         Arrays.fill(parent, -1);
         parent[source] = source;
 
         Queue<Integer> queue = new ArrayDeque<>();
+		log.debug("bfs(residual={},source={},sink={},parent={}): queue → {}", residual, source, sink, parent, queue);
         queue.add(source);
 
         while (!queue.isEmpty()) {
             int u = queue.poll();
+			log.debug("bfs(residual={},source={},sink={},parent={}): u → {}", residual, source, sink, parent, u);
             for (int v = 0; v < residual.length; v++) {
                 if (residual[u][v] > 0 && parent[v] == -1) {
                     parent[v] = u;
@@ -102,6 +113,7 @@ public final class EdmondsKarp {
                 }
             }
         }
+		log.debug("<<< Exiting bfs(residual={},source={},sink={},parent={})", residual, source, sink, parent);
         return false;
     }
 }

@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.HashMap;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class will check if a BinaryTree is balanced. A balanced binary tree is
@@ -15,7 +17,9 @@ import java.util.Stack;
  * @author [Ian Cowan](<a href="https://github.com/iccowan">Git-Ian Cowan</a>)
  */
 public final class CheckIfBinaryTreeBalanced {
+	private static final Logger log = LoggerFactory.getLogger(CheckIfBinaryTreeBalanced.class);
     private CheckIfBinaryTreeBalanced() {
+	log.debug(">>> Entering CheckIfBinaryTreeBalanced()");
     }
     /**
      * Recursive is BT balanced implementation
@@ -23,6 +27,7 @@ public final class CheckIfBinaryTreeBalanced {
      * @param root The binary tree to check if balanced
      */
     public static boolean isBalancedRecursive(BinaryTree.Node root) {
+		log.debug(">>> Entering isBalancedRecursive(root={})", root);
         if (root == null) {
             return true;
         }
@@ -33,6 +38,7 @@ public final class CheckIfBinaryTreeBalanced {
 
         // Check for balance and return whether we are balanced
         isBalancedRecursive(root, 0, isBalanced);
+		log.debug("<<< Exiting isBalancedRecursive(root={})", root);
         return isBalanced[0];
     }
 
@@ -72,25 +78,31 @@ public final class CheckIfBinaryTreeBalanced {
      * Iterative is BT balanced implementation
      */
     public static boolean isBalancedIterative(BinaryTree.Node root) {
+		log.debug(">>> Entering isBalancedIterative(root={})", root);
         if (root == null) {
             return true;
         }
 
         // Default that we are balanced and our algo will prove it wrong
         boolean isBalanced = true;
+		log.debug("isBalancedIterative(root={}): isBalanced → {}", root, isBalanced);
 
         // Create a stack for our post order traversal
         Stack<BinaryTree.Node> nodeStack = new Stack<>();
+		log.debug("isBalancedIterative(root={}): nodeStack → {}", root, nodeStack);
 
         // For post order traversal, we'll have to keep track of where we
         // visited last
         BinaryTree.Node lastVisited = null;
+		log.debug("isBalancedIterative(root={}): lastVisited → {}", root, lastVisited);
 
         // Create a HashMap to keep track of the subtree heights for each node
         HashMap<BinaryTree.Node, Integer> subtreeHeights = new HashMap<>();
+		log.debug("isBalancedIterative(root={}): subtreeHeights → {}", root, subtreeHeights);
 
         // We begin at the root of the tree
         BinaryTree.Node node = root;
+		log.debug("isBalancedIterative(root={}): node → {}", root, node);
 
         // We loop while:
         // - the node stack is empty and the node we explore is null
@@ -113,7 +125,9 @@ public final class CheckIfBinaryTreeBalanced {
                 if (node.right == null || node.right == lastVisited) {
                     // We assume the left and right heights are 0
                     int leftHeight = 0;
+					log.debug("isBalancedIterative(root={}): leftHeight → {}", root, leftHeight);
                     int rightHeight = 0;
+					log.debug("isBalancedIterative(root={}): rightHeight → {}", root, rightHeight);
 
                     // If the right and left children are not null, we must
                     // have already explored them and have a height
@@ -152,6 +166,7 @@ public final class CheckIfBinaryTreeBalanced {
         }
 
         // Return whether the tree is balanced
+		log.debug("<<< Exiting isBalancedIterative(root={})", root);
         return isBalanced;
     }
 }

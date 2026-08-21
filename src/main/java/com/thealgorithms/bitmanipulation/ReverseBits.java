@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to reverse the bits of a 32-bit integer.
@@ -6,6 +8,7 @@ package com.thealgorithms.bitmanipulation;
  * the most significant bit (MSB) and vice versa.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(ReverseBits.class);
  * Input (binary): 00000010100101000001111010011100 (43261596)
  * Output (binary): 00111001011110000010100101000000 (964176192)
  *

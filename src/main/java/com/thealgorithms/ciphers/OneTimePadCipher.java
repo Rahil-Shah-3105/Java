@@ -2,11 +2,14 @@ package com.thealgorithms.ciphers;
 
 import java.security.SecureRandom;
 import java.util.Objects;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * One-Time Pad (OTP) cipher implementation.
  *
  * <p>The One-Time Pad is information-theoretically secure if:
+private static final Logger log = LoggerFactory.getLogger(OneTimePadCipher.class);
  * <ul>
  *   <li>The key is truly random.</li>
  *   <li>The key length is at least as long as the plaintext.</li>
@@ -33,6 +36,7 @@ public final class OneTimePadCipher {
      */
     public static byte[] generateKey(int length) {
         if (length < 0) {
+			log.warn("Throwing IllegalArgumentException from generateKey(length={})", length);
             throw new IllegalArgumentException("length must be non-negative");
         }
         byte[] key = new byte[length];
@@ -75,6 +79,7 @@ public final class OneTimePadCipher {
         Objects.requireNonNull(input, "input must not be null");
         Objects.requireNonNull(key, "key must not be null");
         if (input.length != key.length) {
+			log.warn("Throwing IllegalArgumentException from validateInputs(input={},key={})", input, key);
             throw new IllegalArgumentException("Key length must match input length");
         }
     }

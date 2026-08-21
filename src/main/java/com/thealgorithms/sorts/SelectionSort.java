@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Selection Sort algorithm.
@@ -6,6 +8,7 @@ package com.thealgorithms.sorts;
  * @see SortAlgorithm
  */
 public class SelectionSort implements SortAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(SelectionSort.class);
     /**
      * Generic Selection Sort algorithm.
      *
@@ -22,10 +25,13 @@ public class SelectionSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         for (int i = 0; i < array.length - 1; i++) {
             final int minIndex = findIndexOfMin(array, i);
+			log.debug("sort(array={}): minIndex → {}", array, minIndex);
             SortUtils.swap(array, i, minIndex);
         }
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
@@ -38,12 +44,15 @@ public class SelectionSort implements SortAlgorithm {
      * @return the index of the minimum element
      */
     private static <T extends Comparable<T>> int findIndexOfMin(T[] array, final int startIndex) {
+		log.debug(">>> Entering findIndexOfMin(array={},startIndex={})", array, startIndex);
         int minIndex = startIndex;
         for (int i = startIndex + 1; i < array.length; i++) {
+			log.debug("findIndexOfMin(array={},startIndex={}): minIndex → {}", array, startIndex, minIndex);
             if (SortUtils.less(array[i], array[minIndex])) {
                 minIndex = i;
             }
         }
+		log.debug("<<< Exiting findIndexOfMin(array={},startIndex={})", array, startIndex);
         return minIndex;
     }
 }

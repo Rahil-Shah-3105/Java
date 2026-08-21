@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation to count number of bits to be flipped to convert A to B
@@ -7,6 +9,7 @@ package com.thealgorithms.bitmanipulation;
  * flipped to convert A to B.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(CountBitsFlip.class);
  * A = 10 (01010 in binary)
  * B = 20 (10100 in binary)
  * XOR = 30 (11110 in binary) - positions where bits differ

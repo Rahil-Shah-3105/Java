@@ -1,4 +1,6 @@
 package com.thealgorithms.matrix;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements an algorithm for solving a system of equations of the form Ax=b using gaussian elimination and back substitution.
@@ -7,7 +9,9 @@ package com.thealgorithms.matrix;
  * @see InverseOfMatrix finds the full of inverse of a matrice, but is not required to solve a system.
  */
 public final class SolveSystem {
+	private static final Logger log = LoggerFactory.getLogger(SolveSystem.class);
     private SolveSystem() {
+	log.debug(">>> Entering SolveSystem()");
     }
 
     /**
@@ -20,11 +24,14 @@ public final class SolveSystem {
      * @return solutions
      */
     public static double[] solveSystem(double[][] matrix, double[] constants) {
+		log.debug(">>> Entering solveSystem(matrix={},constants={})", matrix, constants);
         final double tol = 0.00000001; // tolerance for round off
         for (int k = 0; k < matrix.length - 1; k++) {
             // find the largest value in column (to avoid zero pivots)
             double maxVal = Math.abs(matrix[k][k]);
+			log.debug("solveSystem(matrix={},constants={}): maxVal → {}", matrix, constants, maxVal);
             int maxIdx = k;
+			log.debug("solveSystem(matrix={},constants={}): maxIdx → {}", matrix, constants, maxIdx);
             for (int j = k + 1; j < matrix.length; j++) {
                 if (Math.abs(matrix[j][k]) > maxVal) {
                     maxVal = matrix[j][k];
@@ -63,9 +70,11 @@ public final class SolveSystem {
             if (Math.abs(matrix[i][i]) > tol) {
                 x[i] /= matrix[i][i];
             } else {
+				log.warn("Throwing IllegalArgumentException from solveSystem(matrix={},constants={})", matrix, constants);
                 throw new IllegalArgumentException("Matrix was found to be singular");
             }
         }
+		log.debug("<<< Exiting solveSystem(matrix={},constants={})", matrix, constants);
         return x;
     }
 }

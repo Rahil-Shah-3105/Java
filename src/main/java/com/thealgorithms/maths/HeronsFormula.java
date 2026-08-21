@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Heron's Formula implementation for calculating the area of a triangle given
@@ -6,6 +8,7 @@ package com.thealgorithms.maths;
  * <p>
  * Heron's Formula states that the area of a triangle whose sides have lengths
  * a, b, and c is:
+private static final Logger log = LoggerFactory.getLogger(HeronsFormula.class);
  * Area = √(s(s - a)(s - b)(s - c))
  * where s is the semi-perimeter of the triangle: s = (a + b + c) / 2
  * </p>
@@ -67,6 +70,7 @@ public final class HeronsFormula {
      */
     public static double herons(final double a, final double b, final double c) {
         if (!areAllSidesPositive(a, b, c)) {
+			log.warn("Throwing IllegalArgumentException from herons(a={},b={},c={})", a, b, c);
             throw new IllegalArgumentException("All side lengths must be positive");
         }
         if (!canFormTriangle(a, b, c)) {

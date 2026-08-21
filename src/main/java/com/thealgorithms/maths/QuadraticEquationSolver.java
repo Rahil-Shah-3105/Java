@@ -1,15 +1,21 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class represents a complex number which has real and imaginary part
  */
 class ComplexNumber {
+	private static final Logger log = LoggerFactory.getLogger(QuadraticEquationSolver.class);
     Double real;
     Double imaginary;
 
     ComplexNumber(double real, double imaginary) {
+		log.debug(">>> Entering ComplexNumber(real={},imaginary={})", real, imaginary);
         this.real = real;
+		log.debug("ComplexNumber(real={},imaginary={}): this.real → {}", real, imaginary, this.real);
         this.imaginary = imaginary;
+		log.debug("<<< Exiting ComplexNumber(real={},imaginary={})", real, imaginary);
     }
 
     ComplexNumber(double real) {

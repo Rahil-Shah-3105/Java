@@ -1,9 +1,12 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for converting a hexadecimal string to its decimal representation.
  * <p>
  * A hexadecimal number uses the base-16 numeral system, with the following characters:
+private static final Logger log = LoggerFactory.getLogger(HexaDecimalToDecimal.class);
  * <ul>
  *   <li>Digits: 0-9</li>
  *   <li>Letters: A-F (case-insensitive)</li>
@@ -35,6 +38,7 @@ public final class HexaDecimalToDecimal {
         for (int i = 0; i < hex.length(); i++) {
             int d = digits.indexOf(hex.charAt(i));
             if (d == -1) {
+				log.warn("Throwing IllegalArgumentException from getHexaToDec(hex={})", hex);
                 throw new IllegalArgumentException("Invalid hexadecimal character: " + hex.charAt(i));
             }
             val = 16 * val + d;

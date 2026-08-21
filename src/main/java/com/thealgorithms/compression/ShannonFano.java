@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Shannon-Fano algorithm for generating prefix codes.
@@ -17,6 +19,7 @@ import java.util.stream.Collectors;
  * nearly equal total frequencies.
  *
  * <p>The algorithm works as follows:
+private static final Logger log = LoggerFactory.getLogger(ShannonFano.class);
  * <ol>
  * <li>Count the frequency of each symbol in the input data.</li>
  * <li>Sort the symbols in descending order of their frequencies.</li>
@@ -42,6 +45,7 @@ public final class ShannonFano {
      * Private constructor to prevent instantiation of this utility class.
      */
     private ShannonFano() {
+	log.debug(">>> Entering ShannonFano()");
     }
 
     /**

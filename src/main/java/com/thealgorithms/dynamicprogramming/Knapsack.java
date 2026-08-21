@@ -1,6 +1,8 @@
 package com.thealgorithms.dynamicprogramming;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 0/1 Knapsack Problem - Dynamic Programming solution.
@@ -13,6 +15,7 @@ import java.util.Arrays;
  * Space Complexity: O(W)
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(Knapsack.class);
  * values = {60, 100, 120}
  * weights = {10, 20, 30}
  * W = 50
@@ -31,6 +34,7 @@ public final class Knapsack {
      */
     private static void throwIfInvalidInput(final int weightCapacity, final int[] weights, final int[] values) {
         if (weightCapacity < 0) {
+			log.warn("Throwing IllegalArgumentException from throwIfInvalidInput(weightCapacity={},weights={},values={})", weightCapacity, weights, values);
             throw new IllegalArgumentException("Weight capacity should not be negative.");
         }
         if (weights == null || values == null || weights.length != values.length) {
@@ -67,12 +71,15 @@ public final class Knapsack {
     /*
     // Example main method for local testing only.
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         int[] values = {60, 100, 120};
         int[] weights = {10, 20, 30};
         int weightCapacity = 50;
 
         int maxValue = knapSack(weightCapacity, weights, values);
+		log.debug("main(args={}): maxValue → {}", args, maxValue);
         System.out.println("Maximum value = " + maxValue); // Output: 220
+		log.debug("<<< Exiting main(args={})", args);
     }
     */
 }

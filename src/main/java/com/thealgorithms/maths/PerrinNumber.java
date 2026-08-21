@@ -1,8 +1,11 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 // author: Vraj Prajapati @Rosander0
 
 /**
  * The Perrin Sequence is a sequence of integers defined by the recurrence relation:
+private static final Logger log = LoggerFactory.getLogger(PerrinNumber.class);
  * P(n) = P(n-2) + P(n-3) with initial values P(0) = 3, P(1) = 0, P(2) = 2.
  * Example: 3, 0, 2, 3, 2, 5, 5, 7, 10, 12, 17, 22, 29, 39, 51...
  *
@@ -27,6 +30,7 @@ public final class PerrinNumber {
      */
     public static long perrin(final int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from perrin(n={})", n);
             throw new IllegalArgumentException("Input must be non-negative!");
         }
         if (n == 0) {

@@ -3,8 +3,11 @@ package com.thealgorithms.strings;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class LetterCombinationsOfPhoneNumber {
+private static final Logger log = LoggerFactory.getLogger(LetterCombinationsOfPhoneNumber.class);
 
     private static final char EMPTY = '\0';
 
@@ -12,6 +15,7 @@ public final class LetterCombinationsOfPhoneNumber {
     private static final String[] KEYPAD = new String[] {" ", String.valueOf(EMPTY), "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
 
     private LetterCombinationsOfPhoneNumber() {
+	log.debug(">>> Entering LetterCombinationsOfPhoneNumber()");
     }
 
     /**
@@ -22,7 +26,9 @@ public final class LetterCombinationsOfPhoneNumber {
      * @return a list of possible letter combinations
      */
     public static List<String> getCombinations(int[] numbers) {
+		log.debug(">>> Entering getCombinations(numbers={})", numbers);
         if (numbers == null) {
+		log.debug("<<< Exiting getCombinations(numbers={})", numbers);
             return List.of("");
         }
         return generateCombinations(numbers, 0, new StringBuilder());
@@ -37,6 +43,7 @@ public final class LetterCombinationsOfPhoneNumber {
      * @return a list of letter combinations formed from the given numbers
      */
     private static List<String> generateCombinations(int[] numbers, int index, StringBuilder current) {
+		log.debug(">>> Entering generateCombinations(numbers={},index={},current={})", numbers, index, current);
         // Base case: if we've processed all numbers, return the current combination
         if (index == numbers.length) {
             return new ArrayList<>(Collections.singletonList(current.toString()));
@@ -44,10 +51,12 @@ public final class LetterCombinationsOfPhoneNumber {
 
         final var number = numbers[index];
         if (number < 0 || number > 9) {
+			log.warn("Throwing IllegalArgumentException from generateCombinations(numbers={},index={},current={})", numbers, index, current);
             throw new IllegalArgumentException("Input numbers must in the range [0, 9]");
         }
 
         List<String> combinations = new ArrayList<>();
+		log.debug("generateCombinations(numbers={},index={},current={}): combinations → {}", numbers, index, current, combinations);
 
         // Iterate over each letter and recurse to generate further combinations
         for (char letter : KEYPAD[number].toCharArray()) {
@@ -60,6 +69,7 @@ public final class LetterCombinationsOfPhoneNumber {
             }
         }
 
+		log.debug("<<< Exiting generateCombinations(numbers={},index={},current={})", numbers, index, current);
         return combinations;
     }
 }

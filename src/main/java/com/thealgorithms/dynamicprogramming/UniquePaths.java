@@ -1,12 +1,15 @@
 package com.thealgorithms.dynamicprogramming;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Author: Siddhant Swarup Mallick
  * Github: https://github.com/siddhant2002
  * <p>
  * Problem Description:
+private static final Logger log = LoggerFactory.getLogger(UniquePaths.class);
  * A robot is located at the top-left corner of a m x n grid (marked 'Start' in the diagram below).
  * The robot can only move either down or right at any point in time.
  * The robot is trying to reach the bottom-right corner of the grid (marked 'Finish' in the diagram below).

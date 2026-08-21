@@ -1,6 +1,8 @@
 package com.thealgorithms.maths;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for calculating the median of an array of integers.
@@ -19,7 +21,9 @@ import java.util.Arrays;
  *      Median, and Mode Review</a>
  */
 public final class Median {
+	private static final Logger log = LoggerFactory.getLogger(Median.class);
     private Median() {
+	log.debug(">>> Entering Median()");
     }
 
     /**
@@ -34,7 +38,9 @@ public final class Median {
      * @throws IllegalArgumentException if the input array is empty or null
      */
     public static double median(int[] values) {
+		log.debug(">>> Entering median(values={})", values);
         if (values == null || values.length == 0) {
+			log.warn("Throwing IllegalArgumentException from median(values={})", values);
             throw new IllegalArgumentException("Values array cannot be empty or null");
         }
 
@@ -43,6 +49,7 @@ public final class Median {
         if (length % 2 == 0) {
             return (values[length / 2] + values[length / 2 - 1]) / 2.0;
         } else {
+			log.debug("<<< Exiting median(values={})", values);
             return values[length / 2];
         }
     }

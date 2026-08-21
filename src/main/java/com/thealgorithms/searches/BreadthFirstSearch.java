@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Queue;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Breadth-First Search implementation for tree/graph traversal.
@@ -16,6 +18,7 @@ import java.util.Set;
  * @see <a href="https://en.wikipedia.org/wiki/Breadth-first_search">Breadth-first search</a>
  */
 public class BreadthFirstSearch<T> {
+	private static final Logger log = LoggerFactory.getLogger(BreadthFirstSearch.class);
     private final List<T> visited = new ArrayList<>();
     private final Set<T> visitedSet = new HashSet<>();
 
@@ -27,6 +30,7 @@ public class BreadthFirstSearch<T> {
      * @return Optional containing the found node, or empty if not found
      */
     public Optional<Node<T>> search(final Node<T> root, final T value) {
+		log.debug(">>> Entering search(root={},value={})", root, value);
         if (root == null) {
             return Optional.empty();
         }
@@ -41,7 +45,9 @@ public class BreadthFirstSearch<T> {
         Queue<Node<T>> queue = new ArrayDeque<>(root.getChildren());
         while (!queue.isEmpty()) {
             final Node<T> current = queue.poll();
+			log.debug("search(root={},value={}): current → {}", root, value, current);
             T currentValue = current.getValue();
+			log.debug("search(root={},value={}): currentValue → {}", root, value, currentValue);
 
             if (visitedSet.contains(currentValue)) {
                 continue;
@@ -57,6 +63,7 @@ public class BreadthFirstSearch<T> {
             queue.addAll(current.getChildren());
         }
 
+		log.debug("<<< Exiting search(root={},value={})", root, value);
         return Optional.empty();
     }
 
@@ -66,6 +73,8 @@ public class BreadthFirstSearch<T> {
      * @return List containing the visited nodes
      */
     public List<T> getVisited() {
+		log.debug(">>> Entering getVisited()");
+		log.debug("<<< Exiting getVisited()");
         return visited;
     }
 }

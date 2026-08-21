@@ -5,12 +5,15 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given tree is traversed in a 'post-order' way: LEFT -> RIGHT -> ROOT.
  * Below are given the recursive and iterative implementations.
  * <p>
  * Complexities:
+private static final Logger log = LoggerFactory.getLogger(PostOrderTraversal.class);
  * Recursive: O(n) - time, O(n) - space, where 'n' is the number of nodes in a tree.
  * <p>
  * Iterative: O(n) - time, O(h) - space, where 'n' is the number of nodes in a tree

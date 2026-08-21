@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements the cycle sort algorithm.
@@ -6,6 +8,7 @@ package com.thealgorithms.sorts;
  * @author Podshivalov Nikita (https://github.com/nikitap492)
  */
 class CycleSort implements SortAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(CycleSort.class);
     /**
      * Sorts an array of comparable elements using the cycle sort algorithm.
      *
@@ -15,11 +18,14 @@ class CycleSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(final T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         final int length = array.length;
 
         for (int cycleStart = 0; cycleStart <= length - 2; cycleStart++) {
             T item = array[cycleStart];
+			log.debug("sort(array={}): item → {}", array, item);
             int pos = findPosition(array, cycleStart, item);
+			log.debug("sort(array={}): pos → {}", array, pos);
 
             if (pos == cycleStart) {
                 continue; // Item is already in the correct position
@@ -33,6 +39,7 @@ class CycleSort implements SortAlgorithm {
                 item = placeItem(array, item, pos);
             }
         }
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
@@ -46,12 +53,14 @@ class CycleSort implements SortAlgorithm {
      * @return The correct position of the item
      */
     private <T extends Comparable<T>> int findPosition(final T[] array, final int cycleStart, final T item) {
+		log.debug(">>> Entering findPosition(array={},cycleStart={},item={})", array, cycleStart, item);
         int pos = cycleStart;
         for (int i = cycleStart + 1; i < array.length; i++) {
             if (SortUtils.less(array[i], item)) {
                 pos++;
             }
         }
+		log.debug("<<< Exiting findPosition(array={},cycleStart={},item={})", array, cycleStart, item);
         return pos;
     }
 
@@ -65,9 +74,11 @@ class CycleSort implements SortAlgorithm {
      * @return The displaced item
      */
     private <T extends Comparable<T>> T placeItem(final T[] array, final T item, int pos) {
+		log.debug(">>> Entering placeItem(array={},item={},pos={})", array, item, pos);
         while (item.compareTo(array[pos]) == 0) {
             pos++;
         }
+		log.debug("<<< Exiting placeItem(array={},item={},pos={})", array, item, pos);
         return replace(array, pos, item);
     }
 
@@ -81,8 +92,10 @@ class CycleSort implements SortAlgorithm {
      * @return The replaced item
      */
     private <T extends Comparable<T>> T replace(final T[] array, final int pos, final T item) {
+		log.debug(">>> Entering replace(array={},pos={},item={})", array, pos, item);
         final T replacedItem = array[pos];
         array[pos] = item;
+		log.debug("<<< Exiting replace(array={},pos={},item={})", array, pos, item);
         return replacedItem;
     }
 }

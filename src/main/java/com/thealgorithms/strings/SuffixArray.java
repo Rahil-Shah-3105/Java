@@ -1,6 +1,8 @@
 package com.thealgorithms.strings;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Suffix Array implementation in Java.
@@ -11,13 +13,17 @@ import java.util.Arrays;
  */
 
 public final class SuffixArray {
+private static final Logger log = LoggerFactory.getLogger(SuffixArray.class);
 
     private SuffixArray() {
+	log.debug(">>> Entering SuffixArray()");
     }
 
     public static int[] buildSuffixArray(String text) {
+		log.debug(">>> Entering buildSuffixArray(text={})", text);
         int n = text.length();
         Integer[] suffixArray = new Integer[n];
+		log.debug("buildSuffixArray(text={}): n → {}", text, n);
         int[] rank = new int[n];
         int[] tempRank = new int[n];
 
@@ -36,7 +42,9 @@ public final class SuffixArray {
                     return Integer.compare(rank[a], rank[b]);
                 }
                 int ra = (a + step < n) ? rank[a + step] : -1;
+				log.debug("buildSuffixArray(text={}): ra → {}", text, ra);
                 int rb = (b + step < n) ? rank[b + step] : -1;
+				log.debug("buildSuffixArray(text={}): rb → {}", text, rb);
                 return Integer.compare(ra, rb);
             });
 
@@ -46,6 +54,7 @@ public final class SuffixArray {
                 int prev = suffixArray[i - 1];
                 int curr = suffixArray[i];
                 boolean sameRank = rank[prev] == rank[curr] && ((prev + step < n ? rank[prev + step] : -1) == (curr + step < n ? rank[curr + step] : -1));
+				log.debug("buildSuffixArray(text={}): sameRank → {}", text, sameRank);
                 tempRank[curr] = sameRank ? tempRank[prev] : tempRank[prev] + 1;
             }
 
@@ -55,6 +64,7 @@ public final class SuffixArray {
                 break;
             }
         }
+		log.debug("<<< Exiting buildSuffixArray(text={})", text);
         return Arrays.stream(suffixArray).mapToInt(Integer::intValue).toArray();
     }
 }

@@ -1,6 +1,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * FibonacciSearch is a search algorithm that finds the position of a target value in
@@ -17,6 +19,7 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
  */
 @SuppressWarnings({"rawtypes", "unchecked"})
 public class FibonacciSearch implements SearchAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(FibonacciSearch.class);
 
     /**
      * Finds the index of the specified key in a sorted array using Fibonacci search.
@@ -29,7 +32,9 @@ public class FibonacciSearch implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] array, T key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
         if (array.length == 0) {
+			log.warn("Throwing IllegalArgumentException from find(array={},key={})", array, key);
             throw new IllegalArgumentException("Input array must not be empty.");
         }
         if (!isSorted(array)) {
@@ -40,8 +45,11 @@ public class FibonacciSearch implements SearchAlgorithm {
         }
 
         int fibMinus1 = 1;
+		log.debug("find(array={},key={}): fibMinus1 → {}", array, key, fibMinus1);
         int fibMinus2 = 0;
+		log.debug("find(array={},key={}): fibMinus2 → {}", array, key, fibMinus2);
         int fibNumber = fibMinus1 + fibMinus2;
+		log.debug("find(array={},key={}): fibNumber → {}", array, key, fibNumber);
         int n = array.length;
 
         while (fibNumber < n) {
@@ -51,6 +59,7 @@ public class FibonacciSearch implements SearchAlgorithm {
         }
 
         int offset = -1;
+		log.debug("find(array={},key={}): offset → {}", array, key, offset);
 
         while (fibNumber > 1) {
             int i = Math.min(offset + fibMinus2, n - 1);
@@ -70,6 +79,7 @@ public class FibonacciSearch implements SearchAlgorithm {
         }
 
         if (fibMinus1 == 1 && offset + 1 < n && array[offset + 1].compareTo(key) == 0) {
+		log.debug("<<< Exiting find(array={},key={})", array, key);
             return offset + 1;
         }
 
@@ -77,11 +87,13 @@ public class FibonacciSearch implements SearchAlgorithm {
     }
 
     private boolean isSorted(Comparable[] array) {
+		log.debug(">>> Entering isSorted(array={})", array);
         for (int i = 1; i < array.length; i++) {
             if (array[i - 1].compareTo(array[i]) > 0) {
                 return false;
             }
         }
+		log.debug("<<< Exiting isSorted(array={})", array);
         return true;
     }
 }

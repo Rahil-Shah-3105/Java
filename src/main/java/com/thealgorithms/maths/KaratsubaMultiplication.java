@@ -1,6 +1,8 @@
 package com.thealgorithms.maths;
 
 import java.math.BigInteger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides an implementation of the Karatsuba multiplication algorithm.
@@ -14,6 +16,7 @@ import java.math.BigInteger;
  *
  * <p>
  * The main idea of the Karatsuba algorithm is based on the following observation:
+private static final Logger log = LoggerFactory.getLogger(KaratsubaMultiplication.class);
  * </p>
  *
  * <pre>

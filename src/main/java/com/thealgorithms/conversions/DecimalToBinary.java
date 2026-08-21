@@ -1,13 +1,17 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides methods to convert a decimal number to a binary number.
  */
 final class DecimalToBinary {
+	private static final Logger log = LoggerFactory.getLogger(DecimalToBinary.class);
     private static final int BINARY_BASE = 2;
     private static final int DECIMAL_MULTIPLIER = 10;
 
     private DecimalToBinary() {
+	log.debug(">>> Entering DecimalToBinary()");
     }
 
     /**
@@ -16,6 +20,7 @@ final class DecimalToBinary {
      * @return the binary representation of the decimal number
      */
     public static int convertUsingConventionalAlgorithm(int decimalNumber) {
+		log.debug(">>> Entering convertUsingConventionalAlgorithm(decimalNumber={})", decimalNumber);
         int binaryNumber = 0;
         int position = 1;
 
@@ -26,6 +31,7 @@ final class DecimalToBinary {
             decimalNumber /= BINARY_BASE;
         }
 
+		log.debug("<<< Exiting convertUsingConventionalAlgorithm(decimalNumber={})", decimalNumber);
         return binaryNumber;
     }
 
@@ -35,6 +41,7 @@ final class DecimalToBinary {
      * @return the binary representation of the decimal number
      */
     public static int convertUsingBitwiseAlgorithm(int decimalNumber) {
+		log.debug(">>> Entering convertUsingBitwiseAlgorithm(decimalNumber={})", decimalNumber);
         int binaryNumber = 0;
         int position = 1;
 
@@ -44,6 +51,7 @@ final class DecimalToBinary {
             position *= DECIMAL_MULTIPLIER;
             decimalNumber >>= 1;
         }
+		log.debug("<<< Exiting convertUsingBitwiseAlgorithm(decimalNumber={})", decimalNumber);
         return binaryNumber;
     }
 }

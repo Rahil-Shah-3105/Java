@@ -3,12 +3,15 @@ package com.thealgorithms.others;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author dimgrichr
  */
 @SuppressWarnings("unchecked")
 public class CRCAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(CRCAlgorithm.class);
 
     private int correctMess;
 
@@ -40,19 +43,30 @@ public class CRCAlgorithm {
      * @param ber The Bit Error Rate
      */
     public CRCAlgorithm(String str, int size, double ber) {
+		log.debug(">>> Entering CRCAlgorithm(str={},size={},ber={})", str, size, ber);
+		log.debug("CRCAlgorithm(str={},size={},ber={}): ber → {}", str, size, ber, ber);
         messageChanged = false;
         message = new ArrayList<>();
         messSize = size;
+		log.debug("CRCAlgorithm(str={},size={},ber={}): message → {}", str, size, ber, message);
+		log.debug("CRCAlgorithm(str={},size={},ber={}): messSize → {}", str, size, ber, messSize);
+		log.debug("CRCAlgorithm(str={},size={},ber={}): messageChanged → {}", str, size, ber, messageChanged);
         p = new ArrayList<>();
+		log.debug("CRCAlgorithm(str={},size={},ber={}): p → {}", str, size, ber, p);
         for (int i = 0; i < str.length(); i++) {
             p.add(Character.getNumericValue(str.charAt(i)));
         }
         randomGenerator = new Random();
         correctMess = 0;
+		log.debug("CRCAlgorithm(str={},size={},ber={}): randomGenerator → {}", str, size, ber, randomGenerator);
+		log.debug("CRCAlgorithm(str={},size={},ber={}): correctMess → {}", str, size, ber, correctMess);
         wrongMess = 0;
         wrongMessCaught = 0;
+		log.debug("CRCAlgorithm(str={},size={},ber={}): wrongMess → {}", str, size, ber, wrongMess);
+		log.debug("CRCAlgorithm(str={},size={},ber={}): wrongMessCaught → {}", str, size, ber, wrongMessCaught);
         wrongMessNotCaught = 0;
         this.ber = ber;
+		log.debug("<<< Exiting CRCAlgorithm(str={},size={},ber={})", str, size, ber);
     }
 
     /**
@@ -61,6 +75,8 @@ public class CRCAlgorithm {
      * @return wrongMess, the number of Wrong Messages
      */
     public int getWrongMess() {
+		log.debug(">>> Entering getWrongMess()");
+		log.debug("<<< Exiting getWrongMess()");
         return wrongMess;
     }
 
@@ -71,6 +87,8 @@ public class CRCAlgorithm {
      * by the CRC algoriithm
      */
     public int getWrongMessCaught() {
+		log.debug(">>> Entering getWrongMessCaught()");
+		log.debug("<<< Exiting getWrongMessCaught()");
         return wrongMessCaught;
     }
 
@@ -81,6 +99,8 @@ public class CRCAlgorithm {
      * caught by the CRC algorithm
      */
     public int getWrongMessNotCaught() {
+		log.debug(">>> Entering getWrongMessNotCaught()");
+		log.debug("<<< Exiting getWrongMessNotCaught()");
         return wrongMessNotCaught;
     }
 
@@ -90,6 +110,8 @@ public class CRCAlgorithm {
      * @return correctMess, the number of the Correct Messages
      */
     public int getCorrectMess() {
+		log.debug(">>> Entering getCorrectMess()");
+		log.debug("<<< Exiting getCorrectMess()");
         return correctMess;
     }
 
@@ -99,8 +121,11 @@ public class CRCAlgorithm {
      * creating new objects.
      */
     public void refactor() {
+		log.debug(">>> Entering refactor()");
+		log.debug("refactor(): message → {}", message);
         messageChanged = false;
         message = new ArrayList<>();
+		log.debug("<<< Exiting refactor()");
     }
 
     /**
@@ -108,10 +133,13 @@ public class CRCAlgorithm {
      * can later be transmitted
      */
     public void generateRandomMess() {
+		log.debug(">>> Entering generateRandomMess()");
         for (int i = 0; i < messSize; i++) {
             int x = ThreadLocalRandom.current().nextInt(0, 2);
+			log.debug("generateRandomMess(): x → {}", x);
             message.add(x);
         }
+		log.debug("<<< Exiting generateRandomMess()");
     }
 
     /**
@@ -128,8 +156,10 @@ public class CRCAlgorithm {
      * be checked from the receiver if true, it is checked otherwise, it is not
      */
     public void divideMessageWithP(boolean check) {
+		log.debug(">>> Entering divideMessageWithP(check={})", check);
         ArrayList<Integer> x = new ArrayList<>();
         ArrayList<Integer> k = (ArrayList<Integer>) message.clone();
+		log.debug("divideMessageWithP(check={}): x → {}", check, x);
         if (!check) {
             for (int i = 0; i < p.size() - 1; i++) {
                 k.add(0);
@@ -154,6 +184,7 @@ public class CRCAlgorithm {
             }
         }
         ArrayList<Integer> dividedMessage = (ArrayList<Integer>) x.clone();
+		log.debug("divideMessageWithP(check={}): dividedMessage → {}", check, dividedMessage);
         if (!check) {
             message.addAll(dividedMessage);
         } else {
@@ -165,6 +196,7 @@ public class CRCAlgorithm {
                 correctMess++;
             }
         }
+		log.debug("<<< Exiting divideMessageWithP(check={})", check);
     }
 
     /**
@@ -177,13 +209,16 @@ public class CRCAlgorithm {
      * false.
      */
     public void changeMess() {
+		log.debug(">>> Entering changeMess()");
         for (int y : message) {
             double x = randomGenerator.nextDouble();
+			log.debug("changeMess(): x → {}", x);
             while (x < 0.0000 || x > 1.00000) {
                 x = randomGenerator.nextDouble();
             }
             if (x < ber) {
                 messageChanged = true;
+				log.debug("changeMess(): messageChanged → {}", messageChanged);
                 if (y == 1) {
                     message.set(message.indexOf(y), 0);
                 } else {
@@ -194,5 +229,6 @@ public class CRCAlgorithm {
         if (messageChanged) {
             wrongMess++;
         }
+		log.debug("<<< Exiting changeMess()");
     }
 }

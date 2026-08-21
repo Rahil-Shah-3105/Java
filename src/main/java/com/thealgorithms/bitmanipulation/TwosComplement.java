@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to compute the Two's Complement of a given binary number.
@@ -9,6 +11,7 @@ package com.thealgorithms.bitmanipulation;
  * correct for all binary inputs, including edge cases like all zeroes and all ones.
  *
  * <p>For more information on Two's Complement:
+private static final Logger log = LoggerFactory.getLogger(TwosComplement.class);
  * @see <a href="https://en.wikipedia.org/wiki/Two%27s_complement">Wikipedia - Two's Complement</a>
  *
  * <p>Algorithm originally suggested by Jon von Neumann.
@@ -33,6 +36,7 @@ public final class TwosComplement {
      */
     public static String twosComplement(String binary) {
         if (!binary.matches("[01]+")) {
+			log.warn("Throwing IllegalArgumentException from twosComplement(binary={})", binary);
             throw new IllegalArgumentException("Input must contain only '0' and '1'.");
         }
 

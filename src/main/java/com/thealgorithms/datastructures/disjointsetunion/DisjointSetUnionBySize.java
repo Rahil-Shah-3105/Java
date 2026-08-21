@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.disjointsetunion;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Disjoint Set Union (DSU) with Union by Size.
@@ -16,6 +18,7 @@ package com.thealgorithms.datastructures.disjointsetunion;
  * @see <a href="https://en.wikipedia.org/wiki/Disjoint-set_data_structure">Disjoint Set Union (Wikipedia)</a>
  */
 public class DisjointSetUnionBySize<T> {
+	private static final Logger log = LoggerFactory.getLogger(DisjointSetUnionBySize.class);
     /**
      * Node class for DSU by size.
      * Each node keeps track of its parent and the size of the set it represents.
@@ -26,9 +29,12 @@ public class DisjointSetUnionBySize<T> {
         public int size; // size of the set
 
         public Node(T value) {
+			log.debug(">>> Entering Node(value={})", value);
             this.value = value;
+			log.debug("Node(value={}): this.value → {}", value, this.value);
             this.parent = this;
             this.size = 1; // initially, the set size is 1
+			log.debug("<<< Exiting Node(value={})", value);
         }
     }
 
@@ -38,6 +44,8 @@ public class DisjointSetUnionBySize<T> {
      * @return a node representing the new set
      */
     public Node<T> makeSet(final T value) {
+		log.debug(">>> Entering makeSet(value={})", value);
+		log.debug("<<< Exiting makeSet(value={})", value);
         return new Node<>(value);
     }
 
@@ -48,9 +56,11 @@ public class DisjointSetUnionBySize<T> {
      * @return the representative (root) node of the set
      */
     public Node<T> findSet(Node<T> node) {
+		log.debug(">>> Entering findSet(node={})", node);
         if (node != node.parent) {
             node.parent = findSet(node.parent); // path compression
         }
+		log.debug("<<< Exiting findSet(node={})", node);
         return node.parent;
     }
 
@@ -61,8 +71,11 @@ public class DisjointSetUnionBySize<T> {
      * @param y a node in the second set
      */
     public void unionSets(Node<T> x, Node<T> y) {
+		log.debug(">>> Entering unionSets(x={},y={})", x, y);
         Node<T> rootX = findSet(x);
         Node<T> rootY = findSet(y);
+		log.debug("unionSets(x={},y={}): rootY → {}", x, y, rootY);
+		log.debug("unionSets(x={},y={}): rootX → {}", x, y, rootX);
 
         if (rootX == rootY) {
             return; // They are already in the same set
@@ -70,11 +83,14 @@ public class DisjointSetUnionBySize<T> {
         // Union by size: attach smaller tree under the larger one
         if (rootX.size < rootY.size) {
             rootX.parent = rootY;
+			log.debug("unionSets(x={},y={}): rootX.parent → {}", x, y, rootX.parent);
             rootY.size += rootX.size; // update size
         } else {
             rootY.parent = rootX;
+			log.debug("unionSets(x={},y={}): rootY.parent → {}", x, y, rootY.parent);
             rootX.size += rootY.size; // update size
         }
+		log.debug("<<< Exiting unionSets(x={},y={})", x, y);
     }
 }
 // This implementation uses union by size instead of union by rank.

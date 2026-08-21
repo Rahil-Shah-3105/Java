@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for finding the lowest base in which a given integer is a
@@ -32,7 +34,9 @@ import java.util.List;
  * @author TheAlgorithms Contributors
  */
 public final class LowestBasePalindrome {
+	private static final Logger log = LoggerFactory.getLogger(LowestBasePalindrome.class);
     private LowestBasePalindrome() {
+	log.debug(">>> Entering LowestBasePalindrome()");
     }
 
     /**
@@ -42,7 +46,10 @@ public final class LowestBasePalindrome {
      * @throws IllegalArgumentException if the base is less than or equal to 1
      */
     private static void checkBase(int base) {
+		log.debug(">>> Entering checkBase(base={})", base);
         if (base <= 1) {
+			log.warn("Throwing IllegalArgumentException from checkBase(base={})", base);
+		log.debug("<<< Exiting checkBase(base={})", base);
             throw new IllegalArgumentException("Base must be greater than 1.");
         }
     }
@@ -54,7 +61,10 @@ public final class LowestBasePalindrome {
      * @throws IllegalArgumentException if the number is negative
      */
     private static void checkNumber(int number) {
+		log.debug(">>> Entering checkNumber(number={})", number);
         if (number < 0) {
+			log.warn("Throwing IllegalArgumentException from checkNumber(number={})", number);
+		log.debug("<<< Exiting checkNumber(number={})", number);
             throw new IllegalArgumentException("Number must be non-negative.");
         }
     }
@@ -75,14 +85,17 @@ public final class LowestBasePalindrome {
      *                                  less than 2
      */
     public static List<Integer> computeDigitsInBase(int number, int base) {
+		log.debug(">>> Entering computeDigitsInBase(number={},base={})", number, base);
         checkNumber(number);
         checkBase(base);
 
         List<Integer> digits = new ArrayList<>();
+		log.debug("computeDigitsInBase(number={},base={}): digits → {}", number, base, digits);
         while (number > 0) {
             digits.add(number % base);
             number /= base;
         }
+		log.debug("<<< Exiting computeDigitsInBase(number={},base={})", number, base);
         return digits;
     }
 
@@ -97,12 +110,15 @@ public final class LowestBasePalindrome {
      * @return {@code true} if the list is a palindrome, {@code false} otherwise
      */
     public static boolean isPalindromic(List<Integer> list) {
+		log.debug(">>> Entering isPalindromic(list={})", list);
         int size = list.size();
         for (int i = 0; i < size / 2; i++) {
+			log.debug("isPalindromic(list={}): size → {}", list, size);
             if (!list.get(i).equals(list.get(size - 1 - i))) {
                 return false;
             }
         }
+		log.debug("<<< Exiting isPalindromic(list={})", list);
         return true;
     }
 
@@ -132,6 +148,7 @@ public final class LowestBasePalindrome {
      *                                  less than 2
      */
     public static boolean isPalindromicInBase(int number, int base) {
+		log.debug(">>> Entering isPalindromicInBase(number={},base={})", number, base);
         checkNumber(number);
         checkBase(base);
 
@@ -142,6 +159,7 @@ public final class LowestBasePalindrome {
         if (number % base == 0) {
             // If the last digit of the number in the given base is 0, it can't be
             // palindromic
+		log.debug("<<< Exiting isPalindromicInBase(number={},base={})", number, base);
             return false;
         }
 
@@ -175,12 +193,14 @@ public final class LowestBasePalindrome {
      * @throws IllegalArgumentException if the number is negative
      */
     public static int lowestBasePalindrome(int number) {
+		log.debug(">>> Entering lowestBasePalindrome(number={})", number);
         checkNumber(number);
 
         int base = 2;
         while (!isPalindromicInBase(number, base)) {
             base++;
         }
+		log.debug("<<< Exiting lowestBasePalindrome(number={})", number);
         return base;
     }
 }

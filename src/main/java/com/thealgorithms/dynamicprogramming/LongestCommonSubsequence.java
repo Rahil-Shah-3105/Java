@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements the Longest Common Subsequence (LCS) problem.
@@ -9,8 +11,10 @@ package com.thealgorithms.dynamicprogramming;
  * This implementation uses dynamic programming to find the LCS of two strings.
  */
 final class LongestCommonSubsequence {
+private static final Logger log = LoggerFactory.getLogger(LongestCommonSubsequence.class);
 
     private LongestCommonSubsequence() {
+	log.debug(">>> Entering LongestCommonSubsequence()");
     }
 
     /**
@@ -21,6 +25,7 @@ final class LongestCommonSubsequence {
      * @return The LCS of the two strings, or null if one of the strings is null.
      */
     public static String getLCS(String str1, String str2) {
+		log.debug(">>> Entering getLCS(str1={},str2={})", str1, str2);
         // If either string is null, return null as LCS can't be computed.
         if (str1 == null || str2 == null) {
             return null;
@@ -60,6 +65,7 @@ final class LongestCommonSubsequence {
         }
 
         // Call helper function to reconstruct the LCS from the matrix
+		log.debug("<<< Exiting getLCS(str1={},str2={})", str1, str2);
         return lcsString(str1, str2, lcsMatrix);
     }
 
@@ -73,8 +79,10 @@ final class LongestCommonSubsequence {
      * @return The LCS string.
      */
     public static String lcsString(String str1, String str2, int[][] lcsMatrix) {
+		log.debug(">>> Entering lcsString(str1={},str2={},lcsMatrix={})", str1, str2, lcsMatrix);
         StringBuilder lcs = new StringBuilder(); // Hold the LCS characters.
         int i = str1.length(); // Start from the end of str1.
+		log.debug("lcsString(str1={},str2={},lcsMatrix={}): lcs → {}", str1, str2, lcsMatrix, lcs);
         int j = str2.length(); // Start from the end of str2.
 
         // Trace back through the LCS matrix to reconstruct the LCS
@@ -93,6 +101,7 @@ final class LongestCommonSubsequence {
             }
         }
 
+		log.debug("<<< Exiting lcsString(str1={},str2={},lcsMatrix={})", str1, str2, lcsMatrix);
         return lcs.reverse().toString(); // LCS built in reverse, so reverse it back
     }
 }

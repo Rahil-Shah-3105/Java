@@ -1,9 +1,12 @@
 package com.thealgorithms.conversions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert an octal (base-8) number into its binary (base-2) representation.
  *
  * <p>This class provides methods to:
+private static final Logger log = LoggerFactory.getLogger(OctalToBinary.class);
  * <ul>
  *     <li>Convert an octal number to its binary equivalent</li>
  *     <li>Convert individual octal digits to binary</li>

@@ -1,9 +1,13 @@
 package com.thealgorithms.maths.Prime;
 
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class MillerRabinPrimalityCheck {
+	private static final Logger log = LoggerFactory.getLogger(MillerRabinPrimalityCheck.class);
     private MillerRabinPrimalityCheck() {
+	log.debug(">>> Entering MillerRabinPrimalityCheck()");
     }
 
     /**
@@ -21,6 +25,7 @@ public final class MillerRabinPrimalityCheck {
 
     public static boolean millerRabin(long n, int k) { // returns true if n is probably prime, else returns false.
         if (n < 4) {
+			log.debug(">>> Entering millerRabin(n={},k={})", n, k);
             return n == 2 || n == 3;
         }
 
@@ -42,6 +47,8 @@ public final class MillerRabinPrimalityCheck {
 
     public static boolean deterministicMillerRabin(long n) { // returns true if n is prime, else returns false.
         if (n < 2) {
+			log.debug(">>> Entering deterministicMillerRabin(n={})", n);
+			log.debug("<<< Exiting deterministicMillerRabin(n={})", n);
             return false;
         }
 
@@ -75,8 +82,10 @@ public final class MillerRabinPrimalityCheck {
      *          the equations are described on the websites mentioned at the beginning of the class
      */
     private static boolean checkComposite(long n, long a, long d, int s) {
+		log.debug(">>> Entering checkComposite(n={},a={},d={},s={})", n, a, d, s);
         long x = powerModP(a, d, n);
         if (x == 1 || x == n - 1) {
+			log.debug("checkComposite(n={},a={},d={},s={}): x → {}", n, a, d, s, x);
             return false;
         }
         for (int r = 1; r < s; r++) {
@@ -85,13 +94,17 @@ public final class MillerRabinPrimalityCheck {
                 return false;
             }
         }
+		log.debug("<<< Exiting checkComposite(n={},a={},d={},s={})", n, a, d, s);
         return true;
     }
 
     private static long powerModP(long x, long y, long p) {
+		log.debug(">>> Entering powerModP(x={},y={},p={})", x, y, p);
         long res = 1; // Initialize result
 
+		log.debug("powerModP(x={},y={},p={}): res → {}", x, y, p, res);
         x = x % p; // Update x if it is more than or equal to p
+		log.debug("powerModP(x={},y={},p={}): x → {}", x, y, p, x);
 
         if (x == 0) {
             return 0; // In case x is divisible by p;
@@ -106,16 +119,22 @@ public final class MillerRabinPrimalityCheck {
             y = y >> 1; // y = y/2
             x = multiplyModP(x, x, p);
         }
+		log.debug("<<< Exiting powerModP(x={},y={},p={})", x, y, p);
         return res;
     }
 
     private static long multiplyModP(long a, long b, long p) {
+		log.debug(">>> Entering multiplyModP(a={},b={},p={})", a, b, p);
         long aHi = a >> 24;
         long aLo = a & ((1 << 24) - 1);
+		log.debug("multiplyModP(a={},b={},p={}): aLo → {}", a, b, p, aLo);
         long bHi = b >> 24;
         long bLo = b & ((1 << 24) - 1);
+		log.debug("multiplyModP(a={},b={},p={}): bLo → {}", a, b, p, bLo);
         long result = ((((aHi * bHi << 16) % p) << 16) % p) << 16;
+		log.debug("multiplyModP(a={},b={},p={}): result → {}", a, b, p, result);
         result += ((aLo * bHi + aHi * bLo) << 24) + aLo * bLo;
+		log.debug("<<< Exiting multiplyModP(a={},b={},p={})", a, b, p);
         return result % p;
     }
 }

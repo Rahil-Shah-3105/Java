@@ -1,8 +1,11 @@
 package com.thealgorithms.matrix;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides methods to compute the inverse of a square matrix
  * using Gaussian elimination. For more details, refer to:
+private static final Logger log = LoggerFactory.getLogger(InverseOfMatrix.class);
  * https://en.wikipedia.org/wiki/Invertible_matrix
  */
 public final class InverseOfMatrix {

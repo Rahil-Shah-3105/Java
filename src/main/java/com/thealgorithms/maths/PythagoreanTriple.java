@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class to check if three integers form a Pythagorean triple.
@@ -6,6 +8,7 @@ package com.thealgorithms.maths;
  * such that a² + b² = c².
  *
  * Common examples:
+private static final Logger log = LoggerFactory.getLogger(PythagoreanTriple.class);
  * - (3, 4, 5)
  * - (5, 12, 13)
  *

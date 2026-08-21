@@ -2,6 +2,8 @@ package com.thealgorithms.graph;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of Tarjan's Bridge-Finding Algorithm for undirected graphs.
@@ -27,8 +29,11 @@ import java.util.List;
  * @see <a href="https://en.wikipedia.org/wiki/Bridge_(graph_theory)">Wikipedia: Bridge (graph theory)</a>
  */
 public final class TarjanBridges {
+private static final Logger log = LoggerFactory.getLogger(TarjanBridges.class);
 
     private TarjanBridges() {
+		log.debug(">>> Entering TarjanBridges()");
+		log.debug("<<< Exiting TarjanBridges()");
         throw new UnsupportedOperationException("Utility class");
     }
 
@@ -50,7 +55,9 @@ public final class TarjanBridges {
      *                                  {@code vertexCount}
      */
     public static List<int[]> findBridges(int vertexCount, List<List<Integer>> adjacencyList) {
+		log.debug(">>> Entering findBridges(vertexCount={},adjacencyList={})", vertexCount, adjacencyList);
         if (vertexCount < 0) {
+			log.warn("Throwing IllegalArgumentException from findBridges(vertexCount={},adjacencyList={})", vertexCount, adjacencyList);
             throw new IllegalArgumentException("vertexCount must be non-negative");
         }
         if (adjacencyList == null || adjacencyList.size() != vertexCount) {
@@ -64,6 +71,7 @@ public final class TarjanBridges {
         }
 
         BridgeFinder finder = new BridgeFinder(vertexCount, adjacencyList, bridges);
+		log.debug("findBridges(vertexCount={},adjacencyList={}): finder → {}", vertexCount, adjacencyList, finder);
 
         // Run DFS from every unvisited vertex to handle disconnected graphs
         for (int i = 0; i < vertexCount; i++) {
@@ -72,6 +80,7 @@ public final class TarjanBridges {
             }
         }
 
+		log.debug("<<< Exiting findBridges(vertexCount={},adjacencyList={})", vertexCount, adjacencyList);
         return bridges;
     }
 
@@ -84,12 +93,16 @@ public final class TarjanBridges {
         private int timer;
 
         BridgeFinder(int vertexCount, List<List<Integer>> adjacencyList, List<int[]> bridges) {
+			log.debug(">>> Entering BridgeFinder(vertexCount={},adjacencyList={},bridges={})", vertexCount, adjacencyList, bridges);
             this.adjacencyList = adjacencyList;
+			log.debug("BridgeFinder(vertexCount={},adjacencyList={},bridges={}): this.adjacencyList → {}", vertexCount, adjacencyList, bridges, this.adjacencyList);
             this.bridges = bridges;
             this.discoveryTime = new int[vertexCount];
             this.lowLink = new int[vertexCount];
+			log.debug("BridgeFinder(vertexCount={},adjacencyList={},bridges={}): this.bridges → {}", vertexCount, adjacencyList, bridges, this.bridges);
             this.visited = new boolean[vertexCount];
             this.timer = 0;
+			log.debug("<<< Exiting BridgeFinder(vertexCount={},adjacencyList={},bridges={})", vertexCount, adjacencyList, bridges);
         }
 
         /**
@@ -100,6 +113,7 @@ public final class TarjanBridges {
          * @param parent the parent of u in the DFS tree (-1 if u is a root)
          */
         void dfs(int u, int parent) {
+			log.debug(">>> Entering dfs(u={},parent={})", u, parent);
             visited[u] = true;
             discoveryTime[u] = timer;
             lowLink[u] = timer;
@@ -117,6 +131,7 @@ public final class TarjanBridges {
                     lowLink[u] = Math.min(lowLink[u], discoveryTime[v]);
                 }
             }
+			log.debug("<<< Exiting dfs(u={},parent={})", u, parent);
         }
     }
 }

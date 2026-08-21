@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Fibonacci: 0 1 1 2 3 5 8 13 21 ...
@@ -8,6 +10,7 @@ package com.thealgorithms.maths;
  * This class serves as a <b>verification utility</b> rather than a generation algorithm.
  * <p>
  * For approaches that actively compute the n-th Fibonacci number, see:
+private static final Logger log = LoggerFactory.getLogger(FibonacciNumberCheck.class);
  * <ul>
  * <li>{@link com.thealgorithms.maths.FibonacciLoop} - Standard Iterative (Loop) approach</li>
  * <li>{@link com.thealgorithms.recursion.FibonacciSeries} - Naive Recursive approach</li>

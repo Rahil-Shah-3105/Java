@@ -3,9 +3,13 @@ package com.thealgorithms.others;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class Conway {
+	private static final Logger log = LoggerFactory.getLogger(Conway.class);
     private Conway() {
+	log.debug(">>> Entering Conway()");
     }
 
     /*
@@ -20,18 +24,25 @@ public final class Conway {
     private static final StringBuilder BUILDER = new StringBuilder();
 
     protected static List<String> generateList(String originalString, int maxIteration) {
+		log.debug(">>> Entering generateList(originalString={},maxIteration={})", originalString, maxIteration);
         List<String> numbers = new ArrayList<>();
         for (int i = 0; i < maxIteration; i++) {
+			log.debug("generateList(originalString={},maxIteration={}): numbers → {}", originalString, maxIteration, numbers);
             originalString = generateNextElement(originalString);
+			log.debug("generateList(originalString={},maxIteration={}): originalString → {}", originalString, maxIteration, originalString);
             numbers.add(originalString);
         }
+		log.debug("<<< Exiting generateList(originalString={},maxIteration={})", originalString, maxIteration);
         return numbers;
     }
 
     public static String generateNextElement(String originalString) {
+		log.debug(">>> Entering generateNextElement(originalString={})", originalString);
         BUILDER.setLength(0);
         String[] stp = originalString.split("(?<=(.))(?!\\1)");
+		log.debug("generateNextElement(originalString={}): BUILDER → {}", originalString, BUILDER);
         Arrays.stream(stp).forEach(s -> BUILDER.append(s.length()).append(s.charAt(0)));
+		log.debug("<<< Exiting generateNextElement(originalString={})", originalString);
         return BUILDER.toString();
     }
 }

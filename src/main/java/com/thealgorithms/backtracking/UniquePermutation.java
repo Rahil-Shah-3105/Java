@@ -3,11 +3,14 @@ package com.thealgorithms.backtracking;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Generates all UNIQUE permutations of a string, even when duplicate characters exist.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(UniquePermutation.class);
  *   Input: "AAB"
  *   Output: ["AAB", "ABA", "BAA"]
  *
@@ -17,6 +20,7 @@ public final class UniquePermutation {
 
     private UniquePermutation() {
         // Prevent instantiation
+		log.warn("Throwing UnsupportedOperationException from UniquePermutation()");
         throw new UnsupportedOperationException("Utility class");
     }
 

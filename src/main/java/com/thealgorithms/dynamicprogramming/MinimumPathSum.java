@@ -1,7 +1,10 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
 Given the following grid with length m and width n:
+private static final Logger log = LoggerFactory.getLogger(MinimumPathSum.class);
 \---\---\---\ (n)
 \ 1 \ 3 \ 1 \
 \---\---\---\

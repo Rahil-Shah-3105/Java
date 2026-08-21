@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author <a href="https://github.com/skmodi649">Suraj Kumar Modi</a>
@@ -6,6 +8,7 @@ package com.thealgorithms.maths;
  * DigitalRoot of a number is the recursive sum of its digits until we get a single digit number.
  *
  * Test Case 1:
+private static final Logger log = LoggerFactory.getLogger(DigitalRoot.class);
  * Input:
  * n = 1
  * Output:  1

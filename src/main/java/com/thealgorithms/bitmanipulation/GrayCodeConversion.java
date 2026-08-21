@@ -1,9 +1,12 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Gray code is a binary numeral system where two successive values differ in only one bit.
  * This is a simple conversion between binary and Gray code.
  * Example:
+private static final Logger log = LoggerFactory.getLogger(GrayCodeConversion.class);
  * 7 -> 0111 -> 0100 -> 4
  * 4 -> 0100 -> 0111 -> 7
  * 0 -> 0000 -> 0000 -> 0

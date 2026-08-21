@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class is a circular singly linked list implementation. In a circular linked list,
@@ -12,6 +14,7 @@ package com.thealgorithms.datastructures.lists;
  */
 @SuppressWarnings("rawtypes")
 public class CircleLinkedList<E> {
+private static final Logger log = LoggerFactory.getLogger(CircleLinkedList.class);
 
     /**
      * A static nested class representing a node in the circular linked list.
@@ -24,8 +27,11 @@ public class CircleLinkedList<E> {
         E value;
 
         private Node(E value, Node<E> next) {
+			log.debug(">>> Entering Node(value={},next={})", value, next);
             this.value = value;
+			log.debug("Node(value={},next={}): this.value → {}", value, next, this.value);
             this.next = next;
+			log.debug("<<< Exiting Node(value={},next={})", value, next);
         }
     }
 
@@ -38,9 +44,12 @@ public class CircleLinkedList<E> {
      * pointing initially to itself to ensure the list is never empty.
      */
     public CircleLinkedList() {
+		log.debug(">>> Entering CircleLinkedList()");
         head = new Node<>(null, head);
+		log.debug("CircleLinkedList(): head → {}", head);
         tail = head;
         size = 0;
+		log.debug("<<< Exiting CircleLinkedList()");
     }
 
     /**
@@ -49,6 +58,8 @@ public class CircleLinkedList<E> {
      * @return the number of elements in the list
      */
     public int getSize() {
+		log.debug(">>> Entering getSize()");
+		log.debug("<<< Exiting getSize()");
         return size;
     }
 
@@ -60,7 +71,9 @@ public class CircleLinkedList<E> {
      * @throws NullPointerException if the value is null
      */
     public void append(E value) {
+		log.debug(">>> Entering append(value={})", value);
         if (value == null) {
+			log.warn("Throwing NullPointerException from append(value={})", value);
             throw new NullPointerException("Cannot add null element to the list");
         }
         if (tail == null) {
@@ -71,6 +84,7 @@ public class CircleLinkedList<E> {
             tail = tail.next;
         }
         size++;
+		log.debug("<<< Exiting append(value={})", value);
     }
 
     /**
@@ -80,11 +94,14 @@ public class CircleLinkedList<E> {
      * @return the string representation of the list
      */
     public String toString() {
+		log.debug(">>> Entering toString()");
         if (size == 0) {
             return "[]";
         }
         StringBuilder sb = new StringBuilder("[ ");
+		log.debug("toString(): sb → {}", sb);
         Node<E> current = head.next;
+		log.debug("toString(): current → {}", current);
         while (current != head) {
             sb.append(current.value);
             if (current.next != head) {
@@ -93,6 +110,7 @@ public class CircleLinkedList<E> {
             current = current.next;
         }
         sb.append(" ]");
+		log.debug("<<< Exiting toString()");
         return sb.toString();
     }
 
@@ -105,23 +123,30 @@ public class CircleLinkedList<E> {
      * @throws IndexOutOfBoundsException if the position is out of range
      */
     public E remove(int pos) {
+		log.debug(">>> Entering remove(pos={})", pos);
         if (pos >= size || pos < 0) {
+			log.warn("Throwing IndexOutOfBoundsException from remove(pos={})", pos);
             throw new IndexOutOfBoundsException("Position out of bounds");
         }
 
         Node<E> before = head;
+		log.debug("remove(pos={}): before → {}", pos, before);
         for (int i = 1; i <= pos; i++) {
             before = before.next;
         }
         Node<E> destroy = before.next;
+		log.debug("remove(pos={}): destroy → {}", pos, destroy);
         E saved = destroy.value;
         before.next = destroy.next;
+		log.debug("remove(pos={}): before.next → {}", pos, before.next);
 
         if (destroy == tail) {
             tail = before;
+			log.debug("remove(pos={}): tail → {}", pos, tail);
         }
         destroy = null;
         size--;
+		log.debug("<<< Exiting remove(pos={})", pos);
         return saved;
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class for finding the length of the longest alternating subsequence in an array.
@@ -6,6 +8,7 @@ package com.thealgorithms.dynamicprogramming;
  * <p>An alternating sequence is a sequence of numbers where the elements alternate
  * between increasing and decreasing. Specifically, a sequence is alternating if its elements
  * satisfy one of the following relations:
+private static final Logger log = LoggerFactory.getLogger(LongestAlternatingSubsequence.class);
  *
  * <ul>
  *   <li>{@code x1 < x2 > x3 < x4 > x5 < ... < xn}</li>

@@ -1,17 +1,24 @@
 package com.thealgorithms.datastructures.hashmap.hashing;
 
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class MainCuckooHashing {
+	private static final Logger log = LoggerFactory.getLogger(MainCuckooHashing.class);
     private MainCuckooHashing() {
+	log.debug(">>> Entering MainCuckooHashing()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         int choice;
         int key;
 
         HashMapCuckooHashing h = new HashMapCuckooHashing(7);
+		log.debug("main(args={}): h → {}", args, h);
         Scanner scan = new Scanner(System.in);
+		log.debug("main(args={}): scan → {}", args, scan);
 
         while (true) {
             System.out.println("_________________________");
@@ -26,11 +33,13 @@ public final class MainCuckooHashing {
 
             choice = scan.nextInt();
 
+			log.debug("main(args={}): choice → {}", args, choice);
             switch (choice) {
             case 1:
                 System.out.println("Enter the Key: ");
                 key = scan.nextInt();
                 h.insertKey2HashTable(key);
+				log.warn("main(args={}): key → {}", args, key);
                 break;
 
             case 2:
@@ -63,8 +72,10 @@ public final class MainCuckooHashing {
                 break;
 
             default:
+				log.warn("Throwing IllegalArgumentException from main(args={})", args);
                 throw new IllegalArgumentException("Unexpected value: " + choice);
             }
         }
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

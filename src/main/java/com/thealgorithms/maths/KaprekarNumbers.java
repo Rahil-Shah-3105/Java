@@ -3,11 +3,14 @@ package com.thealgorithms.maths;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for identifying and working with Kaprekar Numbers.
  * <p>
  * A Kaprekar number is a positive integer with the following property:
+private static final Logger log = LoggerFactory.getLogger(KaprekarNumbers.class);
  * If you square it, then split the resulting number into two parts (right part
  * has same number of
  * digits as the original number, left part has the remaining digits), and
@@ -42,6 +45,7 @@ public final class KaprekarNumbers {
      */
     public static List<Long> kaprekarNumberInRange(long start, long end) {
         if (start > end) {
+			log.warn("Throwing IllegalArgumentException from kaprekarNumberInRange(start={},end={})", start, end);
             throw new IllegalArgumentException("Start must be less than or equal to end. Given start: " + start + ", end: " + end);
         }
         if (start < 0) {
@@ -78,6 +82,7 @@ public final class KaprekarNumbers {
      */
     public static boolean isKaprekarNumber(long num) {
         if (num < 0) {
+			log.warn("Throwing IllegalArgumentException from isKaprekarNumber(num={})", num);
             throw new IllegalArgumentException("Number must be non-negative. Given: " + num);
         }
 

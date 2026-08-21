@@ -2,12 +2,15 @@ package com.thealgorithms.maths;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Sieve of Eratosthenes Algorithm
  * An efficient algorithm to find all prime numbers up to a given limit.
  *
  * Algorithm:
+private static final Logger log = LoggerFactory.getLogger(SieveOfEratosthenes.class);
  * 1. Create a boolean array of size n+1, initially all true
  * 2. Mark 0 and 1 as not prime
  * 3. For each number i from 2 to sqrt(n):
@@ -36,6 +39,7 @@ public final class SieveOfEratosthenes {
      */
     public static List<Integer> findPrimes(int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from findPrimes(n={})", n);
             throw new IllegalArgumentException("Input must be non-negative");
         }
 

@@ -1,6 +1,8 @@
 package com.thealgorithms.others;
 
 import java.util.Objects;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Damm algorithm is a check digit algorithm that detects all single-digit
@@ -15,7 +17,9 @@ import java.util.Objects;
  * algorithm</a>
  */
 public final class Damm {
+	private static final Logger log = LoggerFactory.getLogger(Damm.class);
     private Damm() {
+	log.debug(">>> Entering Damm()");
     }
 
     /**
@@ -48,6 +52,7 @@ public final class Damm {
      * @throws NullPointerException if input is null
      */
     public static boolean dammCheck(String digits) {
+		log.debug(">>> Entering dammCheck(digits={})", digits);
         checkInput(digits);
         int[] numbers = toIntArray(digits);
 
@@ -56,6 +61,7 @@ public final class Damm {
             checksum = DAMM_TABLE[checksum][number];
         }
 
+		log.debug("<<< Exiting dammCheck(digits={})", digits);
         return checksum == 0;
     }
 
@@ -70,47 +76,66 @@ public final class Damm {
      * @throws NullPointerException if input is null
      */
     public static String addDammChecksum(String initialDigits) {
+		log.debug(">>> Entering addDammChecksum(initialDigits={})", initialDigits);
         checkInput(initialDigits);
         int[] numbers = toIntArray(initialDigits);
 
         int checksum = 0;
+		log.debug("addDammChecksum(initialDigits={}): checksum → {}", initialDigits, checksum);
         for (int number : numbers) {
             checksum = DAMM_TABLE[checksum][number];
         }
 
+		log.debug("<<< Exiting addDammChecksum(initialDigits={})", initialDigits);
         return initialDigits + checksum;
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         System.out.println("Damm algorithm usage examples:");
         var validInput = "5724";
+		log.debug("main(args={}): validInput → {}", args, validInput);
         var invalidInput = "5824";
+		log.debug("main(args={}): invalidInput → {}", args, invalidInput);
         checkAndPrint(validInput);
         checkAndPrint(invalidInput);
 
         System.out.println("\nCheck digit generation example:");
         var input = "572";
+		log.debug("main(args={}): input → {}", args, input);
         generateAndPrint(input);
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     private static void checkAndPrint(String input) {
+		log.debug(">>> Entering checkAndPrint(input={})", input);
         String validationResult = Damm.dammCheck(input) ? "valid" : "not valid";
+		log.debug("checkAndPrint(input={}): validationResult → {}", input, validationResult);
         System.out.println("Input '" + input + "' is " + validationResult);
+		log.debug("<<< Exiting checkAndPrint(input={})", input);
     }
 
     private static void generateAndPrint(String input) {
+		log.debug(">>> Entering generateAndPrint(input={})", input);
         String result = addDammChecksum(input);
+		log.debug("generateAndPrint(input={}): result → {}", input, result);
         System.out.println("Generate and add checksum to initial value '" + input + "'. Result: '" + result + "'");
+		log.debug("<<< Exiting generateAndPrint(input={})", input);
     }
 
     private static void checkInput(String input) {
+		log.debug(">>> Entering checkInput(input={})", input);
         Objects.requireNonNull(input);
         if (!input.matches("\\d+")) {
+			log.warn("Throwing IllegalArgumentException from checkInput(input={})", input);
+		log.debug("<<< Exiting checkInput(input={})", input);
             throw new IllegalArgumentException("Input '" + input + "' contains not only digits");
         }
     }
 
     private static int[] toIntArray(String string) {
+		log.debug(">>> Entering toIntArray(string={})", string);
+		log.debug("<<< Exiting toIntArray(string={})", string);
         return string.chars().map(i -> Character.digit(i, 10)).toArray();
     }
 }

@@ -3,6 +3,8 @@ package com.thealgorithms.greedyalgorithms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Problem Link : https://en.wikipedia.org/wiki/Change-making_problem
 
@@ -17,7 +19,9 @@ import java.util.Comparator;
  * @see <a href="https://en.wikipedia.org/wiki/Change-making_problem">Change-making problem</a>
  */
 public final class CoinChange {
+	private static final Logger log = LoggerFactory.getLogger(CoinChange.class);
     private CoinChange() {
+	log.debug(">>> Entering CoinChange()");
     }
 
     /**
@@ -31,6 +35,7 @@ public final class CoinChange {
      * @return list of coins used to make the amount
      */
     public static ArrayList<Integer> coinChangeProblem(int amount) {
+		log.debug(">>> Entering coinChangeProblem(amount={})", amount);
         // Define an array of coin denominations in descending order
         Integer[] coins = {1, 2, 5, 10, 20, 50, 100, 500, 2000};
 
@@ -38,6 +43,7 @@ public final class CoinChange {
         Arrays.sort(coins, Comparator.reverseOrder());
 
         ArrayList<Integer> ans = new ArrayList<>(); // List to store selected coins
+		log.debug("coinChangeProblem(amount={}): ans → {}", amount, ans);
 
         // Iterate through the coin denominations
         for (int i = 0; i < coins.length; i++) {
@@ -50,6 +56,7 @@ public final class CoinChange {
                 }
             }
         }
+		log.debug("<<< Exiting coinChangeProblem(amount={})", amount);
         return ans;
     }
 }

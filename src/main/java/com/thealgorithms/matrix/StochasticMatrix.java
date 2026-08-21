@@ -1,4 +1,6 @@
 package com.thealgorithms.matrix;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class to check whether a matrix is stochastic.
@@ -7,11 +9,14 @@ package com.thealgorithms.matrix;
  *Reference: https://en.wikipedia.org/wiki/Stochastic_matrix
  */
 public final class StochasticMatrix {
+private static final Logger log = LoggerFactory.getLogger(StochasticMatrix.class);
 
     private static final double TOLERANCE = 1e-9;
 
     private StochasticMatrix() {
+		log.debug(">>> Entering StochasticMatrix()");
         // Utility class
+		log.debug("<<< Exiting StochasticMatrix()");
     }
     /**
      * Checks if a matrix is row-stochastic.
@@ -21,6 +26,7 @@ public final class StochasticMatrix {
      * @throws IllegalArgumentException if matrix is null or empty
      */
     public static boolean isRowStochastic(double[][] matrix) {
+		log.debug(">>> Entering isRowStochastic(matrix={})", matrix);
         validateMatrix(matrix);
 
         for (double[] row : matrix) {
@@ -35,6 +41,7 @@ public final class StochasticMatrix {
                 return false;
             }
         }
+		log.debug("<<< Exiting isRowStochastic(matrix={})", matrix);
         return true;
     }
 
@@ -46,6 +53,7 @@ public final class StochasticMatrix {
      * @throws IllegalArgumentException if matrix is null or empty
      */
     public static boolean isColumnStochastic(double[][] matrix) {
+		log.debug(">>> Entering isColumnStochastic(matrix={})", matrix);
         validateMatrix(matrix);
 
         int rows = matrix.length;
@@ -63,11 +71,15 @@ public final class StochasticMatrix {
                 return false;
             }
         }
+		log.debug("<<< Exiting isColumnStochastic(matrix={})", matrix);
         return true;
     }
 
     private static void validateMatrix(double[][] matrix) {
+		log.debug(">>> Entering validateMatrix(matrix={})", matrix);
         if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+			log.warn("Throwing IllegalArgumentException from validateMatrix(matrix={})", matrix);
+		log.debug("<<< Exiting validateMatrix(matrix={})", matrix);
             throw new IllegalArgumentException("Matrix must not be null or empty");
         }
     }

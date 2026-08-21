@@ -10,9 +10,13 @@ package com.thealgorithms.maths;
  * */
 
 import com.thealgorithms.maths.Prime.PrimeCheck;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class TwinPrime {
+	private static final Logger log = LoggerFactory.getLogger(TwinPrime.class);
     private TwinPrime() {
+	log.debug(">>> Entering TwinPrime()");
     }
 
     /**
@@ -22,10 +26,12 @@ public final class TwinPrime {
      * @return (number + 2) if number and (number + 2) are prime, -1 otherwise
      */
     static int getTwinPrime(int inputNumber) {
+	log.debug(">>> Entering getTwinPrime(inputNumber={})", inputNumber);
 
         // if inputNumber and (inputNumber + 2) are both prime
         // then return (inputNumber + 2) as a result
         if (PrimeCheck.isPrime(inputNumber) && PrimeCheck.isPrime(inputNumber + 2)) {
+		log.debug("<<< Exiting getTwinPrime(inputNumber={})", inputNumber);
             return inputNumber + 2;
         }
         // if any one from inputNumber and (inputNumber + 2) or if both of them are not prime

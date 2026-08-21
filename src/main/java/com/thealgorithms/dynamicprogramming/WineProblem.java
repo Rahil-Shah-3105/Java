@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The WineProblem class provides a solution to the wine selling problem.
@@ -8,6 +10,7 @@ package com.thealgorithms.dynamicprogramming;
  *
  * The price of the ith wine is pi, and the selling price increases by a factor of the year in which
  * it is sold. This class implements three approaches to solve the problem:
+private static final Logger log = LoggerFactory.getLogger(WineProblem.class);
  *
  * 1. **Recursion**: A straightforward recursive method that computes the maximum profit.
  *    - Time Complexity: O(2^N)
@@ -85,6 +88,7 @@ public final class WineProblem {
      */
     public static int wpbu(int[] arr) {
         if (arr == null || arr.length == 0) {
+			log.warn("Throwing IllegalArgumentException from wpbu(arr={})", arr);
             throw new IllegalArgumentException("Input array cannot be null or empty.");
         }
         int n = arr.length;

@@ -3,6 +3,8 @@ package com.thealgorithms.maths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Keith number is an n-digit positive integer where the sequence formed by
@@ -11,6 +13,7 @@ import java.util.Scanner;
  *
  * <p>
  * For example:
+private static final Logger log = LoggerFactory.getLogger(KeithNumber.class);
  * <ul>
  * <li>14 is a Keith number: 1, 4, 5, 9, 14</li>
  * <li>19 is a Keith number: 1, 9, 10, 19</li>
@@ -45,6 +48,7 @@ public final class KeithNumber {
      */
     public static boolean isKeith(int number) {
         if (number <= 0) {
+			log.warn("Throwing IllegalArgumentException from isKeith(number={})", number);
             throw new IllegalArgumentException("Number must be positive");
         }
 

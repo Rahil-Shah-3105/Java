@@ -3,9 +3,12 @@ package com.thealgorithms.greedyalgorithms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Problem Statement:
+private static final Logger log = LoggerFactory.getLogger(MergeIntervals.class);
  * Given an array of intervals where intervals[i] = [starti, endi].
  *
  * Merge all overlapping intervals and return an array of the non-overlapping

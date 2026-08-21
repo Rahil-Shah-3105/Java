@@ -2,6 +2,8 @@ package com.thealgorithms.others;
 
 import java.util.Arrays;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * MiniMax is an algorithm used in artificial intelligence and game theory for
@@ -20,6 +22,7 @@ import java.util.Random;
  *
  * <p>
  * See more:
+private static final Logger log = LoggerFactory.getLogger(MiniMaxAlgorithm.class);
  * <ul>
  * <li><a href="https://en.wikipedia.org/wiki/Minimax">Wikipedia - Minimax</a>
  * <li><a href=
@@ -179,6 +182,7 @@ public final class MiniMaxAlgorithm {
      */
     public void setScores(int[] scores) {
         if (!isPowerOfTwo(scores.length)) {
+			log.warn("Throwing IllegalArgumentException from setScores(scores={})", scores);
             throw new IllegalArgumentException("The number of scores must be a power of 2.");
         }
         this.scores = Arrays.copyOf(scores, scores.length);

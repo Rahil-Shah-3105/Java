@@ -1,7 +1,10 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Calculates refraction angle using Snell's Law:
+private static final Logger log = LoggerFactory.getLogger(SnellLaw.class);
  * n1 * sin(theta1) = n2 * sin(theta2)
  * @see <a href="https://en.wikipedia.org/wiki/Snell%27s_law">Snell's Law</a>
  */
@@ -25,6 +28,7 @@ public final class SnellLaw {
         double sinTheta2 = ratio * Math.sin(theta1);
 
         if (Math.abs(sinTheta2) > 1.0) {
+			log.warn("Throwing IllegalArgumentException from refractedAngle(n1={},n2={},theta1={})", n1, n2, theta1);
             throw new IllegalArgumentException("Total internal reflection: no refraction possible.");
         }
 

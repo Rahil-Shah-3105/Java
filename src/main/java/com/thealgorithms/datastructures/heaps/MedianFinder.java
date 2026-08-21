@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.heaps;
 
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class maintains the median of a dynamically changing data stream using
@@ -9,6 +11,7 @@ import java.util.PriorityQueue;
  * This data structure ensures that retrieving the median is efficient.
  *
  * Time Complexity:
+private static final Logger log = LoggerFactory.getLogger(MedianFinder.class);
  * - Adding a number: O(log n) due to heap insertion.
  * - Finding the median: O(1).
  *

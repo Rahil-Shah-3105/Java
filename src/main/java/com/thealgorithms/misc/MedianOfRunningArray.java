@@ -2,6 +2,8 @@ package com.thealgorithms.misc;
 
 import java.util.Collections;
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A generic abstract class to compute the median of a dynamically growing stream of numbers.
@@ -9,6 +11,7 @@ import java.util.PriorityQueue;
  * @param <T> the number type, must extend Number and be Comparable
  *
  * Usage:
+private static final Logger log = LoggerFactory.getLogger(MedianOfRunningArray.class);
  * Extend this class and implement {@code calculateAverage(T a, T b)} to define how averaging is done.
  */
 public abstract class MedianOfRunningArray<T extends Number & Comparable<T>> {
@@ -44,6 +47,7 @@ public abstract class MedianOfRunningArray<T extends Number & Comparable<T>> {
      */
     public final T getMedian() {
         if (maxHeap.isEmpty() && minHeap.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from getMedian()");
             throw new IllegalArgumentException("Median is undefined for an empty data set.");
         }
 

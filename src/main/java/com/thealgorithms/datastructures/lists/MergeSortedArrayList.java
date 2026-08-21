@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.lists;
 
 import java.util.Collection;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for merging two sorted ArrayLists of integers into a single sorted collection.
@@ -28,8 +30,10 @@ import java.util.List;
  * @see List
  */
 public final class MergeSortedArrayList {
+private static final Logger log = LoggerFactory.getLogger(MergeSortedArrayList.class);
 
     private MergeSortedArrayList() {
+	log.debug(">>> Entering MergeSortedArrayList()");
     }
 
     /**
@@ -44,7 +48,9 @@ public final class MergeSortedArrayList {
      * @throws NullPointerException if any of the input lists or result collection is null.
      */
     public static void merge(List<Integer> listA, List<Integer> listB, Collection<Integer> listC) {
+		log.debug(">>> Entering merge(listA={},listB={},listC={})", listA, listB, listC);
         if (listA == null || listB == null || listC == null) {
+			log.warn("Throwing NullPointerException from merge(listA={},listB={},listC={})", listA, listB, listC);
             throw new NullPointerException("Input lists and result collection must not be null.");
         }
 
@@ -67,5 +73,6 @@ public final class MergeSortedArrayList {
         while (pb < listB.size()) {
             listC.add(listB.get(pb++));
         }
+		log.debug("<<< Exiting merge(listA={},listB={},listC={})", listA, listB, listC);
     }
 }

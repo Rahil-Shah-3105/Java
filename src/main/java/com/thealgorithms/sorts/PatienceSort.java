@@ -4,12 +4,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements the Patience Sort algorithm. Patience Sort is a sorting algorithm that
  * is particularly good for sorting sequences that are already partially sorted.
  */
 public class PatienceSort implements SortAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(PatienceSort.class);
 
     /**
      * Sorts an array of comparable elements using the Patience Sort algorithm.
@@ -20,6 +23,7 @@ public class PatienceSort implements SortAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> T[] sort(T[] array) {
+		log.debug(">>> Entering sort(array={})", array);
         if (array.length == 0) {
             return array;
         }
@@ -28,6 +32,7 @@ public class PatienceSort implements SortAlgorithm {
         final PriorityQueue<PileNode<T>> pq = mergePiles(piles);
         extractPiles(array, pq);
 
+		log.debug("<<< Exiting sort(array={})", array);
         return array;
     }
 
@@ -41,11 +46,14 @@ public class PatienceSort implements SortAlgorithm {
      * @return a list of piles
      */
     private static <T extends Comparable<T>> List<List<T>> formPiles(final T[] array) {
+		log.debug(">>> Entering formPiles(array={})", array);
         final List<List<T>> piles = new ArrayList<>();
         final List<T> lastElements = new ArrayList<>();
+		log.debug("formPiles(array={}): lastElements → {}", array, lastElements);
 
         for (T x : array) {
             int pos = Collections.binarySearch(lastElements, x);
+			log.debug("formPiles(array={}): pos → {}", array, pos);
             if (pos < 0) {
                 pos = -pos - 1;
             }
@@ -55,12 +63,14 @@ public class PatienceSort implements SortAlgorithm {
                 lastElements.set(pos, x);
             } else {
                 List<T> newPile = new ArrayList<>();
+				log.debug("formPiles(array={}): newPile → {}", array, newPile);
                 newPile.add(x);
                 piles.add(newPile);
                 lastElements.add(x);
             }
         }
 
+		log.debug("<<< Exiting formPiles(array={})", array);
         return piles;
     }
 
@@ -73,10 +83,12 @@ public class PatienceSort implements SortAlgorithm {
      * @return a priority queue containing the top element of each pile
      */
     private static <T extends Comparable<T>> PriorityQueue<PileNode<T>> mergePiles(final Iterable<List<T>> piles) {
+		log.debug(">>> Entering mergePiles(piles={})", piles);
         PriorityQueue<PileNode<T>> pq = new PriorityQueue<>();
         for (List<T> pile : piles) {
             pq.add(new PileNode<>(pile.removeLast(), pile));
         }
+		log.debug("<<< Exiting mergePiles(piles={})", piles);
         return pq;
     }
 
@@ -88,14 +100,17 @@ public class PatienceSort implements SortAlgorithm {
      * @param <T> the type of elements in the array, must be comparable
      */
     private static <T extends Comparable<T>> void extractPiles(final T[] array, final PriorityQueue<PileNode<T>> pq) {
+		log.debug(">>> Entering extractPiles(array={},pq={})", array, pq);
         int index = 0;
         while (!pq.isEmpty()) {
             PileNode<T> node = pq.poll();
+			log.debug("extractPiles(array={},pq={}): node → {}", array, pq, node);
             array[index++] = node.value;
             if (!node.pile.isEmpty()) {
                 pq.add(new PileNode<>(node.pile.removeLast(), node.pile));
             }
         }
+		log.debug("<<< Exiting extractPiles(array={},pq={})", array, pq);
     }
 
     /**
@@ -106,6 +121,8 @@ public class PatienceSort implements SortAlgorithm {
     private record PileNode<T extends Comparable<T>>(T value, List<T> pile) implements Comparable<PileNode<T>> {
         @Override
         public int compareTo(PileNode<T> other) {
+			log.debug(">>> Entering compareTo(other={})", other);
+			log.debug("<<< Exiting compareTo(other={})", other);
             return this.value.compareTo(other.value);
         }
     }

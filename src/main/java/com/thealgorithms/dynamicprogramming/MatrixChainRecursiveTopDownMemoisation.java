@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The MatrixChainRecursiveTopDownMemoisation class implements the matrix-chain
@@ -14,7 +16,9 @@ package com.thealgorithms.dynamicprogramming;
  * improves performance compared to a naive recursive approach.</p>
  */
 public final class MatrixChainRecursiveTopDownMemoisation {
+	private static final Logger log = LoggerFactory.getLogger(MatrixChainRecursiveTopDownMemoisation.class);
     private MatrixChainRecursiveTopDownMemoisation() {
+	log.debug(">>> Entering MatrixChainRecursiveTopDownMemoisation()");
     }
 
     /**
@@ -27,6 +31,7 @@ public final class MatrixChainRecursiveTopDownMemoisation {
      *         of matrices.
      */
     static int memoizedMatrixChain(int[] p) {
+		log.debug(">>> Entering memoizedMatrixChain(p={})", p);
         int n = p.length;
         int[][] m = new int[n][n];
         for (int i = 0; i < n; i++) {
@@ -34,6 +39,7 @@ public final class MatrixChainRecursiveTopDownMemoisation {
                 m[i][j] = Integer.MAX_VALUE;
             }
         }
+		log.debug("<<< Exiting memoizedMatrixChain(p={})", p);
         return lookupChain(m, p, 1, n - 1);
     }
 
@@ -49,6 +55,7 @@ public final class MatrixChainRecursiveTopDownMemoisation {
      *         from i to j.
      */
     static int lookupChain(int[][] m, int[] p, int i, int j) {
+		log.debug(">>> Entering lookupChain(m={},p={},i={},j={})", m, p, i, j);
         if (i == j) {
             m[i][j] = 0;
             return m[i][j];
@@ -58,11 +65,13 @@ public final class MatrixChainRecursiveTopDownMemoisation {
         } else {
             for (int k = i; k < j; k++) {
                 int q = lookupChain(m, p, i, k) + lookupChain(m, p, k + 1, j) + (p[i - 1] * p[k] * p[j]);
+				log.debug("lookupChain(m={},p={},i={},j={}): q → {}", m, p, i, j, q);
                 if (q < m[i][j]) {
                     m[i][j] = q;
                 }
             }
         }
+		log.debug("<<< Exiting lookupChain(m={},p={},i={},j={})", m, p, i, j);
         return m[i][j];
     }
 }

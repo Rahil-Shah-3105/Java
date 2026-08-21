@@ -1,8 +1,11 @@
 package com.thealgorithms.maths;
 
 import java.util.TreeMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class SimpsonIntegration {
+private static final Logger log = LoggerFactory.getLogger(SimpsonIntegration.class);
 
     /*
      * Calculate definite integrals by using Composite Simpson's rule.
@@ -16,8 +19,10 @@ public class SimpsonIntegration {
      *
      */
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         SimpsonIntegration integration = new SimpsonIntegration();
 
+		log.debug("main(args={}): integration → {}", args, integration);
         // Give random data for the example purposes
         int n = 16;
         double a = 1;
@@ -31,8 +36,11 @@ public class SimpsonIntegration {
 
         // Calculate step h and evaluate the integral
         double h = (b - a) / (double) n;
+		log.debug("main(args={}): h → {}", args, h);
         double integralEvaluation = integration.simpsonsMethod(n, h, a);
+		log.debug("main(args={}): integralEvaluation → {}", args, integralEvaluation);
         System.out.println("The integral is equal to: " + integralEvaluation);
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     /*
@@ -46,8 +54,10 @@ public class SimpsonIntegration {
      * @return result of the integral evaluation
      */
     public double simpsonsMethod(int n, double h, double a) {
+		log.debug(">>> Entering simpsonsMethod(n={},h={},a={})", n, h, a);
         TreeMap<Integer, Double> data = new TreeMap<>(); // Key: i, Value: f(xi)
         double temp;
+		log.debug("simpsonsMethod(n={},h={},a={}): data → {}", n, h, a, data);
         double xi = a; // Initialize the variable xi = x0 + 0*h
 
         // Create the table of xi and yi points
@@ -59,6 +69,7 @@ public class SimpsonIntegration {
 
         // Apply the formula
         double integralEvaluation = 0;
+		log.debug("simpsonsMethod(n={},h={},a={}): integralEvaluation → {}", n, h, a, integralEvaluation);
         for (int i = 0; i < data.size(); i++) {
             if (i == 0 || i == data.size() - 1) {
                 integralEvaluation += data.get(i);
@@ -76,12 +87,15 @@ public class SimpsonIntegration {
         integralEvaluation = h / 3 * integralEvaluation;
 
         // Return the result
+		log.debug("<<< Exiting simpsonsMethod(n={},h={},a={})", n, h, a);
         return integralEvaluation;
     }
 
     // Sample function f
     // Function f(x) = e^(-x) * (4 - x^2)
     public double f(double x) {
+		log.debug(">>> Entering f(x={})", x);
+		log.debug("<<< Exiting f(x={})", x);
         return Math.exp(-x) * (4 - Math.pow(x, 2));
         //        return Math.sqrt(x);
     }

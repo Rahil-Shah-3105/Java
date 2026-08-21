@@ -1,6 +1,8 @@
 package com.thealgorithms.conversions;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The RGB color model is an additive color model in which red, green, and blue
@@ -14,10 +16,13 @@ import java.util.Arrays;
  * <a href="https://en.wikipedia.org/wiki/HSL_and_HSV">[2]</a>).
  */
 public final class RgbHsvConversion {
+	private static final Logger log = LoggerFactory.getLogger(RgbHsvConversion.class);
     private RgbHsvConversion() {
+	log.debug(">>> Entering RgbHsvConversion()");
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         // Expected RGB-values taken from https://www.rapidtables.com/convert/color/hsv-to-rgb.html
 
         // Test hsvToRgb-method
@@ -45,6 +50,7 @@ public final class RgbHsvConversion {
         assert approximatelyEqualHsv(rgbToHsv(64, 128, 128), new double[] {180, 0.5, 0.5});
         assert approximatelyEqualHsv(rgbToHsv(193, 196, 224), new double[] {234, 0.14, 0.88});
         assert approximatelyEqualHsv(rgbToHsv(128, 32, 80), new double[] {330, 0.75, 0.5});
+		log.debug("<<< Exiting main(args={})", args);
     }
 
     /**
@@ -56,7 +62,9 @@ public final class RgbHsvConversion {
      * @return The tuple of RGB-components.
      */
     public static int[] hsvToRgb(double hue, double saturation, double value) {
+		log.debug(">>> Entering hsvToRgb(hue={},saturation={},value={})", hue, saturation, value);
         if (hue < 0 || hue > 360) {
+			log.warn("Throwing IllegalArgumentException from hsvToRgb(hue={},saturation={},value={})", hue, saturation, value);
             throw new IllegalArgumentException("hue should be between 0 and 360");
         }
 
@@ -71,8 +79,10 @@ public final class RgbHsvConversion {
         double chroma = value * saturation;
         double hueSection = hue / 60;
         double secondLargestComponent = chroma * (1 - Math.abs(hueSection % 2 - 1));
+		log.debug("hsvToRgb(hue={},saturation={},value={}): secondLargestComponent → {}", hue, saturation, value, secondLargestComponent);
         double matchValue = value - chroma;
 
+		log.debug("<<< Exiting hsvToRgb(hue={},saturation={},value={})", hue, saturation, value);
         return getRgbBySection(hueSection, chroma, matchValue, secondLargestComponent);
     }
 
@@ -85,7 +95,9 @@ public final class RgbHsvConversion {
      * @return The tuple of HSV-components.
      */
     public static double[] rgbToHsv(int red, int green, int blue) {
+		log.debug(">>> Entering rgbToHsv(red={},green={},blue={})", red, green, blue);
         if (red < 0 || red > 255) {
+			log.warn("Throwing IllegalArgumentException from rgbToHsv(red={},green={},blue={})", red, green, blue);
             throw new IllegalArgumentException("red should be between 0 and 255");
         }
 
@@ -98,10 +110,15 @@ public final class RgbHsvConversion {
         }
 
         double dRed = (double) red / 255;
+		log.debug("rgbToHsv(red={},green={},blue={}): dRed → {}", red, green, blue, dRed);
         double dGreen = (double) green / 255;
+		log.debug("rgbToHsv(red={},green={},blue={}): dGreen → {}", red, green, blue, dGreen);
         double dBlue = (double) blue / 255;
+		log.debug("rgbToHsv(red={},green={},blue={}): dBlue → {}", red, green, blue, dBlue);
         double value = Math.max(Math.max(dRed, dGreen), dBlue);
+		log.debug("rgbToHsv(red={},green={},blue={}): value → {}", red, green, blue, value);
         double chroma = value - Math.min(Math.min(dRed, dGreen), dBlue);
+		log.debug("rgbToHsv(red={},green={},blue={}): chroma → {}", red, green, blue, chroma);
         double saturation = value == 0 ? 0 : chroma / value;
         double hue;
 
@@ -117,22 +134,28 @@ public final class RgbHsvConversion {
 
         hue = (hue + 360) % 360;
 
+		log.debug("<<< Exiting rgbToHsv(red={},green={},blue={})", red, green, blue);
         return new double[] {hue, saturation, value};
     }
 
     private static boolean approximatelyEqualHsv(double[] hsv1, double[] hsv2) {
         boolean bHue = Math.abs(hsv1[0] - hsv2[0]) < 0.2;
         boolean bSaturation = Math.abs(hsv1[1] - hsv2[1]) < 0.002;
+		log.debug("approximatelyEqualHsv(hsv1={},hsv2={}): bSaturation → {}", hsv1, hsv2, bSaturation);
         boolean bValue = Math.abs(hsv1[2] - hsv2[2]) < 0.002;
+		log.debug("approximatelyEqualHsv(hsv1={},hsv2={}): bValue → {}", hsv1, hsv2, bValue);
+		log.debug("approximatelyEqualHsv(hsv1={},hsv2={}): bHue → {}", hsv1, hsv2, bHue);
 
         return bHue && bSaturation && bValue;
     }
 
     private static int[] getRgbBySection(double hueSection, double chroma, double matchValue, double secondLargestComponent) {
+		log.debug(">>> Entering getRgbBySection(hueSection={},chroma={},matchValue={},secondLargestComponent={})", hueSection, chroma, matchValue, secondLargestComponent);
         int red;
         int green;
         int blue;
 
+		log.debug("getRgbBySection(hueSection={},chroma={},matchValue={},secondLargestComponent={}): blue → {}", hueSection, chroma, matchValue, secondLargestComponent, blue);
         if (hueSection >= 0 && hueSection <= 1) {
             red = convertToInt(chroma + matchValue);
             green = convertToInt(secondLargestComponent + matchValue);
@@ -159,10 +182,12 @@ public final class RgbHsvConversion {
             blue = convertToInt(secondLargestComponent + matchValue);
         }
 
+		log.debug("<<< Exiting getRgbBySection(hueSection={},chroma={},matchValue={},secondLargestComponent={})", hueSection, chroma, matchValue, secondLargestComponent);
         return new int[] {red, green, blue};
     }
 
     private static int convertToInt(double input) {
+		log.debug(">>> Entering convertToInt(input={})", input);
         return (int) Math.round(255 * input);
     }
 }

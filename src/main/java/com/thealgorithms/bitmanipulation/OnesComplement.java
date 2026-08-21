@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author - https://github.com/Monk-AbhinayVerma
@@ -9,7 +11,9 @@ package com.thealgorithms.bitmanipulation;
  * @return the complimented binary string
  */
 public final class OnesComplement {
+	private static final Logger log = LoggerFactory.getLogger(OnesComplement.class);
     private OnesComplement() {
+	log.debug(">>> Entering OnesComplement()");
     }
 
     /**
@@ -20,11 +24,14 @@ public final class OnesComplement {
      * @throws IllegalArgumentException if the input is null or contains characters other than '0' or '1'.
      */
     public static String onesComplement(String binary) {
+		log.debug(">>> Entering onesComplement(binary={})", binary);
         if (binary == null || binary.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from onesComplement(binary={})", binary);
             throw new IllegalArgumentException("Input must be a non-empty binary string.");
         }
 
         StringBuilder complement = new StringBuilder(binary.length());
+		log.debug("onesComplement(binary={}): complement → {}", binary, complement);
         for (char bit : binary.toCharArray()) {
             switch (bit) {
                 case '0' -> complement.append('1');
@@ -32,6 +39,7 @@ public final class OnesComplement {
                 default -> throw new IllegalArgumentException("Input must contain only '0' and '1'. Found: " + bit);
             }
         }
+		log.debug("<<< Exiting onesComplement(binary={})", binary);
         return complement.toString();
     }
 }

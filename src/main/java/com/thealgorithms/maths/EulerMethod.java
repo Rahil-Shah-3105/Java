@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 
 import java.util.ArrayList;
 import java.util.function.BiFunction;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * In mathematics and computational science, the Euler method (also called
@@ -11,6 +13,7 @@ import java.util.function.BiFunction;
  * equations. The method proceeds in a series of steps. At each step the y-value
  * is calculated by evaluating the differential equation at the previous step,
  * multiplying the result with the step-size and adding it to the last y-value:
+private static final Logger log = LoggerFactory.getLogger(EulerMethod.class);
  * y_n+1 = y_n + stepSize * f(x_n, y_n). (description adapted from
  * https://en.wikipedia.org/wiki/Euler_method ) (see also:
  * https://www.geeksforgeeks.org/euler-method-solving-differential-equation/ )
@@ -57,6 +60,7 @@ public final class EulerMethod {
      */
     public static double eulerStep(double xCurrent, double stepSize, double yCurrent, BiFunction<Double, Double, Double> differentialEquation) {
         if (stepSize <= 0) {
+			log.warn("Throwing IllegalArgumentException from eulerStep(xCurrent={},stepSize={},yCurrent={},differentialEquation={})", xCurrent, stepSize, yCurrent, differentialEquation);
             throw new IllegalArgumentException("stepSize should be greater than zero");
         }
         return yCurrent + stepSize * differentialEquation.apply(xCurrent, yCurrent);
@@ -76,6 +80,7 @@ public final class EulerMethod {
      */
     public static ArrayList<double[]> eulerFull(double xStart, double xEnd, double stepSize, double yStart, BiFunction<Double, Double, Double> differentialEquation) {
         if (xStart >= xEnd) {
+			log.warn("Throwing IllegalArgumentException from eulerFull(xStart={},xEnd={},stepSize={},yStart={},differentialEquation={})", xStart, xEnd, stepSize, yStart, differentialEquation);
             throw new IllegalArgumentException("xEnd should be greater than xStart");
         }
         if (stepSize <= 0) {

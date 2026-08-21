@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Point is a simple class that represents a point in 2D space.
@@ -10,12 +12,16 @@ import java.util.List;
  * @author <a href="https://github.com/sailok">Sailok Chinta</a>
  */
 class Point {
+	private static final Logger log = LoggerFactory.getLogger(QuadTree.class);
     public double x;
     public double y;
 
     Point(double x, double y) {
+		log.debug(">>> Entering Point(x={},y={})", x, y);
         this.x = x;
+		log.debug("Point(x={},y={}): this.x → {}", x, y, this.x);
         this.y = y;
+		log.debug("<<< Exiting Point(x={},y={})", x, y);
     }
 }
 

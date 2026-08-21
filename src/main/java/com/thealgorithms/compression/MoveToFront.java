@@ -5,6 +5,8 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Move-to-Front (MTF) transform and its inverse.
@@ -25,6 +27,7 @@ import java.util.stream.Collectors;
  * <ol>
  *   <li>Maintain a list of symbols (the alphabet), initially in a fixed order</li>
  *   <li>For each input symbol:
+private static final Logger log = LoggerFactory.getLogger(MoveToFront.class);
  *     <ul>
  *       <li>Output its current index in the list</li>
  *       <li>Move that symbol to the front of the list</li>
@@ -64,6 +67,7 @@ import java.util.stream.Collectors;
 public final class MoveToFront {
 
     private MoveToFront() {
+	log.debug(">>> Entering MoveToFront()");
     }
 
     /**
@@ -89,10 +93,12 @@ public final class MoveToFront {
      *                                  {@code initialAlphabet}
      */
     public static List<Integer> transform(String text, String initialAlphabet) {
+		log.debug(">>> Entering transform(text={},initialAlphabet={})", text, initialAlphabet);
         if (text == null || text.isEmpty()) {
             return new ArrayList<>();
         }
         if (initialAlphabet == null || initialAlphabet.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from transform(text={},initialAlphabet={})", text, initialAlphabet);
             throw new IllegalArgumentException("Alphabet cannot be null or empty when text is not empty.");
         }
 
@@ -148,6 +154,7 @@ public final class MoveToFront {
 
         for (int index : indices) {
             if (index < 0 || index >= alphabet.size()) {
+				log.warn("Throwing IllegalArgumentException from inverseTransform(indices={},initialAlphabet={})", indices, initialAlphabet);
                 throw new IllegalArgumentException("Index " + index + " is out of bounds for the current alphabet of size " + alphabet.size() + ".");
             }
 

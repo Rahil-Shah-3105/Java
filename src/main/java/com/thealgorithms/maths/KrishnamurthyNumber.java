@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class for checking if a number is a Krishnamurthy number.
@@ -34,11 +36,13 @@ package com.thealgorithms.maths;
  *      (Wikipedia)</a>
  */
 public final class KrishnamurthyNumber {
+private static final Logger log = LoggerFactory.getLogger(KrishnamurthyNumber.class);
 
     // Pre-computed factorials for digits 0-9 to improve performance
     private static final int[] FACTORIALS = {1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880};
 
     private KrishnamurthyNumber() {
+	log.debug(">>> Entering KrishnamurthyNumber()");
     }
 
     /**
@@ -53,6 +57,7 @@ public final class KrishnamurthyNumber {
      * @return true if the number is a Krishnamurthy number, false otherwise
      */
     public static boolean isKrishnamurthy(int n) {
+		log.debug(">>> Entering isKrishnamurthy(n={})", n);
         if (n <= 0) {
             return false;
         }
@@ -66,6 +71,7 @@ public final class KrishnamurthyNumber {
             n = n / 10;
         }
 
+		log.debug("<<< Exiting isKrishnamurthy(n={})", n);
         return sum == original;
     }
 }

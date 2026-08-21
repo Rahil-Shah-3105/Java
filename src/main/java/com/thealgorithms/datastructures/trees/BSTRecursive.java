@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.trees;
 
 import com.thealgorithms.datastructures.trees.BinaryTree.Node;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  *
@@ -20,6 +22,7 @@ import com.thealgorithms.datastructures.trees.BinaryTree.Node;
  * @author [Lakhan Nad](<a href="https://github.com/Lakhan-Nad">git-Lakhan Nad</a>)
  */
 public class BSTRecursive {
+private static final Logger log = LoggerFactory.getLogger(BSTRecursive.class);
 
     /**
      * only data member is root of BST
@@ -30,10 +33,14 @@ public class BSTRecursive {
      * Constructor use to initialize node as null
      */
     BSTRecursive() {
+		log.debug(">>> Entering BSTRecursive()");
         root = null;
+		log.debug("<<< Exiting BSTRecursive()");
     }
 
     public Node getRoot() {
+		log.debug(">>> Entering getRoot()");
+		log.debug("<<< Exiting getRoot()");
         return root;
     }
 
@@ -45,6 +52,7 @@ public class BSTRecursive {
      * @return Node the updated value of root parameter after delete operation
      */
     private Node delete(Node node, int data) {
+		log.debug(">>> Entering delete(node={},data={})", node, data);
         if (node == null) {
             System.out.println("No such data present in BST.");
         } else if (node.data > data) {
@@ -57,10 +65,12 @@ public class BSTRecursive {
             } else if (node.left == null) { // If only right node is present
                 Node temp = node.right;
                 node.right = null;
+				log.debug("delete(node={},data={}): node.right → {}", node, data, node.right);
                 node = temp;
             } else if (node.right == null) { // Only left node is present
                 Node temp = node.left;
                 node.left = null;
+				log.debug("delete(node={},data={}): node.left → {}", node, data, node.left);
                 node = temp;
             } else { // both children are present
                 Node temp = node.right;
@@ -69,9 +79,11 @@ public class BSTRecursive {
                     temp = temp.left;
                 }
                 node.data = temp.data;
+				log.debug("delete(node={},data={}): node.data → {}", node, data, node.data);
                 node.right = delete(node.right, temp.data);
             }
         }
+		log.debug("<<< Exiting delete(node={},data={})", node, data);
         return node;
     }
 
@@ -84,6 +96,7 @@ public class BSTRecursive {
      * @return the modified value of the root parameter after insertion
      */
     private Node insert(Node node, int data) {
+		log.debug(">>> Entering insert(node={},data={})", node, data);
         if (node == null) {
             node = new Node(data);
         } else if (node.data > data) {
@@ -91,6 +104,7 @@ public class BSTRecursive {
         } else if (node.data < data) {
             node.right = insert(node.right, data);
         }
+		log.debug("<<< Exiting insert(node={},data={})", node, data);
         return node;
     }
 
@@ -102,6 +116,7 @@ public class BSTRecursive {
      * @return boolean if data is present or not
      */
     private boolean search(Node node, int data) {
+		log.debug(">>> Entering search(node={},data={})", node, data);
         if (node == null) {
             return false;
         } else if (node.data == data) {
@@ -109,6 +124,7 @@ public class BSTRecursive {
         } else if (node.data > data) {
             return search(node.left, data);
         } else {
+			log.debug("<<< Exiting search(node={},data={})", node, data);
             return search(node.right, data);
         }
     }
@@ -120,7 +136,9 @@ public class BSTRecursive {
      * @param data the value to be inserted
      */
     public void add(int data) {
+		log.debug(">>> Entering add(data={})", data);
         this.root = insert(this.root, data);
+		log.debug("<<< Exiting add(data={})", data);
     }
 
     /**
@@ -129,7 +147,9 @@ public class BSTRecursive {
      * @param data the value to be removed
      */
     public void remove(int data) {
+		log.debug(">>> Entering remove(data={})", data);
         this.root = delete(this.root, data);
+		log.debug("<<< Exiting remove(data={})", data);
     }
 
     /**
@@ -138,11 +158,13 @@ public class BSTRecursive {
      * @param data the data to be found for
      */
     public boolean find(int data) {
+		log.debug(">>> Entering find(data={})", data);
         if (search(this.root, data)) {
             System.out.println(data + " is present in given BST.");
             return true;
         }
         System.out.println(data + " not found.");
+		log.debug("<<< Exiting find(data={})", data);
         return false;
     }
 }

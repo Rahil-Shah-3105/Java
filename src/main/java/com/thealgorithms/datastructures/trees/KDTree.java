@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Objects;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * K-D Tree Implementation
@@ -14,6 +16,7 @@ import java.util.Optional;
  * */
 
 public class KDTree {
+private static final Logger log = LoggerFactory.getLogger(KDTree.class);
 
     private Node root;
 
@@ -25,7 +28,9 @@ public class KDTree {
      * @param k Number of dimensions
      */
     KDTree(int k) {
+		log.debug(">>> Entering KDTree(k={})", k);
         this.k = k;
+		log.debug("KDTree(k={}): this.k → {}", k, this.k);
     }
 
     /**
@@ -71,20 +76,28 @@ public class KDTree {
         int[] coordinates;
 
         public int getCoordinate(int i) {
+			log.debug(">>> Entering getCoordinate(i={})", i);
+			log.debug("<<< Exiting getCoordinate(i={})", i);
             return coordinates[i];
         }
 
         public int getDimension() {
+			log.debug(">>> Entering getDimension()");
+			log.debug("<<< Exiting getDimension()");
             return coordinates.length;
         }
 
         Point(int[] coordinates) {
+			log.debug(">>> Entering Point(coordinates={})", coordinates);
             this.coordinates = coordinates;
+			log.debug("<<< Exiting Point(coordinates={})", coordinates);
         }
 
         @Override
         public boolean equals(Object obj) {
+			log.debug(">>> Entering equals(obj={})", obj);
             if (obj instanceof Point other) {
+			log.debug("<<< Exiting equals(obj={})", obj);
                 return Arrays.equals(other.coordinates, this.coordinates);
             }
             return false;
@@ -92,11 +105,15 @@ public class KDTree {
 
         @Override
         public int hashCode() {
+			log.debug(">>> Entering hashCode()");
+			log.debug("<<< Exiting hashCode()");
             return Arrays.hashCode(coordinates);
         }
 
         @Override
         public String toString() {
+			log.debug(">>> Entering toString()");
+			log.debug("<<< Exiting toString()");
             return Arrays.toString(coordinates);
         }
 
@@ -109,11 +126,14 @@ public class KDTree {
          * @return The comparable distance between the two points
          */
         public static int comparableDistance(Point p1, Point p2) {
+			log.debug(">>> Entering comparableDistance(p1={},p2={})", p1, p2);
             int distance = 0;
             for (int i = 0; i < p1.getDimension(); i++) {
                 int t = p1.getCoordinate(i) - p2.getCoordinate(i);
+				log.debug("comparableDistance(p1={},p2={}): t → {}", p1, p2, t);
                 distance += t * t;
             }
+			log.debug("<<< Exiting comparableDistance(p1={},p2={})", p1, p2);
             return distance;
         }
 
@@ -127,14 +147,17 @@ public class KDTree {
          * @return The distance between the two points
          */
         public static int comparableDistanceExceptAxis(Point p1, Point p2, int axis) {
+			log.debug(">>> Entering comparableDistanceExceptAxis(p1={},p2={},axis={})", p1, p2, axis);
             int distance = 0;
             for (int i = 0; i < p1.getDimension(); i++) {
                 if (i == axis) {
                     continue;
                 }
                 int t = p1.getCoordinate(i) - p2.getCoordinate(i);
+				log.debug("comparableDistanceExceptAxis(p1={},p2={},axis={}): t → {}", p1, p2, axis, t);
                 distance += t * t;
             }
+			log.debug("<<< Exiting comparableDistanceExceptAxis(p1={},p2={},axis={})", p1, p2, axis);
             return distance;
         }
     }
@@ -148,23 +171,33 @@ public class KDTree {
         private Node right = null; // Right child
 
         Node(Point point, int axis) {
+			log.debug(">>> Entering Node(point={},axis={})", point, axis);
             this.point = point;
+			log.debug("Node(point={},axis={}): this.point → {}", point, axis, this.point);
             this.axis = axis;
+			log.debug("<<< Exiting Node(point={},axis={})", point, axis);
         }
 
         public Point getPoint() {
+			log.debug(">>> Entering getPoint()");
             return point;
         }
 
         public Node getLeft() {
+			log.debug(">>> Entering getLeft()");
+			log.debug("<<< Exiting getLeft()");
             return left;
         }
 
         public Node getRight() {
+			log.debug(">>> Entering getRight()");
+			log.debug("<<< Exiting getRight()");
             return right;
         }
 
         public int getAxis() {
+			log.debug(">>> Entering getAxis()");
+			log.debug("<<< Exiting getAxis()");
             return axis;
         }
 
@@ -176,9 +209,11 @@ public class KDTree {
          * @return The nearest child Node
          */
         public Node getNearChild(Point point) {
+			log.debug(">>> Entering getNearChild(point={})", point);
             if (point.getCoordinate(axis) < this.point.getCoordinate(axis)) {
                 return left;
             } else {
+				log.debug("<<< Exiting getNearChild(point={})", point);
                 return right;
             }
         }
@@ -191,9 +226,11 @@ public class KDTree {
          * @return The farthest child Node
          */
         public Node getFarChild(Point point) {
+			log.debug(">>> Entering getFarChild(point={})", point);
             if (point.getCoordinate(axis) < this.point.getCoordinate(axis)) {
                 return right;
             } else {
+				log.debug("<<< Exiting getFarChild(point={})", point);
                 return left;
             }
         }
@@ -204,11 +241,15 @@ public class KDTree {
          * @return The axis coordinate of the point
          */
         public int getAxisCoordinate() {
+			log.debug(">>> Entering getAxisCoordinate()");
+			log.debug("<<< Exiting getAxisCoordinate()");
             return point.getCoordinate(axis);
         }
     }
 
     public Node getRoot() {
+		log.debug(">>> Entering getRoot()");
+		log.debug("<<< Exiting getRoot()");
         return root;
     }
 
@@ -221,6 +262,7 @@ public class KDTree {
      * @return The root of the KDTree
      */
     private Node build(Point[] points, int depth) {
+		log.debug(">>> Entering build(points={},depth={})", points, depth);
         if (points.length == 0) {
             return null;
         }
@@ -231,8 +273,10 @@ public class KDTree {
         Arrays.sort(points, Comparator.comparingInt(o -> o.getCoordinate(axis)));
         int median = points.length >> 1;
         Node node = new Node(points[median], axis);
+		log.debug("build(points={},depth={}): node → {}", points, depth, node);
         node.left = build(Arrays.copyOfRange(points, 0, median), depth + 1);
         node.right = build(Arrays.copyOfRange(points, median + 1, points.length), depth + 1);
+		log.debug("<<< Exiting build(points={},depth={})", points, depth);
         return node;
     }
 
@@ -243,10 +287,14 @@ public class KDTree {
      *
      */
     public void insert(Point point) {
+		log.debug(">>> Entering insert(point={})", point);
         if (point.getDimension() != k) {
+			log.warn("Throwing IllegalArgumentException from insert(point={})", point);
+			log.warn("insert(point={}): root → {}", point, root);
             throw new IllegalArgumentException("Point has wrong dimension");
         }
         root = insert(root, point, 0);
+		log.debug("<<< Exiting insert(point={})", point);
     }
 
     /**
@@ -280,7 +328,10 @@ public class KDTree {
      * @return The Node corresponding to the specified point
      */
     public Optional<Node> search(Point point) {
+		log.debug(">>> Entering search(point={})", point);
         if (point.getDimension() != k) {
+			log.warn("Throwing IllegalArgumentException from search(point={})", point);
+		log.debug("<<< Exiting search(point={})", point);
             throw new IllegalArgumentException("Point has wrong dimension");
         }
         return search(root, point);
@@ -312,6 +363,8 @@ public class KDTree {
      * @return The point with minimum value in the specified axis
      */
     public Point findMin(int axis) {
+		log.debug(">>> Entering findMin(axis={})", axis);
+		log.debug("<<< Exiting findMin(axis={})", axis);
         return findMin(root, axis).point;
     }
 
@@ -348,6 +401,8 @@ public class KDTree {
      * @return The point with maximum value in the specified axis
      */
     public Point findMax(int axis) {
+		log.debug(">>> Entering findMax(axis={})", axis);
+		log.debug("<<< Exiting findMax(axis={})", axis);
         return findMax(root, axis).point;
     }
 
@@ -382,8 +437,11 @@ public class KDTree {
      * @param point the point to delete
      * */
     public void delete(Point point) {
+		log.debug(">>> Entering delete(point={})", point);
+		log.warn("delete(point={}): root → {}", point, root);
         Node node = search(point).orElseThrow(() -> new IllegalArgumentException("Point not found"));
         root = delete(root, node);
+		log.debug("<<< Exiting delete(point={})", point);
     }
 
     /**
@@ -425,6 +483,7 @@ public class KDTree {
      * @param point The point to find the nearest neighbor to.
      * */
     public Point findNearest(Point point) {
+		log.debug(">>> Entering findNearest(point={})", point);
         return findNearest(root, point, root).point;
     }
 

@@ -1,4 +1,6 @@
 package com.thealgorithms.devutils.nodes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Base class for any node implementation which contains a generic type
@@ -11,6 +13,7 @@ package com.thealgorithms.devutils.nodes;
  * @author <a href="https://github.com/aitorfi">aitorfi</a>
  */
 public abstract class Node<E> {
+private static final Logger log = LoggerFactory.getLogger(Node.class);
 
     /**
      * Generic type data stored in the Node.
@@ -21,6 +24,7 @@ public abstract class Node<E> {
      * Empty constructor.
      */
     public Node() {
+	log.debug(">>> Entering Node()");
     }
 
     /**
@@ -33,10 +37,14 @@ public abstract class Node<E> {
     }
 
     public E getData() {
+		log.debug(">>> Entering getData()");
+		log.debug("<<< Exiting getData()");
         return data;
     }
 
     public void setData(E data) {
+		log.debug(">>> Entering setData(data={})", data);
         this.data = data;
+		log.debug("<<< Exiting setData(data={})", data);
     }
 }

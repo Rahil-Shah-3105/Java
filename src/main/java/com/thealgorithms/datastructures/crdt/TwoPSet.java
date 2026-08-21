@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.crdt;
 
 import java.util.HashSet;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * TwoPhaseSet (2P-Set) is a state-based CRDT (Conflict-free Replicated Data Type) designed for managing sets
@@ -16,6 +18,7 @@ import java.util.Set;
  */
 
 public class TwoPSet<T> {
+	private static final Logger log = LoggerFactory.getLogger(TwoPSet.class);
     private final Set<T> setA;
     private final Set<T> setR;
 
@@ -23,8 +26,10 @@ public class TwoPSet<T> {
      * Constructs an empty Two-Phase Set.
      */
     public TwoPSet() {
+		log.debug(">>> Entering TwoPSet()");
         this.setA = new HashSet<>();
         this.setR = new HashSet<>();
+		log.debug("<<< Exiting TwoPSet()");
     }
 
     /**
@@ -34,6 +39,8 @@ public class TwoPSet<T> {
      * @return True if the element is in the set and has not been removed, otherwise false.
      */
     public boolean lookup(T element) {
+		log.debug(">>> Entering lookup(element={})", element);
+		log.debug("<<< Exiting lookup(element={})", element);
         return setA.contains(element) && !setR.contains(element);
     }
 
@@ -43,7 +50,9 @@ public class TwoPSet<T> {
      * @param element The element to be added.
      */
     public void add(T element) {
+		log.debug(">>> Entering add(element={})", element);
         setA.add(element);
+		log.debug("<<< Exiting add(element={})", element);
     }
 
     /**
@@ -52,9 +61,11 @@ public class TwoPSet<T> {
      * @param element The element to be removed.
      */
     public void remove(T element) {
+		log.debug(">>> Entering remove(element={})", element);
         if (lookup(element)) {
             setR.add(element);
         }
+		log.debug("<<< Exiting remove(element={})", element);
     }
 
     /**
@@ -64,6 +75,8 @@ public class TwoPSet<T> {
      * @return True if both SetA and SetR are subset, otherwise false.
      */
     public boolean compare(TwoPSet<T> otherSet) {
+		log.debug(">>> Entering compare(otherSet={})", otherSet);
+		log.debug("<<< Exiting compare(otherSet={})", otherSet);
         return otherSet.setA.containsAll(setA) && otherSet.setR.containsAll(setR);
     }
 
@@ -74,11 +87,14 @@ public class TwoPSet<T> {
      * @return A new 2P-Set containing the merged elements.
      */
     public TwoPSet<T> merge(TwoPSet<T> otherSet) {
+		log.debug(">>> Entering merge(otherSet={})", otherSet);
         TwoPSet<T> mergedSet = new TwoPSet<>();
         mergedSet.setA.addAll(this.setA);
+		log.debug("merge(otherSet={}): mergedSet → {}", otherSet, mergedSet);
         mergedSet.setA.addAll(otherSet.setA);
         mergedSet.setR.addAll(this.setR);
         mergedSet.setR.addAll(otherSet.setR);
+		log.debug("<<< Exiting merge(otherSet={})", otherSet);
         return mergedSet;
     }
 }

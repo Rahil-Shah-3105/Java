@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Provides functionality to solve the Palindrome Partitioning II problem, which involves finding
@@ -12,6 +14,7 @@ package com.thealgorithms.dynamicprogramming;
  *
  * <p>
  * Example:
+private static final Logger log = LoggerFactory.getLogger(PalindromicPartitioning.class);
  * <ul>
  *     <li>Input: "nitik" => Output: 2 (Partitioning: "n | iti | k")</li>
  *     <li>Input: "ababbbabbababa" => Output: 3 (Partitioning: "aba | b | bbabb | ababa")</li>
@@ -28,6 +31,7 @@ public final class PalindromicPartitioning {
     public static int minimalPartitions(String word) {
         int len = word.length();
         /* We Make two arrays to create a bottom-up solution.
+		log.debug("minimalPartitions(word={}): len → {}", word, len);
            minCuts[i] = Minimum number of cuts needed for palindrome partitioning of substring
            word[0..i] isPalindrome[i][j] = true if substring str[i..j] is palindrome Base Condition:
            C[i] is 0 if P[0][i]= true

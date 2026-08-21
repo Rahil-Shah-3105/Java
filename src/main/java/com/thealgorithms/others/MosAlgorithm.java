@@ -2,11 +2,14 @@ package com.thealgorithms.others;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Mo's Algorithm (Square Root Decomposition) for offline range queries
  *
  * Mo's Algorithm is used to answer range queries efficiently when:
+private static final Logger log = LoggerFactory.getLogger(MosAlgorithm.class);
  * 1. Queries can be processed offline (all queries known beforehand)
  * 2. We can efficiently add/remove elements from current range
  * 3. The problem has optimal substructure for range operations

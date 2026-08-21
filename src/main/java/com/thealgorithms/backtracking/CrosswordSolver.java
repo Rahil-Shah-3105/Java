@@ -3,10 +3,13 @@ package com.thealgorithms.backtracking;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class to solve a crossword puzzle using backtracking.
  * Example:
+private static final Logger log = LoggerFactory.getLogger(CrosswordSolver.class);
  * Input:
  *  puzzle = {
  *      {' ', ' ', ' '},

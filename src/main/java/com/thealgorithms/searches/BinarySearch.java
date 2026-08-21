@@ -1,6 +1,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Binary Search Algorithm Implementation
@@ -36,6 +38,7 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
  * @see IterativeBinarySearch
  */
 class BinarySearch implements SearchAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(BinarySearch.class);
 
     /**
      * Generic method to perform binary search on any comparable type. This is the main entry point
@@ -58,6 +61,7 @@ class BinarySearch implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] array, T key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
         // Handle edge case: null or empty array
         if (array == null || array.length == 0) {
             return -1;
@@ -67,6 +71,7 @@ class BinarySearch implements SearchAlgorithm {
         // Searching for null in an array of Comparables is undefined behavior
         // Return -1 to indicate not found rather than throwing NPE
         if (key == null) {
+		log.debug("<<< Exiting find(array={},key={})", array, key);
             return -1;
         }
 
@@ -97,6 +102,7 @@ class BinarySearch implements SearchAlgorithm {
      * @return The index where key is located, or -1 if not found
      */
     private <T extends Comparable<T>> int search(T[] array, T key, int left, int right) {
+		log.debug(">>> Entering search(array={},key={},left={},right={})", array, key, left, right);
         // Base case: Search space is exhausted
         // This happens when left pointer crosses right pointer
         if (right < left) {
@@ -108,9 +114,11 @@ class BinarySearch implements SearchAlgorithm {
         // So we use: left + (right - left) / 2 which is mathematically equivalent
         // but prevents overflow
         int median = (left + right) >>> 1; // Unsigned right shift is faster division by 2
+		log.debug("search(array={},key={},left={},right={}): median → {}", array, key, left, right, median);
 
         // Get the value at middle position for comparison
         int comp = key.compareTo(array[median]);
+		log.debug("search(array={},key={},left={},right={}): comp → {}", array, key, left, right, comp);
 
         // Case 1: Found the target element at middle position
         if (comp == 0) {
@@ -128,6 +136,7 @@ class BinarySearch implements SearchAlgorithm {
         else {
             // Recursively search the right half
             // New search range: [median + 1, right]
+			log.debug("<<< Exiting search(array={},key={},left={},right={})", array, key, left, right);
             return search(array, key, median + 1, right);
         }
     }

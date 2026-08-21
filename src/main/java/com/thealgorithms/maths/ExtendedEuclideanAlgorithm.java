@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * In mathematics, the extended Euclidean algorithm is an extension to the
@@ -11,8 +13,10 @@ package com.thealgorithms.maths;
  * https://en.wikipedia.org/wiki/Extended_Euclidean_algorithm
  */
 public final class ExtendedEuclideanAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(ExtendedEuclideanAlgorithm.class);
 
     private ExtendedEuclideanAlgorithm() {
+	log.debug(">>> Entering ExtendedEuclideanAlgorithm()");
     }
 
     /**
@@ -28,6 +32,7 @@ public final class ExtendedEuclideanAlgorithm {
      *         </ul>
      */
     public static long[] extendedGCD(long a, long b) {
+		log.debug(">>> Entering extendedGCD(a={},b={})", a, b);
         if (b == 0) {
             // Base case: gcd(a, 0) = a. The equation is a*1 + 0*0 = a.
             return new long[] {a, 1, 0};
@@ -43,6 +48,7 @@ public final class ExtendedEuclideanAlgorithm {
         long x = y1;
         long y = x1 - a / b * y1;
 
+		log.debug("<<< Exiting extendedGCD(a={},b={})", a, b);
         return new long[] {gcd, x, y};
     }
 }

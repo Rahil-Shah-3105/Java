@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to find the Nth bit of a given number.
@@ -7,6 +9,7 @@ package com.thealgorithms.bitmanipulation;
  * from the binary representation of a given integer.
  *
  * <p>Example:
+private static final Logger log = LoggerFactory.getLogger(FindNthBit.class);
  * <pre>{@code
  * int result = FindNthBit.findNthBit(5, 2); // returns 0 as the 2nd bit of 5 (binary 101) is 0.
  * }</pre>
@@ -38,6 +41,7 @@ public final class FindNthBit {
      */
     public static int findNthBit(int num, int n) {
         if (n < 1) {
+			log.warn("Throwing IllegalArgumentException from findNthBit(num={},n={})", num, n);
             throw new IllegalArgumentException("Bit position must be greater than or equal to 1.");
         }
         // Shifting the number to the right by (n - 1) positions and checking the last bit

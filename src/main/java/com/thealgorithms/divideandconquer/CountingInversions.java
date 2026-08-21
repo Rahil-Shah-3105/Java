@@ -1,4 +1,6 @@
 package com.thealgorithms.divideandconquer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for counting the number of inversions in an array.
@@ -11,6 +13,7 @@ package com.thealgorithms.divideandconquer;
  * Space Complexity: O(n) (due to temporary arrays during merge step)
  *
  * <p>Applications:
+private static final Logger log = LoggerFactory.getLogger(CountingInversions.class);
  * - Used in algorithms related to sorting and permutation analysis.
  * - Helps in determining how far an array is from being sorted.
  * - Applicable in bioinformatics and signal processing.

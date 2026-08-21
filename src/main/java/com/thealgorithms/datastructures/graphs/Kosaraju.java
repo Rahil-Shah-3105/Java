@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.graphs;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements the Kosaraju Algorithm to find all the Strongly Connected Components (SCCs)
@@ -56,6 +58,7 @@ import java.util.Stack;
  * The SCCs of this transpose graph are the same as the original graph.
  */
 public class Kosaraju {
+private static final Logger log = LoggerFactory.getLogger(Kosaraju.class);
 
     // Stack to sort edges by the lowest finish time (used in the first DFS)
     private final Stack<Integer> stack = new Stack<>();
@@ -79,9 +82,11 @@ public class Kosaraju {
      * @return a list of SCCs where each SCC is a list of vertices
      */
     public List<List<Integer>> kosaraju(int v, List<List<Integer>> list) {
+		log.debug(">>> Entering kosaraju(v={},list={})", v, list);
         sortEdgesByLowestFinishTime(v, list);
         List<List<Integer>> transposeGraph = createTransposeMatrix(v, list);
         findStronglyConnectedComponents(v, transposeGraph);
+		log.debug("<<< Exiting kosaraju(v={},list={})", v, list);
         return sccsList;
     }
 
@@ -91,12 +96,14 @@ public class Kosaraju {
      * @param list the adjacency list representing the original graph
      */
     private void sortEdgesByLowestFinishTime(int v, List<List<Integer>> list) {
+		log.debug(">>> Entering sortEdgesByLowestFinishTime(v={},list={})", v, list);
         int[] vis = new int[v];
         for (int i = 0; i < v; i++) {
             if (vis[i] == 0) {
                 dfs(i, vis, list);
             }
         }
+		log.debug("<<< Exiting sortEdgesByLowestFinishTime(v={},list={})", v, list);
     }
 
     /**
@@ -106,6 +113,7 @@ public class Kosaraju {
      * @return the adjacency list representing the transposed graph
      */
     private List<List<Integer>> createTransposeMatrix(int v, List<List<Integer>> list) {
+		log.debug(">>> Entering createTransposeMatrix(v={},list={})", v, list);
         List<List<Integer>> transposeGraph = new ArrayList<>(v);
         for (int i = 0; i < v; i++) {
             transposeGraph.add(new ArrayList<>());
@@ -115,6 +123,7 @@ public class Kosaraju {
                 transposeGraph.get(neigh).add(i);
             }
         }
+		log.debug("<<< Exiting createTransposeMatrix(v={},list={})", v, list);
         return transposeGraph;
     }
 
@@ -124,15 +133,19 @@ public class Kosaraju {
      * @param transposeGraph the adjacency list representing the transposed graph
      */
     public void findStronglyConnectedComponents(int v, List<List<Integer>> transposeGraph) {
+		log.debug(">>> Entering findStronglyConnectedComponents(v={},transposeGraph={})", v, transposeGraph);
         int[] vis = new int[v];
         while (!stack.isEmpty()) {
             int node = stack.pop();
+			log.debug("findStronglyConnectedComponents(v={},transposeGraph={}): node → {}", v, transposeGraph, node);
             if (vis[node] == 0) {
                 dfs2(node, vis, transposeGraph);
                 sccsList.add(scc);
                 scc = new ArrayList<>();
             }
+			log.debug("findStronglyConnectedComponents(v={},transposeGraph={}): scc → {}", v, transposeGraph, scc);
         }
+		log.debug("<<< Exiting findStronglyConnectedComponents(v={},transposeGraph={})", v, transposeGraph);
     }
 
     /**
@@ -142,6 +155,7 @@ public class Kosaraju {
      * @param list the adjacency list of the graph
      */
     private void dfs(int node, int[] vis, List<List<Integer>> list) {
+		log.debug(">>> Entering dfs(node={},vis={},list={})", node, vis, list);
         vis[node] = 1;
         for (Integer neighbour : list.get(node)) {
             if (vis[neighbour] == 0) {
@@ -149,6 +163,7 @@ public class Kosaraju {
             }
         }
         stack.push(node);
+		log.debug("<<< Exiting dfs(node={},vis={},list={})", node, vis, list);
     }
 
     /**
@@ -158,6 +173,7 @@ public class Kosaraju {
      * @param list the adjacency list of the transposed graph
      */
     private void dfs2(int node, int[] vis, List<List<Integer>> list) {
+		log.debug(">>> Entering dfs2(node={},vis={},list={})", node, vis, list);
         vis[node] = 1;
         for (Integer neighbour : list.get(node)) {
             if (vis[neighbour] == 0) {
@@ -165,5 +181,6 @@ public class Kosaraju {
             }
         }
         scc.add(node);
+		log.debug("<<< Exiting dfs2(node={},vis={},list={})", node, vis, list);
     }
 }

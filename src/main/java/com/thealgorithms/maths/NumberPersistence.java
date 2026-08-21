@@ -1,9 +1,12 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for calculating the persistence of a number.
  *
  * <p>This class provides methods to calculate:
+private static final Logger log = LoggerFactory.getLogger(NumberPersistence.class);
  * <ul>
  *   <li>Multiplicative persistence: The number of steps required to reduce a number to a single digit by multiplying its digits.</li>
  *   <li>Additive persistence: The number of steps required to reduce a number to a single digit by summing its digits.</li>
@@ -31,6 +34,7 @@ public final class NumberPersistence {
      */
     public static int multiplicativePersistence(int num) {
         if (num < 0) {
+			log.warn("Throwing IllegalArgumentException from multiplicativePersistence(num={})", num);
             throw new IllegalArgumentException("multiplicativePersistence() does not accept negative values");
         }
 
@@ -60,6 +64,7 @@ public final class NumberPersistence {
      */
     public static int additivePersistence(int num) {
         if (num < 0) {
+			log.warn("Throwing IllegalArgumentException from additivePersistence(num={})", num);
             throw new IllegalArgumentException("additivePersistence() does not accept negative values");
         }
 

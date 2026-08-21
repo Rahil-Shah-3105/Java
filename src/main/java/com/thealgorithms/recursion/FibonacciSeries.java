@@ -1,10 +1,13 @@
 package com.thealgorithms.recursion;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Fibonacci series is a sequence of numbers where each number is the sum of the two preceding ones,
  * starting with 0 and 1.
  * <p>
  * Example:
+private static final Logger log = LoggerFactory.getLogger(FibonacciSeries.class);
  * 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55 ...
  * </p>
  * <p>
@@ -33,6 +36,7 @@ public final class FibonacciSeries {
      */
     public static int fibonacci(int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from fibonacci(n={})", n);
             throw new IllegalArgumentException("n must be a non-negative integer");
         }
         if (n <= 1) {

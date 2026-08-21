@@ -1,13 +1,17 @@
 package com.thealgorithms.sorts;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * @author <a href="https://github.com/siddhant2002">Siddhant Swarup Mallick</a>
  * Program description - To sort the LinkList as per sorting technique
  */
 public class LinkListSort {
+private static final Logger log = LoggerFactory.getLogger(LinkListSort.class);
 
     public static boolean isSorted(int[] p, int option) {
+		log.debug(">>> Entering isSorted()");
         int[] a = p;
         // Array is taken as input from test class
         int[] b = p;
@@ -124,6 +128,7 @@ public class LinkListSort {
      * Auxiliary Space Complexity : O(n)
      */
     boolean compare(int[] a, int[] b) {
+		log.debug(">>> Entering compare()");
         for (int i = 0; i < a.length; i++) {
             if (a[i] != b[i]) {
                 return false;

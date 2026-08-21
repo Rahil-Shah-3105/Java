@@ -2,6 +2,8 @@ package com.thealgorithms.others;
 
 import java.util.Random;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility for generating 2D value-noise blended across octaves (commonly known
@@ -9,6 +11,7 @@ import java.util.Scanner;
  *
  * <p>
  * The implementation follows the classic approach of:
+private static final Logger log = LoggerFactory.getLogger(PerlinNoise.class);
  * <ol>
  * <li>Generate a base grid of random values in [0, 1).</li>
  * <li>For each octave k, compute a layer by bilinear interpolation of the base
@@ -52,6 +55,7 @@ public final class PerlinNoise {
      */
     static float[][] generatePerlinNoise(int width, int height, int octaveCount, float persistence, long seed) {
         if (width <= 0 || height <= 0) {
+			log.warn("Throwing IllegalArgumentException from generatePerlinNoise(width={},height={},octaveCount={},persistence={},seed={})", width, height, octaveCount, persistence, seed);
             throw new IllegalArgumentException("width and height must be > 0");
         }
 
@@ -106,6 +110,7 @@ public final class PerlinNoise {
         }
 
         if (totalAmplitude <= 0f || Float.isInfinite(totalAmplitude) || Float.isNaN(totalAmplitude)) {
+			log.warn("Throwing IllegalStateException from blendAndNormalize(layers={},width={},height={},persistence={})", layers, width, height, persistence);
             throw new IllegalStateException("Invalid totalAmplitude computed during normalization");
         }
 

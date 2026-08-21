@@ -1,6 +1,8 @@
 package com.thealgorithms.conversions;
 
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert integers to their English word representation.
@@ -23,6 +25,7 @@ import java.util.Map;
  * </ul>
  */
 public final class IntegerToEnglish {
+private static final Logger log = LoggerFactory.getLogger(IntegerToEnglish.class);
 
     private static final Map<Integer, String> BASE_NUMBERS_MAP = Map.ofEntries(Map.entry(0, ""), Map.entry(1, "One"), Map.entry(2, "Two"), Map.entry(3, "Three"), Map.entry(4, "Four"), Map.entry(5, "Five"), Map.entry(6, "Six"), Map.entry(7, "Seven"), Map.entry(8, "Eight"), Map.entry(9, "Nine"),
         Map.entry(10, "Ten"), Map.entry(11, "Eleven"), Map.entry(12, "Twelve"), Map.entry(13, "Thirteen"), Map.entry(14, "Fourteen"), Map.entry(15, "Fifteen"), Map.entry(16, "Sixteen"), Map.entry(17, "Seventeen"), Map.entry(18, "Eighteen"), Map.entry(19, "Nineteen"), Map.entry(20, "Twenty"),
@@ -31,6 +34,7 @@ public final class IntegerToEnglish {
     private static final Map<Integer, String> THOUSAND_POWER_MAP = Map.ofEntries(Map.entry(1, "Thousand"), Map.entry(2, "Million"), Map.entry(3, "Billion"));
 
     private IntegerToEnglish() {
+	log.debug(">>> Entering IntegerToEnglish()");
     }
 
     /**
@@ -40,8 +44,10 @@ public final class IntegerToEnglish {
      * @return the English word representation of the input number
      */
     private static String convertToWords(int number) {
+		log.debug(">>> Entering convertToWords(number={})", number);
         int remainder = number % 100;
         StringBuilder result = new StringBuilder();
+		log.debug("convertToWords(number={}): result → {}", number, result);
 
         if (remainder <= 20) {
             result.append(BASE_NUMBERS_MAP.get(remainder));
@@ -51,7 +57,9 @@ public final class IntegerToEnglish {
             int tensDigit = remainder / 10;
             int onesDigit = remainder % 10;
             String tens = BASE_NUMBERS_MAP.getOrDefault(tensDigit * 10, "");
+			log.debug("convertToWords(number={}): tens → {}", number, tens);
             String ones = BASE_NUMBERS_MAP.getOrDefault(onesDigit, "");
+			log.debug("convertToWords(number={}): ones → {}", number, ones);
             result.append(tens);
             if (ones != null && !ones.isEmpty()) {
                 result.append(" ").append(ones);
@@ -66,6 +74,7 @@ public final class IntegerToEnglish {
             result.insert(0, String.format("%s Hundred", BASE_NUMBERS_MAP.get(hundredsDigit)));
         }
 
+		log.debug("<<< Exiting convertToWords(number={})", number);
         return result.toString().trim();
     }
 
@@ -76,11 +85,13 @@ public final class IntegerToEnglish {
      * @return the English word representation of the input number
      */
     public static String integerToEnglishWords(int number) {
+		log.debug(">>> Entering integerToEnglishWords(number={})", number);
         if (number == 0) {
             return "Zero";
         }
 
         StringBuilder result = new StringBuilder();
+		log.debug("integerToEnglishWords(number={}): result → {}", number, result);
         int index = 0;
 
         while (number > 0) {
@@ -89,6 +100,7 @@ public final class IntegerToEnglish {
 
             if (remainder > 0) {
                 String subResult = convertToWords(remainder);
+				log.debug("integerToEnglishWords(number={}): subResult → {}", number, subResult);
                 if (!subResult.isEmpty()) {
                     if (index > 0) {
                         subResult += " " + THOUSAND_POWER_MAP.get(index);
@@ -103,6 +115,7 @@ public final class IntegerToEnglish {
             index++;
         }
 
+		log.debug("<<< Exiting integerToEnglishWords(number={})", number);
         return result.toString().trim();
     }
 }

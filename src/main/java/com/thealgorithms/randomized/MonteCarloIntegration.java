@@ -2,12 +2,15 @@ package com.thealgorithms.randomized;
 
 import java.util.Random;
 import java.util.function.Function;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A demonstration of the Monte Carlo integration algorithm in Java.
  *
  * <p>This class estimates the value of definite integrals using randomized sampling,
  * also known as the Monte Carlo method. It is particularly effective for:
+private static final Logger log = LoggerFactory.getLogger(MonteCarloIntegration.class);
  * <ul>
  *   <li>Functions that are difficult or impossible to integrate analytically</li>
  *   <li>High-dimensional integrals where traditional methods are inefficient</li>
@@ -62,6 +65,7 @@ public final class MonteCarloIntegration {
 
     private static double doApproximate(Function<Double, Double> fx, double a, double b, int n, Random generator) {
         if (!validate(fx, a, b, n)) {
+			log.warn("Throwing IllegalArgumentException from doApproximate(fx={},a={},b={},n={},generator={})", fx, a, b, n, generator);
             throw new IllegalArgumentException("Invalid input parameters");
         }
         double total = 0.0;

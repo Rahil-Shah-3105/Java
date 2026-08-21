@@ -1,4 +1,6 @@
 package com.thealgorithms.devutils.nodes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Simple TreeNode extension that holds references to two child Nodes (left and
@@ -9,6 +11,7 @@ package com.thealgorithms.devutils.nodes;
  * @author <a href="https://github.com/aitorfi">aitorfi</a>
  */
 public class SimpleTreeNode<E> extends TreeNode<E> {
+private static final Logger log = LoggerFactory.getLogger(SimpleTreeNode.class);
 
     /**
      * Reference to the child Node on the left.
@@ -24,6 +27,8 @@ public class SimpleTreeNode<E> extends TreeNode<E> {
      */
     public SimpleTreeNode() {
         super();
+		log.debug("<<< Exiting SimpleTreeNode()");
+		log.debug(">>> Entering SimpleTreeNode()");
     }
 
     /**
@@ -34,6 +39,7 @@ public class SimpleTreeNode<E> extends TreeNode<E> {
      */
     public SimpleTreeNode(E data) {
         super(data);
+		log.debug("<<< Exiting SimpleTreeNode(data={})", data);
     }
 
     /**
@@ -69,22 +75,32 @@ public class SimpleTreeNode<E> extends TreeNode<E> {
      */
     @Override
     public boolean isLeafNode() {
+		log.debug(">>> Entering isLeafNode()");
+		log.debug("<<< Exiting isLeafNode()");
         return (leftNode == null && rightNode == null);
     }
 
     public SimpleTreeNode<E> getLeftNode() {
+		log.debug(">>> Entering getLeftNode()");
+		log.debug("<<< Exiting getLeftNode()");
         return leftNode;
     }
 
     public void setLeftNode(SimpleTreeNode<E> leftNode) {
+		log.debug(">>> Entering setLeftNode(leftNode={})", leftNode);
         this.leftNode = leftNode;
+		log.debug("<<< Exiting setLeftNode(leftNode={})", leftNode);
     }
 
     public SimpleTreeNode<E> getRightNode() {
+		log.debug(">>> Entering getRightNode()");
+		log.debug("<<< Exiting getRightNode()");
         return rightNode;
     }
 
     public void setRightNode(SimpleTreeNode<E> rightNode) {
+		log.debug(">>> Entering setRightNode(rightNode={})", rightNode);
         this.rightNode = rightNode;
+		log.debug("<<< Exiting setRightNode(rightNode={})", rightNode);
     }
 }

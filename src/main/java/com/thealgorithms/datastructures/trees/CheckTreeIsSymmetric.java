@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.trees;
 
 import com.thealgorithms.datastructures.trees.BinaryTree.Node;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Check if a binary tree is symmetric or not.
@@ -20,6 +22,7 @@ import com.thealgorithms.datastructures.trees.BinaryTree.Node;
  *      3                    5         4                3
  * <p>
  * Approach:
+private static final Logger log = LoggerFactory.getLogger(CheckTreeIsSymmetric.class);
  * Recursively check for left and right subtree of root
  * 1. left subtrees root's values should be equal right subtree's root value
  * 2. recursively check with left subtrees' left child VS right subtree's right child AND

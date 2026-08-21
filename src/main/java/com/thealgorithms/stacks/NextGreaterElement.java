@@ -1,6 +1,8 @@
 package com.thealgorithms.stacks;
 
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class to find the next greater element for each element in a given integer array.
@@ -15,7 +17,9 @@ import java.util.Stack;
  * </pre>
  */
 public final class NextGreaterElement {
+	private static final Logger log = LoggerFactory.getLogger(NextGreaterElement.class);
     private NextGreaterElement() {
+	log.debug(">>> Entering NextGreaterElement()");
     }
 
     /**
@@ -27,12 +31,15 @@ public final class NextGreaterElement {
      * @throws IllegalArgumentException if the input array is null
      */
     public static int[] findNextGreaterElements(int[] array) {
+		log.debug(">>> Entering findNextGreaterElements(array={})", array);
         if (array == null) {
+			log.warn("Throwing IllegalArgumentException from findNextGreaterElements(array={})", array);
             throw new IllegalArgumentException("Input array cannot be null");
         }
 
         int[] result = new int[array.length];
         Stack<Integer> stack = new Stack<>();
+		log.debug("findNextGreaterElements(array={}): stack → {}", array, stack);
 
         for (int i = 0; i < array.length; i++) {
             while (!stack.isEmpty() && array[stack.peek()] < array[i]) {
@@ -41,6 +48,7 @@ public final class NextGreaterElement {
             stack.push(i);
         }
 
+		log.debug("<<< Exiting findNextGreaterElements(array={})", array);
         return result;
     }
 }

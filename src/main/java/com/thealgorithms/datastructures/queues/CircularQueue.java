@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.queues;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The CircularQueue class represents a generic circular queue data structure that uses an array to
@@ -23,6 +25,7 @@ package com.thealgorithms.datastructures.queues;
  * @param <T> the type of elements in this queue
  */
 public class CircularQueue<T> {
+	private static final Logger log = LoggerFactory.getLogger(CircularQueue.class);
     private T[] array;
     private int topOfQueue;
     private int beginningOfQueue;
@@ -37,14 +40,20 @@ public class CircularQueue<T> {
      */
     @SuppressWarnings("unchecked")
     public CircularQueue(int size) {
+		log.debug(">>> Entering CircularQueue(size={})", size);
+		log.debug("CircularQueue(size={}): size → {}", size, size);
         if (size < 1) {
+			log.warn("Throwing IllegalArgumentException from CircularQueue(size={})", size);
             throw new IllegalArgumentException("Size must be greater than 0");
         }
         this.array = (T[]) new Object[size];
+		log.debug("CircularQueue(size={}): array → {}", size, array);
         this.topOfQueue = -1;
         this.beginningOfQueue = -1;
+		log.debug("CircularQueue(size={}): this.topOfQueue → {}", size, this.topOfQueue);
         this.size = size;
         this.currentSize = 0;
+		log.debug("<<< Exiting CircularQueue(size={})", size);
     }
 
     /**
@@ -53,6 +62,8 @@ public class CircularQueue<T> {
      * @return {@code true} if the queue is empty; {@code false} otherwise
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return currentSize == 0;
     }
 
@@ -62,6 +73,8 @@ public class CircularQueue<T> {
      * @return {@code true} if the queue has reached its maximum capacity; {@code false} otherwise
      */
     public boolean isFull() {
+		log.debug(">>> Entering isFull()");
+		log.debug("<<< Exiting isFull()");
         return currentSize == size;
     }
 
@@ -72,15 +85,20 @@ public class CircularQueue<T> {
      * @throws IllegalStateException if the queue is already full
      */
     public void enQueue(T value) {
+		log.debug(">>> Entering enQueue(value={})", value);
         if (isFull()) {
+			log.warn("Throwing IllegalStateException from enQueue(value={})", value);
             throw new IllegalStateException("Queue is full");
         }
         if (isEmpty()) {
             beginningOfQueue = 0;
+			log.debug("enQueue(value={}): beginningOfQueue → {}", value, beginningOfQueue);
         }
         topOfQueue = (topOfQueue + 1) % size;
         array[topOfQueue] = value;
+		log.debug("enQueue(value={}): topOfQueue → {}", value, topOfQueue);
         currentSize++;
+		log.debug("<<< Exiting enQueue(value={})", value);
     }
 
     /**
@@ -90,17 +108,22 @@ public class CircularQueue<T> {
      * @throws IllegalStateException if the queue is empty
      */
     public T deQueue() {
+		log.debug(">>> Entering deQueue()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from deQueue()");
             throw new IllegalStateException("Queue is empty");
         }
         T removedValue = array[beginningOfQueue];
         array[beginningOfQueue] = null; // Optional: Nullify to help garbage collection
         beginningOfQueue = (beginningOfQueue + 1) % size;
         currentSize--;
+		log.debug("deQueue(): beginningOfQueue → {}", beginningOfQueue);
         if (isEmpty()) {
             beginningOfQueue = -1;
             topOfQueue = -1;
         }
+		log.debug("deQueue(): topOfQueue → {}", topOfQueue);
+		log.debug("<<< Exiting deQueue()");
         return removedValue;
     }
 
@@ -111,7 +134,10 @@ public class CircularQueue<T> {
      * @throws IllegalStateException if the queue is empty
      */
     public T peek() {
+		log.debug(">>> Entering peek()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from peek()");
+		log.debug("<<< Exiting peek()");
             throw new IllegalStateException("Queue is empty");
         }
         return array[beginningOfQueue];
@@ -121,10 +147,14 @@ public class CircularQueue<T> {
      * Deletes the entire queue by resetting all elements and pointers.
      */
     public void deleteQueue() {
+		log.debug(">>> Entering deleteQueue()");
+		log.debug("deleteQueue(): beginningOfQueue → {}", beginningOfQueue);
+		log.debug("deleteQueue(): topOfQueue → {}", topOfQueue);
         array = null;
         beginningOfQueue = -1;
         topOfQueue = -1;
         currentSize = 0;
+		log.debug("<<< Exiting deleteQueue()");
     }
 
     /**
@@ -133,6 +163,8 @@ public class CircularQueue<T> {
      * @return the number of elements currently in the queue
      */
     public int size() {
+		log.debug(">>> Entering size()");
+		log.debug("<<< Exiting size()");
         return currentSize;
     }
 }

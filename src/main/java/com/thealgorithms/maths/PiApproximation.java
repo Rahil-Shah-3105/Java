@@ -2,6 +2,8 @@ package com.thealgorithms.maths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation to calculate an estimate of the number π (Pi).
@@ -15,8 +17,11 @@ import java.util.Random;
  * @author [Yash Rajput](https://github.com/the-yash-rajput)
  */
 public final class PiApproximation {
+private static final Logger log = LoggerFactory.getLogger(PiApproximation.class);
 
     private PiApproximation() {
+		log.debug(">>> Entering PiApproximation()");
+		log.debug("<<< Exiting PiApproximation()");
         throw new AssertionError("No instances.");
     }
 
@@ -29,8 +34,11 @@ public final class PiApproximation {
         double y;
 
         Point(double x, double y) {
+			log.debug(">>> Entering Point(x={},y={})", x, y);
             this.x = x;
+			log.debug("Point(x={},y={}): this.x → {}", x, y, this.x);
             this.y = y;
+			log.debug("<<< Exiting Point(x={},y={})", x, y);
         }
     }
 
@@ -42,14 +50,17 @@ public final class PiApproximation {
      * @return An estimate of the number π
      */
     public static double approximatePi(List<Point> pts) {
+		log.debug(">>> Entering approximatePi(pts={})", pts);
         double count = 0; // Points in circle
 
+		log.debug("approximatePi(pts={}): count → {}", pts, count);
         for (Point p : pts) {
             if ((p.x * p.x) + (p.y * p.y) <= 1) {
                 count++;
             }
         }
 
+		log.debug("<<< Exiting approximatePi(pts={})", pts);
         return 4.0 * count / pts.size();
     }
 
@@ -60,15 +71,21 @@ public final class PiApproximation {
      * @return List of random points
      */
     public static List<Point> generateRandomPoints(int numPoints) {
+		log.debug(">>> Entering generateRandomPoints(numPoints={})", numPoints);
         List<Point> points = new ArrayList<>();
         Random rand = new Random();
+		log.debug("generateRandomPoints(numPoints={}): rand → {}", numPoints, rand);
+		log.debug("generateRandomPoints(numPoints={}): points → {}", numPoints, points);
 
         for (int i = 0; i < numPoints; i++) {
             double x = rand.nextDouble(); // Random value between 0 and 1
+			log.debug("generateRandomPoints(numPoints={}): x → {}", numPoints, x);
             double y = rand.nextDouble(); // Random value between 0 and 1
+			log.debug("generateRandomPoints(numPoints={}): y → {}", numPoints, y);
             points.add(new Point(x, y));
         }
 
+		log.debug("<<< Exiting generateRandomPoints(numPoints={})", numPoints);
         return points;
     }
 }

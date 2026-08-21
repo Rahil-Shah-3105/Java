@@ -3,6 +3,8 @@ package com.thealgorithms.scheduling.diskscheduling;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * https://en.wikipedia.org/wiki/Elevator_algorithm
@@ -19,25 +21,34 @@ import java.util.List;
  * disk requests, as it reduces the overall movement of the disk arm compared to
  */
 public class ScanScheduling {
+	private static final Logger log = LoggerFactory.getLogger(ScanScheduling.class);
     private int headPosition;
     private int diskSize;
     private boolean movingUp;
 
     public ScanScheduling(int headPosition, boolean movingUp, int diskSize) {
+		log.debug(">>> Entering ScanScheduling(headPosition={},movingUp={},diskSize={})", headPosition, movingUp, diskSize);
+		log.debug("ScanScheduling(headPosition={},movingUp={},diskSize={}): movingUp → {}", headPosition, movingUp, diskSize, movingUp);
         this.headPosition = headPosition;
         this.movingUp = movingUp;
+		log.debug("ScanScheduling(headPosition={},movingUp={},diskSize={}): this.headPosition → {}", headPosition, movingUp, diskSize, this.headPosition);
         this.diskSize = diskSize;
+		log.debug("<<< Exiting ScanScheduling(headPosition={},movingUp={},diskSize={})", headPosition, movingUp, diskSize);
     }
 
     public List<Integer> execute(List<Integer> requests) {
+		log.debug(">>> Entering execute(requests={})", requests);
         // If the request list is empty, return an empty result
         if (requests.isEmpty()) {
             return new ArrayList<>();
         }
 
         List<Integer> result = new ArrayList<>();
+		log.debug("execute(requests={}): result → {}", requests, result);
         List<Integer> left = new ArrayList<>();
+		log.debug("execute(requests={}): left → {}", requests, left);
         List<Integer> right = new ArrayList<>();
+		log.debug("execute(requests={}): right → {}", requests, right);
 
         // Separate requests into those smaller than the current head position and those larger
         for (int request : requests) {
@@ -69,14 +80,19 @@ public class ScanScheduling {
             result.addAll(right);
         }
 
+		log.debug("<<< Exiting execute(requests={})", requests);
         return result;
     }
 
     public int getHeadPosition() {
+		log.debug(">>> Entering getHeadPosition()");
+		log.debug("<<< Exiting getHeadPosition()");
         return headPosition;
     }
 
     public boolean isMovingUp() {
+		log.debug(">>> Entering isMovingUp()");
+		log.debug("<<< Exiting isMovingUp()");
         return movingUp;
     }
 }

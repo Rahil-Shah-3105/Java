@@ -1,8 +1,11 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A DynamicProgramming based solution for Edit Distance problem In Java
  * Description of Edit Distance with an Example:
+private static final Logger log = LoggerFactory.getLogger(EditDistance.class);
  *
  * <p>
  * Edit distance is a way of quantifying how dissimilar two strings (e.g.,

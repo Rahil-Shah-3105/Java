@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for performing single-bit operations on integers.
@@ -9,6 +11,7 @@ package com.thealgorithms.bitmanipulation;
  * These methods leverage bitwise operations for optimal performance.
  *
  * Examples:
+private static final Logger log = LoggerFactory.getLogger(SingleBitOperations.class);
  * - `flipBit(3, 1)` flips the bit at index 1 in binary `11` (result: `1`).
  * - `setBit(4, 0)` sets the bit at index 0 in `100` (result: `101` or 5).
  * - `clearBit(7, 1)` clears the bit at index 1 in `111` (result: `101` or 5).

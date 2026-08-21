@@ -1,6 +1,8 @@
 package com.thealgorithms.searches;
 
 import com.thealgorithms.devutils.searches.SearchAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A ternary search algorithm is a technique in computer science for finding the
@@ -18,6 +20,7 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
  * @see IterativeBinarySearch
  */
 public class TernarySearch implements SearchAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(TernarySearch.class);
 
     /**
      * @param arr The **Sorted** array in which we will search the element.
@@ -26,6 +29,8 @@ public class TernarySearch implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] arr, T value) {
+		log.debug(">>> Entering find(arr={},value={})", arr, value);
+		log.debug("<<< Exiting find(arr={},value={})", arr, value);
         return ternarySearch(arr, value, 0, arr.length - 1);
     }
 
@@ -37,13 +42,16 @@ public class TernarySearch implements SearchAlgorithm {
      * @return Returns the index of the Element if found. Else returns -1.
      */
     private <T extends Comparable<T>> int ternarySearch(T[] arr, T key, int start, int end) {
+		log.debug(">>> Entering ternarySearch(arr={},key={},start={},end={})", arr, key, start, end);
         if (start > end) {
             return -1;
         }
         /* First boundary: add 1/3 of length to start */
         int mid1 = start + (end - start) / 3;
+		log.debug("ternarySearch(arr={},key={},start={},end={}): mid1 → {}", arr, key, start, end, mid1);
         /* Second boundary: add 2/3 of length to start */
         int mid2 = start + 2 * (end - start) / 3;
+		log.debug("ternarySearch(arr={},key={},start={},end={}): mid2 → {}", arr, key, start, end, mid2);
 
         if (key.compareTo(arr[mid1]) == 0) {
             return mid1;
@@ -54,6 +62,7 @@ public class TernarySearch implements SearchAlgorithm {
         } /* Search 3rd (1/3)rd part of the array */ else if (key.compareTo(arr[mid2]) > 0) {
             return ternarySearch(arr, key, ++mid2, end);
         } /* Search middle (1/3)rd part of the array */ else {
+			log.debug("<<< Exiting ternarySearch(arr={},key={},start={},end={})", arr, key, start, end);
             return ternarySearch(arr, key, mid1, mid2);
         }
     }

@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.queues;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements a Queue data structure using an array.
@@ -8,6 +10,7 @@ package com.thealgorithms.datastructures.queues;
  * Note: This implementation is not thread-safe.
  */
 public final class Queue<T> {
+private static final Logger log = LoggerFactory.getLogger(Queue.class);
 
     private static final int DEFAULT_CAPACITY = 10;
 
@@ -22,6 +25,7 @@ public final class Queue<T> {
      */
     public Queue() {
         this(DEFAULT_CAPACITY);
+		log.debug(">>> Entering Queue()");
     }
 
     /**
@@ -48,12 +52,15 @@ public final class Queue<T> {
      * @return True if the element was added successfully, false if the queue is full.
      */
     public boolean insert(T element) {
+		log.debug(">>> Entering insert(element={})", element);
         if (isFull()) {
             return false;
         }
         rear = (rear + 1) % maxSize;
         queueArray[rear] = element;
+		log.debug("insert(element={}): rear → {}", element, rear);
         nItems++;
+		log.debug("<<< Exiting insert(element={})", element);
         return true;
     }
 
@@ -65,13 +72,18 @@ public final class Queue<T> {
      */
     @SuppressWarnings("unchecked")
     public T remove() {
+		log.debug(">>> Entering remove()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from remove()");
             throw new IllegalStateException("Queue is empty, cannot remove element");
         }
         T removedElement = (T) queueArray[front];
+		log.debug("remove(): removedElement → {}", removedElement);
         queueArray[front] = null; // Optional: Clear the reference for garbage collection
         front = (front + 1) % maxSize;
         nItems--;
+		log.debug("remove(): front → {}", front);
+		log.debug("<<< Exiting remove()");
         return removedElement;
     }
 
@@ -83,7 +95,10 @@ public final class Queue<T> {
      */
     @SuppressWarnings("unchecked")
     public T peekFront() {
+		log.debug(">>> Entering peekFront()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from peekFront()");
+		log.debug("<<< Exiting peekFront()");
             throw new IllegalStateException("Queue is empty, cannot peek front");
         }
         return (T) queueArray[front];
@@ -97,7 +112,10 @@ public final class Queue<T> {
      */
     @SuppressWarnings("unchecked")
     public T peekRear() {
+		log.debug(">>> Entering peekRear()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from peekRear()");
+		log.debug("<<< Exiting peekRear()");
             throw new IllegalStateException("Queue is empty, cannot peek rear");
         }
         return (T) queueArray[rear];
@@ -109,6 +127,8 @@ public final class Queue<T> {
      * @return True if the queue is empty.
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return nItems == 0;
     }
 
@@ -118,6 +138,8 @@ public final class Queue<T> {
      * @return True if the queue is full.
      */
     public boolean isFull() {
+		log.debug(">>> Entering isFull()");
+		log.debug("<<< Exiting isFull()");
         return nItems == maxSize;
     }
 
@@ -127,6 +149,8 @@ public final class Queue<T> {
      * @return Number of elements in the queue.
      */
     public int getSize() {
+		log.debug(">>> Entering getSize()");
+		log.debug("<<< Exiting getSize()");
         return nItems;
     }
 
@@ -137,6 +161,7 @@ public final class Queue<T> {
      */
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
         if (isEmpty()) {
             return "[]";
         }
@@ -147,7 +172,9 @@ public final class Queue<T> {
             sb.append(queueArray[index]).append(", ");
         }
         sb.setLength(sb.length() - 2); // Remove the last comma and space
+		log.debug("toString(): sb → {}", sb);
         sb.append("]");
+		log.debug("<<< Exiting toString()");
         return sb.toString();
     }
 }

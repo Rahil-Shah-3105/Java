@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.trees;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 2D Segment Tree (Tree of Trees) implementation.
@@ -13,6 +15,7 @@ package com.thealgorithms.datastructures.trees;
  * @see <a href="https://cp-algorithms.com/data_structures/segment_tree.html#2d-segment-tree">2D Segment Tree</a>
  */
 public class SegmentTree2D {
+private static final Logger log = LoggerFactory.getLogger(SegmentTree2D.class);
 
     /**
      * Represents a 1D Segment Tree.
@@ -28,23 +31,27 @@ public class SegmentTree2D {
          * @param size The expected number of elements (columns).
          */
         public SegmentTree1D(int size) {
+			log.debug(">>> Entering SegmentTree1D(size={})", size);
             n = 1;
             while (n < size) {
                 n *= 2;
             }
             tree = new int[n * 2];
+			log.debug("<<< Exiting SegmentTree1D(size={})", size);
         }
 
         /**
          * Recursively updates a point in the 1D tree.
          */
         private void update(int index, int val, int node, int lx, int rx) {
+			log.debug(">>> Entering update(index={},val={},node={},lx={},rx={})", index, val, node, lx, rx);
             if (rx - lx == 1) {
                 tree[node] = val;
                 return;
             }
 
             int mid = lx + (rx - lx) / 2;
+			log.debug("update(index={},val={},node={},lx={},rx={}): mid → {}", index, val, node, lx, rx, mid);
             int leftChild = node * 2 + 1;
             int rightChild = node * 2 + 2;
 
@@ -55,6 +62,7 @@ public class SegmentTree2D {
             }
 
             tree[node] = tree[leftChild] + tree[rightChild];
+			log.debug("<<< Exiting update(index={},val={},node={},lx={},rx={})", index, val, node, lx, rx);
         }
 
         /**
@@ -74,6 +82,8 @@ public class SegmentTree2D {
          * @return The value at the given index.
          */
         public int get(int index) {
+			log.debug(">>> Entering get(index={})", index);
+			log.debug("<<< Exiting get(index={})", index);
             return query(index, index + 1, 0, 0, n);
         }
 
@@ -81,6 +91,7 @@ public class SegmentTree2D {
          * Recursively queries the sum in a 1D range.
          */
         private int query(int l, int r, int node, int lx, int rx) {
+			log.debug(">>> Entering query(l={},r={},node={},lx={},rx={})", l, r, node, lx, rx);
             if (lx >= r || rx <= l) {
                 return 0; // Out of bounds
             }
@@ -89,9 +100,13 @@ public class SegmentTree2D {
             }
 
             int mid = lx + (rx - lx) / 2;
+			log.debug("query(l={},r={},node={},lx={},rx={}): mid → {}", l, r, node, lx, rx, mid);
             int leftSum = query(l, r, node * 2 + 1, lx, mid);
+			log.debug("query(l={},r={},node={},lx={},rx={}): leftSum → {}", l, r, node, lx, rx, leftSum);
             int rightSum = query(l, r, node * 2 + 2, mid, rx);
+			log.debug("query(l={},r={},node={},lx={},rx={}): rightSum → {}", l, r, node, lx, rx, rightSum);
 
+			log.debug("<<< Exiting query(l={},r={},node={},lx={},rx={})", l, r, node, lx, rx);
             return leftSum + rightSum;
         }
 
@@ -119,15 +134,18 @@ public class SegmentTree2D {
      * @param cols The number of columns in the matrix.
      */
     public SegmentTree2D(int rows, int cols) {
+		log.debug(">>> Entering SegmentTree2D(rows={},cols={})", rows, cols);
         n = 1;
         while (n < rows) {
             n *= 2;
         }
         tree = new SegmentTree1D[n * 2];
+		log.debug("SegmentTree2D(rows={},cols={}): tree → {}", rows, cols, tree);
         for (int i = 0; i < n * 2; i++) {
             // Every node in the outer tree is a full 1D tree!
             tree[i] = new SegmentTree1D(cols);
         }
+		log.debug("<<< Exiting SegmentTree2D(rows={},cols={})", rows, cols);
     }
 
     /**

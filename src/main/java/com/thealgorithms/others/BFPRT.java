@@ -1,4 +1,6 @@
 package com.thealgorithms.others;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The BFPRT (Median of Medians) algorithm implementation.
@@ -7,7 +9,9 @@ package com.thealgorithms.others;
  * This algorithm is used to find the k smallest numbers in an array.
  */
 public final class BFPRT {
+	private static final Logger log = LoggerFactory.getLogger(BFPRT.class);
     private BFPRT() {
+	log.debug(">>> Entering BFPRT()");
     }
 
     /**
@@ -18,10 +22,12 @@ public final class BFPRT {
      * @return an array containing the k smallest elements, or null if k is invalid
      */
     public static int[] getMinKNumsByBFPRT(int[] arr, int k) {
+		log.debug(">>> Entering getMinKNumsByBFPRT(arr={},k={})", arr, k);
         if (k < 1 || k > arr.length) {
             return null;
         }
         int minKth = getMinKthByBFPRT(arr, k);
+		log.debug("getMinKNumsByBFPRT(arr={},k={}): minKth → {}", arr, k, minKth);
         int[] res = new int[k];
         int index = 0;
         for (int value : arr) {
@@ -32,6 +38,7 @@ public final class BFPRT {
         for (; index != res.length; index++) {
             res[index] = minKth;
         }
+		log.debug("<<< Exiting getMinKNumsByBFPRT(arr={},k={})", arr, k);
         return res;
     }
 
@@ -43,7 +50,9 @@ public final class BFPRT {
      * @return the k-th smallest element
      */
     public static int getMinKthByBFPRT(int[] arr, int k) {
+		log.debug(">>> Entering getMinKthByBFPRT(arr={},k={})", arr, k);
         int[] copyArr = copyArray(arr);
+		log.debug("<<< Exiting getMinKthByBFPRT(arr={},k={})", arr, k);
         return bfprt(copyArr, 0, copyArr.length - 1, k - 1);
     }
 
@@ -54,8 +63,10 @@ public final class BFPRT {
      * @return a copy of the array
      */
     public static int[] copyArray(int[] arr) {
+		log.debug(">>> Entering copyArray(arr={})", arr);
         int[] copyArr = new int[arr.length];
         System.arraycopy(arr, 0, copyArr, 0, arr.length);
+		log.debug("<<< Exiting copyArray(arr={})", arr);
         return copyArr;
     }
 
@@ -69,16 +80,19 @@ public final class BFPRT {
      * @return the k-th smallest element
      */
     public static int bfprt(int[] arr, int begin, int end, int i) {
+		log.debug(">>> Entering bfprt(arr={},begin={},end={},i={})", arr, begin, end, i);
         if (begin == end) {
             return arr[begin];
         }
         int pivot = medianOfMedians(arr, begin, end);
+		log.debug("bfprt(arr={},begin={},end={},i={}): pivot → {}", arr, begin, end, i, pivot);
         int[] pivotRange = partition(arr, begin, end, pivot);
         if (i >= pivotRange[0] && i <= pivotRange[1]) {
             return arr[i];
         } else if (i < pivotRange[0]) {
             return bfprt(arr, begin, pivotRange[0] - 1, i);
         } else {
+			log.debug("<<< Exiting bfprt(arr={},begin={},end={},i={})", arr, begin, end, i);
             return bfprt(arr, pivotRange[1] + 1, end, i);
         }
     }
@@ -92,12 +106,14 @@ public final class BFPRT {
      * @return the median of medians
      */
     public static int medianOfMedians(int[] arr, int begin, int end) {
+		log.debug(">>> Entering medianOfMedians(arr={},begin={},end={})", arr, begin, end);
         int num = end - begin + 1;
         int offset = num % 5 == 0 ? 0 : 1;
         int[] mArr = new int[num / 5 + offset];
         for (int i = 0; i < mArr.length; i++) {
             mArr[i] = getMedian(arr, begin + i * 5, Math.min(end, begin + i * 5 + 4));
         }
+		log.debug("<<< Exiting medianOfMedians(arr={},begin={},end={})", arr, begin, end);
         return bfprt(mArr, 0, mArr.length - 1, mArr.length / 2);
     }
 
@@ -111,6 +127,7 @@ public final class BFPRT {
      * @return the range where the pivot is located
      */
     public static int[] partition(int[] arr, int begin, int end, int num) {
+		log.debug(">>> Entering partition(arr={},begin={},end={},num={})", arr, begin, end, num);
         int small = begin - 1;
         int cur = begin;
         int big = end + 1;
@@ -123,6 +140,7 @@ public final class BFPRT {
                 cur++;
             }
         }
+		log.debug("<<< Exiting partition(arr={},begin={},end={},num={})", arr, begin, end, num);
         return new int[] {small + 1, big - 1};
     }
 
@@ -135,9 +153,12 @@ public final class BFPRT {
      * @return the median of the specified range
      */
     public static int getMedian(int[] arr, int begin, int end) {
+		log.debug(">>> Entering getMedian(arr={},begin={},end={})", arr, begin, end);
         insertionSort(arr, begin, end);
         int sum = begin + end;
         int mid = sum / 2 + (sum % 2);
+		log.debug("getMedian(arr={},begin={},end={}): mid → {}", arr, begin, end, mid);
+		log.debug("<<< Exiting getMedian(arr={},begin={},end={})", arr, begin, end);
         return arr[mid];
     }
 
@@ -149,6 +170,7 @@ public final class BFPRT {
      * @param end the ending index
      */
     public static void insertionSort(int[] arr, int begin, int end) {
+		log.debug(">>> Entering insertionSort(arr={},begin={},end={})", arr, begin, end);
         if (arr == null || arr.length < 2) {
             return;
         }
@@ -161,6 +183,7 @@ public final class BFPRT {
                 }
             }
         }
+		log.debug("<<< Exiting insertionSort(arr={},begin={},end={})", arr, begin, end);
     }
 
     /**
@@ -171,8 +194,10 @@ public final class BFPRT {
      * @param j the index of the second element
      */
     public static void swap(int[] arr, int i, int j) {
+		log.debug(">>> Entering swap(arr={},i={},j={})", arr, i, j);
         int temp = arr[i];
         arr[i] = arr[j];
         arr[j] = temp;
+		log.debug("<<< Exiting swap(arr={},i={},j={})", arr, i, j);
     }
 }

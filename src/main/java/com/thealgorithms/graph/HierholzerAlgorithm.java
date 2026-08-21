@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of Hierholzer's algorithm to find an Eulerian Circuit in an undirected graph.
@@ -18,6 +20,7 @@ import java.util.Stack;
  * <p>
  * This implementation is designed for an <strong>undirected graph</strong>. For a valid Eulerian
  * circuit to exist, the graph must satisfy two conditions:
+private static final Logger log = LoggerFactory.getLogger(HierholzerAlgorithm.class);
  * <ol>
  * <li>All vertices with a non-zero degree must be part of a single connected component.</li>
  * <li>Every vertex must have an even degree (an even number of edges connected to it).</li>

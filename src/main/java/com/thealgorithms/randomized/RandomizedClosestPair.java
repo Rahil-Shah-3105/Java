@@ -6,11 +6,14 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Randomized Closest Pair of Points Algorithm
  *
  * Use Case:
+private static final Logger log = LoggerFactory.getLogger(RandomizedClosestPair.class);
  * - Efficiently finds the closest pair of points in a 2D plane.
  * - Applicable in computational geometry, clustering, and graphics.
  *

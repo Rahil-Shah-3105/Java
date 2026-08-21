@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.stream.IntStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Welsh-Powell algorithm is a graph coloring algorithm that aims to color a graph
@@ -11,6 +13,7 @@ import java.util.stream.IntStream;
  *
  * <p>
  * The algorithm works by:
+private static final Logger log = LoggerFactory.getLogger(WelshPowell.class);
  * <ol>
  * <li>Sorting the vertices in descending order based on their degrees (number of edges connected).</li>
  * <li>Iterating through each vertex and assigning it the smallest available color that has not been used by its adjacent vertices.</li>
@@ -43,6 +46,7 @@ public final class WelshPowell {
          */
         private Graph(int vertices) {
             if (vertices < 0) {
+				log.warn("Throwing IllegalArgumentException from Graph(vertices={})", vertices);
                 throw new IllegalArgumentException("Number of vertices cannot be negative");
             }
 
@@ -61,6 +65,7 @@ public final class WelshPowell {
             validateVertex(nodeA);
             validateVertex(nodeB);
             if (nodeA == nodeB) {
+				log.warn("Throwing IllegalArgumentException from addEdge(nodeA={},nodeB={})", nodeA, nodeB);
                 throw new IllegalArgumentException("Self-loops are not allowed");
             }
             adjacencyLists[nodeA].add(nodeB);
@@ -75,6 +80,7 @@ public final class WelshPowell {
          */
         private void validateVertex(int vertex) {
             if (vertex < 0 || vertex >= getNumVertices()) {
+				log.warn("Throwing IllegalArgumentException from validateVertex(vertex={})", vertex);
                 throw new IllegalArgumentException("Vertex " + vertex + " is out of bounds");
             }
         }
@@ -111,6 +117,7 @@ public final class WelshPowell {
         Graph graph = new Graph(numberOfVertices);
         for (int[] edge : listOfEdges) {
             if (edge.length != 2) {
+				log.warn("Throwing IllegalArgumentException from makeGraph(numberOfVertices={},listOfEdges={})", numberOfVertices, listOfEdges);
                 throw new IllegalArgumentException("Edge array must have exactly two elements");
             }
             graph.addEdge(edge[0], edge[1]);

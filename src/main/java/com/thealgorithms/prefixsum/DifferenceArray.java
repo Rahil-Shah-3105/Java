@@ -1,4 +1,6 @@
 package com.thealgorithms.prefixsum;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implements the Difference Array algorithm.
@@ -21,6 +23,7 @@ package com.thealgorithms.prefixsum;
  * @author Chahat Sandhu, <a href="https://github.com/singhc7">singhc7</a>
  */
 public class DifferenceArray {
+private static final Logger log = LoggerFactory.getLogger(DifferenceArray.class);
 
     private final long[] differenceArray;
     private final int n;
@@ -32,20 +35,26 @@ public class DifferenceArray {
      * @throws IllegalArgumentException if the input array is null or empty.
      */
     public DifferenceArray(int[] inputArray) {
+		log.debug(">>> Entering DifferenceArray(inputArray={})", inputArray);
         if (inputArray == null || inputArray.length == 0) {
+			log.warn("Throwing IllegalArgumentException from DifferenceArray(inputArray={})", inputArray);
             throw new IllegalArgumentException("Input array cannot be null or empty.");
         }
         this.n = inputArray.length;
         // Size n + 1 allows for branchless updates at the right boundary (r + 1).
+		log.debug("DifferenceArray(inputArray={}): this.n → {}", inputArray, this.n);
         this.differenceArray = new long[n + 1];
         initializeDifferenceArray(inputArray);
+		log.debug("<<< Exiting DifferenceArray(inputArray={})", inputArray);
     }
 
     private void initializeDifferenceArray(int[] inputArray) {
+		log.debug(">>> Entering initializeDifferenceArray(inputArray={})", inputArray);
         differenceArray[0] = inputArray[0];
         for (int i = 1; i < n; i++) {
             differenceArray[i] = inputArray[i] - inputArray[i - 1];
         }
+		log.debug("<<< Exiting initializeDifferenceArray(inputArray={})", inputArray);
     }
 
     /**
@@ -62,12 +71,15 @@ public class DifferenceArray {
      * @throws IllegalArgumentException if the range is invalid.
      */
     public void update(int l, int r, int val) {
+		log.debug(">>> Entering update(l={},r={},val={})", l, r, val);
         if (l < 0 || r >= n || l > r) {
+			log.warn("Throwing IllegalArgumentException from update(l={},r={},val={})", l, r, val);
             throw new IllegalArgumentException(String.format("Invalid range: [%d, %d] for array of size %d", l, r, n));
         }
 
         differenceArray[l] += val;
         differenceArray[r + 1] -= val;
+		log.debug("<<< Exiting update(l={},r={},val={})", l, r, val);
     }
 
     /**
@@ -76,12 +88,14 @@ public class DifferenceArray {
      * @return The resulting array after all updates. Returns long[] to handle potential overflows.
      */
     public long[] getResultArray() {
+		log.debug(">>> Entering getResultArray()");
         long[] result = new long[n];
         result[0] = differenceArray[0];
 
         for (int i = 1; i < n; i++) {
             result[i] = differenceArray[i] + result[i - 1];
         }
+		log.debug("<<< Exiting getResultArray()");
         return result;
     }
 }

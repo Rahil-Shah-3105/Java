@@ -1,8 +1,12 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /* Calculate the volume of various shapes.*/
 public final class Volume {
+	private static final Logger log = LoggerFactory.getLogger(Volume.class);
     private Volume() {
+	log.debug(">>> Entering Volume()");
     }
 
     /**
@@ -12,6 +16,8 @@ public final class Volume {
      * @return volume of the given cube
      */
     public static double volumeCube(double sideLength) {
+		log.debug(">>> Entering volumeCube(sideLength={})", sideLength);
+		log.debug("<<< Exiting volumeCube(sideLength={})", sideLength);
         return sideLength * sideLength * sideLength;
     }
 
@@ -24,6 +30,8 @@ public final class Volume {
      * @return volume of given cuboid
      */
     public static double volumeCuboid(double width, double height, double length) {
+		log.debug(">>> Entering volumeCuboid(width={},height={},length={})", width, height, length);
+		log.debug("<<< Exiting volumeCuboid(width={},height={},length={})", width, height, length);
         return width * height * length;
     }
 
@@ -34,6 +42,8 @@ public final class Volume {
      * @return volume of given sphere
      */
     public static double volumeSphere(double radius) {
+		log.debug(">>> Entering volumeSphere(radius={})", radius);
+		log.debug("<<< Exiting volumeSphere(radius={})", radius);
         return (4 * Math.PI * radius * radius * radius) / 3;
     }
 
@@ -45,6 +55,8 @@ public final class Volume {
      * @return volume of given cylinder
      */
     public static double volumeCylinder(double radius, double height) {
+		log.debug(">>> Entering volumeCylinder(radius={},height={})", radius, height);
+		log.debug("<<< Exiting volumeCylinder(radius={},height={})", radius, height);
         return Math.PI * radius * radius * height;
     }
 
@@ -55,6 +67,8 @@ public final class Volume {
      * @return volume of given hemisphere
      */
     public static double volumeHemisphere(double radius) {
+		log.debug(">>> Entering volumeHemisphere(radius={})", radius);
+		log.debug("<<< Exiting volumeHemisphere(radius={})", radius);
         return (2 * Math.PI * radius * radius * radius) / 3;
     }
 
@@ -66,6 +80,8 @@ public final class Volume {
      * @return volume of given cone
      */
     public static double volumeCone(double radius, double height) {
+		log.debug(">>> Entering volumeCone(radius={},height={})", radius, height);
+		log.debug("<<< Exiting volumeCone(radius={},height={})", radius, height);
         return (Math.PI * radius * radius * height) / 3;
     }
 
@@ -77,6 +93,8 @@ public final class Volume {
      * @return volume of given prism
      */
     public static double volumePrism(double baseArea, double height) {
+		log.debug(">>> Entering volumePrism(baseArea={},height={})", baseArea, height);
+		log.debug("<<< Exiting volumePrism(baseArea={},height={})", baseArea, height);
         return baseArea * height;
     }
 
@@ -88,6 +106,8 @@ public final class Volume {
      * @return volume of given pyramid
      */
     public static double volumePyramid(double baseArea, double height) {
+		log.debug(">>> Entering volumePyramid(baseArea={},height={})", baseArea, height);
+		log.debug("<<< Exiting volumePyramid(baseArea={},height={})", baseArea, height);
         return (baseArea * height) / 3;
     }
 
@@ -100,6 +120,8 @@ public final class Volume {
      * @return volume of the frustum
      */
     public static double volumeFrustumOfCone(double r1, double r2, double height) {
+		log.debug(">>> Entering volumeFrustumOfCone(r1={},r2={},height={})", r1, r2, height);
+		log.debug("<<< Exiting volumeFrustumOfCone(r1={},r2={},height={})", r1, r2, height);
         return (Math.PI * height / 3) * (r1 * r1 + r2 * r2 + r1 * r2);
     }
 
@@ -112,6 +134,8 @@ public final class Volume {
      * @return volume of the frustum
      */
     public static double volumeFrustumOfPyramid(double upperBaseArea, double lowerBaseArea, double height) {
+		log.debug(">>> Entering volumeFrustumOfPyramid(upperBaseArea={},lowerBaseArea={},height={})", upperBaseArea, lowerBaseArea, height);
+		log.debug("<<< Exiting volumeFrustumOfPyramid(upperBaseArea={},lowerBaseArea={},height={})", upperBaseArea, lowerBaseArea, height);
         return (upperBaseArea + lowerBaseArea + Math.sqrt(upperBaseArea * lowerBaseArea)) * height / 3;
     }
 
@@ -123,6 +147,8 @@ public final class Volume {
      * @return volume of the torus
      */
     public static double volumeTorus(double majorRadius, double minorRadius) {
+		log.debug(">>> Entering volumeTorus(majorRadius={},minorRadius={})", majorRadius, minorRadius);
+		log.debug("<<< Exiting volumeTorus(majorRadius={},minorRadius={})", majorRadius, minorRadius);
         return 2 * Math.PI * Math.PI * majorRadius * minorRadius * minorRadius;
     }
 
@@ -135,6 +161,8 @@ public final class Volume {
      * @return volume of the ellipsoid
      */
     public static double volumeEllipsoid(double a, double b, double c) {
+		log.debug(">>> Entering volumeEllipsoid(a={},b={},c={})", a, b, c);
+		log.debug("<<< Exiting volumeEllipsoid(a={},b={},c={})", a, b, c);
         return (4 * Math.PI * a * b * c) / 3;
     }
 }

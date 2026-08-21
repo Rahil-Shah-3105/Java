@@ -1,11 +1,16 @@
 package com.thealgorithms.randomized;
 
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class RandomizedMatrixMultiplicationVerification {
+private static final Logger log = LoggerFactory.getLogger(RandomizedMatrixMultiplicationVerification.class);
 
     private RandomizedMatrixMultiplicationVerification() {
+		log.debug(">>> Entering RandomizedMatrixMultiplicationVerification()");
         // Prevent instantiation of utility class
+		log.debug("<<< Exiting RandomizedMatrixMultiplicationVerification()");
     }
 
     /**
@@ -17,8 +22,10 @@ public final class RandomizedMatrixMultiplicationVerification {
      * @return true if likely A×B == C; false if definitely not
      */
     public static boolean verify(int[][] a, int[][] b, int[][] c, int iterations) {
+		log.debug(">>> Entering verify(a={},b={},c={},iterations={})", a, b, c, iterations);
         int n = a.length;
         Random random = new Random();
+		log.debug("verify(a={},b={},c={},iterations={}): random → {}", a, b, c, iterations, random);
 
         for (int iter = 0; iter < iterations; iter++) {
             // Step 1: Generate random 0/1 vector
@@ -59,6 +66,7 @@ public final class RandomizedMatrixMultiplicationVerification {
             }
         }
 
+		log.debug("<<< Exiting verify(a={},b={},c={},iterations={})", a, b, c, iterations);
         return true;
     }
 }

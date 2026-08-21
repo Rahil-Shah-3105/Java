@@ -1,5 +1,7 @@
 package com.thealgorithms.slidingwindow;
 import java.util.HashSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Longest Substring Without Repeating Characters algorithm finds the length of
@@ -15,9 +17,11 @@ import java.util.HashSet;
  * @author  (https://github.com/Chiefpatwal)
  */
 public final class LongestSubstringWithoutRepeatingCharacters {
+private static final Logger log = LoggerFactory.getLogger(LongestSubstringWithoutRepeatingCharacters.class);
 
     // Prevent instantiation
     private LongestSubstringWithoutRepeatingCharacters() {
+	log.debug(">>> Entering LongestSubstringWithoutRepeatingCharacters()");
     }
 
     /**
@@ -27,11 +31,15 @@ public final class LongestSubstringWithoutRepeatingCharacters {
      * @return the length of the longest substring without repeating characters
      */
     public static int lengthOfLongestSubstring(String s) {
+		log.debug(">>> Entering lengthOfLongestSubstring(s={})", s);
         int maxLength = 0;
         int left = 0;
+		log.debug("lengthOfLongestSubstring(s={}): maxLength → {}", s, maxLength);
         HashSet<Character> charSet = new HashSet<>();
+		log.debug("lengthOfLongestSubstring(s={}): charSet → {}", s, charSet);
 
         for (int right = 0; right < s.length(); right++) {
+			log.debug("lengthOfLongestSubstring(s={}): right → {}", s, right);
             // If the character is already in the set, remove characters from the left
             while (charSet.contains(s.charAt(right))) {
                 charSet.remove(s.charAt(left));
@@ -41,6 +49,7 @@ public final class LongestSubstringWithoutRepeatingCharacters {
             maxLength = Math.max(maxLength, right - left + 1);
         }
 
+		log.debug("<<< Exiting lengthOfLongestSubstring(s={})", s);
         return maxLength;
     }
 }

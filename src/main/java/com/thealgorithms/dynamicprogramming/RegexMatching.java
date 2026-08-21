@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given a text and wildcard pattern implement a wildcard pattern matching
@@ -12,7 +14,9 @@ package com.thealgorithms.dynamicprogramming;
  * Question Link : https://practice.geeksforgeeks.org/problems/wildcard-pattern-matching/1
  */
 public final class RegexMatching {
+	private static final Logger log = LoggerFactory.getLogger(RegexMatching.class);
     private RegexMatching() {
+	log.debug(">>> Entering RegexMatching()");
     }
 
     /**
@@ -28,6 +32,7 @@ public final class RegexMatching {
      * @return {@code true} if the source string matches the pattern, {@code false} otherwise.
      */
     public static boolean regexRecursion(String src, String pat) {
+		log.debug(">>> Entering regexRecursion(src={},pat={})", src, pat);
         if (src.length() == 0 && pat.length() == 0) {
             return true;
         }
@@ -43,21 +48,29 @@ public final class RegexMatching {
             return true;
         }
         char chs = src.charAt(0);
+		log.debug("regexRecursion(src={},pat={}): chs → {}", src, pat, chs);
         char chp = pat.charAt(0);
+		log.debug("regexRecursion(src={},pat={}): chp → {}", src, pat, chp);
 
         String ros = src.substring(1);
+		log.debug("regexRecursion(src={},pat={}): ros → {}", src, pat, ros);
         String rop = pat.substring(1);
+		log.debug("regexRecursion(src={},pat={}): rop → {}", src, pat, rop);
 
         boolean ans;
         if (chs == chp || chp == '?') {
             ans = regexRecursion(ros, rop);
         } else if (chp == '*') {
+			log.debug("regexRecursion(src={},pat={}): ans → {}", src, pat, ans);
             boolean blank = regexRecursion(src, rop);
+			log.debug("regexRecursion(src={},pat={}): blank → {}", src, pat, blank);
             boolean multiple = regexRecursion(ros, pat);
+			log.debug("regexRecursion(src={},pat={}): multiple → {}", src, pat, multiple);
             ans = blank || multiple;
         } else {
             ans = false;
         }
+		log.debug("<<< Exiting regexRecursion(src={},pat={})", src, pat);
         return ans;
     }
 
@@ -167,10 +180,13 @@ public final class RegexMatching {
      * @return {@code true} if the source string matches the pattern, {@code false} otherwise.
      */
     static boolean regexBU(String src, String pat) {
+		log.debug(">>> Entering regexBU(src={},pat={})", src, pat);
         boolean[][] strg = new boolean[src.length() + 1][pat.length() + 1];
         strg[src.length()][pat.length()] = true;
         for (int row = src.length(); row >= 0; row--) {
+			log.debug("regexBU(src={},pat={}): row → {}", src, pat, row);
             for (int col = pat.length() - 1; col >= 0; col--) {
+				log.debug("regexBU(src={},pat={}): col → {}", src, pat, col);
                 if (row == src.length()) {
                     if (pat.charAt(col) == '*') {
                         strg[row][col] = strg[row][col + 1];
@@ -179,12 +195,15 @@ public final class RegexMatching {
                     }
                 } else {
                     char chs = src.charAt(row);
+					log.debug("regexBU(src={},pat={}): chs → {}", src, pat, chs);
                     char chp = pat.charAt(col);
+					log.debug("regexBU(src={},pat={}): chp → {}", src, pat, chp);
 
                     boolean ans;
                     if (chs == chp || chp == '?') {
                         ans = strg[row + 1][col + 1];
                     } else if (chp == '*') {
+						log.debug("regexBU(src={},pat={}): ans → {}", src, pat, ans);
                         boolean blank = strg[row][col + 1];
                         boolean multiple = strg[row + 1][col];
                         ans = blank || multiple;
@@ -195,6 +214,7 @@ public final class RegexMatching {
                 }
             }
         }
+		log.debug("<<< Exiting regexBU(src={},pat={})", src, pat);
         return strg[0][0];
     }
 }

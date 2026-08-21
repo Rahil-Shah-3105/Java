@@ -2,11 +2,14 @@ package com.thealgorithms.conversions;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class to convert Roman numerals into integers.
  *
  * <p>Roman numerals are based on seven symbols given below:
+private static final Logger log = LoggerFactory.getLogger(RomanToInteger.class);
  * <ul>
  *   <li>I = 1</li>
  *   <li>V = 5</li>
@@ -70,6 +73,7 @@ public final class RomanToInteger {
      */
     public static int romanToInt(String roman) {
         if (roman == null) {
+			log.warn("Throwing NullPointerException from romanToInt(roman={})", roman);
             throw new NullPointerException("Input cannot be null");
         }
 

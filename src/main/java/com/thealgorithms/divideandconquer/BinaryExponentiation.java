@@ -1,4 +1,6 @@
 package com.thealgorithms.divideandconquer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Java Program to Implement Binary Exponentiation (power in log n)
 
@@ -13,14 +15,17 @@ package com.thealgorithms.divideandconquer;
  */
 
 public class BinaryExponentiation {
+private static final Logger log = LoggerFactory.getLogger(BinaryExponentiation.class);
 
     // recursive function to calculate a to the power of b
     public static long calculatePower(long x, long y) {
+		log.debug(">>> Entering calculatePower(x={},y={})", x, y);
         // Base Case
         if (y == 0) {
             return 1;
         }
         if (y % 2 == 1) { // odd power
+		log.debug("<<< Exiting calculatePower(x={},y={})", x, y);
             return x * calculatePower(x, y - 1);
         }
         return calculatePower(x * x, y / 2); // even power
@@ -28,8 +33,10 @@ public class BinaryExponentiation {
 
     // iterative function to calculate a to the power of b
     long power(long n, long m) {
+		log.debug(">>> Entering power(n={},m={})", n, m);
         long power = n;
         long sum = 1;
+		log.debug("power(n={},m={}): power → {}", n, m, power);
         while (m > 0) {
             if ((m & 1) == 1) {
                 sum *= power;
@@ -37,6 +44,7 @@ public class BinaryExponentiation {
             power = power * power;
             m = m >> 1;
         }
+		log.debug("<<< Exiting power(n={},m={})", n, m);
         return sum;
     }
 }

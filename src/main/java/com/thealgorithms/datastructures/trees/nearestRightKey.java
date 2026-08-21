@@ -2,6 +2,8 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 final class NearestRightKey {
     private NearestRightKey() {
@@ -50,15 +52,19 @@ final class NearestRightKey {
 }
 
 class NRKTree {
+private static final Logger log = LoggerFactory.getLogger(nearestRightKey.class);
 
     public NRKTree left;
     public NRKTree right;
     public int data;
 
     NRKTree(int x) {
+		log.debug(">>> Entering NRKTree(x={})", x);
         this.left = null;
+		log.debug("NRKTree(x={}): this.left → {}", x, this.left);
         this.right = null;
         this.data = x;
+		log.debug("<<< Exiting NRKTree(x={})", x);
     }
 
     NRKTree(NRKTree right, NRKTree left, int x) {
@@ -68,6 +74,7 @@ class NRKTree {
     }
 
     public NRKTree insertKey(NRKTree current, int value) {
+		log.debug(">>> Entering insertKey(current={},value={})", current, value);
         if (current == null) {
             return new NRKTree(value);
         }
@@ -78,6 +85,7 @@ class NRKTree {
             current.right = insertKey(current.right, value);
         }
 
+		log.debug("<<< Exiting insertKey(current={},value={})", current, value);
         return current;
     }
 }

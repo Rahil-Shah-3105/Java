@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.trees;
 
 import java.util.HashMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Represents a Trie Node that stores a character and pointers to its children.
@@ -8,6 +10,7 @@ import java.util.HashMap;
  * Each node also has a boolean value to indicate if it is the end of a word.
  */
 class TrieNode {
+	private static final Logger log = LoggerFactory.getLogger(Trie.class);
     char value;
     HashMap<Character, TrieNode> child;
     boolean end;
@@ -17,9 +20,12 @@ class TrieNode {
      * and set end to false.
      */
     TrieNode(char value) {
+		log.debug(">>> Entering TrieNode(value={})", value);
         this.value = value;
+		log.debug("TrieNode(value={}): this.value → {}", value, this.value);
         this.child = new HashMap<>();
         this.end = false;
+		log.debug("<<< Exiting TrieNode(value={})", value);
     }
 }
 

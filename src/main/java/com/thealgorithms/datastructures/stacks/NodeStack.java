@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.stacks;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A stack implementation using linked nodes, supporting unlimited size without an ArrayList.
@@ -12,6 +14,7 @@ package com.thealgorithms.datastructures.stacks;
  * @param <Item> the type of elements held in this stack
  */
 public class NodeStack<Item> {
+private static final Logger log = LoggerFactory.getLogger(NodeStack.class);
 
     /**
      * Node class representing each element in the stack.
@@ -21,8 +24,11 @@ public class NodeStack<Item> {
         Node previous;
 
         Node(Item data) {
+			log.debug(">>> Entering Node(data={})", data);
             this.data = data;
+			log.debug("Node(data={}): this.data → {}", data, this.data);
             this.previous = null;
+			log.debug("<<< Exiting Node(data={})", data);
         }
     }
 
@@ -33,8 +39,10 @@ public class NodeStack<Item> {
      * Constructs an empty NodeStack.
      */
     public NodeStack() {
+		log.debug(">>> Entering NodeStack()");
         head = null;
         size = 0;
+		log.debug("<<< Exiting NodeStack()");
     }
 
     /**
@@ -43,10 +51,15 @@ public class NodeStack<Item> {
      * @param item the item to be pushed onto the stack
      */
     public void push(Item item) {
+		log.debug(">>> Entering push(item={})", item);
         Node newNode = new Node(item);
+		log.debug("push(item={}): newNode → {}", item, newNode);
         newNode.previous = head;
+		log.debug("push(item={}): newNode.previous → {}", item, newNode.previous);
         head = newNode;
+		log.debug("push(item={}): head → {}", item, head);
         size++;
+		log.debug("<<< Exiting push(item={})", item);
     }
 
     /**
@@ -56,12 +69,17 @@ public class NodeStack<Item> {
      * @throws IllegalStateException if the stack is empty
      */
     public Item pop() {
+		log.debug(">>> Entering pop()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from pop()");
             throw new IllegalStateException("Cannot pop from an empty stack.");
         }
         Item data = head.data;
+		log.debug("pop(): data → {}", data);
         head = head.previous;
+		log.debug("pop(): head → {}", head);
         size--;
+		log.debug("<<< Exiting pop()");
         return data;
     }
 
@@ -72,7 +90,10 @@ public class NodeStack<Item> {
      * @throws IllegalStateException if the stack is empty
      */
     public Item peek() {
+		log.debug(">>> Entering peek()");
         if (isEmpty()) {
+			log.warn("Throwing IllegalStateException from peek()");
+		log.debug("<<< Exiting peek()");
             throw new IllegalStateException("Cannot peek from an empty stack.");
         }
         return head.data;
@@ -84,6 +105,8 @@ public class NodeStack<Item> {
      * @return {@code true} if the stack has no elements, {@code false} otherwise
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return head == null;
     }
 
@@ -93,6 +116,8 @@ public class NodeStack<Item> {
      * @return the size of the stack
      */
     public int size() {
+		log.debug(">>> Entering size()");
+		log.debug("<<< Exiting size()");
         return size;
     }
 }

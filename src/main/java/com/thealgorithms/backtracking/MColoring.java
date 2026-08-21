@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Node class represents a graph node. Each node is associated with a color
@@ -13,6 +15,7 @@ import java.util.Set;
  * @author Bama Charan Chhandogi (https://github.com/BamaCharanChhandogi)
  */
 class Node {
+	private static final Logger log = LoggerFactory.getLogger(MColoring.class);
     int color = 1; // Initial color for each node
     Set<Integer> edges = new HashSet<Integer>(); // Set of edges representing adjacent nodes
 }

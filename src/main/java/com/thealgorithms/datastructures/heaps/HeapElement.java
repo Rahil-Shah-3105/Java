@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.heaps;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class representing an element in a heap.
@@ -23,6 +25,7 @@ package com.thealgorithms.datastructures.heaps;
  * @author Nicolas Renard
  */
 public class HeapElement {
+private static final Logger log = LoggerFactory.getLogger(HeapElement.class);
 
     private final double key;
     private final Object additionalInfo;
@@ -37,6 +40,7 @@ public class HeapElement {
     public HeapElement(double key, Object info) {
         this.key = key;
         this.additionalInfo = info;
+		log.debug("<<< Exiting HeapElement(key={},info={})", key, info);
     }
 
     /**
@@ -48,6 +52,7 @@ public class HeapElement {
     public HeapElement(int key, Object info) {
         this.key = key;
         this.additionalInfo = info;
+		log.debug(">>> Entering HeapElement(key={},info={})", key, info);
     }
 
     /**
@@ -58,6 +63,7 @@ public class HeapElement {
      */
     public HeapElement(Integer key, Object info) {
         this.key = key;
+		log.debug("HeapElement(key={},info={}): this.key → {}", key, info, this.key);
         this.additionalInfo = info;
     }
 
@@ -119,6 +125,8 @@ public class HeapElement {
      * @return the additional information
      */
     public Object getInfo() {
+		log.debug(">>> Entering getInfo()");
+		log.debug("<<< Exiting getInfo()");
         return additionalInfo;
     }
 
@@ -128,6 +136,8 @@ public class HeapElement {
      * @return the key of the element
      */
     public double getKey() {
+		log.debug(">>> Entering getKey()");
+		log.debug("<<< Exiting getKey()");
         return key;
     }
 
@@ -139,6 +149,8 @@ public class HeapElement {
      */
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
+		log.debug("<<< Exiting toString()");
         return "Key: " + key + " - " + (additionalInfo != null ? additionalInfo.toString() : "No additional info");
     }
 
@@ -149,7 +161,9 @@ public class HeapElement {
      */
     @Override
     public boolean equals(Object o) {
+		log.debug(">>> Entering equals(o={})", o);
         if (o instanceof HeapElement otherHeapElement) {
+		log.debug("<<< Exiting equals(o={})", o);
             return this.key == otherHeapElement.key && (this.additionalInfo != null ? this.additionalInfo.equals(otherHeapElement.additionalInfo) : otherHeapElement.additionalInfo == null);
         }
         return false;
@@ -162,12 +176,16 @@ public class HeapElement {
      */
     @Override
     public int hashCode() {
+		log.debug(">>> Entering hashCode()");
         int result = 31 * (int) key;
         result += (additionalInfo != null) ? additionalInfo.hashCode() : 0;
+		log.debug("<<< Exiting hashCode()");
         return result;
     }
 
     public String getValue() {
+		log.debug(">>> Entering getValue()");
+		log.debug("<<< Exiting getValue()");
         return additionalInfo.toString();
     }
 }

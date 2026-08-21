@@ -4,11 +4,14 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * BoundaryTraversal
  * <p>
  * Start with the Root:
+private static final Logger log = LoggerFactory.getLogger(BoundaryTraversal.class);
  * Add the root node to the boundary list.
  * Traverse the Left Boundary (Excluding Leaf Nodes):
  * Move down the left side of the tree, adding each non-leaf node to the boundary list.

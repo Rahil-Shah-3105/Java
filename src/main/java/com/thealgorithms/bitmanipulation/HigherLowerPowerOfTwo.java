@@ -1,4 +1,6 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * HigherLowerPowerOfTwo class has two methods to find the next higher and lower power of two.
@@ -17,7 +19,9 @@ package com.thealgorithms.bitmanipulation;
  * @author Hardvan
  */
 public final class HigherLowerPowerOfTwo {
+	private static final Logger log = LoggerFactory.getLogger(HigherLowerPowerOfTwo.class);
     private HigherLowerPowerOfTwo() {
+	log.debug(">>> Entering HigherLowerPowerOfTwo()");
     }
 
     /**
@@ -27,6 +31,7 @@ public final class HigherLowerPowerOfTwo {
      * @return The next higher power of two.
      */
     public static int nextHigherPowerOfTwo(int x) {
+		log.debug(">>> Entering nextHigherPowerOfTwo(x={})", x);
         if (x < 1) {
             return 1;
         }
@@ -36,6 +41,7 @@ public final class HigherLowerPowerOfTwo {
         x |= x >> 4;
         x |= x >> 8;
         x |= x >> 16;
+		log.debug("<<< Exiting nextHigherPowerOfTwo(x={})", x);
         return x + 1;
     }
 
@@ -46,7 +52,9 @@ public final class HigherLowerPowerOfTwo {
      * @return The next lower power of two.
      */
     public static int nextLowerPowerOfTwo(int x) {
+		log.debug(">>> Entering nextLowerPowerOfTwo(x={})", x);
         if (x < 1) {
+		log.debug("<<< Exiting nextLowerPowerOfTwo(x={})", x);
             return 0;
         }
         return Integer.highestOneBit(x);

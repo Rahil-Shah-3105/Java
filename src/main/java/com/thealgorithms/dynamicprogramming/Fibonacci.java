@@ -1,6 +1,8 @@
 package com.thealgorithms.dynamicprogramming;
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /**
  * Collection of Dynamic Programming techniques to solve for the n-th Fibonacci number.
  * <p>
@@ -8,6 +10,7 @@ import java.util.Map;
  * and Space-Optimized Iteration ({@code fibOptimized}).
  * <p>
  * For alternative structural paradigms, mathematical formulas, or verification steps, see:
+private static final Logger log = LoggerFactory.getLogger(Fibonacci.class);
  * <ul>
  * <li>{@link com.thealgorithms.maths.FibonacciLoop} - Standard Iterative (Loop) approach</li>
  * <li>{@link com.thealgorithms.recursion.FibonacciSeries} - Naive Recursive approach</li>
@@ -33,6 +36,7 @@ public final class Fibonacci {
      */
     public static int fibMemo(int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from fibMemo(n={})", n);
             throw new IllegalArgumentException("Input n must be non-negative");
         }
         if (CACHE.containsKey(n)) {
@@ -59,6 +63,7 @@ public final class Fibonacci {
      */
     public static int fibBotUp(int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from fibBotUp(n={})", n);
             throw new IllegalArgumentException("Input n must be non-negative");
         }
         Map<Integer, Integer> fib = new HashMap<>();
@@ -92,6 +97,7 @@ public final class Fibonacci {
      */
     public static int fibOptimized(int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from fibOptimized(n={})", n);
             throw new IllegalArgumentException("Input n must be non-negative");
         }
         if (n == 0) {
@@ -122,6 +128,7 @@ public final class Fibonacci {
      */
     public static int fibBinet(int n) {
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from fibBinet(n={})", n);
             throw new IllegalArgumentException("Input n must be non-negative");
         }
         double squareRootOf5 = Math.sqrt(5);

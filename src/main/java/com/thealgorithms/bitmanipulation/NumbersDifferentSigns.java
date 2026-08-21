@@ -1,8 +1,11 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to determine whether two integers have
  * different signs. It utilizes the XOR operation on the two numbers:
+private static final Logger log = LoggerFactory.getLogger(NumbersDifferentSigns.class);
  *
  * - If two numbers have different signs, their most significant bits
  *   (sign bits) will differ, resulting in a negative XOR result.

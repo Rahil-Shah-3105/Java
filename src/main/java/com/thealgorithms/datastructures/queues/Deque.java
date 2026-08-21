@@ -1,6 +1,8 @@
 package com.thealgorithms.datastructures.queues;
 
 import java.util.NoSuchElementException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A [deque](https://en.wikipedia.org/wiki/Double-ended_queue) is short for a
@@ -12,6 +14,7 @@ import java.util.NoSuchElementException;
  * @author [Ian Cowan](https://github.com/iccowan)
  */
 public class Deque<T> {
+private static final Logger log = LoggerFactory.getLogger(Deque.class);
 
     /**
      * Node for the deque
@@ -22,7 +25,9 @@ public class Deque<T> {
         DequeNode<S> prev = null;
 
         DequeNode(S val) {
+			log.debug(">>> Entering DequeNode(val={})", val);
             this.val = val;
+			log.debug("<<< Exiting DequeNode(val={})", val);
         }
     }
 
@@ -36,8 +41,10 @@ public class Deque<T> {
      * @param val Value to add to the deque
      */
     public void addFirst(T val) {
+		log.debug(">>> Entering addFirst(val={})", val);
         DequeNode<T> newNode = new DequeNode<>(val);
 
+		log.debug("addFirst(val={}): newNode → {}", val, newNode);
         if (isEmpty()) {
             head = newNode;
             tail = newNode;
@@ -48,6 +55,7 @@ public class Deque<T> {
         }
 
         size++;
+		log.debug("<<< Exiting addFirst(val={})", val);
     }
 
     /**
@@ -56,16 +64,23 @@ public class Deque<T> {
      * @param val Value to add to the deque
      */
     public void addLast(T val) {
+		log.debug(">>> Entering addLast(val={})", val);
         DequeNode<T> newNode = new DequeNode<>(val);
         if (tail == null) {
+			log.debug("addLast(val={}): newNode → {}", val, newNode);
             head = newNode;
+			log.debug("addLast(val={}): head → {}", val, head);
             tail = newNode;
         } else {
+			log.debug("addLast(val={}): tail → {}", val, tail);
+			log.debug("addLast(val={}): tail.next → {}", val, tail.next);
             newNode.prev = tail;
+			log.debug("addLast(val={}): newNode.prev → {}", val, newNode.prev);
             tail.next = newNode;
             tail = newNode;
         }
         size++;
+		log.debug("<<< Exiting addLast(val={})", val);
     }
 
     /**
@@ -75,7 +90,9 @@ public class Deque<T> {
      * @throws NoSuchElementException if the deque is empty
      */
     public T pollFirst() {
+		log.debug(">>> Entering pollFirst()");
         if (head == null) {
+			log.warn("Throwing NoSuchElementException from pollFirst()");
             throw new NoSuchElementException("Deque is empty");
         }
 
@@ -87,7 +104,9 @@ public class Deque<T> {
             head = head.next;
             head.prev = null;
         }
+		log.debug("pollFirst(): head.prev → {}", head.prev);
         size--;
+		log.debug("<<< Exiting pollFirst()");
         return oldHeadVal;
     }
 
@@ -98,19 +117,25 @@ public class Deque<T> {
      * @throws NoSuchElementException if the deque is empty
      */
     public T pollLast() {
+		log.debug(">>> Entering pollLast()");
         if (tail == null) {
+			log.warn("Throwing NoSuchElementException from pollLast()");
             throw new NoSuchElementException("Deque is empty");
         }
 
         T oldTailVal = tail.val;
         if (head == tail) {
             head = null;
+			log.debug("pollLast(): head → {}", head);
             tail = null;
         } else {
             tail = tail.prev;
+			log.debug("pollLast(): tail → {}", tail);
             tail.next = null;
         }
+		log.debug("pollLast(): tail.next → {}", tail.next);
         size--;
+		log.debug("<<< Exiting pollLast()");
         return oldTailVal;
     }
 
@@ -120,6 +145,8 @@ public class Deque<T> {
      * @return the value of the head of the deque, or null if empty
      */
     public T peekFirst() {
+		log.debug(">>> Entering peekFirst()");
+		log.debug("<<< Exiting peekFirst()");
         return head != null ? head.val : null;
     }
 
@@ -129,6 +156,8 @@ public class Deque<T> {
      * @return the value of the tail of the deque, or null if empty
      */
     public T peekLast() {
+		log.debug(">>> Entering peekLast()");
+		log.debug("<<< Exiting peekLast()");
         return tail != null ? tail.val : null;
     }
 
@@ -138,6 +167,8 @@ public class Deque<T> {
      * @return the size of the deque
      */
     public int size() {
+		log.debug(">>> Entering size()");
+		log.debug("<<< Exiting size()");
         return size;
     }
 
@@ -147,6 +178,8 @@ public class Deque<T> {
      * @return whether or not the deque is empty
      */
     public boolean isEmpty() {
+		log.debug(">>> Entering isEmpty()");
+		log.debug("<<< Exiting isEmpty()");
         return size == 0;
     }
 
@@ -160,8 +193,11 @@ public class Deque<T> {
      */
     @Override
     public String toString() {
+		log.debug(">>> Entering toString()");
         StringBuilder dequeString = new StringBuilder("Head -> ");
         DequeNode<T> currNode = head;
+		log.debug("toString(): currNode → {}", currNode);
+		log.debug("toString(): dequeString → {}", dequeString);
         while (currNode != null) {
             dequeString.append(currNode.val);
             if (currNode.next != null) {
@@ -170,12 +206,15 @@ public class Deque<T> {
             currNode = currNode.next;
         }
         dequeString.append(" <- Tail");
+		log.debug("<<< Exiting toString()");
         return dequeString.toString();
     }
 
     public static void main(String[] args) {
+		log.debug(">>> Entering main(args={})", args);
         Deque<Integer> myDeque = new Deque<>();
         for (int i = 0; i < 42; i++) {
+			log.debug("main(args={}): myDeque → {}", args, myDeque);
             if (i / 42.0 < 0.5) {
                 myDeque.addFirst(i);
             } else {
@@ -195,8 +234,10 @@ public class Deque<T> {
         System.out.println();
 
         int dequeSize = myDeque.size();
+		log.debug("main(args={}): dequeSize → {}", args, dequeSize);
         for (int i = 0; i < dequeSize; i++) {
             int removing = -1;
+			log.debug("main(args={}): removing → {}", args, removing);
             if (i / 39.0 < 0.5) {
                 removing = myDeque.pollFirst();
             } else {
@@ -208,5 +249,6 @@ public class Deque<T> {
 
         System.out.println(myDeque);
         System.out.println(myDeque.size());
+		log.debug("<<< Exiting main(args={})", args);
     }
 }

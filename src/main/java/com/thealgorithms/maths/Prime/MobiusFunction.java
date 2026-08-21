@@ -1,9 +1,12 @@
 package com.thealgorithms.maths.Prime;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * Java program for mobius function
  * For any positive integer n, define μ(n) as the sum of the primitive nth roots of unity.
  * It has values in {−1, 0, 1} depending on the factorization of n into prime factors:
+private static final Logger log = LoggerFactory.getLogger(MobiusFunction.class);
  *   μ(n) = +1 if n is a square-free positive integer with an even number of prime factors.
  *   μ(n) = −1 if n is a square-free positive integer with an odd number of prime factors.
  *   μ(n) = 0 if n has a squared prime factor.
@@ -14,6 +17,7 @@ package com.thealgorithms.maths.Prime;
  * */
 public final class MobiusFunction {
     private MobiusFunction() {
+	log.debug(">>> Entering MobiusFunction()");
     }
 
     /**
@@ -27,6 +31,7 @@ public final class MobiusFunction {
      */
     public static int mobius(int number) {
         if (number <= 0) {
+			log.warn("Throwing IllegalArgumentException from mobius(number={})", number);
             // throw exception when number is less than or is zero
             throw new IllegalArgumentException("Number must be greater than zero.");
         }

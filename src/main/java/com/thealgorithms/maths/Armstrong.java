@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class checks whether a given number is an Armstrong number or not.
@@ -13,6 +15,7 @@ package com.thealgorithms.maths;
  * @modifier rahul katteda - (13/01/2025) - [updated the logic for getting total number of digits]
  */
 public class Armstrong {
+private static final Logger log = LoggerFactory.getLogger(Armstrong.class);
 
     /**
      * Checks whether a given number is an Armstrong number or not.
@@ -21,12 +24,14 @@ public class Armstrong {
      * @return {@code true} if the given number is an Armstrong number, {@code false} otherwise
      */
     public boolean isArmstrong(int number) {
+		log.debug(">>> Entering isArmstrong(number={})", number);
         if (number < 0) {
             return false; // Negative numbers cannot be Armstrong numbers
         }
         long sum = 0;
         int totalDigits = (int) Math.log10(number) + 1; // get the length of the number (number of digits)
         long originalNumber = number;
+		log.debug("isArmstrong(number={}): totalDigits → {}", number, totalDigits);
 
         while (originalNumber > 0) {
             long digit = originalNumber % 10;
@@ -34,6 +39,7 @@ public class Armstrong {
             originalNumber /= 10;
         }
 
+		log.debug("<<< Exiting isArmstrong(number={})", number);
         return sum == number;
     }
 }

@@ -1,9 +1,12 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Models a damped harmonic oscillator, capturing the behavior of a mass-spring-damper system.
  *
  * <p>The system is defined by the second-order differential equation:
+private static final Logger log = LoggerFactory.getLogger(DampedOscillator.class);
  *     x'' + 2 * gamma * x' + omega₀² * x = 0
  * where:
  * <ul>
@@ -81,6 +84,7 @@ public final class DampedOscillator {
      */
     public double[] stepEuler(double[] state, double dt) {
         if (state == null || state.length != 2) {
+			log.warn("Throwing IllegalArgumentException from stepEuler(state={},dt={})", state, dt);
             throw new IllegalArgumentException("State must be a non-null array of length 2.");
         }
         if (dt <= 0) {

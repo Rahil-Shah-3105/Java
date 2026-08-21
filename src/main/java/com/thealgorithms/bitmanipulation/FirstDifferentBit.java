@@ -1,10 +1,13 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to find the first differing bit
  * between two integers.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(FirstDifferentBit.class);
  *  x = 10 (1010 in binary)
  *  y = 12 (1100 in binary)
  *  The first differing bit is at index 1 (0-based)

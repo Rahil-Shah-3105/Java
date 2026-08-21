@@ -2,6 +2,8 @@ package com.thealgorithms.matrix;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility class to print a matrix in spiral order.
@@ -15,6 +17,7 @@ import java.util.List;
  * @author Sadiul Hakim (https://github.com/sadiul-hakim)
  */
 public class PrintAMatrixInSpiralOrder {
+private static final Logger log = LoggerFactory.getLogger(PrintAMatrixInSpiralOrder.class);
 
     /**
      * Returns the elements of the given matrix in spiral order.
@@ -38,12 +41,14 @@ public class PrintAMatrixInSpiralOrder {
      *         </p>
      */
     public List<Integer> print(int[][] matrix, int row, int col) {
+		log.debug(">>> Entering print(matrix={},row={},col={})", matrix, row, col);
         // r traverses matrix row wise from first
         int r = 0;
         // c traverses matrix column wise from first
         int c = 0;
         int i;
         List<Integer> result = new ArrayList<>();
+		log.debug("print(matrix={},row={},col={}): result → {}", matrix, row, col, result);
         while (r < row && c < col) {
             // print first row of matrix
             for (i = c; i < col; i++) {
@@ -72,6 +77,7 @@ public class PrintAMatrixInSpiralOrder {
                 c++;
             }
         }
+		log.debug("<<< Exiting print(matrix={},row={},col={})", matrix, row, col);
         return result;
     }
 }

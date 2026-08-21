@@ -2,6 +2,8 @@ package com.thealgorithms.backtracking;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Rat in a Maze Problem using Backtracking.
@@ -17,6 +19,7 @@ import java.util.List;
  * Space Complexity: O(n²) for the visited matrix and recursion stack.
  *
  * <p>Example:
+private static final Logger log = LoggerFactory.getLogger(RatInAMaze.class);
  * <pre>
  *   maze = { {1, 0, 0, 0},
  *            {1, 1, 0, 1},
@@ -43,6 +46,7 @@ public final class RatInAMaze {
      */
     public static List<String> findPaths(final int[][] maze) {
         if (maze == null || maze.length == 0) {
+			log.warn("Throwing IllegalArgumentException from findPaths(maze={})", maze);
             throw new IllegalArgumentException("Maze must not be null or empty.");
         }
         int n = maze.length;

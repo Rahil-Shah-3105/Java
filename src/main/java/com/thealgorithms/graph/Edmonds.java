@@ -3,6 +3,8 @@ package com.thealgorithms.graph;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of Edmonds's algorithm (also known as the Chu–Liu/Edmonds algorithm)
@@ -13,6 +15,7 @@ import java.util.List;
  * weights of its edges is minimized.
  *
  * <p>The algorithm works recursively:
+private static final Logger log = LoggerFactory.getLogger(Edmonds.class);
  * <ol>
  * <li>For each vertex other than the root, select the incoming edge with the minimum weight.</li>
  * <li>If the selected edges form a spanning arborescence, it is the MSA.</li>
@@ -69,6 +72,7 @@ public final class Edmonds {
      */
     public static long findMinimumSpanningArborescence(int numVertices, List<Edge> edges, int root) {
         if (root < 0 || root >= numVertices) {
+			log.warn("Throwing IllegalArgumentException from findMinimumSpanningArborescence(numVertices={},edges={},root={})", numVertices, edges, root);
             throw new IllegalArgumentException("Invalid number of vertices or root");
         }
         if (numVertices == 1) {

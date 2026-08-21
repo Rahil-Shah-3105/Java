@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given a string containing just the characters '(' and ')', find the length of
@@ -8,10 +10,13 @@ package com.thealgorithms.dynamicprogramming;
  * @since 2018/10/5
  */
 public final class LongestValidParentheses {
+	private static final Logger log = LoggerFactory.getLogger(LongestValidParentheses.class);
     private LongestValidParentheses() {
+	log.debug(">>> Entering LongestValidParentheses()");
     }
 
     public static int getLongestValidParentheses(String s) {
+		log.debug(">>> Entering getLongestValidParentheses(s={})", s);
         if (s == null || s.length() < 2) {
             return 0;
         }
@@ -22,6 +27,7 @@ public final class LongestValidParentheses {
         res[1] = chars[1] == ')' && chars[0] == '(' ? 2 : 0;
 
         int max = res[1];
+		log.debug("getLongestValidParentheses(s={}): max → {}", s, max);
 
         for (int i = 2; i < n; ++i) {
             if (chars[i] == ')') {
@@ -38,6 +44,7 @@ public final class LongestValidParentheses {
             max = Math.max(max, res[i]);
         }
 
+		log.debug("<<< Exiting getLongestValidParentheses(s={})", s);
         return max;
     }
 }

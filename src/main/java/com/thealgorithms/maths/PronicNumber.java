@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * Java program for Pronic Number
@@ -11,7 +13,9 @@ package com.thealgorithms.maths;
  * */
 
 public final class PronicNumber {
+	private static final Logger log = LoggerFactory.getLogger(PronicNumber.class);
     private PronicNumber() {
+	log.debug(">>> Entering PronicNumber()");
     }
 
     /**
@@ -21,6 +25,7 @@ public final class PronicNumber {
      * @return true if input number is a pronic number, false otherwise
      */
     static boolean isPronic(int inputNumber) {
+		log.debug(">>> Entering isPronic(inputNumber={})", inputNumber);
         if (inputNumber == 0) {
             return true;
         }
@@ -35,6 +40,7 @@ public final class PronicNumber {
 
         // return false if product of i and (i+1) for all values from 0 to input_number is not
         // equals input_number
+		log.debug("<<< Exiting isPronic(inputNumber={})", inputNumber);
         return false;
     }
 
@@ -45,7 +51,10 @@ public final class PronicNumber {
      * @return true if input number is a pronic number, false otherwise
      */
     public static boolean isPronicNumber(int number) {
+		log.debug(">>> Entering isPronicNumber(number={})", number);
         int squareRoot = (int) Math.sqrt(number); // finding just smaller divisor of the number than its square root.
+		log.debug("isPronicNumber(number={}): squareRoot → {}", number, squareRoot);
+		log.debug("<<< Exiting isPronicNumber(number={})", number);
         return squareRoot * (squareRoot + 1) == number;
     }
 }

@@ -3,6 +3,8 @@ package com.thealgorithms.conversions;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A utility class for converting between IPv6 and IPv4 addresses.
@@ -14,7 +16,9 @@ import java.util.Arrays;
  * @author Hardvan
  */
 public final class IPv6Converter {
+	private static final Logger log = LoggerFactory.getLogger(IPv6Converter.class);
     private IPv6Converter() {
+	log.debug(">>> Entering IPv6Converter()");
     }
 
     /**
@@ -27,11 +31,14 @@ public final class IPv6Converter {
      * @throws IllegalArgumentException If the IPv6 address is not a mapped IPv4 address.
      */
     public static String ipv4ToIpv6(String ipv4Address) throws UnknownHostException {
+		log.debug(">>> Entering ipv4ToIpv6(ipv4Address={})", ipv4Address);
         if (ipv4Address == null || ipv4Address.isEmpty()) {
+			log.warn("Throwing UnknownHostException from ipv4ToIpv6(ipv4Address={})", ipv4Address);
             throw new UnknownHostException("IPv4 address is empty.");
         }
 
         InetAddress ipv4 = InetAddress.getByName(ipv4Address);
+		log.debug("ipv4ToIpv6(ipv4Address={}): ipv4 → {}", ipv4Address, ipv4);
         byte[] ipv4Bytes = ipv4.getAddress();
 
         // Create IPv6-mapped IPv6 address (starts with ::ffff:)
@@ -42,12 +49,14 @@ public final class IPv6Converter {
 
         // Manually format to "::ffff:x.x.x.x" format
         StringBuilder ipv6String = new StringBuilder("::ffff:");
+		log.debug("ipv4ToIpv6(ipv4Address={}): ipv6String → {}", ipv4Address, ipv6String);
         for (int i = 12; i < 16; i++) {
             ipv6String.append(ipv6Bytes[i] & 0xFF);
             if (i < 15) {
                 ipv6String.append('.');
             }
         }
+		log.debug("<<< Exiting ipv4ToIpv6(ipv4Address={})", ipv4Address);
         return ipv6String.toString();
     }
 
@@ -60,15 +69,20 @@ public final class IPv6Converter {
      * @throws UnknownHostException If the IPv6 address is invalid or not a mapped IPv4 address.
      */
     public static String ipv6ToIpv4(String ipv6Address) throws UnknownHostException {
+		log.debug(">>> Entering ipv6ToIpv4(ipv6Address={})", ipv6Address);
         InetAddress ipv6 = InetAddress.getByName(ipv6Address);
         byte[] ipv6Bytes = ipv6.getAddress();
+		log.debug("ipv6ToIpv4(ipv6Address={}): ipv6 → {}", ipv6Address, ipv6);
 
         // Check if the address is an IPv6-mapped IPv4 address
         if (isValidIpv6MappedIpv4(ipv6Bytes)) {
             byte[] ipv4Bytes = Arrays.copyOfRange(ipv6Bytes, 12, 16);
             InetAddress ipv4 = InetAddress.getByAddress(ipv4Bytes);
+			log.debug("ipv6ToIpv4(ipv6Address={}): ipv4 → {}", ipv6Address, ipv4);
             return ipv4.getHostAddress();
         } else {
+			log.warn("Throwing IllegalArgumentException from ipv6ToIpv4(ipv6Address={})", ipv6Address);
+		log.debug("<<< Exiting ipv6ToIpv4(ipv6Address={})", ipv6Address);
             throw new IllegalArgumentException("Not a valid IPv6-mapped IPv4 address.");
         }
     }
@@ -81,6 +95,7 @@ public final class IPv6Converter {
      * @return True if the address is IPv6-mapped IPv4, otherwise false.
      */
     private static boolean isValidIpv6MappedIpv4(byte[] ipv6Bytes) {
+		log.debug(">>> Entering isValidIpv6MappedIpv4(ipv6Bytes={})", ipv6Bytes);
         // IPv6-mapped IPv4 addresses are 16 bytes long, with the first 10 bytes set to 0,
         // followed by 0xff, 0xff, and the last 4 bytes representing the IPv4 address.
         if (ipv6Bytes.length != 16) {
@@ -93,6 +108,7 @@ public final class IPv6Converter {
             }
         }
 
+		log.debug("<<< Exiting isValidIpv6MappedIpv4(ipv6Bytes={})", ipv6Bytes);
         return ipv6Bytes[10] == (byte) 0xff && ipv6Bytes[11] == (byte) 0xff;
     }
 }

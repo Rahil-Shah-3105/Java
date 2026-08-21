@@ -2,6 +2,8 @@ package com.thealgorithms.scheduling;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code HighestResponseRatioNextScheduling} class implements the
@@ -9,6 +11,7 @@ import java.util.Comparator;
  * HRRN is a non-preemptive scheduling algorithm that selects the process with
  * the highest response ratio for execution.
  * The response ratio is calculated as:
+private static final Logger log = LoggerFactory.getLogger(HighestResponseRatioNextScheduling.class);
  *
  * <pre>
  *     Response Ratio = (waiting time + burst time) / burst time

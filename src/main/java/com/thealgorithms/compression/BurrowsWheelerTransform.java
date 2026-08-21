@@ -3,6 +3,8 @@ package com.thealgorithms.compression;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Burrows-Wheeler Transform (BWT) and its inverse.
@@ -14,6 +16,7 @@ import java.util.Map;
  * </p>
  *
  * <p>The transform works by:
+private static final Logger log = LoggerFactory.getLogger(BurrowsWheelerTransform.class);
  * <ol>
  *   <li>Generating all rotations of the input string</li>
  *   <li>Sorting these rotations lexicographically</li>
@@ -175,6 +178,7 @@ public final class BurrowsWheelerTransform {
 
         int n = bwtString.length();
         if (originalIndex < 0 || originalIndex >= n) {
+			log.warn("Throwing IllegalArgumentException from inverseTransform(bwtString={},originalIndex={})", bwtString, originalIndex);
             throw new IllegalArgumentException("Original index must be between 0 and " + (n - 1) + ", got: " + originalIndex);
         }
 

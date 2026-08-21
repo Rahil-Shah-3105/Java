@@ -1,8 +1,11 @@
 package com.thealgorithms.ciphers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The AffineCipher class implements the Affine cipher, a type of monoalphabetic substitution cipher.
  * It encrypts and decrypts messages using a linear transformation defined by the formula:
+private static final Logger log = LoggerFactory.getLogger(AffineCipher.class);
  *
  *     E(x) = (a * x + b) mod m
  *     D(y) = a^-1 * (y - b) mod m

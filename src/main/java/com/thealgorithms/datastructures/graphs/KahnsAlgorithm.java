@@ -7,6 +7,8 @@ import java.util.LinkedList;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class representing the adjacency list of a directed graph. The adjacency list
@@ -16,6 +18,7 @@ import java.util.Set;
  * can be compared
  */
 class AdjacencyList<E extends Comparable<E>> {
+private static final Logger log = LoggerFactory.getLogger(KahnsAlgorithm.class);
 
     Map<E, ArrayList<E>> adj;
 
@@ -23,7 +26,9 @@ class AdjacencyList<E extends Comparable<E>> {
      * Constructor to initialize the adjacency list.
      */
     AdjacencyList() {
+		log.debug(">>> Entering AdjacencyList()");
         adj = new LinkedHashMap<>();
+		log.debug("<<< Exiting AdjacencyList()");
     }
 
     /**
@@ -34,6 +39,7 @@ class AdjacencyList<E extends Comparable<E>> {
      * @param to   the destination vertex of the directed edge
      */
     void addEdge(E from, E to) {
+		log.debug(">>> Entering addEdge(from={},to={})", from, to);
         if (!adj.containsKey(from)) {
             adj.put(from, new ArrayList<>());
         }
@@ -41,6 +47,7 @@ class AdjacencyList<E extends Comparable<E>> {
         if (!adj.containsKey(to)) {
             adj.put(to, new ArrayList<>());
         }
+		log.debug("<<< Exiting addEdge(from={},to={})", from, to);
     }
 
     /**
@@ -50,6 +57,8 @@ class AdjacencyList<E extends Comparable<E>> {
      * @return an ArrayList of adjacent vertices for vertex v
      */
     ArrayList<E> getAdjacents(E v) {
+		log.debug(">>> Entering getAdjacents(v={})", v);
+		log.debug("<<< Exiting getAdjacents(v={})", v);
         return adj.get(v);
     }
 
@@ -59,6 +68,8 @@ class AdjacencyList<E extends Comparable<E>> {
      * @return a set containing all vertices in the graph
      */
     Set<E> getVertices() {
+		log.debug(">>> Entering getVertices()");
+		log.debug("<<< Exiting getVertices()");
         return adj.keySet();
     }
 }
@@ -132,6 +143,7 @@ class TopologicalSort<E extends Comparable<E>> {
         }
 
         if (processedVertices != graph.getVertices().size()) {
+			log.warn("Throwing IllegalStateException from topSortOrder()");
             throw new IllegalStateException("Graph contains a cycle, topological sort not possible");
         }
 

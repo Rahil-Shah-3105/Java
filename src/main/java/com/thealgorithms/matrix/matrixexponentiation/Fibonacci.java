@@ -2,6 +2,8 @@ package com.thealgorithms.matrix.matrixexponentiation;
 
 import com.thealgorithms.matrix.utils.MatrixUtil;
 import java.math.BigDecimal;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author Anirudh Buvanesh (https://github.com/anirudhb11) For more information
@@ -9,7 +11,9 @@ import java.math.BigDecimal;
  *
  */
 public final class Fibonacci {
+	private static final Logger log = LoggerFactory.getLogger(Fibonacci.class);
     private Fibonacci() {
+	log.debug(">>> Entering Fibonacci()");
     }
 
     // Exponentiation matrix for Fibonacci sequence
@@ -27,6 +31,7 @@ public final class Fibonacci {
      * @return a 2 X 1 array as { {F_n+1}, {F_n} }
      */
     public static BigDecimal[][] fib(int n) {
+		log.debug(">>> Entering fib(n={})", n);
         if (n == 0) {
             return IDENTITY_MATRIX;
         } else {
@@ -35,6 +40,7 @@ public final class Fibonacci {
             if (n % 2 == 0) {
                 return matrixExpResult;
             } else {
+				log.debug("<<< Exiting fib(n={})", n);
                 return MatrixUtil.multiply(FIB_MATRIX, matrixExpResult).get();
             }
         }

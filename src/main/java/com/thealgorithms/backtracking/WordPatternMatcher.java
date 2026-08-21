@@ -2,11 +2,14 @@ package com.thealgorithms.backtracking;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Class to determine if a pattern matches a string using backtracking.
  *
  * Example:
+private static final Logger log = LoggerFactory.getLogger(WordPatternMatcher.class);
  * Pattern: "abab"
  * Input String: "JavaPythonJavaPython"
  * Output: true

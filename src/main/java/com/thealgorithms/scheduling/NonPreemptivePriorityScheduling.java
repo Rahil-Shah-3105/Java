@@ -4,6 +4,8 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.PriorityQueue;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class implements the Non-Preemptive Priority Scheduling algorithm.
@@ -12,8 +14,10 @@ import java.util.Queue;
  * and once a process starts executing, it cannot be preempted.
  */
 public final class NonPreemptivePriorityScheduling {
+private static final Logger log = LoggerFactory.getLogger(NonPreemptivePriorityScheduling.class);
 
     private NonPreemptivePriorityScheduling() {
+	log.debug(">>> Entering NonPreemptivePriorityScheduling()");
     }
 
     /**
@@ -35,11 +39,15 @@ public final class NonPreemptivePriorityScheduling {
          * @param priority    Priority of the process
          */
         Process(int id, int arrivalTime, int burstTime, int priority) {
+			log.debug(">>> Entering Process(id={},arrivalTime={},burstTime={},priority={})", id, arrivalTime, burstTime, priority);
             this.id = id;
+			log.debug("Process(id={},arrivalTime={},burstTime={},priority={}): this.id → {}", id, arrivalTime, burstTime, priority, this.id);
             this.arrivalTime = arrivalTime;
             this.startTime = -1;
             this.burstTime = burstTime;
+			log.debug("Process(id={},arrivalTime={},burstTime={},priority={}): this.arrivalTime → {}", id, arrivalTime, burstTime, priority, this.arrivalTime);
             this.priority = priority;
+			log.debug("<<< Exiting Process(id={},arrivalTime={},burstTime={},priority={})", id, arrivalTime, burstTime, priority);
         }
 
         /**
@@ -53,7 +61,9 @@ public final class NonPreemptivePriorityScheduling {
          */
         @Override
         public int compareTo(Process other) {
+			log.debug(">>> Entering compareTo(other={})", other);
             if (this.priority == other.priority) {
+			log.debug("<<< Exiting compareTo(other={})", other);
                 return Integer.compare(this.arrivalTime, other.arrivalTime);
             }
             return Integer.compare(this.priority, other.priority);
@@ -67,9 +77,13 @@ public final class NonPreemptivePriorityScheduling {
      * @return Array of processes in the order they are executed.
      */
     public static Process[] scheduleProcesses(Process[] processes) {
+		log.debug(">>> Entering scheduleProcesses(processes={})", processes);
         PriorityQueue<Process> pq = new PriorityQueue<>();
         Queue<Process> waitingQueue = new LinkedList<>();
+		log.debug("scheduleProcesses(processes={}): waitingQueue → {}", processes, waitingQueue);
         int currentTime = 0;
+		log.debug("scheduleProcesses(processes={}): currentTime → {}", processes, currentTime);
+		log.debug("scheduleProcesses(processes={}): pq → {}", processes, pq);
         int index = 0;
         Process[] executionOrder = new Process[processes.length];
 
@@ -83,7 +97,9 @@ public final class NonPreemptivePriorityScheduling {
 
             if (!pq.isEmpty()) {
                 Process currentProcess = pq.poll();
+				log.debug("scheduleProcesses(processes={}): currentProcess → {}", processes, currentProcess);
                 currentProcess.startTime = currentTime;
+				log.debug("scheduleProcesses(processes={}): currentProcess.startTime → {}", processes, currentProcess.startTime);
                 executionOrder[index++] = currentProcess;
                 currentTime += currentProcess.burstTime;
             } else {
@@ -92,6 +108,7 @@ public final class NonPreemptivePriorityScheduling {
             }
         }
 
+		log.debug("<<< Exiting scheduleProcesses(processes={})", processes);
         return executionOrder;
     }
 
@@ -103,6 +120,7 @@ public final class NonPreemptivePriorityScheduling {
      * @return Average waiting time.
      */
     public static double calculateAverageWaitingTime(Process[] processes, Process[] executionOrder) {
+		log.debug(">>> Entering calculateAverageWaitingTime(processes={},executionOrder={})", processes, executionOrder);
         int totalWaitingTime = 0;
 
         for (Process process : executionOrder) {
@@ -110,6 +128,7 @@ public final class NonPreemptivePriorityScheduling {
             totalWaitingTime += waitingTime;
         }
 
+		log.debug("<<< Exiting calculateAverageWaitingTime(processes={},executionOrder={})", processes, executionOrder);
         return (double) totalWaitingTime / processes.length;
     }
 
@@ -121,6 +140,7 @@ public final class NonPreemptivePriorityScheduling {
      * @return Average turn-around time.
      */
     public static double calculateAverageTurnaroundTime(Process[] processes, Process[] executionOrder) {
+		log.debug(">>> Entering calculateAverageTurnaroundTime(processes={},executionOrder={})", processes, executionOrder);
         int totalTurnaroundTime = 0;
 
         for (Process process : executionOrder) {
@@ -128,6 +148,7 @@ public final class NonPreemptivePriorityScheduling {
             totalTurnaroundTime += turnaroundTime;
         }
 
+		log.debug("<<< Exiting calculateAverageTurnaroundTime(processes={},executionOrder={})", processes, executionOrder);
         return (double) totalTurnaroundTime / processes.length;
     }
 }

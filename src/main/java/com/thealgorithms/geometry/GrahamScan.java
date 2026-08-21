@@ -3,6 +3,8 @@ package com.thealgorithms.geometry;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Java program that computes the convex hull using the Graham Scan algorithm.
@@ -16,10 +18,12 @@ import java.util.Stack;
  * https://algs4.cs.princeton.edu/99hull/GrahamScan.java.html
  */
 public class GrahamScan {
+private static final Logger log = LoggerFactory.getLogger(GrahamScan.class);
 
     private final Stack<Point> hull = new Stack<>();
 
     public GrahamScan(Point[] points) {
+		log.debug(">>> Entering GrahamScan(points={})", points);
         // Pre-process points: sort by y-coordinate, then by polar order with respect to the first point
         Arrays.sort(points);
         Arrays.sort(points, 1, points.length, points[0].polarOrder());
@@ -51,18 +55,22 @@ public class GrahamScan {
         // Process the remaining points and update the hull
         for (int i = firstNonCollinearIndex; i < points.length; i++) {
             Point top = hull.pop();
+			log.debug("GrahamScan(points={}): top → {}", points, top);
             while (Point.orientation(hull.peek(), top, points[i]) <= 0) {
                 top = hull.pop();
             }
             hull.push(top);
             hull.push(points[i]);
         }
+		log.debug("<<< Exiting GrahamScan(points={})", points);
     }
 
     /**
      * @return An iterable collection of points representing the convex hull.
      */
     public Iterable<Point> hull() {
+		log.debug(">>> Entering hull()");
+		log.debug("<<< Exiting hull()");
         return new ArrayList<>(hull);
     }
 }

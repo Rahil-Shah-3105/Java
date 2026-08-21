@@ -4,6 +4,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.PriorityQueue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Huffman Coding Compression Algorithm Implementation.
@@ -26,6 +28,7 @@ import java.util.PriorityQueue;
  * @see <a href="https://en.wikipedia.org/wiki/Huffman_coding">Huffman Coding (Wikipedia)</a>
  */
 public class HuffmanCoding {
+private static final Logger log = LoggerFactory.getLogger(HuffmanCoding.class);
 
     private Node root;
     private final Map<Character, String> huffmanCodes;
@@ -47,10 +50,14 @@ public class HuffmanCoding {
          * @param freq The frequency of occurrence of the character.
          */
         Node(char ch, int freq) {
+			log.debug(">>> Entering Node(ch={},freq={})", ch, freq);
             this.ch = ch;
+			log.debug("Node(ch={},freq={}): this.ch → {}", ch, freq, this.ch);
             this.freq = freq;
             this.left = null;
             this.right = null;
+			log.debug("<<< Exiting Node(ch={},freq={})", ch, freq);
+			log.debug("Node(ch={},freq={}): this.right → {}", ch, freq, this.right);
         }
 
         /**
@@ -74,6 +81,8 @@ public class HuffmanCoding {
          * @return {@code true} if both left and right children are null, {@code false} otherwise.
          */
         boolean isLeaf() {
+			log.debug(">>> Entering isLeaf()");
+			log.debug("<<< Exiting isLeaf()");
             return left == null && right == null;
         }
 
@@ -87,6 +96,8 @@ public class HuffmanCoding {
          */
         @Override
         public int compareTo(Node other) {
+			log.debug(">>> Entering compareTo(other={})", other);
+			log.debug("<<< Exiting compareTo(other={})", other);
             return Integer.compare(this.freq, other.freq);
         }
     }
@@ -99,12 +110,15 @@ public class HuffmanCoding {
      * If null or empty, an empty tree and dictionary are created.
      */
     public HuffmanCoding(String text) {
+		log.debug(">>> Entering HuffmanCoding(text={})", text);
         if (text == null || text.isEmpty()) {
             this.huffmanCodes = Collections.emptyMap();
+			log.debug("HuffmanCoding(text={}): huffmanCodes → {}", text, huffmanCodes);
             return;
         }
 
         Map<Character, String> tempCodes = new HashMap<>();
+		log.debug("HuffmanCoding(text={}): tempCodes → {}", text, tempCodes);
         buildTree(text);
         generateCodes(root, "", tempCodes);
 
@@ -113,6 +127,7 @@ public class HuffmanCoding {
         }
 
         this.huffmanCodes = Collections.unmodifiableMap(tempCodes);
+		log.debug("<<< Exiting HuffmanCoding(text={})", text);
     }
 
     /**
@@ -123,23 +138,29 @@ public class HuffmanCoding {
      * @param text The input text to analyze.
      */
     private void buildTree(String text) {
+		log.debug(">>> Entering buildTree(text={})", text);
         Map<Character, Integer> freqMap = new HashMap<>();
         for (char c : text.toCharArray()) {
+			log.debug("buildTree(text={}): freqMap → {}", text, freqMap);
             freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
         }
 
         PriorityQueue<Node> pq = new PriorityQueue<>();
+		log.debug("buildTree(text={}): pq → {}", text, pq);
         for (Map.Entry<Character, Integer> entry : freqMap.entrySet()) {
             pq.add(new Node(entry.getKey(), entry.getValue()));
         }
 
         while (pq.size() > 1) {
             Node left = pq.poll();
+			log.debug("buildTree(text={}): left → {}", text, left);
             Node right = pq.poll();
+			log.debug("buildTree(text={}): right → {}", text, right);
             pq.add(new Node(left.freq + right.freq, left, right));
         }
 
         root = pq.poll();
+		log.debug("<<< Exiting buildTree(text={})", text);
     }
 
     /**
@@ -151,6 +172,7 @@ public class HuffmanCoding {
      * @param map  The temporary dictionary to populate with the final character-to-code mappings.
      */
     private void generateCodes(Node node, String code, Map<Character, String> map) {
+		log.debug(">>> Entering generateCodes(node={},code={},map={})", node, code, map);
         if (node == null) {
             return;
         }
@@ -160,6 +182,7 @@ public class HuffmanCoding {
         }
         generateCodes(node.left, code + "0", map);
         generateCodes(node.right, code + "1", map);
+		log.debug("<<< Exiting generateCodes(node={},code={},map={})", node, code, map);
     }
 
     /**
@@ -173,20 +196,25 @@ public class HuffmanCoding {
      * in the original text used to build the tree.
      */
     public String encode(String text) {
+		log.debug(">>> Entering encode(text={})", text);
         if (text == null || text.isEmpty()) {
             return "";
         }
         if (root == null) {
+			log.warn("Throwing IllegalStateException from encode(text={})", text);
             throw new IllegalStateException("Huffman tree is empty.");
         }
 
         StringBuilder sb = new StringBuilder();
+		log.debug("encode(text={}): sb → {}", text, sb);
         for (char c : text.toCharArray()) {
             if (!huffmanCodes.containsKey(c)) {
+				log.warn("Throwing IllegalArgumentException from encode(text={})", text);
                 throw new IllegalArgumentException(String.format("Character '%c' (U+%04X) not found in Huffman dictionary.", c, (int) c));
             }
             sb.append(huffmanCodes.get(c));
         }
+		log.debug("<<< Exiting encode(text={})", text);
         return sb.toString();
     }
 
@@ -201,18 +229,22 @@ public class HuffmanCoding {
      * or if the sequence ends abruptly without reaching a leaf node.
      */
     public String decode(String encodedText) {
+		log.debug(">>> Entering decode(encodedText={})", encodedText);
         if (encodedText == null || encodedText.isEmpty()) {
             return "";
         }
         if (root == null) {
+			log.warn("Throwing IllegalStateException from decode(encodedText={})", encodedText);
             throw new IllegalStateException("Huffman tree is empty.");
         }
 
         StringBuilder sb = new StringBuilder();
+		log.debug("decode(encodedText={}): sb → {}", encodedText, sb);
 
         if (root.isLeaf()) {
             for (char bit : encodedText.toCharArray()) {
                 if (bit != '0') {
+					log.warn("Throwing IllegalArgumentException from decode(encodedText={})", encodedText);
                     throw new IllegalArgumentException("Invalid binary sequence for single-character tree.");
                 }
                 sb.append(root.ch);
@@ -221,6 +253,7 @@ public class HuffmanCoding {
         }
 
         Node current = root;
+		log.debug("decode(encodedText={}): current → {}", encodedText, current);
         for (char bit : encodedText.toCharArray()) {
             if (bit != '0' && bit != '1') {
                 throw new IllegalArgumentException("Encoded text contains invalid characters: " + bit);
@@ -235,6 +268,7 @@ public class HuffmanCoding {
         }
 
         if (current != root) {
+		log.debug("<<< Exiting decode(encodedText={})", encodedText);
             throw new IllegalArgumentException("Malformed encoded string: incomplete sequence ending.");
         }
 
@@ -248,6 +282,8 @@ public class HuffmanCoding {
      * external mutation of the algorithm's state.
      */
     public Map<Character, String> getHuffmanCodes() {
+		log.debug(">>> Entering getHuffmanCodes()");
+		log.debug("<<< Exiting getHuffmanCodes()");
         return huffmanCodes;
     }
 }

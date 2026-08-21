@@ -1,6 +1,8 @@
 package com.thealgorithms.greedyalgorithms;
 
 import java.util.Arrays;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given a set of points and a number k.
@@ -12,7 +14,9 @@ import java.util.Arrays;
  * @author Hardvan
  */
 public final class KCenters {
+	private static final Logger log = LoggerFactory.getLogger(KCenters.class);
     private KCenters() {
+	log.debug(">>> Entering KCenters()");
     }
 
     /**
@@ -29,6 +33,7 @@ public final class KCenters {
      * @return the maximum distance to the nearest center
      */
     public static int findKCenters(int[][] distances, int k) {
+		log.debug(">>> Entering findKCenters(distances={},k={})", distances, k);
         int n = distances.length;
         boolean[] selected = new boolean[n];
         int[] maxDist = new int[n];
@@ -42,6 +47,7 @@ public final class KCenters {
 
         for (int centers = 1; centers < k; centers++) {
             int farthest = -1;
+			log.debug("findKCenters(distances={},k={}): farthest → {}", distances, k, farthest);
             for (int i = 0; i < n; i++) {
                 if (!selected[i] && (farthest == -1 || maxDist[i] > maxDist[farthest])) {
                     farthest = i;
@@ -54,9 +60,11 @@ public final class KCenters {
         }
 
         int result = 0;
+		log.debug("findKCenters(distances={},k={}): result → {}", distances, k, result);
         for (int dist : maxDist) {
             result = Math.max(result, dist);
         }
+		log.debug("<<< Exiting findKCenters(distances={},k={})", distances, k);
         return result;
     }
 }

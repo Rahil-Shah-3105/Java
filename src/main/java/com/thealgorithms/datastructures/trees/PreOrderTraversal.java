@@ -4,12 +4,15 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given tree is traversed in a 'pre-order' way: ROOT -> LEFT -> RIGHT.
  * Below are given the recursive and iterative implementations.
  *
  * Complexities:
+private static final Logger log = LoggerFactory.getLogger(PreOrderTraversal.class);
  * Recursive: O(n) - time, O(n) - space, where 'n' is the number of nodes in a tree.
  *
  * Iterative: O(n) - time, O(h) - space, where 'n' is the number of nodes in a tree

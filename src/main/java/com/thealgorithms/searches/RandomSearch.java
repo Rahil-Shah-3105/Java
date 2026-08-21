@@ -4,6 +4,8 @@ import com.thealgorithms.devutils.searches.SearchAlgorithm;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A Random Search algorithm that randomly selects an index and checks if the
@@ -17,6 +19,7 @@ import java.util.Set;
  * @author Hardvan
  */
 public class RandomSearch implements SearchAlgorithm {
+private static final Logger log = LoggerFactory.getLogger(RandomSearch.class);
 
     private final Random random = new Random();
 
@@ -29,17 +32,21 @@ public class RandomSearch implements SearchAlgorithm {
      */
     @Override
     public <T extends Comparable<T>> int find(T[] array, T key) {
+		log.debug(">>> Entering find(array={},key={})", array, key);
         Set<Integer> visitedIndices = new HashSet<>();
         int size = array.length;
+		log.debug("find(array={},key={}): visitedIndices → {}", array, key, visitedIndices);
 
         while (visitedIndices.size() < size) {
             int randomIndex = random.nextInt(size);
+			log.debug("find(array={},key={}): randomIndex → {}", array, key, randomIndex);
             if (array[randomIndex].compareTo(key) == 0) {
                 return randomIndex;
             }
             visitedIndices.add(randomIndex);
         }
 
+		log.debug("<<< Exiting find(array={},key={})", array, key);
         return -1;
     }
 }

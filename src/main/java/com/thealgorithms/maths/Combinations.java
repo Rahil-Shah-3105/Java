@@ -1,10 +1,14 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @see <a href="https://en.wikipedia.org/wiki/Combination">Combination</a>
  */
 public final class Combinations {
+	private static final Logger log = LoggerFactory.getLogger(Combinations.class);
     private Combinations() {
+	log.debug(">>> Entering Combinations()");
     }
 
     /**
@@ -14,7 +18,11 @@ public final class Combinations {
      * @return factorial of given number
      */
     public static long factorial(int n) {
+		log.debug(">>> Entering factorial(n={})", n);
         if (n < 0) {
+			log.warn("Throwing IllegalArgumentException from factorial(n={})", n);
+			log.debug("factorial(n={}): n → {}", n, n);
+		log.debug("<<< Exiting factorial(n={})", n);
             throw new IllegalArgumentException("number is negative");
         }
         return n == 0 || n == 1 ? 1 : n * factorial(n - 1);
@@ -45,7 +53,9 @@ public final class Combinations {
      * @return nCk
      */
     public static long combinationsOptimized(int n, int k) {
+		log.debug(">>> Entering combinationsOptimized(n={},k={})", n, k);
         if (n < 0 || k < 0) {
+			log.warn("Throwing IllegalArgumentException from combinationsOptimized(n={},k={})", n, k);
             throw new IllegalArgumentException("n or k can't be negative");
         }
         if (n < k) {
@@ -53,9 +63,11 @@ public final class Combinations {
         }
         // nC0 is always 1
         long solution = 1;
+		log.debug("combinationsOptimized(n={},k={}): solution → {}", n, k, solution);
         for (int i = 0; i < k; i++) {
             solution = (n - i) * solution / (i + 1);
         }
+		log.debug("<<< Exiting combinationsOptimized(n={},k={})", n, k);
         return solution;
     }
 }

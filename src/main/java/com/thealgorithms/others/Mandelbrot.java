@@ -5,6 +5,8 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Mandelbrot set is the set of complex numbers "c" for which the series
@@ -12,6 +14,7 @@ import javax.imageio.ImageIO;
  * complex number "c" is a member of the Mandelbrot set if, when starting with
  * "z_0 = 0" and applying the iteration repeatedly, the absolute value of "z_n"
  * remains bounded for all "n > 0". Complex numbers can be written as "a + b*i":
+private static final Logger log = LoggerFactory.getLogger(Mandelbrot.class);
  * "a" is the real component, usually drawn on the x-axis, and "b*i" is the
  * imaginary component, usually drawn on the y-axis. Most visualizations of the
  * Mandelbrot set use a color-coding to indicate after how many steps in the
@@ -74,6 +77,7 @@ public final class Mandelbrot {
      */
     public static BufferedImage getImage(int imageWidth, int imageHeight, double figureCenterX, double figureCenterY, double figureWidth, int maxStep, boolean useDistanceColorCoding) {
         if (imageWidth <= 0) {
+			log.warn("Throwing IllegalArgumentException from getImage(imageWidth={},imageHeight={},figureCenterX={},figureCenterY={},figureWidth={},maxStep={},useDistanceColorCoding={})", imageWidth, imageHeight, figureCenterX, figureCenterY, figureWidth, maxStep, useDistanceColorCoding);
             throw new IllegalArgumentException("imageWidth should be greater than zero");
         }
 

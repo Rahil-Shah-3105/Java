@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of Dial's Algorithm for the single-source shortest path problem.
@@ -21,10 +23,12 @@ import java.util.Set;
  * @see <a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm#Dial's_algorithm">Wikipedia - Dial's Algorithm</a>
  */
 public final class DialsAlgorithm {
+	private static final Logger log = LoggerFactory.getLogger(DialsAlgorithm.class);
     /**
      * Private constructor to prevent instantiation of this utility class.
      */
     private DialsAlgorithm() {
+	log.debug(">>> Entering DialsAlgorithm()");
     }
     /**
      * Represents an edge in the graph, connecting to a destination vertex with a given weight.
@@ -34,15 +38,21 @@ public final class DialsAlgorithm {
         private final int weight;
 
         public Edge(int destination, int weight) {
+			log.debug(">>> Entering Edge(destination={},weight={})", destination, weight);
             this.destination = destination;
+			log.debug("Edge(destination={},weight={}): this.destination → {}", destination, weight, this.destination);
             this.weight = weight;
+			log.debug("<<< Exiting Edge(destination={},weight={})", destination, weight);
         }
 
         public int getDestination() {
+			log.debug(">>> Entering getDestination()");
             return destination;
         }
 
         public int getWeight() {
+			log.debug(">>> Entering getWeight()");
+			log.debug("<<< Exiting getWeight()");
             return weight;
         }
     }
@@ -58,8 +68,11 @@ public final class DialsAlgorithm {
      * @throws IllegalArgumentException if the source vertex is out of bounds.
      */
     public static int[] run(List<List<Edge>> graph, int source, int maxEdgeWeight) {
+		log.debug(">>> Entering run(graph={},source={},maxEdgeWeight={})", graph, source, maxEdgeWeight);
         int numVertices = graph.size();
         if (source < 0 || source >= numVertices) {
+			log.warn("Throwing IllegalArgumentException from run(graph={},source={},maxEdgeWeight={})", graph, source, maxEdgeWeight);
+			log.debug("run(graph={},source={},maxEdgeWeight={}): numVertices → {}", graph, source, maxEdgeWeight, numVertices);
             throw new IllegalArgumentException("Source vertex is out of bounds.");
         }
 
@@ -70,6 +83,7 @@ public final class DialsAlgorithm {
 
         // The bucket queue. Size is determined by the max possible path length.
         int maxPathWeight = maxEdgeWeight * (numVertices > 0 ? numVertices - 1 : 0);
+		log.debug("run(graph={},source={},maxEdgeWeight={}): maxPathWeight → {}", graph, source, maxEdgeWeight, maxPathWeight);
         List<Set<Integer>> buckets = new ArrayList<>(maxPathWeight + 1);
         for (int i = 0; i <= maxPathWeight; i++) {
             buckets.add(new HashSet<>());
@@ -84,6 +98,7 @@ public final class DialsAlgorithm {
             while (!buckets.get(d).isEmpty()) {
                 // Get and remove a vertex from the current bucket
                 int u = buckets.get(d).iterator().next();
+				log.debug("run(graph={},source={},maxEdgeWeight={}): u → {}", graph, source, maxEdgeWeight, u);
                 buckets.get(d).remove(u);
 
                 // If we've found a shorter path already, skip
@@ -94,7 +109,9 @@ public final class DialsAlgorithm {
                 // Relax all adjacent edges
                 for (Edge edge : graph.get(u)) {
                     int v = edge.getDestination();
+					log.debug("run(graph={},source={},maxEdgeWeight={}): v → {}", graph, source, maxEdgeWeight, v);
                     int weight = edge.getWeight();
+					log.debug("run(graph={},source={},maxEdgeWeight={}): weight → {}", graph, source, maxEdgeWeight, weight);
 
                     // If a shorter path to v is found
                     if (distances[u] != Integer.MAX_VALUE && distances[u] + weight < distances[v]) {
@@ -109,6 +126,7 @@ public final class DialsAlgorithm {
                 }
             }
         }
+		log.debug("<<< Exiting run(graph={},source={},maxEdgeWeight={})", graph, source, maxEdgeWeight);
         return distances;
     }
 }

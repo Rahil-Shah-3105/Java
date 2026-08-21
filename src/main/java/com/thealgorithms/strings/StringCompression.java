@@ -1,4 +1,6 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * References : https://en.wikipedia.org/wiki/Run-length_encoding
@@ -6,7 +8,9 @@ package com.thealgorithms.strings;
  * @author Swarga-codes (https://github.com/Swarga-codes)
  */
 public final class StringCompression {
+	private static final Logger log = LoggerFactory.getLogger(StringCompression.class);
     private StringCompression() {
+	log.debug(">>> Entering StringCompression()");
     }
     /**
      * Returns the compressed or encoded string
@@ -15,9 +19,12 @@ public final class StringCompression {
      * @return the compressed character array as string
      */
     public static String compress(String input) {
+		log.debug(">>> Entering compress(input={})", input);
         // Keeping the count as 1 since every element present will have at least a count of 1
         int count = 1;
+		log.debug("compress(input={}): count → {}", input, count);
         String compressedString = "";
+		log.debug("compress(input={}): compressedString → {}", input, compressedString);
         // Base condition to check whether the array is of size 1, if it is then we return the array
         if (input.length() == 1) {
             return "" + input.charAt(0);
@@ -41,6 +48,7 @@ public final class StringCompression {
                 }
             }
         }
+		log.debug("<<< Exiting compress(input={})", input);
         return compressedString;
     }
     /**
@@ -50,11 +58,13 @@ public final class StringCompression {
      * @return the res string appended with the count
      */
     public static String appendCount(String res, int count, char ch) {
+		log.debug(">>> Entering appendCount(res={},count={},ch={})", res, count, ch);
         if (count > 1) {
             res += ch + "" + count;
         } else {
             res += ch + "";
         }
+		log.debug("<<< Exiting appendCount(res={},count={},ch={})", res, count, ch);
         return res;
     }
 }

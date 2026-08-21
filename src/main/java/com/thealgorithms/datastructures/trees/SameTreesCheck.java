@@ -2,11 +2,14 @@ package com.thealgorithms.datastructures.trees;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Given 2 binary trees.
  * This code checks whether they are the same (structurally identical and have the same values) or
  * not. <p> Example:
+private static final Logger log = LoggerFactory.getLogger(SameTreesCheck.class);
  * 1. Binary trees:
  *      1                 1
  *     / \               / \

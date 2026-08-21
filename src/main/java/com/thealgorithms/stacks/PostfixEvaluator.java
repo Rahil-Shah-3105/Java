@@ -2,6 +2,8 @@ package com.thealgorithms.stacks;
 
 import java.util.Set;
 import java.util.Stack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Evaluate a postfix (Reverse Polish) expression using a stack.
@@ -12,7 +14,9 @@ import java.util.Stack;
  * @author Hardvan
  */
 public final class PostfixEvaluator {
+	private static final Logger log = LoggerFactory.getLogger(PostfixEvaluator.class);
     private PostfixEvaluator() {
+	log.debug(">>> Entering PostfixEvaluator()");
     }
 
     private static final Set<String> OPERATORS = Set.of("+", "-", "*", "/");
@@ -25,12 +29,16 @@ public final class PostfixEvaluator {
      * @throws IllegalArgumentException if the expression is invalid.
      */
     public static int evaluatePostfix(String expression) {
+		log.debug(">>> Entering evaluatePostfix(expression={})", expression);
         Stack<Integer> stack = new Stack<>();
 
+		log.debug("evaluatePostfix(expression={}): stack → {}", expression, stack);
         for (String token : expression.split("\\s+")) {
             if (isOperator(token)) {
                 int operand2 = stack.pop();
+				log.debug("evaluatePostfix(expression={}): operand2 → {}", expression, operand2);
                 int operand1 = stack.pop();
+				log.debug("evaluatePostfix(expression={}): operand1 → {}", expression, operand1);
                 stack.push(applyOperator(token, operand1, operand2));
             } else {
                 stack.push(Integer.valueOf(token));
@@ -38,6 +46,8 @@ public final class PostfixEvaluator {
         }
 
         if (stack.size() != 1) {
+			log.warn("Throwing IllegalArgumentException from evaluatePostfix(expression={})", expression);
+		log.debug("<<< Exiting evaluatePostfix(expression={})", expression);
             throw new IllegalArgumentException("Invalid expression");
         }
 
@@ -51,6 +61,8 @@ public final class PostfixEvaluator {
      * @return true if the token is an operator, false otherwise.
      */
     private static boolean isOperator(String token) {
+		log.debug(">>> Entering isOperator(token=<redacted>)");
+		log.debug("<<< Exiting isOperator(token=<redacted>)");
         return OPERATORS.contains(token);
     }
 
@@ -63,6 +75,7 @@ public final class PostfixEvaluator {
      * @return The result of applying the operator to the operands.
      */
     private static int applyOperator(String operator, int a, int b) {
+		log.debug(">>> Entering applyOperator(operator={},a={},b={})", operator, a, b);
         return switch (operator) {
             case "+" -> a + b;
             case "-" -> a - b;
@@ -70,5 +83,6 @@ public final class PostfixEvaluator {
             case "/" -> a / b;
             default -> throw new IllegalArgumentException("Invalid operator");
         };
+		log.debug("<<< Exiting applyOperator(operator={},a={},b={})", operator, a, b);
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * In numerical analysis, Chebyshev iteration is an iterative method for solving
@@ -11,6 +13,7 @@ package com.thealgorithms.maths;
  *
  * <p>
  * It requires knowledge of the bounds of the eigenvalues of the matrix A:
+private static final Logger log = LoggerFactory.getLogger(ChebyshevIteration.class);
  * m(A) (smallest eigenvalue) and M(A) (largest eigenvalue).
  *
  * <p>
@@ -90,6 +93,7 @@ public final class ChebyshevIteration {
     private static void validateInputs(double[][] a, double[] b, double[] x0, double minEigenvalue, double maxEigenvalue, int maxIterations, double tolerance) {
         int n = a.length;
         if (n == 0) {
+			log.warn("Throwing IllegalArgumentException from validateInputs(a={},b={},x0={},minEigenvalue={},maxEigenvalue={},maxIterations={},tolerance={})", a, b, x0, minEigenvalue, maxEigenvalue, maxIterations, tolerance);
             throw new IllegalArgumentException("Matrix A cannot be empty.");
         }
         if (n != a[0].length) {

@@ -1,10 +1,13 @@
 package com.thealgorithms.strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides a method to arrange two strings by alternating their characters.
  * If one string is longer, the remaining characters of the longer string are appended at the end.
  * <p>
  * Example:
+private static final Logger log = LoggerFactory.getLogger(AlternativeStringArrange.class);
  * Input: "abc", "12345"
  * Output: "a1b2c345"
  * <p>
@@ -31,6 +34,7 @@ public final class AlternativeStringArrange {
      */
     public static String arrange(String firstString, String secondString) {
         if (firstString == null || secondString == null) {
+			log.warn("Throwing IllegalArgumentException from arrange(firstString={},secondString={})", firstString, secondString);
             throw new IllegalArgumentException("Input strings must not be null");
         }
 

@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author Md Asif Joardar
@@ -14,29 +16,39 @@ import java.util.Queue;
  */
 
 public class RRScheduling {
+	private static final Logger log = LoggerFactory.getLogger(RRScheduling.class);
     private List<ProcessDetails> processes;
     private int quantumTime;
 
     RRScheduling(final List<ProcessDetails> processes, int quantumTime) {
+		log.debug(">>> Entering RRScheduling(processes={},quantumTime={})", processes, quantumTime);
         this.processes = processes;
+		log.debug("RRScheduling(processes={},quantumTime={}): this.processes → {}", processes, quantumTime, this.processes);
         this.quantumTime = quantumTime;
+		log.debug("<<< Exiting RRScheduling(processes={},quantumTime={})", processes, quantumTime);
     }
 
     public void scheduleProcesses() {
+		log.debug(">>> Entering scheduleProcesses()");
         evaluateTurnAroundTime();
         evaluateWaitingTime();
+		log.debug("<<< Exiting scheduleProcesses()");
     }
 
     private void evaluateTurnAroundTime() {
+		log.debug(">>> Entering evaluateTurnAroundTime()");
         int processesNumber = processes.size();
 
+		log.debug("evaluateTurnAroundTime(): processesNumber → {}", processesNumber);
         if (processesNumber == 0) {
             return;
         }
 
         Queue<Integer> queue = new LinkedList<>();
+		log.debug("evaluateTurnAroundTime(): queue → {}", queue);
         queue.add(0);
         int currentTime = 0; // keep track of the time
+		log.debug("evaluateTurnAroundTime(): currentTime → {}", currentTime);
         int completed = 0;
         int[] mark = new int[processesNumber];
         Arrays.fill(mark, 0);
@@ -91,11 +103,14 @@ public class RRScheduling {
                 }
             }
         }
+		log.debug("<<< Exiting evaluateTurnAroundTime()");
     }
 
     private void evaluateWaitingTime() {
+		log.debug(">>> Entering evaluateWaitingTime()");
         for (final var process : processes) {
             process.setWaitingTime(process.getTurnAroundTimeTime() - process.getBurstTime());
         }
+		log.debug("<<< Exiting evaluateWaitingTime()");
     }
 }

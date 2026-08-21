@@ -1,7 +1,10 @@
 package com.thealgorithms.physics;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Implements the Thin Lens Formula used in ray optics:
+private static final Logger log = LoggerFactory.getLogger(ThinLens.class);
  *
  * <pre>
  *     1/f = 1/v + 1/u
@@ -35,6 +38,7 @@ public final class ThinLens {
     public static double imageDistance(double focalLength, double objectDistance) {
 
         if (focalLength == 0 || objectDistance == 0) {
+			log.warn("Throwing IllegalArgumentException from imageDistance(focalLength={},objectDistance={})", focalLength, objectDistance);
             throw new IllegalArgumentException("Focal length and object distance must be non-zero.");
         }
 
@@ -56,6 +60,7 @@ public final class ThinLens {
     public static double magnification(double imageDistance, double objectDistance) {
 
         if (objectDistance == 0) {
+			log.warn("Throwing IllegalArgumentException from magnification(imageDistance={},objectDistance={})", imageDistance, objectDistance);
             throw new IllegalArgumentException("Object distance must be non-zero.");
         }
 

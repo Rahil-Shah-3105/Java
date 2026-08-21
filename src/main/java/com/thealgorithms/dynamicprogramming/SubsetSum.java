@@ -1,7 +1,11 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class SubsetSum {
+	private static final Logger log = LoggerFactory.getLogger(SubsetSum.class);
     private SubsetSum() {
+	log.debug(">>> Entering SubsetSum()");
     }
 
     /**
@@ -13,6 +17,7 @@ public final class SubsetSum {
      *         otherwise {@code false}.
      */
     public static boolean subsetSum(int[] arr, int sum) {
+		log.debug(">>> Entering subsetSum(arr={},sum={})", arr, sum);
         int n = arr.length;
 
         // Initialize a single array to store the possible sums
@@ -28,6 +33,7 @@ public final class SubsetSum {
                 isSum[j] = isSum[j] || isSum[j - arr[i]];
             }
         }
+		log.debug("<<< Exiting subsetSum(arr={},sum={})", arr, sum);
         return isSum[sum];
     }
 }

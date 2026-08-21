@@ -7,6 +7,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * An implementation of the Arithmetic Coding algorithm.
@@ -33,6 +35,7 @@ import java.util.Map;
  *
  * <p>
  * References:
+private static final Logger log = LoggerFactory.getLogger(ArithmeticCoding.class);
  * <ul>
  * <li><a href="https://en.wikipedia.org/wiki/Arithmetic_coding">Wikipedia:
  * Arithmetic coding</a></li>
@@ -53,6 +56,7 @@ public final class ArithmeticCoding {
      */
     public static BigDecimal compress(String uncompressed) {
         if (uncompressed == null || uncompressed.isEmpty()) {
+			log.warn("Throwing IllegalArgumentException from compress(uncompressed={})", uncompressed);
             throw new IllegalArgumentException("Input string cannot be null or empty.");
         }
 

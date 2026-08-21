@@ -3,6 +3,8 @@ package com.thealgorithms.scheduling;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The LotteryScheduling class implements the Lottery Scheduling algorithm, which is
@@ -11,7 +13,9 @@ import java.util.Random;
  * Processes with more tickets have a higher chance of being selected.
  */
 public final class LotteryScheduling {
+	private static final Logger log = LoggerFactory.getLogger(LotteryScheduling.class);
     private LotteryScheduling() {
+	log.debug(">>> Entering LotteryScheduling()");
     }
 
     private List<Process> processes;
@@ -45,12 +49,16 @@ public final class LotteryScheduling {
      * waiting time and turnaround time for each process and simulates their execution.
      */
     public List<Process> scheduleProcesses() {
+		log.debug(">>> Entering scheduleProcesses()");
         int totalTickets = processes.stream().mapToInt(Process::getTickets).sum();
         int currentTime = 0;
+		log.debug("scheduleProcesses(): totalTickets → {}", totalTickets);
         List<Process> executedProcesses = new ArrayList<>();
+		log.debug("scheduleProcesses(): executedProcesses → {}", executedProcesses);
 
         while (!processes.isEmpty()) {
             int winningTicket = random.nextInt(totalTickets) + 1;
+			log.debug("scheduleProcesses(): winningTicket → {}", winningTicket);
             Process selectedProcess = selectProcessByTicket(winningTicket);
 
             if (selectedProcess == null) {
@@ -61,6 +69,7 @@ public final class LotteryScheduling {
             }
 
             selectedProcess.setWaitingTime(currentTime);
+			log.debug("scheduleProcesses(): selectedProcess → {}", selectedProcess);
             currentTime += selectedProcess.getBurstTime();
             selectedProcess.setTurnAroundTime(selectedProcess.getWaitingTime() + selectedProcess.getBurstTime());
 
@@ -70,6 +79,7 @@ public final class LotteryScheduling {
             totalTickets = processes.stream().mapToInt(Process::getTickets).sum();
         }
 
+		log.debug("<<< Exiting scheduleProcesses()");
         return executedProcesses;
     }
 
@@ -82,6 +92,7 @@ public final class LotteryScheduling {
      * @return The process associated with the winning ticket.
      */
     private Process selectProcessByTicket(int winningTicket) {
+		log.debug(">>> Entering selectProcessByTicket(winningTicket={})", winningTicket);
         int ticketSum = 0;
         for (Process process : processes) {
             ticketSum += process.getTickets();
@@ -89,6 +100,7 @@ public final class LotteryScheduling {
                 return process;
             }
         }
+		log.debug("<<< Exiting selectProcessByTicket(winningTicket={})", winningTicket);
         return null;
     }
 
@@ -105,37 +117,54 @@ public final class LotteryScheduling {
         private int turnAroundTime;
 
         public Process(String processId, int burstTime, int tickets) {
+			log.debug(">>> Entering Process(processId={},burstTime={},tickets={})", processId, burstTime, tickets);
+			log.debug("Process(processId={},burstTime={},tickets={}): burstTime → {}", processId, burstTime, tickets, burstTime);
             this.processId = processId;
             this.burstTime = burstTime;
+			log.debug("Process(processId={},burstTime={},tickets={}): this.processId → {}", processId, burstTime, tickets, this.processId);
             this.tickets = tickets;
+			log.debug("<<< Exiting Process(processId={},burstTime={},tickets={})", processId, burstTime, tickets);
         }
 
         public String getProcessId() {
+			log.debug(">>> Entering getProcessId()");
             return processId;
         }
 
         public int getBurstTime() {
+			log.debug(">>> Entering getBurstTime()");
+			log.debug("<<< Exiting getBurstTime()");
             return burstTime;
         }
 
         public int getTickets() {
+			log.debug(">>> Entering getTickets()");
+			log.debug("<<< Exiting getTickets()");
             return tickets;
         }
 
         public int getWaitingTime() {
+			log.debug(">>> Entering getWaitingTime()");
+			log.debug("<<< Exiting getWaitingTime()");
             return waitingTime;
         }
 
         public void setWaitingTime(int waitingTime) {
+			log.debug(">>> Entering setWaitingTime(waitingTime={})", waitingTime);
             this.waitingTime = waitingTime;
+			log.debug("<<< Exiting setWaitingTime(waitingTime={})", waitingTime);
         }
 
         public int getTurnAroundTime() {
+			log.debug(">>> Entering getTurnAroundTime()");
+			log.debug("<<< Exiting getTurnAroundTime()");
             return turnAroundTime;
         }
 
         public void setTurnAroundTime(int turnAroundTime) {
+			log.debug(">>> Entering setTurnAroundTime(turnAroundTime={})", turnAroundTime);
             this.turnAroundTime = turnAroundTime;
+			log.debug("<<< Exiting setTurnAroundTime(turnAroundTime={})", turnAroundTime);
         }
     }
 }

@@ -1,4 +1,6 @@
 package com.thealgorithms.dynamicprogramming;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Smith–Waterman algorithm for local sequence alignment.
@@ -8,9 +10,12 @@ package com.thealgorithms.dynamicprogramming;
  * Space Complexity: O(n * m)
  */
 public final class SmithWaterman {
+private static final Logger log = LoggerFactory.getLogger(SmithWaterman.class);
 
     private SmithWaterman() {
+		log.debug(">>> Entering SmithWaterman()");
         // Utility Class
+		log.debug("<<< Exiting SmithWaterman()");
     }
 
     /**
@@ -24,19 +29,25 @@ public final class SmithWaterman {
      * @return the maximum local alignment score
      */
     public static int align(String s1, String s2, int matchScore, int mismatchPenalty, int gapPenalty) {
+		log.debug(">>> Entering align(s1={},s2={},matchScore={},mismatchPenalty={},gapPenalty={})", s1, s2, matchScore, mismatchPenalty, gapPenalty);
         if (s1 == null || s2 == null) {
+			log.warn("Throwing IllegalArgumentException from align(s1={},s2={},matchScore={},mismatchPenalty={},gapPenalty={})", s1, s2, matchScore, mismatchPenalty, gapPenalty);
             throw new IllegalArgumentException("Input strings must not be null.");
         }
 
         int n = s1.length();
+		log.debug("align(s1={},s2={},matchScore={},mismatchPenalty={},gapPenalty={}): n → {}", s1, s2, matchScore, mismatchPenalty, gapPenalty, n);
         int m = s2.length();
+		log.debug("align(s1={},s2={},matchScore={},mismatchPenalty={},gapPenalty={}): m → {}", s1, s2, matchScore, mismatchPenalty, gapPenalty, m);
         int maxScore = 0;
+		log.debug("align(s1={},s2={},matchScore={},mismatchPenalty={},gapPenalty={}): maxScore → {}", s1, s2, matchScore, mismatchPenalty, gapPenalty, maxScore);
 
         int[][] dp = new int[n + 1][m + 1];
 
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= m; j++) {
                 int matchOrMismatch = (s1.charAt(i - 1) == s2.charAt(j - 1)) ? matchScore : mismatchPenalty;
+				log.debug("align(s1={},s2={},matchScore={},mismatchPenalty={},gapPenalty={}): matchOrMismatch → {}", s1, s2, matchScore, mismatchPenalty, gapPenalty, matchOrMismatch);
 
                 dp[i][j] = Math.max(0,
                     Math.max(Math.max(dp[i - 1][j - 1] + matchOrMismatch, // match/mismatch
@@ -51,6 +62,7 @@ public final class SmithWaterman {
             }
         }
 
+		log.debug("<<< Exiting align(s1={},s2={},matchScore={},mismatchPenalty={},gapPenalty={})", s1, s2, matchScore, mismatchPenalty, gapPenalty);
         return maxScore;
     }
 }

@@ -6,6 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class WordBoggle {
 
@@ -94,6 +96,7 @@ public final class WordBoggle {
 
 // Trie used to optimize string search
 class TrieNode {
+private static final Logger log = LoggerFactory.getLogger(WordBoggle.class);
 
     Map<Character, TrieNode> children = new HashMap<>();
     String word = "";

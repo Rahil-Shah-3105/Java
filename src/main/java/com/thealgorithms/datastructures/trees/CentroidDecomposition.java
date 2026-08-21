@@ -3,6 +3,8 @@ package com.thealgorithms.datastructures.trees;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Centroid Decomposition is a divide-and-conquer technique for trees.
@@ -15,6 +17,7 @@ import java.util.List;
  *
  * <p>
  * Applications:
+private static final Logger log = LoggerFactory.getLogger(CentroidDecomposition.class);
  * - Distance queries on trees
  * - Path counting problems
  * - Nearest neighbor searches
@@ -47,6 +50,7 @@ public final class CentroidDecomposition {
          */
         public CentroidTree(List<List<Integer>> adj) {
             if (adj == null || adj.isEmpty()) {
+				log.warn("Throwing IllegalArgumentException from CentroidTree(adj={})", adj);
                 throw new IllegalArgumentException("Tree cannot be empty or null");
             }
 
@@ -128,6 +132,7 @@ public final class CentroidDecomposition {
          */
         public int getParent(int node) {
             if (node < 0 || node >= n) {
+				log.warn("Throwing IllegalArgumentException from getParent(node={})", node);
                 throw new IllegalArgumentException("Invalid node: " + node);
             }
             return parent[node];
@@ -183,6 +188,7 @@ public final class CentroidDecomposition {
      */
     public static CentroidTree buildFromEdges(int n, int[][] edges) {
         if (n <= 0) {
+			log.warn("Throwing IllegalArgumentException from buildFromEdges(n={},edges={})", n, edges);
             throw new IllegalArgumentException("Number of nodes must be positive");
         }
         if (edges == null) {

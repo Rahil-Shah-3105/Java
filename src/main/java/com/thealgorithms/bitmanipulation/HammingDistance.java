@@ -1,9 +1,12 @@
 package com.thealgorithms.bitmanipulation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Hamming distance between two integers is the number of positions at which the corresponding bits are different.
  * Given two integers x and y, calculate the Hamming distance.
  * Example:
+private static final Logger log = LoggerFactory.getLogger(HammingDistance.class);
  * Input: x = 1, y = 4
  * Output: 2
  * Explanation: 1 (0001) and 4 (0100) have 2 differing bits.

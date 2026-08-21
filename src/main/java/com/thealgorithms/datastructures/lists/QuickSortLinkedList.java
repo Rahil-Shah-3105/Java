@@ -1,4 +1,6 @@
 package com.thealgorithms.datastructures.lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 /*
  *
  * @aurthor - Prabhat-Kumar-42
@@ -103,6 +105,7 @@ package com.thealgorithms.datastructures.lists;
  */
 
 public class QuickSortLinkedList {
+private static final Logger log = LoggerFactory.getLogger(QuickSortLinkedList.class);
 
     private final SinglyLinkedList list; // The linked list to be sorted
     private SinglyLinkedListNode head; // Head of the list
@@ -113,8 +116,11 @@ public class QuickSortLinkedList {
      * @param list The singly linked list to be sorted
      */
     public QuickSortLinkedList(SinglyLinkedList list) {
+		log.debug(">>> Entering QuickSortLinkedList(list={})", list);
         this.list = list;
+		log.debug("QuickSortLinkedList(list={}): this.list → {}", list, this.list);
         this.head = list.getHead();
+		log.debug("<<< Exiting QuickSortLinkedList(list={})", list);
     }
 
     /**
@@ -122,8 +128,11 @@ public class QuickSortLinkedList {
      * The sorted list replaces the original list within the SinglyLinkedList instance.
      */
     public void sortList() {
+		log.debug(">>> Entering sortList()");
         head = sortList(head);
+		log.debug("sortList(): head → {}", head);
         list.setHead(head);
+		log.debug("<<< Exiting sortList()");
     }
 
     /**

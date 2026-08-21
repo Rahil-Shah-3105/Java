@@ -1,4 +1,6 @@
 package com.thealgorithms.sorts;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Dark Sort algorithm implementation.
@@ -7,6 +9,7 @@ package com.thealgorithms.sorts;
  * reconstructs the sorted array based on the counts.
  */
 class DarkSort {
+private static final Logger log = LoggerFactory.getLogger(DarkSort.class);
 
     /**
      * Sorts the array using the Dark Sort algorithm.
@@ -15,11 +18,13 @@ class DarkSort {
      * @return sorted array
      */
     public Integer[] sort(Integer[] unsorted) {
+		log.debug(">>> Entering sort(unsorted={})", unsorted);
         if (unsorted == null || unsorted.length <= 1) {
             return unsorted;
         }
 
         int max = findMax(unsorted); // Find the maximum value in the array
+		log.debug("sort(unsorted={}): max → {}", unsorted, max);
 
         // Create a temporary array for counting occurrences
         int[] temp = new int[max + 1];
@@ -38,6 +43,7 @@ class DarkSort {
             }
         }
 
+		log.debug("<<< Exiting sort(unsorted={})", unsorted);
         return unsorted;
     }
 
@@ -48,12 +54,15 @@ class DarkSort {
      * @return the maximum value
      */
     private int findMax(Integer[] arr) {
+		log.debug(">>> Entering findMax(arr={})", arr);
         int max = arr[0];
         for (int value : arr) {
+			log.debug("findMax(arr={}): max → {}", arr, max);
             if (value > max) {
                 max = value;
             }
         }
+		log.debug("<<< Exiting findMax(arr={})", arr);
         return max;
     }
 }

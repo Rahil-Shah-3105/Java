@@ -1,9 +1,12 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Calculates the generic root (repeated digital sum) of a non-negative integer.
  * <p>
  * For example, the generic root of 12345 is calculated as:
+private static final Logger log = LoggerFactory.getLogger(GenericRoot.class);
  * 1 + 2 + 3 + 4 + 5 = 15,
  * then 1 + 5 = 6, so the generic root is 6.
  * <p>

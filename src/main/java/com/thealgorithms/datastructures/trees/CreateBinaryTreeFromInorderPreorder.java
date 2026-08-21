@@ -3,12 +3,15 @@ package com.thealgorithms.datastructures.trees;
 import com.thealgorithms.datastructures.trees.BinaryTree.Node;
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Approach: Naive Solution: Create root node from first value present in
  * preorder traversal. Look for the index of root node's value in inorder
  * traversal. That will tell total nodes present in left subtree and right
  * subtree. Based on that index create left and right subtree. Complexity: Time:
+private static final Logger log = LoggerFactory.getLogger(CreateBinaryTreeFromInorderPreorder.class);
  * O(n^2) for each node there is iteration to find index in inorder array Space:
  * Stack size = O(height) = O(lg(n))
  * <p>
@@ -19,15 +22,19 @@ import java.util.Map;
  */
 public final class CreateBinaryTreeFromInorderPreorder {
     private CreateBinaryTreeFromInorderPreorder() {
+	log.debug(">>> Entering CreateBinaryTreeFromInorderPreorder()");
     }
     public static Node createTree(final Integer[] preorder, final Integer[] inorder) {
+		log.debug(">>> Entering createTree(preorder={},inorder={})", preorder, inorder);
         if (preorder == null || inorder == null) {
+		log.debug("<<< Exiting createTree(preorder={},inorder={})", preorder, inorder);
             return null;
         }
         return createTree(preorder, inorder, 0, 0, inorder.length);
     }
 
     public static Node createTreeOptimized(final Integer[] preorder, final Integer[] inorder) {
+		log.debug(">>> Entering createTreeOptimized(preorder={},inorder={})", preorder, inorder);
         if (preorder == null || inorder == null) {
             return null;
         }

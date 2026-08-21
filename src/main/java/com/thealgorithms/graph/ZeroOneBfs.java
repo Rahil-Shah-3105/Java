@@ -4,6 +4,8 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 0-1 BFS for shortest paths on graphs with edges weighted 0 or 1.
@@ -11,6 +13,7 @@ import java.util.List;
  * <p>Time Complexity: O(V + E). Space Complexity: O(V).
  *
  * <p>References:
+private static final Logger log = LoggerFactory.getLogger(ZeroOneBfs.class);
  * <ul>
  *   <li>https://cp-algorithms.com/graph/01_bfs.html</li>
  * </ul>
@@ -34,6 +37,7 @@ public final class ZeroOneBfs {
      */
     public static int[] shortestPaths(int n, List<List<int[]>> adj, int src) {
         if (n < 0 || src < 0 || src >= n) {
+			log.warn("Throwing IllegalArgumentException from shortestPaths(n={},adj={},src={})", n, adj, src);
             throw new IllegalArgumentException("Invalid n or src");
         }
         int[] dist = new int[n];

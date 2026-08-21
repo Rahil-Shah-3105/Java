@@ -1,4 +1,6 @@
 package com.thealgorithms.maths;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
  * Java program for pollard rho algorithm
@@ -11,6 +13,7 @@ package com.thealgorithms.maths;
  * but nowadays it is more common to use g(x) = ((x ^ 2) + 1 ) mod n.
  * The output is either a non-trivial factor of n, or failure.
  * It performs the following steps:
+private static final Logger log = LoggerFactory.getLogger(PollardRho.class);
  *     x ← 2
  *     y ← 2
  *     d ← 1
@@ -37,6 +40,7 @@ package com.thealgorithms.maths;
  * */
 public final class PollardRho {
     private PollardRho() {
+	log.debug(">>> Entering PollardRho()");
     }
 
     /**
@@ -73,6 +77,7 @@ public final class PollardRho {
             d = GCD.gcd(Math.abs(x - y), number);
         }
         if (d == number) {
+			log.warn("Throwing RuntimeException from pollardRho(number={})", number);
             throw new RuntimeException("GCD cannot be found.");
         }
         return d;

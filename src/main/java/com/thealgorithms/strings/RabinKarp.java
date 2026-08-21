@@ -2,6 +2,8 @@ package com.thealgorithms.strings;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author Prateek Kumar Oraon (https://github.com/prateekKrOraon)
@@ -10,12 +12,15 @@ import java.util.List;
  *         Program will simply end if there is no match
  */
 public final class RabinKarp {
+	private static final Logger log = LoggerFactory.getLogger(RabinKarp.class);
     private RabinKarp() {
+	log.debug(">>> Entering RabinKarp()");
     }
 
     private static final int ALPHABET_SIZE = 256;
 
     public static List<Integer> search(String text, String pattern) {
+		log.debug(">>> Entering search(text={},pattern={})", text, pattern);
         return search(text, pattern, 101);
     }
 

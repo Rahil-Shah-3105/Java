@@ -6,6 +6,8 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  A Java-based utility for converting English word representations of numbers
@@ -95,6 +97,7 @@ public final class WordsToNumber {
 
     public static String convert(String numberInWords) {
         if (numberInWords == null) {
+			log.warn("Throwing WordsToNumberException from convert(numberInWords={})", numberInWords);
             throw new WordsToNumberException(WordsToNumberException.ErrorType.NULL_INPUT, "");
         }
 
@@ -119,6 +122,7 @@ public final class WordsToNumber {
             wordDeque.add(word.toLowerCase());
         }
         if (wordDeque.isEmpty()) {
+			log.warn("Throwing WordsToNumberException from preprocessWords(numberInWords={})", numberInWords);
             throw new WordsToNumberException(WordsToNumberException.ErrorType.NULL_INPUT, "");
         }
         return wordDeque;
@@ -126,6 +130,7 @@ public final class WordsToNumber {
 
     private static void handleConjunction(boolean prevNumWasHundred, boolean prevNumWasPowerOfTen, ArrayDeque<String> wordDeque) {
         if (wordDeque.isEmpty()) {
+			log.warn("Throwing WordsToNumberException from handleConjunction(prevNumWasHundred={},prevNumWasPowerOfTen={},wordDeque={})", prevNumWasHundred, prevNumWasPowerOfTen, wordDeque);
             throw new WordsToNumberException(WordsToNumberException.ErrorType.INVALID_CONJUNCTION, "");
         }
 
@@ -147,6 +152,7 @@ public final class WordsToNumber {
     private static BigDecimal handleHundred(BigDecimal currentChunk, String word, boolean prevNumWasPowerOfTen) {
         boolean currentChunkIsZero = currentChunk.compareTo(BigDecimal.ZERO) == 0;
         if (currentChunk.compareTo(BigDecimal.TEN) >= 0 || prevNumWasPowerOfTen) {
+			log.warn("Throwing WordsToNumberException from handleHundred(currentChunk={},word={},prevNumWasPowerOfTen={})", currentChunk, word, prevNumWasPowerOfTen);
             throw new WordsToNumberException(WordsToNumberException.ErrorType.UNEXPECTED_WORD, word);
         }
         if (currentChunkIsZero) {
@@ -158,6 +164,7 @@ public final class WordsToNumber {
     private static void handlePowerOfTen(List<BigDecimal> chunks, BigDecimal currentChunk, BigDecimal powerOfTen, String word, boolean prevNumWasPowerOfTen) {
         boolean currentChunkIsZero = currentChunk.compareTo(BigDecimal.ZERO) == 0;
         if (currentChunkIsZero || prevNumWasPowerOfTen) {
+			log.warn("Throwing WordsToNumberException from handlePowerOfTen(chunks={},currentChunk={},powerOfTen={},word={},prevNumWasPowerOfTen={})", chunks, currentChunk, powerOfTen, word, prevNumWasPowerOfTen);
             throw new WordsToNumberException(WordsToNumberException.ErrorType.UNEXPECTED_WORD, word);
         }
         BigDecimal nextChunk = currentChunk.multiply(powerOfTen);
@@ -171,6 +178,7 @@ public final class WordsToNumber {
     private static BigDecimal handleNumber(Collection<BigDecimal> chunks, BigDecimal currentChunk, String word, Integer number) {
         boolean currentChunkIsZero = currentChunk.compareTo(BigDecimal.ZERO) == 0;
         if (number == 0 && !(currentChunkIsZero && chunks.isEmpty())) {
+			log.warn("Throwing WordsToNumberException from handleNumber(chunks={},currentChunk={},word={},number={})", chunks, currentChunk, word, number);
             throw new WordsToNumberException(WordsToNumberException.ErrorType.UNEXPECTED_WORD, word);
         }
         BigDecimal bigDecimalNumber = BigDecimal.valueOf(number);
@@ -193,6 +201,7 @@ public final class WordsToNumber {
 
     private static void handleNegative(boolean isNegative) {
         if (isNegative) {
+			log.warn("Throwing WordsToNumberException from handleNegative(isNegative={})", isNegative);
             throw new WordsToNumberException(WordsToNumberException.ErrorType.MULTIPLE_NEGATIVES, "");
         }
         throw new WordsToNumberException(WordsToNumberException.ErrorType.INVALID_NEGATIVE, "");
@@ -258,6 +267,7 @@ public final class WordsToNumber {
                 }
             }
 
+			log.warn("Throwing WordsToNumberException from convertWordQueueToBigDecimal(wordDeque={})", wordDeque);
             throw new WordsToNumberException(WordsToNumberException.ErrorType.UNKNOWN_WORD, word);
         }
 
@@ -284,6 +294,7 @@ public final class WordsToNumber {
                         String word = wordDeque.poll();
                         Integer number = NumberWord.getValue(word);
                         if (number == null) {
+							log.warn("Throwing WordsToNumberException from convertDecimalPart(wordDeque={})", wordDeque);
                             throw new WordsToNumberException(WordsToNumberException.ErrorType.UNEXPECTED_WORD_AFTER_POINT, word);
                         }
                         decimalPart.append(number);
@@ -306,6 +317,7 @@ public final class WordsToNumber {
         }
 
         class WordsToNumberException extends RuntimeException {
+		private static final Logger log = LoggerFactory.getLogger(WordsToNumber.class);
 
                 @Serial private static final long serialVersionUID = 1L;
 
@@ -322,10 +334,14 @@ public final class WordsToNumber {
                     private final String message;
 
                     ErrorType(String message) {
+						log.debug(">>> Entering ErrorType(message={})", message);
                         this.message = message;
+						log.debug("<<< Exiting ErrorType(message={})", message);
                     }
 
                     public String formatMessage(String details) {
+						log.debug(">>> Entering formatMessage(details={})", details);
+						log.debug("<<< Exiting formatMessage(details={})", details);
                         return "Invalid Input. " + message + (details.isEmpty() ? "" : details);
                     }
                 }
@@ -335,9 +351,12 @@ public final class WordsToNumber {
                 WordsToNumberException(ErrorType errorType, String details) {
                     super(errorType.formatMessage(details));
                     this.errorType = errorType;
+					log.debug("<<< Exiting WordsToNumberException(errorType={},details={})", errorType, details);
                 }
 
                 public ErrorType getErrorType() {
+					log.debug(">>> Entering getErrorType()");
+					log.debug("<<< Exiting getErrorType()");
                     return errorType;
                 }
         }

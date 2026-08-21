@@ -3,6 +3,8 @@ package com.thealgorithms.geometry;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The {@code BresenhamLine} class implements the Bresenham's line algorithm,
@@ -15,9 +17,12 @@ import java.util.List;
  * For more information, please visit {@link https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm}
  */
 public final class BresenhamLine {
+private static final Logger log = LoggerFactory.getLogger(BresenhamLine.class);
 
     private BresenhamLine() {
+		log.debug(">>> Entering BresenhamLine()");
         // Private constructor to prevent instantiation.
+		log.debug("<<< Exiting BresenhamLine()");
     }
 
     /**
@@ -30,13 +35,19 @@ public final class BresenhamLine {
      * @return a {@code List<Point>} containing all points on the line
      */
     public static List<Point> findLine(int x0, int y0, int x1, int y1) {
+		log.debug(">>> Entering findLine(x0={},y0={},x1={},y1={})", x0, y0, x1, y1);
         List<Point> line = new ArrayList<>();
 
+		log.debug("findLine(x0={},y0={},x1={},y1={}): line → {}", x0, y0, x1, y1, line);
         // Calculate differences and steps for each axis
         int dx = Math.abs(x1 - x0); // Change in x
+		log.debug("findLine(x0={},y0={},x1={},y1={}): dx → {}", x0, y0, x1, y1, dx);
         int dy = Math.abs(y1 - y0); // Change in y
+		log.debug("findLine(x0={},y0={},x1={},y1={}): dy → {}", x0, y0, x1, y1, dy);
         int sx = (x0 < x1) ? 1 : -1; // Step in x direction
+		log.debug("findLine(x0={},y0={},x1={},y1={}): sx → {}", x0, y0, x1, y1, sx);
         int sy = (y0 < y1) ? 1 : -1; // Step in y direction
+		log.debug("findLine(x0={},y0={},x1={},y1={}): sy → {}", x0, y0, x1, y1, sy);
         int err = dx - dy; // Initial error term
 
         // Loop until we reach the endpoint
@@ -64,6 +75,7 @@ public final class BresenhamLine {
             }
         }
 
+		log.debug("<<< Exiting findLine(x0={},y0={},x1={},y1={})", x0, y0, x1, y1);
         return line; // Return the list of points forming the line
     }
 }
